@@ -250,7 +250,16 @@
   filter: drop-shadow(0 18px 18px rgba(35, 24, 14, 0.28)) drop-shadow(0 45px 55px rgba(35, 24, 14, 0.18));
 }
 @media (max-width: 1023px) {
-  .bfly-hero { width: min(72vw, 52vh); }
+  .hero-butterflies { z-index: 0; }
+  .bfly-hero {
+    width: min(62vw, 40vh);
+    z-index: 0;
+    opacity: 0.78;
+    filter: drop-shadow(0 10px 12px rgba(35, 24, 14, 0.18)) drop-shadow(0 24px 30px rgba(35, 24, 14, 0.1));
+  }
+  .bfly-small {
+    opacity: 0.55 !important;
+  }
 }
 .bfly .wing {
   position: absolute;

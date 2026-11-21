@@ -96,12 +96,12 @@ export default function Home() {
         <link rel="canonical" href="https://womanoftaste.co.za/" />
       </Helmet>
       {/* ── Hero ── */}
-      <section className="relative min-h-[100svh] flex items-center overflow-hidden bg-[#F5ECD8]">
+      <section className="relative min-h-[100svh] lg:min-h-[100svh] flex items-start lg:items-center overflow-hidden bg-[#F5ECD8]">
         <div className="absolute inset-0 pointer-events-none" style={{ background: "radial-gradient(ellipse 65% 70% at 68% 50%, rgba(255,248,235,0.85), transparent 70%)" }} />
         <HeroButterflies />
 
-        <div className="relative z-30 max-w-[1400px] mx-auto px-6 lg:px-12 xl:px-16 w-full pt-20 pb-10 sm:pt-24 lg:py-16">
-          <div className="grid lg:grid-cols-12 gap-6 lg:gap-8 items-start lg:items-center min-h-[calc(100svh-5rem)] sm:min-h-[calc(100svh-6rem)] lg:min-h-[calc(100svh-8rem)]">
+        <div className="relative z-30 max-w-[1400px] mx-auto px-6 lg:px-12 xl:px-16 w-full pt-20 pb-8 sm:pt-24 sm:pb-10 lg:py-16">
+          <div className="grid lg:grid-cols-12 gap-6 lg:gap-8 items-start lg:items-center min-h-0 lg:min-h-[calc(100svh-8rem)]">
             <div className="lg:col-span-6 xl:col-span-6 relative z-30 overflow-visible pt-2 sm:pt-0">
               <motion.div initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }} className="mb-4 sm:mb-6">
                 <span className="font-sans text-[10px] sm:text-[11px] font-semibold tracking-[0.28em] uppercase text-[hsl(225,52%,20%)]/75 block mb-2">

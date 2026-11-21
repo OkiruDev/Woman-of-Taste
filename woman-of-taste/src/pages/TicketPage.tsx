@@ -1,6 +1,10 @@
+import { apiUrl } from "@/lib/api";
 import { useState, useEffect, useRef } from "react";
+import { apiUrl } from "@/lib/api";
 import { useRoute } from "wouter";
+import { apiUrl } from "@/lib/api";
 import { motion, AnimatePresence } from "framer-motion";
+import { apiUrl } from "@/lib/api";
 import { CheckCircle, MapPin, Calendar, Users, AlertCircle } from "lucide-react";
 
 interface TicketInfo {
@@ -46,7 +50,7 @@ export default function TicketPage() {
 
   useEffect(() => {
     if (!qrToken) return;
-    fetch(`/api/ticket/${qrToken}`)
+    fetch(apiUrl(`/api/ticket/${qrToken}`))
       .then(r => r.json())
       .then(d => {
         if (d.ok) setTicket(d.ticket);
@@ -96,7 +100,7 @@ export default function TicketPage() {
 
   if (!ticket) return null;
 
-  const qrImgSrc = `/api/ticket/${qrToken}/qr.png`;
+  const qrImgSrc = apiUrl(`/api/ticket/${qrToken}/qr.png`);
 
   return (
     <div style={{ minHeight: "100vh", background: "radial-gradient(ellipse at center, #1a0a0a 0%, #0d0209 60%, #000 100%)", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", padding: "2rem 1rem", fontFamily: "Georgia, serif" }}>

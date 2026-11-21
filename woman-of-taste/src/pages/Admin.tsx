@@ -1,7 +1,7 @@
 import { useState, useEffect, useCallback } from "react";
 import { motion } from "framer-motion";
 
-const API = "/api";
+import { apiUrl } from "@/lib/api";
 const TOKEN_KEY = "wot_admin_token";
 
 type BookingStatus = "PENDING" | "APPROVED" | "PAID" | "OVERDUE" | "DECLINED" | "WAITLIST";
@@ -54,7 +54,7 @@ function LoginPage({ onLogin }: { onLogin: (token: string) => void }) {
     setLoading(true);
     setError("");
     try {
-      const res = await fetch(`${API}/admin/auth`, {
+      const res = await fetch(apiUrl("/api/admin/auth"), {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ password: pw }),
@@ -133,7 +133,7 @@ function Dashboard({ token, onLogout }: { token: string; onLogout: () => void })
 
   const fetchBookings = useCallback(async () => {
     try {
-      const res = await fetch(`${API}/admin/bookings`, { headers });
+      const res = await fetch(apiUrl("/api/admin/bookings"), { headers });
       if (res.status === 401) { onLogout(); return; }
       const data = await res.json();
       setBookings(data.bookings ?? []);
@@ -159,21 +159,21 @@ function Dashboard({ token, onLogout }: { token: string; onLogout: () => void })
 
   async function markPaid(b: Booking) {
     await action(`paid-${b.id}`, async () => {
-      await fetch(`${API}/admin/bookings/${b.id}/paid`, { method: "POST", headers });
+      await fetch(apiUrl("/api/admin/bookings/${b.id}/paid"), { method: "POST", headers });
       showFlash(b.id, "Marked as PAID");
     });
   }
 
   async function markOverdue(b: Booking) {
     await action(`overdue-${b.id}`, async () => {
-      await fetch(`${API}/admin/bookings/${b.id}/overdue`, { method: "POST", headers });
+      await fetch(apiUrl("/api/admin/bookings/${b.id}/overdue"), { method: "POST", headers });
       showFlash(b.id, "Marked as OVERDUE");
     });
   }
 
   async function sendFollowup(b: Booking) {
     await action(`fu-${b.id}`, async () => {
-      const res = await fetch(`${API}/admin/bookings/${b.id}/followup`, { method: "POST", headers });
+      const res = await fetch(apiUrl("/api/admin/bookings/${b.id}/followup"), { method: "POST", headers });
       const data = await res.json();
       showFlash(b.id, data.ok ? "Follow-up sent ✓" : data.error ?? "Error");
     });
@@ -182,7 +182,7 @@ function Dashboard({ token, onLogout }: { token: string; onLogout: () => void })
   async function saveNotes(b: Booking) {
     const notes = editingNotes[b.id] ?? b.notes ?? "";
     await action(`notes-${b.id}`, async () => {
-      await fetch(`${API}/admin/bookings/${b.id}`, {
+      await fetch(apiUrl("/api/admin/bookings/${b.id}"), {
         method: "PATCH",
         headers,
         body: JSON.stringify({ notes }),

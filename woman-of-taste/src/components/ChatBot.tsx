@@ -8,7 +8,7 @@ interface Message {
   streaming?: boolean;
 }
 
-const API_BASE = "/api";
+import { apiUrl } from "@/lib/api";
 
 const WELCOME: Message = {
   role: "assistant",
@@ -85,7 +85,7 @@ export default function ChatBot() {
     const payload = msgs
       .filter((m) => !m.streaming)
       .map((m) => ({ role: m.role, content: m.content }));
-    fetch(`${API_BASE}/chat/notify`, {
+    fetch(apiUrl("/api/chat/notify"), {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ messages: payload }),
@@ -114,7 +114,7 @@ export default function ChatBot() {
     setMessages([...history, assistantMsg]);
 
     try {
-      const res = await fetch(`${API_BASE}/chat`, {
+      const res = await fetch(apiUrl("/api/chat"), {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -406,7 +406,7 @@ export default function ChatBot() {
                               setBusy(true);
                               const assistantMsg: Message = { role: "assistant", content: "", streaming: true };
                               setMessages([...history, assistantMsg]);
-                              fetch(`${API_BASE}/chat`, {
+                              fetch(apiUrl("/api/chat"), {
                                 method: "POST",
                                 headers: { "Content-Type": "application/json" },
                                 body: JSON.stringify({

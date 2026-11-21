@@ -1,12 +1,22 @@
+import { apiUrl } from "@/lib/api";
 import { useState, useCallback, useEffect } from "react";
+import { apiUrl } from "@/lib/api";
 import { Helmet } from "react-helmet-async";
+import { apiUrl } from "@/lib/api";
 import { Link } from "wouter";
+import { apiUrl } from "@/lib/api";
 import { motion, useAnimation, type Variants } from "framer-motion";
+import { apiUrl } from "@/lib/api";
 import { ArrowRight, ExternalLink, ChevronLeft, ChevronRight } from "lucide-react";
+import { apiUrl } from "@/lib/api";
 import { FaTiktok, FaInstagram } from "react-icons/fa";
+import { apiUrl } from "@/lib/api";
 import Layout from "@/components/Layout";
+import { apiUrl } from "@/lib/api";
 import AnimatedBackground from "@/components/AnimatedBackground";
+import { apiUrl } from "@/lib/api";
 import EventCalendarWidget from "@/components/EventCalendarWidget";
+import { apiUrl } from "@/lib/api";
 import { socialLinks, partnerLinks } from "@/data/social";
 
 const fadeUp: Variants = {
@@ -40,7 +50,7 @@ export default function Home() {
   const [journalEntries, setJournalEntries] = useState<ReturnType<typeof mapHomePost>[]>([]);
 
   useEffect(() => {
-    fetch("/api/blog")
+    fetch(apiUrl("/api/blog"))
       .then(r => r.json())
       .then(d => {
         if (d.ok && d.posts) setJournalEntries(d.posts.slice(0, 6).map(mapHomePost));

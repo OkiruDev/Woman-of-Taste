@@ -4,7 +4,7 @@ import { Mail, ArrowRight, CheckCircle2, Loader2 } from "lucide-react";
 
 type Status = "idle" | "loading" | "success" | "error";
 
-const BASE = import.meta.env.BASE_URL.replace(/\/$/, "");
+import { apiUrl } from "@/lib/api";
 
 export default function NewsletterSignup() {
   const [email, setEmail] = useState("");
@@ -17,7 +17,7 @@ export default function NewsletterSignup() {
     if (!email.trim()) return;
     setStatus("loading");
     try {
-      const res = await fetch(`${BASE}/api/newsletter`, {
+      const res = await fetch(apiUrl("/api/newsletter"), {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ email: email.trim(), name: name.trim() }),

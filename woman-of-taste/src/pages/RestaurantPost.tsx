@@ -1,8 +1,14 @@
+import { apiUrl } from "@/lib/api";
 import { useEffect, useState } from "react";
+import { apiUrl } from "@/lib/api";
 import { Helmet } from "react-helmet-async";
+import { apiUrl } from "@/lib/api";
 import { motion } from "framer-motion";
+import { apiUrl } from "@/lib/api";
 import { Link, useParams } from "wouter";
+import { apiUrl } from "@/lib/api";
 import { MapPin, Clock, ExternalLink, ArrowLeft, ArrowRight, Play, CheckCircle } from "lucide-react";
+import { apiUrl } from "@/lib/api";
 import Layout from "@/components/Layout";
 
 const priceLabel: Record<string, string> = { R: "Budget", RR: "Mid-range", RRR: "Upscale", RRRR: "Fine Dining" };
@@ -30,8 +36,8 @@ export default function RestaurantPost() {
     if (!params.slug) return;
     setLoading(true);
     Promise.all([
-      fetch(`/api/places/${params.slug}`).then(r => r.json()).catch(() => ({})),
-      fetch("/api/places").then(r => r.json()).catch(() => ({ places: [] })),
+      fetch(apiUrl(`/api/places/${params.slug}`)).then(r => r.json()).catch(() => ({})),
+      fetch(apiUrl("/api/places")).then(r => r.json()).catch(() => ({ places: [] })),
     ]).then(([single, all]) => {
       const p = single.place || null;
       setPlace(p);

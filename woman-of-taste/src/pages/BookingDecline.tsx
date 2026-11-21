@@ -1,5 +1,8 @@
+import { apiUrl } from "@/lib/api";
 import { useEffect, useState } from "react";
+import { apiUrl } from "@/lib/api";
 import { useParams } from "wouter";
+import { apiUrl } from "@/lib/api";
 import { ADMIN_URL } from "@/lib/adminUrl";
 
 type State = "loading" | "success" | "already" | "expired" | "invalid" | "error";
@@ -13,7 +16,7 @@ export default function BookingDecline() {
 
   useEffect(() => {
     if (!token) { setState("invalid"); return; }
-    fetch(`/api/bookings/decline/${token}`, { method: "GET" })
+    fetch(apiUrl(`/api/bookings/decline/${token}`), { method: "GET" })
       .then(async res => {
         const text = await res.text();
         if (res.ok) {

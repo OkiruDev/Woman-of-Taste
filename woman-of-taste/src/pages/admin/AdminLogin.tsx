@@ -2,7 +2,7 @@ import { useState, useEffect } from "react";
 import { useLocation } from "wouter";
 import { setStoredToken } from "@/hooks/useUserAuth";
 
-const API = "/api";
+import { apiUrl } from "@/lib/api";
 const TOKEN_KEY = "wot_admin_token";
 
 export function getAdminToken() { return localStorage.getItem(TOKEN_KEY); }
@@ -28,7 +28,7 @@ export function useAdminAuth() {
 
 export async function adminFetch(path: string, options: RequestInit = {}) {
   const token = getAdminToken();
-  const res = await fetch(`${API}${path}`, {
+  const res = await fetch(apiUrl(path), {
     ...options,
     headers: { "Content-Type": "application/json", ...(token ? { Authorization: `Bearer ${token}` } : {}), ...options.headers },
   });
@@ -99,7 +99,7 @@ export default function LoginPage() {
 
     if (isWotEmail(identifier)) {
       try {
-        const res = await fetch(`${API}/admin/auth`, {
+        const res = await fetch(apiUrl("/api/admin/auth"), {
           method: "POST", headers: { "Content-Type": "application/json" },
           body: JSON.stringify({ email: identifier, password: pw }),
         });
@@ -112,7 +112,7 @@ export default function LoginPage() {
     }
 
     try {
-      const res = await fetch(`${API}/auth/login`, {
+      const res = await fetch(apiUrl("/api/auth/login"), {
         method: "POST", headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ identifier, password: pw }),
       });
@@ -131,7 +131,7 @@ export default function LoginPage() {
     try {
       const body: Record<string, string> = { password: pw };
       if (usePhone) body.phone = phone.trim(); else body.email = email.trim().toLowerCase();
-      const res = await fetch(`${API}/auth/register`, {
+      const res = await fetch(apiUrl("/api/auth/register"), {
         method: "POST", headers: { "Content-Type": "application/json" },
         body: JSON.stringify(body),
       });

@@ -1,12 +1,22 @@
+import { apiUrl } from "@/lib/api";
 import { useState } from "react";
+import { apiUrl } from "@/lib/api";
 import { Helmet } from "react-helmet-async";
+import { apiUrl } from "@/lib/api";
 import { motion, AnimatePresence } from "framer-motion";
+import { apiUrl } from "@/lib/api";
 import { FaTiktok, FaInstagram } from "react-icons/fa";
+import { apiUrl } from "@/lib/api";
 import { CheckCircle } from "lucide-react";
+import { apiUrl } from "@/lib/api";
 import Layout from "@/components/Layout";
+import { apiUrl } from "@/lib/api";
 import FAQ from "@/components/FAQ";
+import { apiUrl } from "@/lib/api";
 import { faqsByPage } from "@/data/faqData";
+import { apiUrl } from "@/lib/api";
 import AnimatedBackground from "@/components/AnimatedBackground";
+import { apiUrl } from "@/lib/api";
 import { socialLinks } from "@/data/social";
 
 const subjects = [
@@ -61,7 +71,7 @@ export default function Contact() {
     setLoading(true);
     setSendError(null);
     try {
-      const res = await fetch("/api/contact", {
+      const res = await fetch(apiUrl("/api/contact"), {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(form),

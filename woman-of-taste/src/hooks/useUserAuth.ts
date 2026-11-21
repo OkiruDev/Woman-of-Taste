@@ -1,4 +1,5 @@
 import { useState, useEffect, useCallback } from "react";
+import { apiUrl } from "@/lib/api";
 
 export interface UserProfile {
   id: number;
@@ -46,7 +47,7 @@ export function clearStoredToken() {
 
 export async function apiFetch(path: string, options?: RequestInit) {
   const token = getStoredToken();
-  return fetch(`/api${path}`, {
+  return fetch(apiUrl(`/api${path}`), {
     ...options,
     headers: {
       "Content-Type": "application/json",
@@ -85,7 +86,7 @@ export function useUserAuth() {
   useEffect(() => { refresh(); }, [refresh]);
 
   const login = useCallback(async (identifier: string, password: string) => {
-    const r = await fetch("/api/auth/login", {
+    const r = await fetch(apiUrl("/api/auth/login"), {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ identifier, password }),
@@ -100,7 +101,7 @@ export function useUserAuth() {
     const body = isEmail
       ? { email: emailOrPhone, password }
       : { phone: emailOrPhone, password };
-    const r = await fetch("/api/auth/register", {
+    const r = await fetch(apiUrl("/api/auth/register"), {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(body),
@@ -111,7 +112,7 @@ export function useUserAuth() {
   }, [refresh]);
 
   const loginWithGoogle = useCallback(async (credential: string) => {
-    const r = await fetch("/api/auth/google", {
+    const r = await fetch(apiUrl("/api/auth/google"), {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ credential }),

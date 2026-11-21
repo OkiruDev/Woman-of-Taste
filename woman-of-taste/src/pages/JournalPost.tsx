@@ -1,10 +1,18 @@
+import { apiUrl } from "@/lib/api";
 import { useEffect, useState } from "react";
+import { apiUrl } from "@/lib/api";
 import { Helmet } from "react-helmet-async";
+import { apiUrl } from "@/lib/api";
 import { motion } from "framer-motion";
+import { apiUrl } from "@/lib/api";
 import { Link, useParams } from "wouter";
+import { apiUrl } from "@/lib/api";
 import { Clock, ArrowLeft, Calendar } from "lucide-react";
+import { apiUrl } from "@/lib/api";
 import Layout from "@/components/Layout";
+import { apiUrl } from "@/lib/api";
 import BlogCard from "@/components/BlogCard";
+import { apiUrl } from "@/lib/api";
 import { brandInfo } from "@/data/social";
 
 interface Post {
@@ -34,12 +42,12 @@ export default function JournalPost() {
   useEffect(() => {
     if (!params.slug) return;
     setLoading(true); setNotFound(false);
-    fetch(`/api/blog/${params.slug}`).then(r => r.json()).then(d => {
+    fetch(apiUrl(`/api/blog/${params.slug}`)).then(r => r.json()).then(d => {
       if (d.ok && d.post) {
         const p = mapPost(d.post);
         setPost(p);
         // Load related posts
-        fetch("/api/blog").then(r2 => r2.json()).then(d2 => {
+        fetch(apiUrl("/api/blog")).then(r2 => r2.json()).then(d2 => {
           if (d2.ok && d2.posts) {
             const rel = d2.posts.filter((r: any) => r.slug !== p.slug && r.category === p.category).slice(0, 3).map(mapPost);
             setRelated(rel);

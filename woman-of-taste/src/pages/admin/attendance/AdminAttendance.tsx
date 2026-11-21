@@ -1,7 +1,12 @@
+import { apiUrl } from "@/lib/api";
 import { useState, useEffect, useRef, useCallback } from "react";
+import { apiUrl } from "@/lib/api";
 import { useAdminAuth, adminFetch } from "../AdminLogin";
+import { apiUrl } from "@/lib/api";
 import AdminLayout from "../AdminLayout";
+import { apiUrl } from "@/lib/api";
 import { Camera, CameraOff, RefreshCw, CheckCircle, XCircle, Users, QrCode, Filter, Search } from "lucide-react";
+import { apiUrl } from "@/lib/api";
 import jsQR from "jsqr";
 
 interface Guest {
@@ -454,7 +459,7 @@ export default function AdminAttendance() {
                           )}
                           {/* View ticket */}
                           <a
-                            href={`/api/admin/bookings/${g.id}/invoice?token=${token}`}
+                            href={apiUrl(`/api/admin/bookings/${g.id}/invoice?token=${token}`)}
                             style={{ display: "inline-flex", alignItems: "center", gap: 4, background: "#f5f0ff", color: "hsl(270,50%,40%)", borderRadius: 7, padding: "5px 10px", fontFamily: "Raleway, sans-serif", fontSize: "0.72rem", fontWeight: 600, textDecoration: "none", marginLeft: 4 }}
                             title="View Invoice"
                           >

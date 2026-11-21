@@ -1,8 +1,14 @@
+import { apiUrl } from "@/lib/api";
 import { useEffect, useState, useCallback } from "react";
+import { apiUrl } from "@/lib/api";
 import { Link } from "wouter";
+import { apiUrl } from "@/lib/api";
 import { useAdminAuth, adminFetch } from "../AdminLogin";
+import { apiUrl } from "@/lib/api";
 import AdminLayout from "../AdminLayout";
+import { apiUrl } from "@/lib/api";
 import { Search, Plus, Download, RefreshCw, ChevronLeft, ChevronRight, User, Trash2, X } from "lucide-react";
+import { apiUrl } from "@/lib/api";
 import { useIsMobile } from "../../../hooks/use-mobile";
 
 interface Contact {
@@ -82,7 +88,7 @@ export default function ContactsList() {
     await load(); setSyncing(false);
   }
 
-  async function exportCSV() { window.open(`/api/admin/contacts/export?token=${localStorage.getItem("wot_admin_token")}`, "_blank"); }
+  async function exportCSV() { window.open(apiUrl(`/api/admin/contacts/export?token=${localStorage.getItem("wot_admin_token")}`), "_blank"); }
 
   async function deleteContact(id: number) {
     if (!confirm("Delete this contact? This cannot be undone.")) return;

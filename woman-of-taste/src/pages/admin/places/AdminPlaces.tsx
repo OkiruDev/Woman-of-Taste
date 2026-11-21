@@ -7,7 +7,7 @@ import {
 } from "lucide-react";
 import { getAdminToken } from "@/pages/admin/AdminLogin";
 
-const API = "/api";
+import { apiUrl } from "@/lib/api";
 const NAVY = "hsl(225,50%,22%)";
 const GOLD = "hsl(38,45%,65%)";
 const IVORY = "hsl(40,25%,96%)";
@@ -59,7 +59,7 @@ export default function AdminPlaces() {
       const params = new URLSearchParams();
       if (search) params.set("search", search);
       // Fetch all statuses and filter client-side so counts stay accurate
-      const resp = await fetch(`${API}/admin/places?${params}`, {
+      const resp = await fetch(apiUrl("/api/admin/places?${params}"), {
         headers: { Authorization: `Bearer ${getAdminToken()}` },
       });
       const data = await resp.json();
@@ -83,7 +83,7 @@ export default function AdminPlaces() {
   const approve = async (place: any) => {
     setApproving(place.id);
     try {
-      await fetch(`${API}/admin/places/${place.id}/approve`, {
+      await fetch(apiUrl("/api/admin/places/${place.id}/approve"), {
         method: "POST",
         headers: { Authorization: `Bearer ${getAdminToken()}` },
       });
@@ -96,7 +96,7 @@ export default function AdminPlaces() {
     setToggling(place.id);
     const newStatus = place.status === "published" ? "draft" : "published";
     try {
-      await fetch(`${API}/admin/places/${place.id}`, {
+      await fetch(apiUrl("/api/admin/places/${place.id}"), {
         method: "PUT",
         headers: { "Content-Type": "application/json", Authorization: `Bearer ${getAdminToken()}` },
         body: JSON.stringify({ status: newStatus }),
@@ -110,7 +110,7 @@ export default function AdminPlaces() {
     if (!confirm(`Delete "${name}"? This cannot be undone.`)) return;
     setDeleting(id);
     try {
-      await fetch(`${API}/admin/places/${id}`, {
+      await fetch(apiUrl("/api/admin/places/${id}"), {
         method: "DELETE",
         headers: { Authorization: `Bearer ${getAdminToken()}` },
       });

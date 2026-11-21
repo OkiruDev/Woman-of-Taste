@@ -1,4 +1,6 @@
+import { apiUrl } from "@/lib/api";
 import { useEffect, useState } from "react";
+import { apiUrl } from "@/lib/api";
 import { useParams, Link } from "wouter";
 
 type Stage = "loading" | "form" | "submitting" | "success" | "already" | "invalid" | "error";
@@ -56,7 +58,7 @@ export default function RefundForm() {
 
   useEffect(() => {
     if (!token) { setStage("invalid"); return; }
-    fetch(`/api/refund/${token}`)
+    fetch(apiUrl(`/api/refund/${token}`))
       .then(async r => {
         const data = await r.json();
         if (r.ok && data.ok) {
@@ -85,7 +87,7 @@ export default function RefundForm() {
     e.preventDefault();
     setStage("submitting");
     try {
-      const res = await fetch(`/api/refund/${token}`, {
+      const res = await fetch(apiUrl(`/api/refund/${token}`), {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ accountHolder, bankName, accountNumber, branchCode, accountType }),

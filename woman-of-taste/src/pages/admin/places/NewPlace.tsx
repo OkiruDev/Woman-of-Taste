@@ -5,7 +5,7 @@ import { ArrowLeft, Sparkles, Save, Loader, Clock, CheckCircle, AlertTriangle } 
 import { Link } from "wouter";
 import { getAdminToken } from "@/pages/admin/AdminLogin";
 
-const API = "/api";
+import { apiUrl } from "@/lib/api";
 const NAVY = "hsl(225,50%,22%)";
 const GOLD = "hsl(38,45%,65%)";
 const IVORY = "hsl(40,25%,96%)";
@@ -59,7 +59,7 @@ export default function NewPlace() {
     setError("");
     setGenerating(true);
     try {
-      const resp = await fetch(`${API}/admin/places/generate`, {
+      const resp = await fetch(apiUrl("/api/admin/places/generate"), {
         method: "POST",
         headers: { "Content-Type": "application/json", Authorization: `Bearer ${getAdminToken()}` },
         body: JSON.stringify({
@@ -110,7 +110,7 @@ export default function NewPlace() {
         seoKeywords: form.seoKeywords.filter(Boolean),
         datePosted: new Date().toISOString().slice(0, 10),
       };
-      const resp = await fetch(`${API}/admin/places`, {
+      const resp = await fetch(apiUrl("/api/admin/places"), {
         method: "POST",
         headers: { "Content-Type": "application/json", Authorization: `Bearer ${getAdminToken()}` },
         body: JSON.stringify(payload),

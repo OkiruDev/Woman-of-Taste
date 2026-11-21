@@ -1,10 +1,18 @@
+import { apiUrl } from "@/lib/api";
 import { useState, useEffect } from "react";
+import { apiUrl } from "@/lib/api";
 import { Helmet } from "react-helmet-async";
+import { apiUrl } from "@/lib/api";
 import { motion } from "framer-motion";
+import { apiUrl } from "@/lib/api";
 import { Link } from "wouter";
+import { apiUrl } from "@/lib/api";
 import { MapPin, ArrowRight, Filter, Play } from "lucide-react";
+import { apiUrl } from "@/lib/api";
 import Layout from "@/components/Layout";
+import { apiUrl } from "@/lib/api";
 import FAQ from "@/components/FAQ";
+import { apiUrl } from "@/lib/api";
 import { faqsByPage } from "@/data/faqData";
 
 const NAVY = "hsl(225,50%,22%)";
@@ -68,7 +76,7 @@ export default function Restaurants() {
   const [activeCity, setActiveCity] = useState("All");
 
   useEffect(() => {
-    fetch("/api/places")
+    fetch(apiUrl("/api/places"))
       .then(r => r.json())
       .then(d => setPlaces(d.places || []))
       .catch(() => {})
@@ -253,7 +261,8 @@ export default function Restaurants() {
         </div>
       )}
 
-      <style>{`.explore-featured { @media (max-width: 700px) { grid-template-columns: 1fr !important; } }`}</style>
+      <style>{`.explore-featured { @media (max-width: 700px) { grid-template-columns: 1fr !import { apiUrl } from "@/lib/api";
+important; } }`}</style>
     </Layout>
   );
 }

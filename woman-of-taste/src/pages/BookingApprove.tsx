@@ -1,5 +1,8 @@
+import { apiUrl } from "@/lib/api";
 import { useEffect, useState } from "react";
+import { apiUrl } from "@/lib/api";
 import { useParams } from "wouter";
+import { apiUrl } from "@/lib/api";
 import { ADMIN_URL } from "@/lib/adminUrl";
 
 type State = "loading" | "success" | "already" | "expired" | "invalid" | "error";
@@ -24,7 +27,7 @@ export default function BookingApprove() {
 
   useEffect(() => {
     if (!token) { setState("invalid"); return; }
-    fetch(`/api/bookings/approve/${token}`, { method: "GET" })
+    fetch(apiUrl(`/api/bookings/approve/${token}`), { method: "GET" })
       .then(async res => {
         const text = await res.text();
         if (res.ok) {

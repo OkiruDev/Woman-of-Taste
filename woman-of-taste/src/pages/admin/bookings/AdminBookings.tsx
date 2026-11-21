@@ -1,8 +1,14 @@
+import { apiUrl } from "@/lib/api";
 import { useState, useEffect, useCallback } from "react";
+import { apiUrl } from "@/lib/api";
 import { useAdminAuth, adminFetch } from "../AdminLogin";
+import { apiUrl } from "@/lib/api";
 import AdminLayout from "../AdminLayout";
+import { apiUrl } from "@/lib/api";
 import { RefreshCw, Download, AlertTriangle, Send, FileText, StickyNote, Check, X, Trash2, Ban, Phone, Mail, MessageCircle, RotateCcw } from "lucide-react";
+import { apiUrl } from "@/lib/api";
 import RandIcon from "../../../components/RandIcon";
+import { apiUrl } from "@/lib/api";
 import { useIsMobile } from "../../../hooks/use-mobile";
 
 type BookingStatus = "PENDING" | "APPROVED" | "PAID" | "OVERDUE" | "DECLINED" | "WAITLIST";
@@ -196,7 +202,7 @@ export default function AdminBookings() {
     setActionLoading(null);
   }
 
-  function downloadInvoice(id: number) { window.open(`/api/admin/bookings/${id}/invoice?token=${token}`, "_blank"); }
+  function downloadInvoice(id: number) { window.open(apiUrl(`/api/admin/bookings/${id}/invoice?token=${token}`), "_blank"); }
 
   async function requestRefund(booking: Booking) {
     if (!window.confirm(`Send a refund bank-details form to ${booking.firstName} ${booking.surname} (${booking.email})?\n\nThis will email them a secure link to submit their banking details.`)) return;

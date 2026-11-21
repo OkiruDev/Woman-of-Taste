@@ -1,7 +1,12 @@
+import { apiUrl } from "@/lib/api";
 import { useEffect, useState, useRef } from "react";
+import { apiUrl } from "@/lib/api";
 import { useParams, useLocation, Link } from "wouter";
+import { apiUrl } from "@/lib/api";
 import { useAdminAuth, adminFetch } from "../AdminLogin";
+import { apiUrl } from "@/lib/api";
 import AdminLayout from "../AdminLayout";
+import { apiUrl } from "@/lib/api";
 import { Save, Eye, ArrowLeft, Upload, X, ChevronDown, ChevronUp } from "lucide-react";
 
 const CATEGORIES = ["Editorial", "Events", "Dining", "Lifestyle", "Womanhood", "Culture", "Hospitality"];
@@ -76,7 +81,7 @@ export default function BlogEditor() {
     setUploading(true);
     const token = localStorage.getItem("wot_admin_token");
     const fd = new FormData(); fd.append("image", file);
-    const res = await fetch("/api/admin/upload", { method: "POST", headers: { Authorization: `Bearer ${token}` }, body: fd });
+    const res = await fetch(apiUrl("/api/admin/upload"), { method: "POST", headers: { Authorization: `Bearer ${token}` }, body: fd });
     const d = await res.json();
     if (d.ok) set("coverImageUrl", d.url);
     setUploading(false);

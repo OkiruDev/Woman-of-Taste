@@ -9,7 +9,7 @@ import { faqsByPage } from "@/data/faqData";
 import AnimatedBackground from "@/components/AnimatedBackground";
 import { getUpcomingEvents, getPastEvents, getPrivateEvents, Event } from "@/data/events";
 
-const API_BASE = "/api";
+import { apiUrl } from "@/lib/api";
 
 interface SeatData {
   confirmedTickets: number;
@@ -91,7 +91,7 @@ export default function Events() {
     [...upcoming, ...past]
       .filter((e) => e.totalCapacity)
       .forEach((e) => {
-        fetch(`${API_BASE}/events/${e.id}/seats`)
+        fetch(apiUrl(`/api/events/${e.id}/seats`))
           .then((r) => r.json())
           .then((d) => {
             if (d.ok) {

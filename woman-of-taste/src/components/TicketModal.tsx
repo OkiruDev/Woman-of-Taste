@@ -124,7 +124,7 @@ export default function TicketModal({ event, onClose }: Props) {
                     style={{ background: "rgba(201,169,110,0.2)", border: "1px solid rgba(201,169,110,0.5)" }}
                   >
                     <Ticket size={16} className="text-[hsl(225,52%,20%)]" />
-                  </div></div>
+                  </div>
                   <div>
                     <p className="font-serif text-base font-medium text-white leading-none">
                       Reserve Your Ticket

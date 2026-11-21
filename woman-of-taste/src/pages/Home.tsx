@@ -100,18 +100,18 @@ export default function Home() {
         <div className="absolute inset-0 pointer-events-none" style={{ background: "radial-gradient(ellipse 65% 70% at 68% 50%, rgba(255,248,235,0.85), transparent 70%)" }} />
         <HeroButterflies />
 
-        <div className="relative z-30 max-w-[1400px] mx-auto px-6 lg:px-12 xl:px-16 w-full pt-28 pb-16 lg:py-16">
-          <div className="grid lg:grid-cols-12 gap-6 lg:gap-8 items-center min-h-[calc(100svh-7rem)] lg:min-h-[calc(100svh-8rem)]">
-            <div className="lg:col-span-6 xl:col-span-6 relative z-30 overflow-visible">
-              <motion.div initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }} className="mb-5 sm:mb-6">
-                <span className="font-sans text-[10px] sm:text-[11px] font-semibold tracking-[0.28em] uppercase text-[hsl(225,52%,20%)]/75 block mb-2.5">
+        <div className="relative z-30 max-w-[1400px] mx-auto px-6 lg:px-12 xl:px-16 w-full pt-20 pb-10 sm:pt-24 lg:py-16">
+          <div className="grid lg:grid-cols-12 gap-6 lg:gap-8 items-start lg:items-center min-h-[calc(100svh-5rem)] sm:min-h-[calc(100svh-6rem)] lg:min-h-[calc(100svh-8rem)]">
+            <div className="lg:col-span-6 xl:col-span-6 relative z-30 overflow-visible pt-2 sm:pt-0">
+              <motion.div initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }} className="mb-4 sm:mb-6">
+                <span className="font-sans text-[10px] sm:text-[11px] font-semibold tracking-[0.28em] uppercase text-[hsl(225,52%,20%)]/75 block mb-2">
                   Woman of Taste · South Africa
                 </span>
                 <div className="w-14 h-px bg-[hsl(225,52%,20%)]/30" />
               </motion.div>
 
               <motion.h1
-                className="relative z-30 font-sans font-extrabold text-[hsl(225,52%,20%)] mb-6 sm:mb-7 overflow-visible pr-2 sm:pr-4"
+                className="relative z-30 font-sans font-extrabold text-[hsl(225,52%,20%)] mb-5 sm:mb-7 overflow-visible pr-2 sm:pr-4"
                 style={{ fontSize: "clamp(2.8rem, 7vw, 6.5rem)", lineHeight: 0.96, letterSpacing: "-0.04em" }}
                 custom={0}
                 variants={fadeUp}

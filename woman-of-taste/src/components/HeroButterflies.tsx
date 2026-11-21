@@ -67,9 +67,9 @@ export default function HeroButterflies() {
       const W = host.clientWidth, H = host.clientHeight;
 
       // Big butterfly: 50-60% of hero, breathing motion
-      const bigSize = Math.min(W * (mobile ? 0.62 : 0.52), H * (mobile ? 0.4 : 0.78));
-      const bx = W * (mobile ? 0.56 : 0.72);
-      const by = H * (mobile ? 0.74 : 0.52);
+      const bigSize = Math.min(W * (mobile ? 0.66 : 0.52), H * (mobile ? 0.36 : 0.78));
+      const bx = W * (mobile ? 0.52 : 0.72);
+      const by = H * (mobile ? 0.82 : 0.52);
       const breath = reduce ? 0 : Math.sin(t * 0.8) * 0.018;
       const bob = reduce ? 0 : Math.sin(t * 0.55) * 10;
       const sway = reduce ? 0 : Math.sin(t * 0.35 + 0.4) * 6;

@@ -60,7 +60,7 @@ async function runFollowup1() {
       await transporter.sendMail({
         from: `"Woman of Taste" <${smtpUser}>`,
         to: booking.email,
-        subject: `Friendly reminder — your Woman of Taste booking payment`,
+        subject: `Friendly reminder  -  your Woman of Taste booking payment`,
         html,
       });
 
@@ -118,7 +118,7 @@ async function runFollowup2() {
       await transporter.sendMail({
         from: `"Woman of Taste" <${smtpUser}>`,
         to: booking.email,
-        subject: `Final reminder — payment needed to keep your Woman of Taste booking`,
+        subject: `Final reminder  -  payment needed to keep your Woman of Taste booking`,
         html,
       });
 
@@ -152,7 +152,7 @@ async function sendDWP2MondayBlast() {
   // Only run if the event is still upcoming (before 1 May 2026 23:59 SAST)
   const eventDate = new Date("2026-05-01T21:59:00Z"); // 23:59 SAST = 21:59 UTC
   if (new Date() > eventDate) {
-    console.log("[scheduler] DWP2 blast skipped — event has passed.");
+    console.log("[scheduler] DWP2 blast skipped  -  event has passed.");
     return;
   }
 
@@ -175,13 +175,13 @@ async function sendDWP2MondayBlast() {
   for (const booking of bookings) {
     try {
       await transporter.sendMail({
-        from: `"Patience — Woman of Taste" <${smtpUser}>`,
+        from: `"Patience  -  Woman of Taste" <${smtpUser}>`,
         to: booking.email,
-        subject: `The trailer is HERE 🎬 — your Devil Wears Prada II screening is 1 May`,
+        subject: `The trailer is HERE 🎬  -  your Devil Wears Prada II screening is 1 May`,
         html: buildDWP2HypeEmail({
           firstName: booking.firstName,
           eventTitle: "The Devil Wears Prada II",
-          eventDate: "1 May 2026 · 17:30 — Late",
+          eventDate: "1 May 2026 · 17:30  -  Late",
           eventLocation: "Egrek Cinema, Parkhurst",
           invoiceNumber: booking.invoiceNumber,
         }),
@@ -198,7 +198,7 @@ async function sendDWP2MondayBlast() {
     await transporter.sendMail({
       from: `"WOT Scheduler" <${smtpUser}>`,
       to: "info@womanoftaste.co.za",
-      subject: `📱 Monday reminder — post your DWP2 teaser on TikTok today`,
+      subject: `📱 Monday reminder  -  post your DWP2 teaser on TikTok today`,
       html: `<!DOCTYPE html>
 <html><head><meta charset="utf-8"/><style>
   * { margin:0; padding:0; box-sizing:border-box; }
@@ -221,21 +221,21 @@ async function sendDWP2MondayBlast() {
 <div class="page"><div class="card">
   <div class="top">
     <h1>📱 TikTok Reminder</h1>
-    <p>Monday content nudge — Devil Wears Prada II</p>
+    <p>Monday content nudge  -  Devil Wears Prada II</p>
   </div>
   <div class="body">
     <p>Hey PashieB 👋</p>
-    <p>This is your Monday reminder to post a <strong>teaser or hype video</strong> on TikTok for the <strong>Devil Wears Prada II</strong> screening. You've just sent guests their style guide email — keep the excitement building on socials!</p>
+    <p>This is your Monday reminder to post a <strong>teaser or hype video</strong> on TikTok for the <strong>Devil Wears Prada II</strong> screening. You've just sent guests their style guide email  -  keep the excitement building on socials!</p>
 
     <div class="checklist">
       <h3>Ideas for today's post</h3>
-      <div class="item"><div class="bullet">1</div><div>Drop the official trailer with your reaction — stitch or duet it on TikTok. Let people feel your excitement.</div></div>
-      <div class="item"><div class="bullet">2</div><div>Film a quick "what I'm wearing to the screening" teaser — outfit flat lay, mirror check, or a sneak peek of your look for May 1.</div></div>
-      <div class="item"><div class="bullet">3</div><div>Do a "3 looks inspired by Devil Wears Prada" style breakdown — invite followers to tag you in their picks.</div></div>
-      <div class="item"><div class="bullet">4</div><div>Behind-the-scenes of the planning — popcorn, bubbly, the cinema, the vibe. Build the anticipation.</div></div>
+      <div class="item"><div class="bullet">1</div><div>Drop the official trailer with your reaction  -  stitch or duet it on TikTok. Let people feel your excitement.</div></div>
+      <div class="item"><div class="bullet">2</div><div>Film a quick "what I'm wearing to the screening" teaser  -  outfit flat lay, mirror check, or a sneak peek of your look for May 1.</div></div>
+      <div class="item"><div class="bullet">3</div><div>Do a "3 looks inspired by Devil Wears Prada" style breakdown  -  invite followers to tag you in their picks.</div></div>
+      <div class="item"><div class="bullet">4</div><div>Behind-the-scenes of the planning  -  popcorn, bubbly, the cinema, the vibe. Build the anticipation.</div></div>
     </div>
 
-    <p>The event is <strong>Thursday 1 May</strong> — this week! A few posts between now and then will keep your guests buzzing and attract attention from people who missed out.</p>
+    <p>The event is <strong>Thursday 1 May</strong>  -  this week! A few posts between now and then will keep your guests buzzing and attract attention from people who missed out.</p>
     <p>Suggested hashtags: <strong>#DevilWearsPrada2 #WomanOfTaste #PrivateScreening #Parkhurst #FashionEditorial</strong></p>
     <div class="event-pill">🎬 The Devil Wears Prada II · 1 May 2026 · Egrek Cinema, Parkhurst</div>
   </div>
@@ -257,7 +257,7 @@ export function startScheduler() {
   });
   console.log("[scheduler] Follow-up 1 scheduler started (runs hourly, fires 20–28h after invoice).");
 
-  // Follow-up 2: every Wednesday at 09:00 SAST (07:00 UTC) — final warning
+  // Follow-up 2: every Wednesday at 09:00 SAST (07:00 UTC)  -  final warning
   cron.schedule("0 7 * * 3", () => {
     console.log("[scheduler] Running Wednesday follow-up 2 (final warning)…");
     runFollowup2().catch((err) => console.error("[scheduler] Follow-up 2 error:", err));

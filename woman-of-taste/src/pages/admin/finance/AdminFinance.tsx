@@ -110,7 +110,7 @@ function ExpenseModal({
       const d = await res.json();
       if (d.ok) { onSaved(); onClose(); }
       else { setError(d.error ?? "Failed to save."); }
-    } catch { setError("Network error — please try again."); }
+    } catch { setError("Network error  -  please try again."); }
     finally { setSaving(false); }
   }
 
@@ -152,7 +152,7 @@ function ExpenseModal({
           <div style={{ marginBottom: "0.85rem" }}>
             <label style={LABEL}>Description <span style={{ color: "#ef4444" }}>*</span></label>
             <input value={form.description} onChange={e => set("description", e.target.value)} required
-              placeholder="e.g. Venue hire — Egrek Cinema" style={INPUT} />
+              placeholder="e.g. Venue hire  -  Egrek Cinema" style={INPUT} />
           </div>
 
           {/* Amount + Date */}
@@ -276,7 +276,7 @@ function SummaryTab({ summary, loading }: { summary: FinanceSummary | null; load
                         {profitable ? "+" : "-"}{fmtZAR(ev.profit)}
                       </td>
                       <td style={{ padding: "0.85rem 1rem", borderBottom: "1px solid #f0f0f5", color: "#888" }}>
-                        {ev.margin !== null ? `${ev.margin}%` : ev.revenue === 0 ? "—" : "0%"}
+                        {ev.margin !== null ? `${ev.margin}%` : ev.revenue === 0 ? " - " : "0%"}
                       </td>
                       <td style={{ padding: "0.85rem 1rem", borderBottom: "1px solid #f0f0f5" }}>
                         <span style={{ background: profitable ? "#dcfce7" : "#fee2e2", color: profitable ? "#166534" : "#991b1b", fontSize: "0.68rem", padding: "2px 9px", borderRadius: 99, fontWeight: 700, display: "inline-flex", alignItems: "center", gap: 4 }}>
@@ -392,10 +392,10 @@ function ExpensesTab({
                       <a href={`/api${e.receiptPath}`} target="_blank" rel="noreferrer" title="View receipt">
                         <img src={`/api${e.receiptPath}`} alt="Receipt" style={{ width: 36, height: 36, objectFit: "cover", borderRadius: 6, border: "1px solid #dde", display: "block" }} />
                       </a>
-                    ) : <span style={{ color: "#ccc", fontSize: "0.72rem" }}>—</span>}
+                    ) : <span style={{ color: "#ccc", fontSize: "0.72rem" }}> - </span>}
                   </td>
                   <td style={{ padding: "0.7rem 0.9rem", borderBottom: "1px solid #f0f0f5", color: "#999", fontStyle: e.notes ? "normal" : "italic", fontSize: "0.78rem", maxWidth: 180, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
-                    {e.notes || "—"}
+                    {e.notes || " - "}
                   </td>
                   <td style={{ padding: "0.7rem 0.9rem", borderBottom: "1px solid #f0f0f5" }}>
                     <div style={{ display: "flex", gap: 5 }}>
@@ -468,7 +468,7 @@ export default function AdminFinance() {
       const d = await res.json();
       if (d.ok) { await loadExpenses(); await loadSummary(); await loadEvents(); showMsg("Expense deleted."); }
       else showMsg(d.error ?? "Delete failed.");
-    } catch { showMsg("Delete failed — please try again."); }
+    } catch { showMsg("Delete failed  -  please try again."); }
   }
 
   function handleSaved() {

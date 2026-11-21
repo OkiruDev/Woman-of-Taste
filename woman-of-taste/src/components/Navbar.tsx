@@ -7,13 +7,12 @@ import { socialLinks } from "@/data/social";
 import SiteSearch from "@/components/SiteSearch";
 
 const navItems = [
-  { label: "Home", href: "/" },
-  { label: "About", href: "/about" },
-  { label: "Explore", href: "/restaurants" },
+  { label: "Explore", href: "/explore" },
+  { label: "What's On", href: "/whats-on" },
+  { label: "Experiences", href: "/experiences" },
+  { label: "Services", href: "/services" },
   { label: "Journal", href: "/journal" },
-  { label: "Events", href: "/events" },
-  { label: "Partnerships", href: "/partnerships" },
-  { label: "Contact", href: "/contact" },
+  { label: "About", href: "/about" },
 ];
 
 export default function Navbar() {
@@ -103,72 +102,69 @@ export default function Navbar() {
 
             {/* Desktop Nav */}
             <div className="hidden lg:flex items-center gap-7">
-              {navItems.map((item) => (
-                <Link key={item.href} href={item.href}>
-                  <span
-                    className={`font-sans text-[11px] font-medium tracking-widest uppercase cursor-pointer transition-colors duration-200 ${
-                      location === item.href
-                        ? "text-[hsl(38,45%,50%)]"
-                        : "text-[hsl(28,18%,14%)] hover:text-[hsl(225,50%,22%)]"
-                    }`}
-                  >
-                    {item.label}
-                  </span>
-                </Link>
-              ))}
+              {navItems.map((item) => {
+                const active = location === item.href || (item.href !== "/" && location.startsWith(item.href));
+                return (
+                  <Link key={item.href} href={item.href}>
+                    <span
+                      className={`relative font-sans text-[11px] font-semibold tracking-widest uppercase cursor-pointer transition-all duration-200 inline-flex items-center py-1 ${
+                        active
+                          ? "text-[hsl(38,45%,45%)]"
+                          : "text-[hsl(28,18%,14%)] hover:text-[hsl(38,45%,45%)]"
+                      }`}
+                    >
+                      {item.label}
+                      <span
+                        className={`absolute left-0 -bottom-1 h-[2px] rounded-full bg-[hsl(38,45%,50%)] transition-all duration-200 ${
+                          active ? "w-full opacity-100" : "w-0 opacity-0 group-hover:w-full"
+                        }`}
+                      />
+                    </span>
+                  </Link>
+                );
+              })}
             </div>
 
             {/* Social + Login + Mobile Toggle */}
             <div className="flex items-center gap-4">
               <div className="hidden lg:flex items-center gap-3">
-                <a
-                  href={socialLinks.tiktok}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-[hsl(28,18%,18%)] hover:text-[hsl(225,50%,22%)] transition-colors"
-                  aria-label="TikTok"
-                >
-                  <FaTiktok size={15} />
-                </a>
-                <a
-                  href={socialLinks.instagram}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-[hsl(28,18%,18%)] hover:text-[hsl(225,50%,22%)] transition-colors"
-                  aria-label="Instagram"
-                >
-                  <FaInstagram size={15} />
-                </a>
-                <a
-                  href={socialLinks.pinterest}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-[hsl(28,18%,18%)] hover:text-[hsl(225,50%,22%)] transition-colors"
-                  aria-label="Pinterest"
-                >
-                  <FaPinterest size={15} />
-                </a>
+                {[
+                  { href: socialLinks.tiktok, label: "TikTok", Icon: FaTiktok },
+                  { href: socialLinks.instagram, label: "Instagram", Icon: FaInstagram },
+                  { href: socialLinks.pinterest, label: "Pinterest", Icon: FaPinterest },
+                ].map(({ href, label, Icon }) => (
+                  <a
+                    key={label}
+                    href={href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={label}
+                    className="text-[hsl(28,18%,18%)] hover:text-[hsl(38,45%,45%)] transition-all duration-200 hover:scale-125 hover:-translate-y-0.5 inline-flex"
+                  >
+                    <Icon size={15} />
+                  </a>
+                ))}
               </div>
-              {/* Search button — desktop */}
+              {/* Search button  -  desktop */}
               <button
                 onClick={() => setSearchOpen(true)}
-                className="hidden lg:flex items-center gap-2 font-sans text-[10px] font-semibold tracking-widest uppercase text-[hsl(28,18%,35%)] hover:text-[hsl(225,50%,22%)] transition-colors border border-[hsl(35,15%,80%)] hover:border-[hsl(225,50%,22%)] rounded-full px-3 py-1.5"
+                className="hidden lg:flex items-center gap-2 font-sans text-[10px] font-semibold tracking-widest uppercase text-[hsl(28,18%,35%)] hover:text-[hsl(38,45%,45%)] transition-all duration-200 border border-[hsl(35,15%,80%)] hover:border-[hsl(38,45%,50%)] hover:bg-[hsl(38,45%,50%,0.06)] rounded-full px-3 py-1.5"
                 aria-label="Search"
               >
-                <Search size={11} />
+                <Search size={11} className="transition-transform duration-200 group-hover:scale-110" />
                 <span>Search</span>
                 <kbd className="font-sans text-[8px] bg-[hsl(40,20%,90%)] border border-[hsl(35,15%,80%)] rounded px-1 py-0.5 leading-none">⌘K</kbd>
               </button>
-              {/* Search icon — mobile */}
+              {/* Search icon  -  mobile */}
               <button
-                className="lg:hidden text-[hsl(28,18%,22%)] p-1"
+                className="lg:hidden text-[hsl(28,18%,22%)] hover:text-[hsl(38,45%,45%)] transition-all duration-200 hover:scale-110 p-1"
                 onClick={() => setSearchOpen(true)}
                 aria-label="Search"
               >
                 <Search size={20} />
               </button>
               <button
-                className="lg:hidden text-[hsl(28,18%,22%)] p-1"
+                className="lg:hidden text-[hsl(28,18%,22%)] hover:text-[hsl(38,45%,45%)] transition-all duration-200 hover:scale-110 p-1"
                 onClick={() => setMobileOpen((v) => !v)}
                 aria-label="Toggle menu"
               >
@@ -196,30 +192,33 @@ export default function Navbar() {
                 className="h-28 w-28 object-contain mb-2"
                 style={{ mixBlendMode: "multiply" }}
               />
-              {navItems.map((item, i) => (
-                <motion.div
-                  key={item.href}
-                  initial={{ opacity: 0, y: 20 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: i * 0.06 }}
-                >
-                  <Link href={item.href}>
-                    <span className="font-serif text-2xl font-light text-[hsl(225,50%,22%)] tracking-wide cursor-pointer hover:text-[hsl(38,45%,50%)] transition-colors">
-                      {item.label}
-                    </span>
-                  </Link>
-                </motion.div>
-              ))}
+              {navItems.map((item, i) => {
+                const active = location === item.href || (item.href !== "/" && location.startsWith(item.href));
+                return (
+                  <motion.div
+                    key={item.href}
+                    initial={{ opacity: 0, y: 20 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ delay: i * 0.06 }}
+                  >
+                    <Link href={item.href}>
+                      <span className={`font-serif text-2xl font-light tracking-wide cursor-pointer transition-colors duration-200 ${active ? "text-[hsl(38,45%,45%)]" : "text-[hsl(225,50%,22%)] hover:text-[hsl(38,45%,45%)]"}`}>
+                        {item.label}
+                      </span>
+                    </Link>
+                  </motion.div>
+                );
+              })}
               <div className="flex items-center gap-6 mt-2">
-                <a href={socialLinks.tiktok} target="_blank" rel="noopener noreferrer" className="text-[hsl(28,18%,35%)]">
-                  <FaTiktok size={20} />
-                </a>
-                <a href={socialLinks.instagram} target="_blank" rel="noopener noreferrer" className="text-[hsl(28,18%,35%)]">
-                  <FaInstagram size={20} />
-                </a>
-                <a href={socialLinks.pinterest} target="_blank" rel="noopener noreferrer" className="text-[hsl(28,18%,35%)]">
-                  <FaPinterest size={20} />
-                </a>
+                {[
+                  { href: socialLinks.tiktok, label: "TikTok", Icon: FaTiktok },
+                  { href: socialLinks.instagram, label: "Instagram", Icon: FaInstagram },
+                  { href: socialLinks.pinterest, label: "Pinterest", Icon: FaPinterest },
+                ].map(({ href, label, Icon }) => (
+                  <a key={label} href={href} target="_blank" rel="noopener noreferrer" aria-label={label} className="text-[hsl(28,18%,35%)] hover:text-[hsl(38,45%,45%)] transition-all duration-200 hover:scale-125 inline-flex">
+                    <Icon size={20} />
+                  </a>
+                ))}
               </div>
             </div>
           </motion.div>

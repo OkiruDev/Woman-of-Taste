@@ -80,9 +80,9 @@ export function EmailTemplates() {
   }
 
   const PREBUILT = [
-    { id: -1, name: "Event Announcement", subject: "You're invited — [Event Name]", isTemplate: true, templateName: "Event Announcement", status: "template", updatedAt: new Date().toISOString() },
-    { id: -2, name: "Monthly Newsletter", subject: "Woman of Taste — [Month] Edition", isTemplate: true, templateName: "Monthly Newsletter", status: "template", updatedAt: new Date().toISOString() },
-    { id: -3, name: "Payment Reminder", subject: "Friendly reminder — your WOT booking payment", isTemplate: true, templateName: "Payment Reminder", status: "template", updatedAt: new Date().toISOString() },
+    { id: -1, name: "Event Announcement", subject: "You're invited  -  [Event Name]", isTemplate: true, templateName: "Event Announcement", status: "template", updatedAt: new Date().toISOString() },
+    { id: -2, name: "Monthly Newsletter", subject: "Woman of Taste  -  [Month] Edition", isTemplate: true, templateName: "Monthly Newsletter", status: "template", updatedAt: new Date().toISOString() },
+    { id: -3, name: "Payment Reminder", subject: "Friendly reminder  -  your WOT booking payment", isTemplate: true, templateName: "Payment Reminder", status: "template", updatedAt: new Date().toISOString() },
     { id: -4, name: "General Update", subject: "An update from Woman of Taste", isTemplate: true, templateName: "General Update", status: "template", updatedAt: new Date().toISOString() },
   ];
 

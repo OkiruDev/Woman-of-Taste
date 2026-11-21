@@ -38,7 +38,7 @@ export default function ContactProfile() {
     setSaving(false); setSaved(true); setTimeout(() => setSaved(false), 2000);
   }
 
-  function fmtDate(d: string | null) { return d ? new Date(d).toLocaleDateString("en-ZA", { day: "numeric", month: "long", year: "numeric" }) : "—"; }
+  function fmtDate(d: string | null) { return d ? new Date(d).toLocaleDateString("en-ZA", { day: "numeric", month: "long", year: "numeric" }) : " - "; }
   function fmtZAR(v: number) { return `R ${v.toLocaleString("en-ZA", { minimumFractionDigits: 2 })}`; }
 
   if (loading) return <AdminLayout title="Contact"><div style={{ padding: "3rem", textAlign: "center", color: "#aaa" }}>Loading…</div></AdminLayout>;
@@ -107,7 +107,7 @@ export default function ContactProfile() {
           </div>
         </div>
 
-        {/* Right sidebar — stats + bookings */}
+        {/* Right sidebar  -  stats + bookings */}
         <div style={{ display: "flex", flexDirection: "column", gap: "1rem" }}>
           <div style={{ background: "white", borderRadius: 12, padding: "1.25rem", boxShadow: "0 1px 6px rgba(0,0,0,0.06)", border: "1px solid #eee" }}>
             <h4 style={{ margin: "0 0 0.75rem", fontFamily: "Cormorant Garamond, serif", fontSize: "1rem", color: "hsl(225,50%,22%)" }}>Contact Info</h4>

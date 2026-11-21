@@ -185,7 +185,7 @@ export default function SocialGenerator() {
           {generating && (
             <div style={{ marginTop: "1rem", display: "flex", alignItems: "center", gap: 10, color: "#888", fontSize: "0.82rem" }}>
               <div style={{ width: 20, height: 20, border: "2px solid #ddd", borderTopColor: "#c9517a", borderRadius: "50%", animation: "spin 0.9s linear infinite" }} />
-              Crafting your captions — this takes about 8 seconds…
+              Crafting your captions  -  this takes about 8 seconds…
               <style>{`@keyframes spin{to{transform:rotate(360deg)}}`}</style>
             </div>
           )}
@@ -197,7 +197,7 @@ export default function SocialGenerator() {
             {/* Success banner */}
             <div style={{ padding: "0.9rem 1.25rem", background: "linear-gradient(135deg,#fdf4ff,#fef9ff)", border: "1px solid #e9d5ff", borderRadius: 10, display: "flex", alignItems: "center", gap: 10 }}>
               <span style={{ fontSize: "1.1rem" }}>✨</span>
-              <span style={{ fontSize: "0.83rem", color: "#7e22ce", fontWeight: 600 }}>Captions generated — click Copy to use them directly. Tip: add your photo/video before posting.</span>
+              <span style={{ fontSize: "0.83rem", color: "#7e22ce", fontWeight: 600 }}>Captions generated  -  click Copy to use them directly. Tip: add your photo/video before posting.</span>
             </div>
 
             <div style={{ display: "grid", gridTemplateColumns: "1fr", gap: "1rem" }}>

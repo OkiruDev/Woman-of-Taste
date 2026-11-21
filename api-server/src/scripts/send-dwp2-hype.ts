@@ -12,7 +12,7 @@ import { buildDWP2HypeEmail } from "../utils/invoiceEmail.js";
 
 const EVENT_ID = "devil-wears-prada-screening-apr-2026";
 const EVENT_TITLE = "The Devil Wears Prada II";
-const EVENT_DATE = "1 May 2026 · 17:30 — Late";
+const EVENT_DATE = "1 May 2026 · 17:30  -  Late";
 const EVENT_LOCATION = "Egrek Cinema, Parkhurst";
 
 async function run() {
@@ -58,9 +58,9 @@ async function run() {
       });
 
       await transporter.sendMail({
-        from: `"Patience — Woman of Taste" <${smtpUser}>`,
+        from: `"Patience  -  Woman of Taste" <${smtpUser}>`,
         to: booking.email,
-        subject: `The trailer is HERE 🎬 — your Devil Wears Prada II screening is 1 May`,
+        subject: `The trailer is HERE 🎬  -  your Devil Wears Prada II screening is 1 May`,
         html,
       });
 

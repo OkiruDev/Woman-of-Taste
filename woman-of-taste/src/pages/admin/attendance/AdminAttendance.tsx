@@ -33,12 +33,12 @@ interface ScanResult {
 }
 
 function fmtTime(d: string | null) {
-  if (!d) return "—";
+  if (!d) return " - ";
   return new Date(d).toLocaleTimeString("en-ZA", { hour: "2-digit", minute: "2-digit", hour12: false });
 }
 
 function fmtDate(d: string | null) {
-  if (!d) return "—";
+  if (!d) return " - ";
   return new Date(d).toLocaleDateString("en-ZA", { day: "numeric", month: "short", year: "numeric" });
 }
 
@@ -309,7 +309,7 @@ export default function AdminAttendance() {
           { label: "Paid Guests", value: totalCount, color: "hsl(225,50%,22%)" },
           { label: "Checked In", value: checkedInCount, color: "#16a34a" },
           { label: "Not Arrived", value: totalCount - checkedInCount, color: "#f59e0b" },
-          { label: "Attendance", value: totalCount > 0 ? `${Math.round((checkedInCount / totalCount) * 100)}%` : "—", color: "#8b5cf6" },
+          { label: "Attendance", value: totalCount > 0 ? `${Math.round((checkedInCount / totalCount) * 100)}%` : " - ", color: "#8b5cf6" },
         ].map(s => (
           <div key={s.label} style={{ background: "white", borderRadius: 10, padding: "0.85rem 1rem", boxShadow: "0 1px 6px rgba(0,0,0,0.06)", border: "1px solid #eee" }}>
             <div style={{ fontSize: "1.2rem", fontWeight: 700, color: s.color }}>{s.value}</div>
@@ -441,7 +441,7 @@ export default function AdminAttendance() {
                         </td>
                         <td style={{ padding: "0.7rem 0.85rem", borderBottom: "1px solid #f0f0f5", textAlign: "center", fontWeight: 600 }}>{g.quantity}</td>
                         <td style={{ padding: "0.7rem 0.85rem", borderBottom: "1px solid #f0f0f5", color: g.checkedIn ? "#16a34a" : "#ccc", fontWeight: g.checkedIn ? 600 : 400, fontSize: "0.78rem", whiteSpace: "nowrap" }}>
-                          {g.checkedIn ? `${fmtDate(g.checkedInAt)} ${fmtTime(g.checkedInAt)}` : "—"}
+                          {g.checkedIn ? `${fmtDate(g.checkedInAt)} ${fmtTime(g.checkedInAt)}` : " - "}
                         </td>
                         <td style={{ padding: "0.7rem 0.85rem", borderBottom: "1px solid #f0f0f5" }}>
                           {!g.checkedIn && (

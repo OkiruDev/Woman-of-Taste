@@ -81,7 +81,7 @@ function ActionType({ type }: { type: string }) {
   return <span style={{ background: m.color + "22", color: m.color, fontSize: "0.65rem", fontWeight: 700, padding: "2px 7px", borderRadius: 99, textTransform: "uppercase", letterSpacing: "0.08em", flexShrink: 0 }}>{m.label}</span>;
 }
 
-// ── Action item card — a titled list with a count badge and a "view all" link ──
+// ── Action item card  -  a titled list with a count badge and a "view all" link ──
 function ActionCard({
   icon, color, title, count, href, empty, children,
 }: {
@@ -127,7 +127,7 @@ function ActionRow({ title, sub }: { title: string; sub: string }) {
   );
 }
 
-// ── Bookings trend — single-series bar chart, last 30 days ──────────────────
+// ── Bookings trend  -  single-series bar chart, last 30 days ──────────────────
 function BookingsTrendChart({ data }: { data: { date: string; bookings: number; revenue: number }[] }) {
   const [hover, setHover] = useState<number | null>(null);
   const W = 100, H = 30; // viewBox units; scales responsively
@@ -177,7 +177,7 @@ function BookingsTrendChart({ data }: { data: { date: string; bookings: number; 
   );
 }
 
-// ── Booking status breakdown — horizontal bars using the app's status colors ──
+// ── Booking status breakdown  -  horizontal bars using the app's status colors ──
 function StatusBreakdownChart({ data }: { data: { status: string; count: number }[] }) {
   const sorted = [...data].sort((a, b) => b.count - a.count);
   const max = Math.max(1, ...sorted.map(d => d.count));
@@ -230,7 +230,7 @@ export default function AdminDashboard() {
     { icon: <CalendarCheck size={20} />, label: "Active Bookings", value: stats.activeBookings, color: "#f59e0b" },
     { icon: <RandIcon size={20} />, label: "Outstanding Payments", value: stats.outstandingPayments, color: "#ef4444" },
     { icon: <BookOpen size={20} />, label: "Blog Posts Published", value: stats.totalPosts, color: "#10b981" },
-    { icon: <Clock size={20} />, label: "Latest Booking", value: stats.latestBooking ? stats.latestBooking.firstName : "—", color: "#6b7280", sub: stats.latestBooking ? `${stats.latestBooking.eventTitle}` : undefined },
+    { icon: <Clock size={20} />, label: "Latest Booking", value: stats.latestBooking ? stats.latestBooking.firstName : " - ", color: "#6b7280", sub: stats.latestBooking ? `${stats.latestBooking.eventTitle}` : undefined },
   ] : [];
 
   const QUICK_ACTIONS = [
@@ -299,7 +299,7 @@ export default function AdminDashboard() {
             <h2 style={{ fontFamily: "Cormorant Garamond, serif", fontSize: "1.05rem", color: "#333", marginBottom: "0.65rem", fontWeight: 600 }}>Trends</h2>
             <div style={{ display: "grid", gridTemplateColumns: isMobile ? "1fr" : "1.4fr 1fr", gap: "0.75rem" }}>
               <div style={{ background: "white", borderRadius: 12, padding: "1.1rem 1.2rem", boxShadow: "0 1px 6px rgba(0,0,0,0.06)", border: "1px solid #eee" }}>
-                <div style={{ fontSize: "0.8rem", fontWeight: 700, color: "#333", marginBottom: "0.5rem" }}>Bookings — Last 30 Days</div>
+                <div style={{ fontSize: "0.8rem", fontWeight: 700, color: "#333", marginBottom: "0.5rem" }}>Bookings  -  Last 30 Days</div>
                 {dashboard && <BookingsTrendChart data={dashboard.charts.bookingsTrend} />}
               </div>
               <div style={{ background: "white", borderRadius: 12, padding: "1.1rem 1.2rem", boxShadow: "0 1px 6px rgba(0,0,0,0.06)", border: "1px solid #eee" }}>

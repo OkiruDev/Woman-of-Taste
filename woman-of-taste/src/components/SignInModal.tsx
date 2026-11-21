@@ -212,7 +212,7 @@ export default function SignInModal({ open, onClose, onSuccess, defaultMode = "l
               {method === "google" && (
                 <div className="py-2 space-y-4">
                   <p className="font-sans text-sm text-center text-[hsl(28,18%,35%)] leading-relaxed">
-                    Continue with your Google account — no password needed.
+                    Continue with your Google account  -  no password needed.
                   </p>
                   {loading ? (
                     <div className="flex items-center justify-center gap-2 py-3 text-[hsl(28,18%,40%)]">

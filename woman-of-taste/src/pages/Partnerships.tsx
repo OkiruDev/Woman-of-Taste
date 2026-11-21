@@ -10,9 +10,9 @@ import { partnerLinks } from "@/data/social";
 
 const benefits = [
   { icon: "◈", title: "Digital Exposure", desc: "Your venue featured through premium, editorial-quality content that reaches a highly engaged audience of discerning women who trust our voice and act on our recommendations." },
-  { icon: "✦", title: "Experience Marketing", desc: "A content-led marketing strategy built around your unique identity — storytelling that sells the feeling of being there before a guest even arrives." },
+  { icon: "✦", title: "Experience Marketing", desc: "A content-led marketing strategy built around your unique identity  -  storytelling that sells the feeling of being there before a guest even arrives." },
   { icon: "❋", title: "Guest Experience Training", desc: "Hospitality standards training that helps your team deliver the kind of service women return for, talk about, and bring their circles back to." },
-  { icon: "⟡", title: "Hospitality Strategy", desc: "Systemic support for designing the full experience — from the welcome to the farewell — so that every touchpoint leaves a lasting impression." },
+  { icon: "⟡", title: "Hospitality Strategy", desc: "Systemic support for designing the full experience  -  from the welcome to the farewell  -  so that every touchpoint leaves a lasting impression." },
   { icon: "◌", title: "Service Culture Development", desc: "Building the human dimension of hospitality: the warmth, the attentiveness, the care that makes every woman feel genuinely received and safe." },
   { icon: "✧", title: "TikTok Audience Reach", desc: "Direct access to an active, lifestyle-engaged TikTok community with an authentic voice that women trust to guide their next dining, stay, or event experience." },
 ];
@@ -22,7 +22,7 @@ const services = [
     icon: <TrendingUp size={22} />,
     label: "Marketing Presence",
     headline: "Make your venue impossible to ignore.",
-    desc: "We build your brand's digital footprint through premium, editorial-quality storytelling — the kind that sells the experience before a guest even walks through the door. Your restaurant, stay, or event is featured across our platforms, reaching a curated audience of discerning women who trust our voice.",
+    desc: "We build your brand's digital footprint through premium, editorial-quality storytelling  -  the kind that sells the experience before a guest even walks through the door. Your restaurant, stay, or event is featured across our platforms, reaching a curated audience of discerning women who trust our voice.",
     bullets: [
       "Feature placement on womanoftaste.co.za with SEO-indexed place page",
       "Editorial content written in PashieB's authentic first-person voice",
@@ -37,10 +37,10 @@ const services = [
     icon: <Search size={22} />,
     label: "SEO Optimisation",
     headline: "Be found when it matters most.",
-    desc: "When someone searches 'best restaurants in Johannesburg', 'places to stay near Sandton', or 'women's events this weekend', your venue needs to appear. We run a structured local SEO strategy that positions your establishment for the searches your future guests are already making — backed by keyword data and real search intent.",
+    desc: "When someone searches 'best restaurants in Johannesburg', 'places to stay near Sandton', or 'women's events this weekend', your venue needs to appear. We run a structured local SEO strategy that positions your establishment for the searches your future guests are already making  -  backed by keyword data and real search intent.",
     bullets: [
       "Local SEO audit and Google Business Profile optimisation",
-      "Keyword strategy targeting high-intent searches (dining, stays, events — Gauteng & beyond)",
+      "Keyword strategy targeting high-intent searches (dining, stays, events  -  Gauteng & beyond)",
       "Backlink building through womanoftaste.co.za domain authority",
       "On-page optimisation guidance for your own website",
       "Monthly ranking report with actionable next steps",
@@ -52,7 +52,7 @@ const services = [
     icon: <Share2 size={22} />,
     label: "Social Media Marketing",
     headline: "A social strategy built for your experience, not generalists.",
-    desc: "Restaurants, stays, and events live and die by social. We design a platform-specific marketing plan tailored to your identity — what to post, when to post it, and how to speak to the women most likely to book, attend, or share. This is not a generic content calendar. It is an experience-native social strategy grounded in what actually drives traffic through your doors.",
+    desc: "Restaurants, stays, and events live and die by social. We design a platform-specific marketing plan tailored to your identity  -  what to post, when to post it, and how to speak to the women most likely to book, attend, or share. This is not a generic content calendar. It is an experience-native social strategy grounded in what actually drives traffic through your doors.",
     bullets: [
       "Tailored monthly content calendar for TikTok, Instagram, and Pinterest",
       "Platform-specific strategy: short-form video direction, grid aesthetics, story formats",
@@ -67,10 +67,10 @@ const services = [
     icon: <BarChart3 size={22} />,
     label: "Customer Analytics & Intelligence",
     headline: "Know exactly who your guests are and what makes them spend.",
-    desc: "The venues that scale are the ones that stop guessing. Our analytics consulting turns your guest data into a clear picture of who is walking through your door, what brings them back, and what makes them open their wallets. We translate data into decisions — from menu engineering and event programming to peak-time staffing and targeted marketing spend.",
+    desc: "The venues that scale are the ones that stop guessing. Our analytics consulting turns your guest data into a clear picture of who is walking through your door, what brings them back, and what makes them open their wallets. We translate data into decisions  -  from menu engineering and event programming to peak-time staffing and targeted marketing spend.",
     bullets: [
       "Customer profile analysis: demographics, visit patterns, average spend",
-      "Diner and guest motivation mapping — what drives the decision to book and return",
+      "Diner and guest motivation mapping  -  what drives the decision to book and return",
       "Peak vs off-peak traffic analysis with revenue optimisation recommendations",
       "Menu and event performance data: what drives spend and what creates loyalty",
       "Monthly insight report with specific, actionable consulting recommendations",
@@ -102,10 +102,10 @@ const pillars = [
 ];
 
 const steps = [
-  { step: "01", title: "Apply for Partnership", desc: "Submit an expression of interest through our contact form. Tell us about your restaurant, stay, or event — your vision and what you hope your guests feel when they are with you." },
+  { step: "01", title: "Apply for Partnership", desc: "Submit an expression of interest through our contact form. Tell us about your restaurant, stay, or event  -  your vision and what you hope your guests feel when they are with you." },
   { step: "02", title: "Discovery Conversation", desc: "We arrange a call to understand your venue's identity, the experience you want women to have, and what is currently holding your traffic or bookings back." },
   { step: "03", title: "Data-Led Strategy", desc: "We audit your current digital presence, SEO position, and social performance. From there, we design a partnership plan backed by numbers, not assumptions." },
-  { step: "04", title: "Partnership Launch", desc: "We activate your marketing presence, SEO strategy, social plan, and analytics dashboard — then meet monthly to review the data, refine the approach, and grow." },
+  { step: "04", title: "Partnership Launch", desc: "We activate your marketing presence, SEO strategy, social plan, and analytics dashboard  -  then meet monthly to review the data, refine the approach, and grow." },
 ];
 
 const stats = [
@@ -122,7 +122,7 @@ export default function Partnerships() {
         <title>Curated Experience Partnerships | Woman of Taste</title>
         <meta name="description" content="Partner with Woman of Taste to market your restaurant, stay or event to women who spend intentionally. SEO, social strategy & customer analytics." />
         <meta property="og:title" content="Curated Experience Partnerships | Woman of Taste" />
-        <meta property="og:description" content="We curate the guest experience and drive traffic to restaurants, stays, and events — creating a safe, pleasurable space for women and a profitable outcome for partners." />
+        <meta property="og:description" content="We curate the guest experience and drive traffic to restaurants, stays, and events  -  creating a safe, pleasurable space for women and a profitable outcome for partners." />
         <meta property="og:url" content="https://womanoftaste.co.za/partnerships" />
         <link rel="canonical" href="https://womanoftaste.co.za/partnerships" />
       </Helmet>
@@ -141,7 +141,7 @@ export default function Partnerships() {
                 <em className="text-[hsl(38,45%,65%)] not-italic">We drive the traffic.</em>
               </h1>
               <p className="font-sans text-lg font-light text-[hsl(40,25%,75%)] leading-relaxed max-w-xl mb-10">
-                Woman of Taste partners with restaurants, places to stay, and events to curate extraordinary experiences for women — and to make sure the right women find you. Pleasurable for your guests. Profitable for your business. Backed by data every step of the way.
+                Woman of Taste partners with restaurants, places to stay, and events to curate extraordinary experiences for women  -  and to make sure the right women find you. Pleasurable for your guests. Profitable for your business. Backed by data every step of the way.
               </p>
               <div className="flex flex-wrap gap-4">
                 <Link href="/contact">
@@ -203,7 +203,7 @@ export default function Partnerships() {
               Three pillars. One outcome.
             </h2>
             <p className="font-sans text-base font-normal text-[hsl(28,18%,20%)] max-w-lg mx-auto">
-              Every partnership combines visibility, curated experience, and data intelligence — because none of the three delivers results without the other two.
+              Every partnership combines visibility, curated experience, and data intelligence  -  because none of the three delivers results without the other two.
             </p>
           </motion.div>
 
@@ -301,7 +301,7 @@ export default function Partnerships() {
                 className="bg-[hsl(40,30%,98%)] border border-[hsl(35,15%,88%)] rounded-3xl overflow-hidden"
               >
                 <div className="grid lg:grid-cols-[1fr_1.4fr] divide-y lg:divide-y-0 lg:divide-x divide-[hsl(35,15%,88%)]">
-                  {/* Left — identity */}
+                  {/* Left  -  identity */}
                   <div className="p-10 lg:p-12 flex flex-col justify-between" style={{ background: svc.light }}>
                     <div>
                       <div
@@ -321,7 +321,7 @@ export default function Partnerships() {
                       </p>
                     </div>
                   </div>
-                  {/* Right — detail */}
+                  {/* Right  -  detail */}
                   <div className="p-10 lg:p-12">
                     <p className="font-sans text-base font-normal text-[hsl(28,18%,18%)] leading-relaxed mb-8">
                       {svc.desc}
@@ -357,7 +357,7 @@ export default function Partnerships() {
               Every partnership includes.
             </h2>
             <p className="font-sans text-base font-normal text-[hsl(28,18%,20%)] max-w-xl mx-auto leading-relaxed">
-              Whether you run a restaurant, a boutique stay, or an event — these are the foundations of every Woman of Taste collaboration.
+              Whether you run a restaurant, a boutique stay, or an event  -  these are the foundations of every Woman of Taste collaboration.
             </p>
           </motion.div>
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-8">
@@ -391,13 +391,13 @@ export default function Partnerships() {
                 Women are the most powerful dining audience. Are you speaking to them?
               </h2>
               <p className="font-sans text-base font-normal text-[hsl(28,18%,18%)] leading-relaxed mb-5">
-                Women are the primary decision-makers for where to dine, where to stay, and which events to attend. They research before they book, they share when they love something, and they return to the places that make them feel genuinely welcomed — not just served.
+                Women are the primary decision-makers for where to dine, where to stay, and which events to attend. They research before they book, they share when they love something, and they return to the places that make them feel genuinely welcomed  -  not just served.
               </p>
               <p className="font-sans text-base font-normal text-[hsl(28,18%,18%)] leading-relaxed mb-5">
-                A woman deciding where to eat decides before she leaves home. She scrolls TikTok, checks Instagram, reads reviews. If you don't show up — or show up poorly — she goes somewhere else. Not because your offering is inferior. Because your digital presence didn't do the work.
+                A woman deciding where to eat decides before she leaves home. She scrolls TikTok, checks Instagram, reads reviews. If you don't show up  -  or show up poorly  -  she goes somewhere else. Not because your offering is inferior. Because your digital presence didn't do the work.
               </p>
               <p className="font-sans text-base font-normal text-[hsl(28,18%,18%)] leading-relaxed">
-                That is the gap we close. We create a safe, pleasurable space for women to discover your venue — and an analytically driven strategy that makes it profitable for you.
+                That is the gap we close. We create a safe, pleasurable space for women to discover your venue  -  and an analytically driven strategy that makes it profitable for you.
               </p>
             </motion.div>
 
@@ -433,7 +433,7 @@ export default function Partnerships() {
               Our Strategic Partners
             </h2>
             <p className="font-sans text-base font-normal text-[hsl(28,18%,18%)] max-w-2xl mx-auto leading-relaxed">
-              Three distinct forces — storytelling, hospitality systems, and artificial intelligence — united to power your restaurant's growth.
+              Three distinct forces  -  storytelling, hospitality systems, and artificial intelligence  -  united to power your restaurant's growth.
             </p>
           </motion.div>
 
@@ -586,10 +586,10 @@ export default function Partnerships() {
                 Know your guests better than they know themselves.
               </h2>
               <p className="font-sans text-base font-light text-[hsl(40,25%,78%)] leading-relaxed mb-6">
-                Our analytics consulting service goes beyond vanity metrics. We track the data that actually moves revenue — visit frequency, average spend, peak hours, most-ordered dishes, what triggers a return visit, and what causes a diner to choose a competitor instead.
+                Our analytics consulting service goes beyond vanity metrics. We track the data that actually moves revenue  -  visit frequency, average spend, peak hours, most-ordered dishes, what triggers a return visit, and what causes a diner to choose a competitor instead.
               </p>
               <p className="font-sans text-base font-light text-[hsl(40,25%,78%)] leading-relaxed">
-                Every month, you receive a plain-language report with specific recommendations. Not a dashboard full of numbers — a consulting document you can act on immediately.
+                Every month, you receive a plain-language report with specific recommendations. Not a dashboard full of numbers  -  a consulting document you can act on immediately.
               </p>
             </motion.div>
             <motion.div
@@ -602,7 +602,7 @@ export default function Partnerships() {
               {[
                 { label: "Customer Demographics", desc: "Who is your diner? Age, lifestyle, how they found you, what they ordered first." },
                 { label: "Spend Drivers", desc: "What makes your guests order the extra course, upgrade the wine, or bring a group?" },
-                { label: "Return Rate Analysis", desc: "What brings someone back — and what's causing the ones who don't return to go elsewhere." },
+                { label: "Return Rate Analysis", desc: "What brings someone back  -  and what's causing the ones who don't return to go elsewhere." },
                 { label: "Peak & Off-Peak Intelligence", desc: "Where the revenue is hiding in your calendar, and how to activate it." },
               ].map((item, i) => (
                 <motion.div

@@ -9,7 +9,7 @@ const WING_CSS = `
   28%  { transform: rotateY(-72deg) scaleY(0.82); }
   42%  { transform: rotateY(-10deg) scaleY(0.97); }
   52%  { transform: rotateY(0deg)   scaleY(1); }
-  /* glide hold — wings breathe gently */
+  /* glide hold  -  wings breathe gently */
   66%  { transform: rotateY(-7deg)  scaleY(0.985); }
   82%  { transform: rotateY(-3deg)  scaleY(0.995); }
   100% { transform: rotateY(0deg)   scaleY(1); }
@@ -24,7 +24,7 @@ const WING_CSS = `
   82%  { transform: rotateY(3deg)  scaleY(0.995); }
   100% { transform: rotateY(0deg)  scaleY(1); }
 }
-/* Settling — slow, graceful after landing */
+/* Settling  -  slow, graceful after landing */
 @keyframes wot-lw-settle {
   0%   { transform: rotateY(0deg)   scaleY(1); }
   30%  { transform: rotateY(-28deg) scaleY(0.94); }
@@ -71,11 +71,11 @@ interface Bf {
 /* Landing spots chosen to highlight key page elements:
    headline, CTA area, journal section, plate/logo image */
 const PERCH_SPOTS = [
-  { x: 9,  y: 20 },   // top-left — hero heading
-  { x: 28, y: 35 },   // mid-left  — subheadline
+  { x: 9,  y: 20 },   // top-left  -  hero heading
+  { x: 28, y: 35 },   // mid-left   -  subheadline
   { x: 14, y: 55 },   // near CTA
   { x: 38, y: 72 },   // CTA buttons
-  { x: 70, y: 16 },   // top-right — plate area
+  { x: 70, y: 16 },   // top-right  -  plate area
   { x: 80, y: 42 },   // plate center
   { x: 90, y: 25 },   // upper-right corner
   { x: 52, y: 12 },   // top-center
@@ -291,14 +291,16 @@ export default function FloatingButterflies({ count = 7 }: { count?: number }) {
 
         /* Filter / glow */
         if (bf.innerEl) {
+          const base = "drop-shadow(0 8px 10px rgba(35,24,14,0.22)) drop-shadow(0 18px 22px rgba(35,24,14,0.12))";
           if (bf.isActive && bf.mode === "perch") {
-            bf.innerEl.style.animation = `wot-bf-glow 2.2s ease-in-out infinite`;
+            bf.innerEl.style.animation = "none";
+            bf.innerEl.style.filter = `${base} drop-shadow(0 0 18px rgba(197,163,71,0.35))`;
           } else if (bf.isActive) {
             bf.innerEl.style.animation = "none";
-            bf.innerEl.style.filter    = "drop-shadow(0 2px 12px rgba(197,163,71,0.6))";
+            bf.innerEl.style.filter = `${base} drop-shadow(0 0 14px rgba(197,163,71,0.28))`;
           } else {
             bf.innerEl.style.animation = "none";
-            bf.innerEl.style.filter    = "drop-shadow(0 2px 6px rgba(30,45,92,0.14))";
+            bf.innerEl.style.filter = base;
           }
         }
       }
@@ -340,75 +342,45 @@ export default function FloatingButterflies({ count = 7 }: { count?: number }) {
                 zIndex: bf.isActive ? 5 : 2,
               }}
             >
-              {/* Inner — handles scale & filter/glow */}
+              {/* Inner  -  handles scale & filter/glow */}
               <div
                 ref={el => { if (el) bf.innerEl = el; }}
                 data-scale="1"
                 style={{
                   width: bf.size,
-                  height: bf.size,
+                  height: bf.size * 0.883,
                   position: "relative",
-                  /* perspective on this container drives the 3D wing rotation */
                   perspective: `${bf.size * 2.4}px`,
-                  filter: "drop-shadow(0 2px 6px rgba(30,45,92,0.14))",
+                  filter: "drop-shadow(0 8px 10px rgba(35,24,14,0.22)) drop-shadow(0 18px 22px rgba(35,24,14,0.12))",
                   transformOrigin: "center center",
                 }}
               >
-                {/* LEFT wing — shows left half of image, rotates around spine (right edge = center) */}
+                {/* LEFT wing */}
                 <div
                   ref={el => { if (el) bf.leftEl = el; }}
                   style={{
-                    position: "absolute",
-                    inset: 0,
-                    transformOrigin: "50% 50%",   /* spine = center of element */
-                    animationName: "wot-lw",
-                    animationDuration: `${bf.flapPeriod}ms`,
-                    animationTimingFunction: "ease-in-out",
-                    animationIterationCount: "infinite",
-                    animationDelay: delay,
-                    animationFillMode: "none",
+                    position: "absolute", top: 0, left: 0, width: "50%", height: "100%",
+                    transformOrigin: "100% 50%",
+                    backgroundImage: "url(/img/hero-butterfly-1.webp)",
+                    backgroundSize: "200% 100%", backgroundPosition: "0 0", backgroundRepeat: "no-repeat",
+                    animationName: "wot-lw", animationDuration: `${bf.flapPeriod}ms`,
+                    animationTimingFunction: "ease-in-out", animationIterationCount: "infinite",
+                    animationDelay: delay, animationFillMode: "none",
                   }}
-                >
-                  <img
-                    src="/butterfly-art.png"
-                    alt=""
-                    style={{
-                      width: "100%", height: "100%",
-                      objectFit: "contain",
-                      clipPath: "inset(0 50% 0 0)",   /* left wing only */
-                      display: "block",
-                      userSelect: "none",
-                    }}
-                  />
-                </div>
-
-                {/* RIGHT wing — shows right half, rotates mirror of left */}
+                />
+                {/* RIGHT wing */}
                 <div
                   ref={el => { if (el) bf.rightEl = el; }}
                   style={{
-                    position: "absolute",
-                    inset: 0,
-                    transformOrigin: "50% 50%",
-                    animationName: "wot-rw",
-                    animationDuration: `${bf.flapPeriod}ms`,
-                    animationTimingFunction: "ease-in-out",
-                    animationIterationCount: "infinite",
-                    animationDelay: delay,
-                    animationFillMode: "none",
+                    position: "absolute", top: 0, left: "50%", width: "50%", height: "100%",
+                    transformOrigin: "0% 50%",
+                    backgroundImage: "url(/img/hero-butterfly-1.webp)",
+                    backgroundSize: "200% 100%", backgroundPosition: "100% 0", backgroundRepeat: "no-repeat",
+                    animationName: "wot-rw", animationDuration: `${bf.flapPeriod}ms`,
+                    animationTimingFunction: "ease-in-out", animationIterationCount: "infinite",
+                    animationDelay: delay, animationFillMode: "none",
                   }}
-                >
-                  <img
-                    src="/butterfly-art.png"
-                    alt=""
-                    style={{
-                      width: "100%", height: "100%",
-                      objectFit: "contain",
-                      clipPath: "inset(0 0 0 50%)",   /* right wing only */
-                      display: "block",
-                      userSelect: "none",
-                    }}
-                  />
-                </div>
+                />
               </div>
             </div>
           );

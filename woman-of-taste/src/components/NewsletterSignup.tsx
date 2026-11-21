@@ -63,7 +63,7 @@ export default function NewsletterSignup() {
           </h2>
 
           <p className="font-sans text-sm font-normal text-[hsl(40,25%,60%)] max-w-lg mx-auto mb-10 leading-relaxed">
-            Join the Woman of Taste circle — curated journal entries, exclusive dining
+            Join the Woman of Taste circle  -  curated journal entries, exclusive dining
             experiences, and hospitality stories told with intention.
           </p>
 
@@ -77,7 +77,7 @@ export default function NewsletterSignup() {
                 transition={{ duration: 0.45 }}
                 className="flex flex-col items-center gap-3"
               >
-                <CheckCircle2 size={40} className="text-[hsl(38,45%,65%)]" />
+                <CheckCircle2 size={40} className="text-[hsl(225,52%,20%)]" />
                 <p className="font-serif text-lg text-[hsl(40,25%,88%)] italic">
                   {message === "You are already on the list."
                     ? "You are already with us."

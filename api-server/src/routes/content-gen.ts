@@ -91,7 +91,7 @@ ${notes ? `Additional notes: ${notes}` : ""}
 
 Requirements:
 - Voice: warm, sophisticated, personal letter from PashieB/WOT team
-- This is the BODY ONLY — do NOT include an email header banner, footer, unsubscribe link, or signature (those are added automatically)
+- This is the BODY ONLY  -  do NOT include an email header banner, footer, unsubscribe link, or signature (those are added automatically)
 - Start with a warm personal greeting: e.g. "Dear WOT family," or "Hello beautiful,"
 - Include 2–3 content sections with HTML subheadings
 - Include a clear call-to-action (CTA) near the end
@@ -150,7 +150,7 @@ Requirements for Instagram caption:
 - End with a question or CTA to boost engagement
 
 Requirements for TikTok caption:
-- Energy from first word — punchy hook
+- Energy from first word  -  punchy hook
 - 100–150 words
 - Conversational, trend-aware, still premium
 - 8–12 hashtags (trending + brand + niche)

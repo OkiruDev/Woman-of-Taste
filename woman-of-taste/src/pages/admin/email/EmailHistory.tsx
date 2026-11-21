@@ -31,7 +31,7 @@ export default function EmailHistory() {
     if (d.ok) setDetails({ sends: d.sends, events: d.events });
   }
 
-  function pct(n: number, d: number) { return d > 0 ? Math.round((n / d) * 100) + "%" : "—"; }
+  function pct(n: number, d: number) { return d > 0 ? Math.round((n / d) * 100) + "%" : " - "; }
   function fmtDate(d: string) { return new Date(d).toLocaleDateString("en-ZA", { day: "numeric", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit" }); }
 
   return (
@@ -66,7 +66,7 @@ export default function EmailHistory() {
                       <div style={{ fontWeight: 600, fontSize: "0.85rem", color: "#1a1a2e" }}>{c.subject}</div>
                       {c.name !== c.subject && <div style={{ fontSize: "0.72rem", color: "#888" }}>{c.name}</div>}
                     </div>
-                    <div style={{ fontSize: "0.78rem", color: "#777" }}>{c.sentAt ? fmtDate(c.sentAt) : "—"}</div>
+                    <div style={{ fontSize: "0.78rem", color: "#777" }}>{c.sentAt ? fmtDate(c.sentAt) : " - "}</div>
                     <div style={{ fontSize: "0.85rem", fontWeight: 600 }}>{c.recipientsCount}</div>
                     <div style={{ fontSize: "0.85rem" }}><span style={{ fontWeight: 600 }}>{pct(c.opensCount, c.recipientsCount)}</span><span style={{ fontSize: "0.7rem", color: "#aaa", marginLeft: 4 }}>({c.opensCount})</span></div>
                     <div style={{ fontSize: "0.85rem" }}><span style={{ fontWeight: 600 }}>{pct(c.clicksCount, c.recipientsCount)}</span><span style={{ fontSize: "0.7rem", color: "#aaa", marginLeft: 4 }}>({c.clicksCount})</span></div>

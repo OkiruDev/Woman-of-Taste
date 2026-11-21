@@ -44,7 +44,7 @@ ${previewText ? `<span style="display:none;max-height:0;overflow:hidden;">${prev
 </body></html>`;
 }
 
-// GET /api/admin/email/event-list — distinct events that have bookings
+// GET /api/admin/email/event-list  -  distinct events that have bookings
 emailRouter.get("/admin/email/event-list", authMiddleware, async (_req, res) => {
   const rows = await db
     .selectDistinct({ eventId: bookingsTable.eventId, eventTitle: bookingsTable.eventTitle, eventDate: bookingsTable.eventDate })
@@ -53,7 +53,7 @@ emailRouter.get("/admin/email/event-list", authMiddleware, async (_req, res) => 
   return res.json({ ok: true, events: rows });
 });
 
-// GET /api/admin/email/event-count — count bookers for an event by status
+// GET /api/admin/email/event-count  -  count bookers for an event by status
 emailRouter.get("/admin/email/event-count", authMiddleware, async (req, res) => {
   const { eventId, statuses } = req.query as { eventId?: string; statuses?: string };
   if (!eventId) return res.json({ ok: true, count: 0 });
@@ -77,7 +77,7 @@ emailRouter.get("/admin/email/event-count", authMiddleware, async (req, res) => 
   return res.json({ ok: true, count: uniqueEmails.size, breakdown });
 });
 
-// GET /api/admin/email/campaigns — list all (non-template)
+// GET /api/admin/email/campaigns  -  list all (non-template)
 emailRouter.get("/admin/email/campaigns", authMiddleware, async (_req, res) => {
   const campaigns = await db.select().from(emailCampaignsTable)
     .where(eq(emailCampaignsTable.isTemplate, false))
@@ -85,7 +85,7 @@ emailRouter.get("/admin/email/campaigns", authMiddleware, async (_req, res) => {
   return res.json({ ok: true, campaigns });
 });
 
-// GET /api/admin/email/templates — list templates
+// GET /api/admin/email/templates  -  list templates
 emailRouter.get("/admin/email/templates", authMiddleware, async (_req, res) => {
   const templates = await db.select().from(emailCampaignsTable)
     .where(eq(emailCampaignsTable.isTemplate, true))
@@ -93,7 +93,7 @@ emailRouter.get("/admin/email/templates", authMiddleware, async (_req, res) => {
   return res.json({ ok: true, templates });
 });
 
-// GET /api/admin/email/drafts — list drafts
+// GET /api/admin/email/drafts  -  list drafts
 emailRouter.get("/admin/email/drafts", authMiddleware, async (_req, res) => {
   const drafts = await db.select().from(emailCampaignsTable)
     .where(and(eq(emailCampaignsTable.status, "draft"), eq(emailCampaignsTable.isTemplate, false)))
@@ -101,7 +101,7 @@ emailRouter.get("/admin/email/drafts", authMiddleware, async (_req, res) => {
   return res.json({ ok: true, drafts });
 });
 
-// GET /api/admin/email/:id — single campaign
+// GET /api/admin/email/:id  -  single campaign
 emailRouter.get("/admin/email/:id", authMiddleware, async (req, res) => {
   const id = parseInt(req.params.id);
   if (isNaN(id)) return res.status(400).json({ ok: false, error: "Invalid ID." });
@@ -110,7 +110,7 @@ emailRouter.get("/admin/email/:id", authMiddleware, async (req, res) => {
   return res.json({ ok: true, campaign });
 });
 
-// POST /api/admin/email — create draft / template
+// POST /api/admin/email  -  create draft / template
 emailRouter.post("/admin/email", authMiddleware, async (req, res) => {
   const { name, subject, previewText, body, recipientType, recipientFilter, manualEmails, isTemplate, templateName, scheduledAt } = req.body;
   if (!subject) return res.status(400).json({ ok: false, error: "Subject required." });
@@ -128,7 +128,7 @@ emailRouter.post("/admin/email", authMiddleware, async (req, res) => {
   return res.json({ ok: true, campaign });
 });
 
-// PATCH /api/admin/email/:id — update draft
+// PATCH /api/admin/email/:id  -  update draft
 emailRouter.patch("/admin/email/:id", authMiddleware, async (req, res) => {
   const id = parseInt(req.params.id);
   if (isNaN(id)) return res.status(400).json({ ok: false, error: "Invalid ID." });
@@ -148,7 +148,7 @@ emailRouter.delete("/admin/email/:id", authMiddleware, async (req, res) => {
   return res.json({ ok: true });
 });
 
-// POST /api/admin/email/:id/send — broadcast
+// POST /api/admin/email/:id/send  -  broadcast
 emailRouter.post("/admin/email/:id/send", authMiddleware, async (req, res) => {
   const id = parseInt(req.params.id);
   if (isNaN(id)) return res.status(400).json({ ok: false, error: "Invalid ID." });
@@ -178,14 +178,14 @@ emailRouter.post("/admin/email/:id/send", authMiddleware, async (req, res) => {
       .from(contactsTable).where(eq(contactsTable.optedOut, false));
     recipients = contacts;
   } else if (campaign.recipientType === "event" && campaign.recipientFilter) {
-    // Parse recipientFilter — supports both plain eventId string and JSON {eventId, statuses}
+    // Parse recipientFilter  -  supports both plain eventId string and JSON {eventId, statuses}
     let eventId = campaign.recipientFilter;
     let statusList = ["PENDING","APPROVED","PAID","OVERDUE","WAITLIST"];
     try {
       const parsed = JSON.parse(campaign.recipientFilter);
       if (parsed.eventId) eventId = parsed.eventId;
       if (Array.isArray(parsed.statuses) && parsed.statuses.length > 0) statusList = parsed.statuses;
-    } catch { /* plain string — use defaults */ }
+    } catch { /* plain string  -  use defaults */ }
 
     const bookings = await db
       .selectDistinct({ email: bookingsTable.email })
@@ -246,7 +246,7 @@ emailRouter.post("/admin/email/:id/send", authMiddleware, async (req, res) => {
   return res.json({ ok: true, sent });
 });
 
-// GET /api/admin/email/:id/recipients — who received/opened
+// GET /api/admin/email/:id/recipients  -  who received/opened
 emailRouter.get("/admin/email/:id/recipients", authMiddleware, async (req, res) => {
   const id = parseInt(req.params.id);
   if (isNaN(id)) return res.status(400).json({ ok: false, error: "Invalid ID." });
@@ -257,7 +257,7 @@ emailRouter.get("/admin/email/:id/recipients", authMiddleware, async (req, res) 
 
 // ── Tracking ──────────────────────────────────────────────────────────────────
 
-// GET /api/track/open/:sendId — 1x1 pixel tracking
+// GET /api/track/open/:sendId  -  1x1 pixel tracking
 emailRouter.get("/track/open/:sendId", async (req, res) => {
   const sendId = parseInt(req.params.sendId);
   if (!isNaN(sendId)) {
@@ -274,7 +274,7 @@ emailRouter.get("/track/open/:sendId", async (req, res) => {
   return res.end(pixel);
 });
 
-// GET /api/track/click/:sendId/:linkId — click tracking redirect
+// GET /api/track/click/:sendId/:linkId  -  click tracking redirect
 emailRouter.get("/track/click/:sendId/:linkId", async (req, res) => {
   const sendId = parseInt(req.params.sendId);
   const linkId = req.params.linkId;

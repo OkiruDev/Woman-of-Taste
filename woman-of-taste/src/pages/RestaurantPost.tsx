@@ -70,15 +70,15 @@ export default function RestaurantPost() {
       "@type": "BreadcrumbList",
       "itemListElement": [
         { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://womanoftaste.co.za" },
-        { "@type": "ListItem", "position": 2, "name": "Restaurants, Experiences & Stays", "item": "https://womanoftaste.co.za/restaurants" },
-        { "@type": "ListItem", "position": 3, "name": place.name, "item": `https://womanoftaste.co.za/restaurants/${place.slug}` },
+        { "@type": "ListItem", "position": 2, "name": "Explore", "item": "https://womanoftaste.co.za/explore" },
+        { "@type": "ListItem", "position": 3, "name": place.name, "item": `https://womanoftaste.co.za/explore/${place.slug}` },
       ]
     };
 
     const articleSchema = {
       "@context": "https://schema.org",
       "@type": "Article",
-      "headline": `${place.name} — ${place.city} ${place.category} Insight | Woman of Taste`,
+      "headline": `${place.name}  -  ${place.city} ${place.category} Insight | Woman of Taste`,
       "description": place.excerpt,
       "author": { "@type": "Person", "name": "Patience Bwanya", "alternateName": "PashieB", "sameAs": ["https://www.tiktok.com/@pashieb_the_wot"] },
       "publisher": { "@type": "Organization", "name": "Woman of Taste", "url": "https://womanoftaste.co.za" },
@@ -118,7 +118,7 @@ export default function RestaurantPost() {
       <Layout title="Not Found">
         <div style={{ minHeight: "60vh", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: "1.5rem", padding: "4rem 1.5rem" }}>
           <h1 style={{ fontFamily: "Cormorant Garamond, serif", fontSize: "2rem", color: NAVY }}>Place not found</h1>
-          <Link href="/restaurants" style={{ color: GOLD, fontFamily: "Raleway, sans-serif", textDecoration: "none", display: "flex", alignItems: "center", gap: 6 }}>
+          <Link href="/explore" style={{ color: GOLD, fontFamily: "Raleway, sans-serif", textDecoration: "none", display: "flex", alignItems: "center", gap: 6 }}>
             <ArrowLeft size={16} /> Back to all places
           </Link>
         </div>
@@ -131,9 +131,9 @@ export default function RestaurantPost() {
   return (
     <Layout title={place.name}>
       <Helmet>
-        <title>{place.name} — {place.city} {place.category} | Woman of Taste</title>
+        <title>{place.name}  -  {place.city} {place.category} | Woman of Taste</title>
         <meta name="description" content={place.excerpt} />
-        <meta property="og:title" content={`${place.name} — ${place.city} ${place.category} | Woman of Taste`} />
+        <meta property="og:title" content={`${place.name}  -  ${place.city} ${place.category} | Woman of Taste`} />
         <meta property="og:description" content={place.excerpt} />
         <meta property="og:url" content={`https://womanoftaste.co.za/restaurants/${place.slug}`} />
         <meta property="og:image" content={place.coverImage} />
@@ -191,8 +191,8 @@ export default function RestaurantPost() {
         <div style={{ position: "absolute", inset: 0, background: "linear-gradient(to bottom, rgba(0,0,0,0.2) 0%, rgba(0,0,0,0.72) 100%)" }} />
         <div style={{ position: "absolute", inset: 0, display: "flex", flexDirection: "column", justifyContent: "flex-end", padding: "2.5rem 2rem" }}>
           <div style={{ maxWidth: 760, margin: "0 auto", width: "100%" }}>
-            <Link href="/restaurants" style={{ display: "inline-flex", alignItems: "center", gap: 6, color: "rgba(255,255,255,0.7)", fontFamily: "Raleway, sans-serif", fontSize: "0.78rem", textDecoration: "none", marginBottom: "1rem" }}>
-              <ArrowLeft size={13} /> Restaurants, Experiences & Stays
+            <Link href="/explore" style={{ display: "inline-flex", alignItems: "center", gap: 6, color: "rgba(255,255,255,0.7)", fontFamily: "Raleway, sans-serif", fontSize: "0.78rem", textDecoration: "none", marginBottom: "1rem" }}>
+              <ArrowLeft size={13} /> Explore
             </Link>
             <div style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: "0.65rem" }}>
               <span style={{ background: catColor, color: "white", padding: "3px 11px", borderRadius: 99, fontSize: "0.7rem", fontWeight: 700, fontFamily: "Raleway, sans-serif" }}>{place.category}</span>
@@ -278,7 +278,7 @@ export default function RestaurantPost() {
             <div style={{ display: "flex", flexDirection: "column", gap: "0.6rem" }}>
               {place.highlights.map((h: string, i: number) => (
                 <div key={i} style={{ display: "flex", alignItems: "flex-start", gap: 10, background: IVORY, borderRadius: 10, padding: "0.75rem 1rem" }}>
-                  <CheckCircle size={15} color={GOLD} style={{ marginTop: 2, flexShrink: 0 }} />
+                  <CheckCircle size={15} color="hsl(225,52%,20%)" style={{ marginTop: 2, flexShrink: 0 }} />
                   <span style={{ fontFamily: "Raleway, sans-serif", fontSize: "0.88rem", color: NAVY }}>{h}</span>
                 </div>
               ))}
@@ -335,12 +335,12 @@ export default function RestaurantPost() {
             {place.category === "Stay" ? "Plan Your Stay" : place.category === "Experience" ? "Plan Your Visit" : "Plan Your Visit"}
           </h3>
           <div style={{ display: "flex", alignItems: "flex-start", gap: 10, marginBottom: "0.75rem" }}>
-            <MapPin size={14} color={GOLD} style={{ marginTop: 3, flexShrink: 0 }} />
+            <MapPin size={14} color="hsl(225,52%,20%)" style={{ marginTop: 3, flexShrink: 0 }} />
             <span style={{ fontFamily: "Raleway, sans-serif", fontSize: "0.88rem", color: "#555" }}>{place.address}</span>
           </div>
           {place.openingHours && (
             <div style={{ display: "flex", alignItems: "flex-start", gap: 10, marginBottom: "0.75rem" }}>
-              <Clock size={14} color={GOLD} style={{ marginTop: 3, flexShrink: 0 }} />
+              <Clock size={14} color="hsl(225,52%,20%)" style={{ marginTop: 3, flexShrink: 0 }} />
               <span style={{ fontFamily: "Raleway, sans-serif", fontSize: "0.88rem", color: "#555" }}>{place.openingHours}</span>
             </div>
           )}
@@ -390,7 +390,7 @@ export default function RestaurantPost() {
               ))}
             </div>
             <div style={{ textAlign: "center", marginTop: "2rem" }}>
-              <Link href="/restaurants" style={{ display: "inline-flex", alignItems: "center", gap: 8, background: NAVY, color: "white", padding: "0.75rem 1.75rem", borderRadius: 99, fontFamily: "Raleway, sans-serif", fontWeight: 700, fontSize: "0.85rem", textDecoration: "none" }}>
+              <Link href="/explore" style={{ display: "inline-flex", alignItems: "center", gap: 8, background: NAVY, color: "white", padding: "0.75rem 1.75rem", borderRadius: 99, fontFamily: "Raleway, sans-serif", fontWeight: 700, fontSize: "0.85rem", textDecoration: "none" }}>
                 View All <ArrowRight size={14} />
               </Link>
             </div>

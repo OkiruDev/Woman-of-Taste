@@ -21,7 +21,7 @@ async function clearOldInvoicePdfs() {
     await db.update(bookingsTable)
       .set({ invoicePdfPath: null })
       .where(sql`invoice_pdf_path IS NOT NULL AND invoice_sent_at < '2026-04-12 20:00:00'`);
-    console.log("✓ Old invoice PDF paths cleared — will regenerate with updated bank details");
+    console.log("✓ Old invoice PDF paths cleared  -  will regenerate with updated bank details");
   } catch (e) {
     console.error("Invoice PDF cache clear failed:", e);
   }
@@ -34,7 +34,7 @@ function successPage(title: string, message: string, color: string): string {
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>${title} — Woman of Taste</title>
+  <title>${title}  -  Woman of Taste</title>
   <style>
     * { margin:0; padding:0; box-sizing:border-box; }
     body { font-family:Georgia,serif; background:#f4f1ec; display:flex; align-items:center; justify-content:center; min-height:100vh; }
@@ -129,7 +129,7 @@ bookingsRouter.get("/bookings/approve/:token", async (req, res) => {
       const mailOptions: Parameters<typeof transporter.sendMail>[0] = {
         from: `"Woman of Taste Events" <${smtpUser}>`,
         to: booking.email,
-        subject: `Your booking is confirmed — invoice attached — Woman of Taste`,
+        subject: `Your booking is confirmed  -  invoice attached  -  Woman of Taste`,
         html: await buildInvoiceConfirmationEmail(emailData, dueDate),
       };
 
@@ -285,7 +285,7 @@ bookingsRouter.get("/bookings/:id/invoice", async (req, res) => {
   return res.sendFile(path.resolve(pdfPath!));
 });
 
-// GET /api/events/:eventId/seats — public: returns confirmed, reserved and remaining ticket counts
+// GET /api/events/:eventId/seats  -  public: returns confirmed, reserved and remaining ticket counts
 bookingsRouter.get("/events/:eventId/seats", async (req, res) => {
   const { eventId } = req.params;
 
@@ -312,7 +312,7 @@ bookingsRouter.get("/events/:eventId/seats", async (req, res) => {
   return res.json({ ok: true, eventId, confirmedTickets, reservedTickets });
 });
 
-// GET /api/events/:eventId/booking-status — public: the admin override for
+// GET /api/events/:eventId/booking-status  -  public: the admin override for
 // whether this event currently accepts bookings, if one has been set
 bookingsRouter.get("/events/:eventId/booking-status", async (req, res) => {
   const { eventId } = req.params;

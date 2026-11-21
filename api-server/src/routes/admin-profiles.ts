@@ -7,7 +7,7 @@ import { requireAdminAuth as authMiddleware } from "../middlewares/adminAuth.js"
 
 const adminProfilesRouter = Router();
 
-// GET /api/admin/profiles — list all profiles with user email
+// GET /api/admin/profiles  -  list all profiles with user email
 adminProfilesRouter.get("/admin/profiles", authMiddleware, async (_req, res) => {
   try {
     const profiles = await db.select({
@@ -48,7 +48,7 @@ adminProfilesRouter.get("/admin/profiles", authMiddleware, async (_req, res) => 
   }
 });
 
-// GET /api/admin/profiles/:id — single profile (full, admin view)
+// GET /api/admin/profiles/:id  -  single profile (full, admin view)
 adminProfilesRouter.get("/admin/profiles/:id", authMiddleware, async (req, res) => {
   try {
     const id = Number(req.params.id);
@@ -97,21 +97,21 @@ async function sendStatusEmail(email: string, profile: any, status: "approved" |
 
   const templates: Record<string, { subject: string; body: string }> = {
     approved: {
-      subject: "You're in — High Tea at Buitengeluk 🫖",
+      subject: "You're in  -  High Tea at Buitengeluk 🫖",
       body: `<p style="font-family:Arial,sans-serif;font-size:15px;color:#3a2e20;line-height:1.8">Dear <strong>${name}</strong>,</p>
 <p style="font-family:Arial,sans-serif;font-size:15px;color:#3a2e20;line-height:1.8">We are delighted to confirm your place at <strong>High Tea at Buitengeluk</strong> on 19 September 2026.</p>
-<p style="font-family:Arial,sans-serif;font-size:15px;color:#3a2e20;line-height:1.8">You now have access to the attendee room — visit your event page to meet the other women joining us.</p>
+<p style="font-family:Arial,sans-serif;font-size:15px;color:#3a2e20;line-height:1.8">You now have access to the attendee room  -  visit your event page to meet the other women joining us.</p>
 <p style="font-family:Arial,sans-serif;font-size:14px;color:#7a6a54">We look forward to welcoming you.<br><strong>Patience Bwanya (PashieB)</strong><br>Woman of Taste</p>`,
     },
     declined: {
-      subject: "Your High Tea application — Woman of Taste",
+      subject: "Your High Tea application  -  Woman of Taste",
       body: `<p style="font-family:Arial,sans-serif;font-size:15px;color:#3a2e20;line-height:1.8">Dear <strong>${name}</strong>,</p>
 <p style="font-family:Arial,sans-serif;font-size:15px;color:#3a2e20;line-height:1.8">Thank you for applying to join us at the High Tea at Buitengeluk. After careful consideration, we are unable to confirm your place for this event.</p>
 <p style="font-family:Arial,sans-serif;font-size:15px;color:#3a2e20;line-height:1.8">We host events regularly and hope to welcome you at a future Woman of Taste gathering.</p>
 <p style="font-family:Arial,sans-serif;font-size:14px;color:#7a6a54">With warmth,<br><strong>Patience Bwanya (PashieB)</strong><br>Woman of Taste</p>`,
     },
     waitlisted: {
-      subject: "You're on the waitlist — High Tea at Buitengeluk",
+      subject: "You're on the waitlist  -  High Tea at Buitengeluk",
       body: `<p style="font-family:Arial,sans-serif;font-size:15px;color:#3a2e20;line-height:1.8">Dear <strong>${name}</strong>,</p>
 <p style="font-family:Arial,sans-serif;font-size:15px;color:#3a2e20;line-height:1.8">Thank you for applying. We have added you to the waitlist for the <strong>High Tea at Buitengeluk</strong> on 19 September 2026.</p>
 <p style="font-family:Arial,sans-serif;font-size:15px;color:#3a2e20;line-height:1.8">If a place becomes available, you will be the first to know.</p>
@@ -215,7 +215,7 @@ adminProfilesRouter.post("/admin/profiles/:id/waitlist", authMiddleware, async (
   }
 });
 
-// PATCH /api/admin/profiles/:id/role — elevate to speaker/host
+// PATCH /api/admin/profiles/:id/role  -  elevate to speaker/host
 adminProfilesRouter.patch("/admin/profiles/:id/role", authMiddleware, async (req, res) => {
   try {
     const id = Number(req.params.id);

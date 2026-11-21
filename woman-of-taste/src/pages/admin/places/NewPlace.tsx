@@ -143,7 +143,7 @@ export default function NewPlace() {
         <div style={{ background: "#fee2e2", border: "1px solid #fca5a5", borderRadius: 10, padding: "0.75rem 1rem", marginBottom: "1.25rem", fontFamily: "Raleway, sans-serif", fontSize: "0.85rem", color: "#dc2626" }}>{error}</div>
       )}
 
-      {/* Step 1 — Basic Info */}
+      {/* Step 1  -  Basic Info */}
       <Section title="1. Basic Information">
         <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "0.9rem" }}>
           <Field label="Place Name *">
@@ -161,10 +161,10 @@ export default function NewPlace() {
           </Field>
           <Field label="Price Range">
             <select value={form.priceRange} onChange={e => set("priceRange", e.target.value)} style={inputStyle}>
-              <option value="R">R — Budget (under R200pp)</option>
-              <option value="RR">RR — Mid-range (R200–R400pp)</option>
-              <option value="RRR">RRR — Upscale (R400–R800pp)</option>
-              <option value="RRRR">RRRR — Fine Dining (R800+pp)</option>
+              <option value="R">R  -  Budget (under R200pp)</option>
+              <option value="RR">RR  -  Mid-range (R200–R400pp)</option>
+              <option value="RRR">RRR  -  Upscale (R400–R800pp)</option>
+              <option value="RRRR">RRRR  -  Fine Dining (R800+pp)</option>
             </select>
           </Field>
           <Field label="Neighbourhood">
@@ -198,7 +198,7 @@ export default function NewPlace() {
             Reservations recommended
           </label>
         </Field>
-        <Field label="Notes for AI (optional — PashieB's personal context)">
+        <Field label="Notes for AI (optional  -  PashieB's personal context)">
           <textarea
             value={form.notes} onChange={e => set("notes", e.target.value)} rows={3}
             placeholder="e.g. 'The outdoor seating was stunning, we had the braai platter and cocktails. Great for birthdays.'"
@@ -224,20 +224,20 @@ export default function NewPlace() {
         )}
         {generatedAt && (
           <p style={{ fontFamily: "Raleway, sans-serif", fontSize: "0.78rem", color: "#16a34a", marginTop: 8 }}>
-            ✓ Content generated — review below and edit as needed before saving.
+            ✓ Content generated  -  review below and edit as needed before saving.
           </p>
         )}
       </div>
 
-      {/* Step 2 — Content (editable, pre-filled by AI) */}
+      {/* Step 2  -  Content (editable, pre-filled by AI) */}
       <Section title="2. Content (AI-generated, editable)">
         <Field label="Tagline">
           <input value={form.tagline} onChange={e => set("tagline", e.target.value)} placeholder="Short punchy tagline with view count" style={inputStyle} />
         </Field>
         <Field label="Excerpt (2–3 sentence hook)">
-          <textarea value={form.excerpt} onChange={e => set("excerpt", e.target.value)} rows={3} style={{ ...inputStyle, resize: "vertical" }} placeholder="The opening hook — shown on listing page cards" />
+          <textarea value={form.excerpt} onChange={e => set("excerpt", e.target.value)} rows={3} style={{ ...inputStyle, resize: "vertical" }} placeholder="The opening hook  -  shown on listing page cards" />
         </Field>
-        <Field label="Insight text (full description — 4 paragraphs)">
+        <Field label="Insight text (full description  -  4 paragraphs)">
           <textarea value={form.description} onChange={e => set("description", e.target.value)} rows={10} style={{ ...inputStyle, resize: "vertical" }} placeholder="4 paragraphs of SEO-rich insight text. Separate paragraphs with a blank line." />
         </Field>
         <Field label="Vibe (one sentence)">
@@ -287,7 +287,7 @@ export default function NewPlace() {
         </Field>
       </Section>
 
-      {/* Pending notice — shown when TikTok views ≥ 10K */}
+      {/* Pending notice  -  shown when TikTok views ≥ 10K */}
       <AnimatePresence>
         {willBePending && (
           <motion.div initial={{ opacity: 0, y: -6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }}
@@ -299,7 +299,7 @@ export default function NewPlace() {
               </p>
               <p style={{ fontFamily: "Raleway, sans-serif", fontSize: "0.8rem", color: "#a16207", margin: 0, lineHeight: 1.6 }}>
                 Because the TikTok view count is 10K+, this will not go live immediately.
-                An approval email will be sent to <strong>info@womanoftaste.co.za</strong> — approve it from the Explore Manager to publish.
+                An approval email will be sent to <strong>info@womanoftaste.co.za</strong>  -  approve it from the Explore Manager to publish.
               </p>
             </div>
           </motion.div>

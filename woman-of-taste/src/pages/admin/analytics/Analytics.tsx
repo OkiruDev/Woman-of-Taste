@@ -216,7 +216,7 @@ function GrowthVelocityChart({ audienceGrowth, monthlyBookings, isMobile }: {
 
   return (
     <Card style={{ padding: "1.25rem 1.25rem 0.75rem" }}>
-      <div style={{ fontSize: "0.8rem", fontWeight: 700, color: "#555", marginBottom: 4 }}>Growth Velocity — Contacts & Bookings (6 Months)</div>
+      <div style={{ fontSize: "0.8rem", fontWeight: 700, color: "#555", marginBottom: 4 }}>Growth Velocity  -  Contacts & Bookings (6 Months)</div>
       <div style={{ fontSize: "0.72rem", color: "#aaa", marginBottom: "0.85rem" }}>New contacts (bars) vs booking requests (line) per month</div>
       <ResponsiveContainer width="100%" height={isMobile ? 180 : 220}>
         <ComposedChart data={combined}>
@@ -446,7 +446,7 @@ function AIInsightsPanel() {
           <Sparkles size={32} style={{ color: GOLD, marginBottom: "0.75rem" }} />
           <div style={{ fontWeight: 700, fontSize: "1rem", color: NAVY, marginBottom: 6 }}>Aura is ready to analyse your data</div>
           <div style={{ fontSize: "0.82rem", color: "#888", lineHeight: 1.6, maxWidth: 400, margin: "0 auto" }}>
-            Click the button above and Aura will analyse your audience, revenue, email, and booking data against your targets — then deliver specific, actionable recommendations.
+            Click the button above and Aura will analyse your audience, revenue, email, and booking data against your targets  -  then deliver specific, actionable recommendations.
           </div>
         </Card>
       )}
@@ -479,13 +479,13 @@ function AIInsightsPanel() {
           {showTargetSection && (
             <Card style={{ padding: "1.25rem 1.4rem" }}>
               <div style={{ fontSize: "0.78rem", fontWeight: 700, color: "#888", textTransform: "uppercase", letterSpacing: "0.08em", marginBottom: "1rem" }}>Monthly Targets vs Actuals</div>
-              {/* These values come from the insights endpoint — we use targets here, actuals are approximated from the headline data */}
+              {/* These values come from the insights endpoint  -  we use targets here, actuals are approximated from the headline data */}
               {targets!.monthly_revenue > 0 && (
                 <TargetBar
                   label="Monthly Revenue"
                   current={0}
                   target={targets!.monthly_revenue}
-                  format={v => v === 0 ? "R—" : `R${v.toLocaleString("en-ZA")}`}
+                  format={v => v === 0 ? "R - " : `R${v.toLocaleString("en-ZA")}`}
                   color="#16a34a"
                 />
               )}
@@ -1010,14 +1010,14 @@ function WebsiteTab() {
     <div style={{ display: "flex", flexDirection: "column", gap: "1.25rem" }}>
       {/* Key metrics */}
       <section>
-        <SectionTitle>Last 30 Days — Website Overview</SectionTitle>
+        <SectionTitle>Last 30 Days  -  Website Overview</SectionTitle>
         <div style={grid6}>
           {[
             { icon: <Users size={18} />, label: "Total Users", value: metrics.users.toLocaleString("en-ZA"), color: "#3b82f6" },
             { icon: <Eye size={18} />, label: "Page Views", value: metrics.pageViews.toLocaleString("en-ZA"), color: NAVY },
             { icon: <Globe size={18} />, label: "Sessions", value: metrics.sessions.toLocaleString("en-ZA"), color: "#10b981" },
             { icon: <TrendingUp size={18} />, label: "New Users", value: metrics.newUsers.toLocaleString("en-ZA"), color: "#8b5cf6" },
-            { icon: <AlertTriangle size={18} />, label: "Bounce Rate", value: `${metrics.bounceRate}%`, color: metrics.bounceRate > 60 ? "#ef4444" : metrics.bounceRate > 40 ? "#f59e0b" : "#16a34a", sub: metrics.bounceRate > 60 ? "High — review content" : metrics.bounceRate > 40 ? "Average" : "Low — great!" },
+            { icon: <AlertTriangle size={18} />, label: "Bounce Rate", value: `${metrics.bounceRate}%`, color: metrics.bounceRate > 60 ? "#ef4444" : metrics.bounceRate > 40 ? "#f59e0b" : "#16a34a", sub: metrics.bounceRate > 60 ? "High  -  review content" : metrics.bounceRate > 40 ? "Average" : "Low  -  great!" },
             { icon: <Zap size={18} />, label: "Avg Session", value: fmtDuration(metrics.avgSessionDuration), color: "#f59e0b" },
           ].map((m, i) => (
             <MetricCard key={i} icon={m.icon} label={m.label} value={m.value} sub={(m as any).sub} color={m.color} />
@@ -1028,7 +1028,7 @@ function WebsiteTab() {
       {/* Daily trend chart */}
       {dailyTrend.length > 0 && (
         <Card style={{ padding: "1.25rem 1.25rem 0.75rem" }}>
-          <div style={{ fontSize: "0.8rem", fontWeight: 700, color: "#555", marginBottom: 4 }}>Daily Sessions & Users — Last 14 Days</div>
+          <div style={{ fontSize: "0.8rem", fontWeight: 700, color: "#555", marginBottom: 4 }}>Daily Sessions & Users  -  Last 14 Days</div>
           <ResponsiveContainer width="100%" height={isMobile ? 160 : 200}>
             <AreaChart data={dailyTrend}>
               <defs>

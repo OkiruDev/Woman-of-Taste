@@ -34,7 +34,7 @@ const STATUS_CONFIG = {
 
 function fmtZAR(v: number) { return `R ${v.toLocaleString("en-ZA", { minimumFractionDigits: 2 })}`; }
 function fmtDate(d: string | null) {
-  if (!d) return "—";
+  if (!d) return " - ";
   return new Date(d).toLocaleDateString("en-ZA", { day: "numeric", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit" });
 }
 

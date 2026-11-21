@@ -28,7 +28,7 @@ function saveReceiptImage(base64: string): string | null {
   } catch { return null; }
 }
 
-// GET /api/admin/finance/events — distinct events from bookings + expenses
+// GET /api/admin/finance/events  -  distinct events from bookings + expenses
 financeRouter.get("/admin/finance/events", authMiddleware, async (_req, res) => {
   const fromBookings = await db
     .selectDistinct({ eventId: bookingsTable.eventId, eventTitle: bookingsTable.eventTitle })
@@ -46,7 +46,7 @@ financeRouter.get("/admin/finance/events", authMiddleware, async (_req, res) => 
   return res.json({ ok: true, events });
 });
 
-// GET /api/admin/finance/summary — per-event P&L
+// GET /api/admin/finance/summary  -  per-event P&L
 financeRouter.get("/admin/finance/summary", authMiddleware, async (_req, res) => {
   const revenues = await db.select({
     eventId: bookingsTable.eventId,
@@ -96,7 +96,7 @@ financeRouter.get("/admin/finance/summary", authMiddleware, async (_req, res) =>
   });
 });
 
-// GET /api/admin/expenses — list all (optional ?eventId filter)
+// GET /api/admin/expenses  -  list all (optional ?eventId filter)
 financeRouter.get("/admin/expenses", authMiddleware, async (req, res) => {
   const { eventId } = req.query as { eventId?: string };
   const rows = eventId
@@ -105,7 +105,7 @@ financeRouter.get("/admin/expenses", authMiddleware, async (req, res) => {
   return res.json({ ok: true, expenses: rows });
 });
 
-// POST /api/admin/expenses — create
+// POST /api/admin/expenses  -  create
 financeRouter.post("/admin/expenses", authMiddleware, async (req, res) => {
   const { eventId, eventTitle, category, description, amount, date, receiptBase64, notes } = req.body as {
     eventId: string; eventTitle: string; category: string; description: string;
@@ -133,7 +133,7 @@ financeRouter.post("/admin/expenses", authMiddleware, async (req, res) => {
   return res.status(201).json({ ok: true, expense });
 });
 
-// PATCH /api/admin/expenses/:id — update
+// PATCH /api/admin/expenses/:id  -  update
 financeRouter.patch("/admin/expenses/:id", authMiddleware, async (req, res) => {
   const id = parseInt(req.params.id);
   if (isNaN(id)) return res.status(400).json({ ok: false, error: "Invalid ID." });

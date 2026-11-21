@@ -6,7 +6,7 @@ import { Link } from "wouter";
 import { apiUrl } from "@/lib/api";
 
 const QUICK_LINKS = [
-  { label: "Explore Places", href: "/restaurants", icon: "map" },
+  { label: "Explore Places", href: "/explore", icon: "map" },
   { label: "Journal", href: "/journal", icon: "book" },
   { label: "Upcoming Events", href: "/events", icon: "cal" },
   { label: "Partnerships", href: "/partnerships", icon: "arrow" },
@@ -23,7 +23,7 @@ interface Result {
 const STATIC_PAGES: Result[] = [
   { type: "page", title: "Home", desc: "Woman of Taste homepage", href: "/" },
   { type: "page", title: "About PashieB", desc: "The story of Patience Bwanya and Woman of Taste", href: "/about" },
-  { type: "page", title: "Explore", desc: "Restaurants, stays, and experiences reviewed by PashieB", href: "/restaurants" },
+  { type: "page", title: "Explore", desc: "Restaurants, stays, and experiences reviewed by PashieB", href: "/explore" },
   { type: "page", title: "Journal", desc: "Stories, guides, and reflections from Woman of Taste", href: "/journal" },
   { type: "page", title: "Events", desc: "Upcoming women's events and curated experiences", href: "/events" },
   { type: "page", title: "Partnerships", desc: "Partner with Woman of Taste to grow your restaurant or venue", href: "/partnerships" },
@@ -140,7 +140,7 @@ export default function SiteSearch({ onClose }: { onClose: () => void }) {
         >
           {/* Input row */}
           <div className="flex items-center gap-3 px-6 py-4 border-b border-[hsl(35,15%,88%)]">
-            <Search size={18} className="text-[hsl(38,45%,50%)] flex-shrink-0" />
+            <Search size={18} className="text-[hsl(225,52%,20%)] flex-shrink-0" />
             <input
               ref={inputRef}
               value={query}
@@ -173,17 +173,17 @@ export default function SiteSearch({ onClose }: { onClose: () => void }) {
               </div>
             )}
 
-            {/* Empty query — show quick links */}
+            {/* Empty query  -  show quick links */}
             {!loading && q === "" && (
               <div className="px-6 py-6">
-                <p className="font-sans text-[10px] font-semibold tracking-[0.18em] uppercase text-[hsl(38,45%,52%)] mb-4">
+                <p className="font-sans text-[10px] font-semibold tracking-[0.18em] uppercase text-[hsl(225,52%,20%)] mb-4">
                   Quick Links
                 </p>
                 <div className="grid grid-cols-2 gap-3">
                   {QUICK_LINKS.map((item) => (
                     <Link key={item.href} href={item.href} onClick={onClose}>
                       <div className="flex items-center gap-3 p-4 rounded-2xl border border-[hsl(35,15%,88%)] hover:border-[hsl(225,50%,35%)] hover:bg-[hsl(225,50%,97%)] transition-all group cursor-pointer">
-                        <span className="text-[hsl(38,45%,52%)] group-hover:text-[hsl(225,50%,35%)] transition-colors">
+                        <span className="text-[hsl(225,52%,20%)] group-hover:text-[hsl(225,50%,35%)] transition-colors">
                           <QuickIcon icon={item.icon} />
                         </span>
                         <span className="font-sans text-sm font-medium text-[hsl(28,18%,18%)] group-hover:text-[hsl(225,50%,22%)] transition-colors">

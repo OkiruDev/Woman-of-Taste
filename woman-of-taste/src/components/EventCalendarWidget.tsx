@@ -17,7 +17,7 @@ function parseDateParts(dateStr: string): { day: number; month: number; year: nu
 }
 
 export default function EventCalendarWidget() {
-  const events = getUpcomingEvents();
+  const events = getUpcomingEvents().slice(0, 5);
 
   return (
     <section className="py-24 relative overflow-hidden bg-[hsl(225,50%,22%)]">
@@ -30,7 +30,7 @@ export default function EventCalendarWidget() {
       <div className="relative z-10 max-w-7xl mx-auto px-6 lg:px-12">
         {/* Header */}
         <motion.div
-          className="flex items-end justify-between mb-12"
+          className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-6 mb-12"
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
@@ -48,36 +48,14 @@ export default function EventCalendarWidget() {
             </h2>
           </div>
 
-          <div className="flex flex-col items-end gap-3">
-            {/* Butterfly CTA */}
-            <Link href="/events" aria-label="View upcoming events">
-              <motion.div
-                className="flex items-center gap-2 cursor-pointer group"
-                whileHover={{ scale: 1.05, x: -3 }}
-                transition={{ duration: 0.2 }}
-              >
-                <div
-                  className="flex items-center gap-2 px-4 py-2 rounded-full border border-[hsl(38,45%,65%)] backdrop-blur-sm"
-                  style={{ background: "rgba(180,145,80,0.12)" }}
-                >
-                  <span className="text-lg leading-none" role="img" aria-label="butterfly">🦋</span>
-                  <span className="font-sans text-[9px] font-bold tracking-[0.25em] uppercase text-[hsl(38,45%,65%)] group-hover:text-white transition-colors whitespace-nowrap">
-                    Upcoming Events
-                  </span>
-                  <ArrowRight size={10} className="text-[hsl(38,45%,65%)] group-hover:text-white transition-colors" />
-                </div>
-              </motion.div>
-            </Link>
-
-            <Link href="/events" aria-label="View all events">
-              <motion.button
-                className="hidden sm:flex items-center gap-2 font-sans text-xs font-semibold tracking-widest uppercase text-[hsl(38,45%,65%)] hover:text-white transition-colors"
-                whileHover={{ x: 3 }}
-              >
-                All Events <ArrowRight size={13} />
-              </motion.button>
-            </Link>
-          </div>
+          <Link href="/events" aria-label="Explore more events">
+            <motion.button
+              className="flex items-center gap-2 font-sans text-xs font-semibold tracking-widest uppercase text-[hsl(38,45%,65%)] hover:text-white transition-colors"
+              whileHover={{ x: 3 }}
+            >
+              Explore More Events <ArrowRight size={13} />
+            </motion.button>
+          </Link>
         </motion.div>
 
         {/* Calendar tiles */}
@@ -115,13 +93,19 @@ export default function EventCalendarWidget() {
                       style={{ background: `radial-gradient(ellipse at 50% 0%, ${event.theme.accent}18, transparent 65%)` }}
                     />
 
+                    {event.heroBackgroundImage && (
+                      <div className="relative h-36 overflow-hidden">
+                        <img src={event.heroBackgroundImage} alt={event.title} className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-[1.03]" loading="lazy" />
+                        <div className="absolute inset-0 bg-gradient-to-t from-[hsl(225,50%,22%)] via-transparent to-transparent opacity-80" />
+                      </div>
+                    )}
                     <div className="p-5 flex flex-col items-center text-center">
                       {/* Month label */}
                       <span
                         className="font-sans text-[9px] font-bold tracking-[0.3em] uppercase mb-2"
                         style={{ color: event.theme.accent }}
                       >
-                        {monthIdx !== undefined ? MONTH_ABBR[monthIdx] : "—"}
+                        {monthIdx !== undefined ? MONTH_ABBR[monthIdx] : " - "}
                       </span>
 
                       {/* Day number */}
@@ -133,12 +117,12 @@ export default function EventCalendarWidget() {
                           fontWeight: 300,
                         }}
                       >
-                        {day ?? "—"}
+                        {day ?? " - "}
                       </span>
 
                       {/* Year */}
                       <span className="font-sans text-[9px] tracking-widest text-[rgba(255,255,255,0.28)] mb-4">
-                        {parsed?.year ?? "—"}
+                        {parsed?.year ?? " - "}
                       </span>
 
                       {/* Accent divider */}

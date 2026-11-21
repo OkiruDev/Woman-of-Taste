@@ -1,7 +1,7 @@
 import OpenAI from "openai";
 import { createTransporter } from "./mailer.js";
 
-const WOT_CONTEXT = `Woman of Taste (WOT) is a premium South African lifestyle, dining and hospitality brand founded by Patience Bwanya (PashieB). The brand celebrates refined dining, intentional living, curated events, elegant storytelling, and hospitality excellence — with a focus on Black women's luxury and empowerment in South Africa. The voice is warm, sophisticated, editorial, and unapologetically elevated.`;
+const WOT_CONTEXT = `Woman of Taste (WOT) is a premium South African lifestyle, dining and hospitality brand founded by Patience Bwanya (PashieB). The brand celebrates refined dining, intentional living, curated events, elegant storytelling, and hospitality excellence  -  with a focus on Black women's luxury and empowerment in South Africa. The voice is warm, sophisticated, editorial, and unapologetically elevated.`;
 
 const BLOG_ICON = `<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#c9a96e" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>`;
 const NEWS_ICON = `<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#c9a96e" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>`;
@@ -48,7 +48,7 @@ Return ONLY a valid JSON object in this exact format with no markdown, no extra 
 
 Rules:
 - Blog topics (5): Long-form journal article ideas. Mix of: dining culture, women's lifestyle, South African travel/food scenes, hospitality experiences, season/month-relevant lifestyle themes, trending social conversations in Mzansi.
-- Newsletter topics (3): Short campaign ideas perfect for a subscriber email — can be event announcements, curated reading lists, recipe/dining recommendations, or timely "women of taste" cultural moments.
+- Newsletter topics (3): Short campaign ideas perfect for a subscriber email  -  can be event announcements, curated reading lists, recipe/dining recommendations, or timely "women of taste" cultural moments.
 - "angle": One sentence on the unique WOT perspective on this topic.
 - "why": One sentence explaining why this topic is relevant/trending in South Africa RIGHT NOW in ${currentMonth}.
 - Keep all suggestions grounded in South African culture, seasons, and current cultural conversations. Reference specific places, trends, or conversations happening in Mzansi when relevant.
@@ -112,7 +112,7 @@ function buildReminderEmail(weekLabel: string, suggestions: ContentSuggestions):
         Hi Patience 👋
       </p>
       <p style="font-family:Arial,sans-serif;font-size:13.5px;color:#5a4a38;line-height:1.7;margin:0;">
-        Here are this week's content suggestions — tailored to what's trending and culturally relevant in South Africa right now. Pick what speaks to you and bring the WOT voice to it. ✨
+        Here are this week's content suggestions  -  tailored to what's trending and culturally relevant in South Africa right now. Pick what speaks to you and bring the WOT voice to it. ✨
       </p>
     </div>
 
@@ -167,7 +167,7 @@ function buildReminderEmail(weekLabel: string, suggestions: ContentSuggestions):
         <ul style="margin:0;padding:0 0 0 18px;font-family:Arial,sans-serif;font-size:12.5px;color:#5a4a38;line-height:2;">
           <li>Aim for <strong>1 blog post</strong> and <strong>1 newsletter</strong> per week to keep your audience engaged.</li>
           <li>Use the AI Blog Generator or Newsletter Generator in your admin panel to draft quickly.</li>
-          <li>Cross-post your story to Instagram and TikTok — use the Social Media Generator for captions.</li>
+          <li>Cross-post your story to Instagram and TikTok  -  use the Social Media Generator for captions.</li>
           <li>Your most loyal readers expect to hear from you. Show up consistently. 💛</li>
         </ul>
       </div>
@@ -215,14 +215,14 @@ export async function sendWeeklyContentReminder(): Promise<void> {
     suggestions = {
       blogTopics: [
         { title: "The Art of the South African Sunday Lunch", angle: "How the SA Sunday table ritual mirrors the WOT ethos of communal, intentional eating.", why: "Winter season makes comfort dining and gathering culture especially resonant right now." },
-        { title: "Women Who Dine Alone — and Love It", angle: "A celebration of the solitary dining experience as an act of self-taste.", why: "Solo dining is trending as South African women reclaim leisure time for themselves." },
+        { title: "Women Who Dine Alone  -  and Love It", angle: "A celebration of the solitary dining experience as an act of self-taste.", why: "Solo dining is trending as South African women reclaim leisure time for themselves." },
         { title: "Joburg's Most Underrated Dining Neighbourhoods", angle: "A WOT insider's map of dining streets beyond the usual suspects.", why: "New restaurant openings in Melville and Rosebank are sparking fresh dining conversations." },
-        { title: "What Hospitality Excellence Really Means in Africa", angle: "Ubuntu meets fine dining — defining a distinctly African standard of service.", why: "The luxury hospitality conversation in Africa is growing rapidly post-pandemic." },
+        { title: "What Hospitality Excellence Really Means in Africa", angle: "Ubuntu meets fine dining  -  defining a distinctly African standard of service.", why: "The luxury hospitality conversation in Africa is growing rapidly post-pandemic." },
         { title: "Dressing the Table: The Aesthetics of a WOT Dinner Party", angle: "How intentional table design elevates a gathering from a meal to a memory.", why: "Tablescape aesthetics are dominating lifestyle content across SA social media." },
       ],
       newsletterTopics: [
         { title: "5 Restaurants Worth the Drive This Winter", angle: "A curated road trip dining guide for the colder months.", why: "Winter travel within SA is peaking as people look for cosy destination dining." },
-        { title: "The WOT Winter Edit — What We're Reading, Watching, Eating", angle: "A lifestyle roundup newsletter celebrating the season.", why: "Seasonal editorial roundups perform well with engaged lifestyle subscribers." },
+        { title: "The WOT Winter Edit  -  What We're Reading, Watching, Eating", angle: "A lifestyle roundup newsletter celebrating the season.", why: "Seasonal editorial roundups perform well with engaged lifestyle subscribers." },
         { title: "Reminder: The Next WOT Experience Is Coming", angle: "Build anticipation for the next curated event.", why: "Event teaser emails consistently achieve the highest open rates." },
       ],
     };
@@ -236,7 +236,7 @@ export async function sendWeeklyContentReminder(): Promise<void> {
       from:    `"Woman of Taste" <${smtpUser}>`,
       to,
       cc,
-      subject: `✨ Your WOT Content Reminder — Week of ${weekLabel}`,
+      subject: `✨ Your WOT Content Reminder  -  Week of ${weekLabel}`,
       html,
     });
     console.log(`[content-reminder] Weekly reminder sent to ${to} (cc: ${cc})`);

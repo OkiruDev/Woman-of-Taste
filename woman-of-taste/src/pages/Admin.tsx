@@ -39,7 +39,7 @@ function formatZAR(v: number) {
 }
 
 function formatDate(d: string | null) {
-  if (!d) return "—";
+  if (!d) return " - ";
   return new Date(d).toLocaleDateString("en-ZA", { day: "numeric", month: "short", year: "numeric" });
 }
 

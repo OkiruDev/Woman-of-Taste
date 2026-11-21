@@ -163,7 +163,7 @@ export default function EmailGenerate() {
           {generating && (
             <div style={{ marginTop: "1rem", display: "flex", alignItems: "center", gap: 10, color: "#888", fontSize: "0.82rem" }}>
               <div style={{ width: 20, height: 20, border: "2px solid #ddd", borderTopColor: "hsl(38,45%,50%)", borderRadius: "50%", animation: "spin 0.9s linear infinite" }} />
-              Composing your newsletter — this takes about 10 seconds…
+              Composing your newsletter  -  this takes about 10 seconds…
               <style>{`@keyframes spin{to{transform:rotate(360deg)}}`}</style>
             </div>
           )}
@@ -175,7 +175,7 @@ export default function EmailGenerate() {
             {/* Success banner */}
             <div style={{ padding: "0.9rem 1.25rem", background: "linear-gradient(135deg,#f0fff4,#fafff5)", border: "1px solid #bbf7d0", borderRadius: 10, display: "flex", alignItems: "center", gap: 10 }}>
               <span style={{ fontSize: "1.1rem" }}>✉️</span>
-              <span style={{ fontSize: "0.83rem", color: "#15803d", fontWeight: 600 }}>Newsletter drafted — preview it or open in the composer to send.</span>
+              <span style={{ fontSize: "0.83rem", color: "#15803d", fontWeight: 600 }}>Newsletter drafted  -  preview it or open in the composer to send.</span>
             </div>
 
             {/* Subject & meta */}
@@ -208,7 +208,7 @@ export default function EmailGenerate() {
                 <div style={{ padding: "1.5rem", borderTop: "1px solid #eee", maxHeight: 500, overflowY: "auto" }}>
                   <div dangerouslySetInnerHTML={{ __html: result.body }} style={{ fontSize: "0.9rem", lineHeight: 1.8, color: "#333" }} />
                   <div style={{ marginTop: "1.5rem", padding: "1rem", background: "#fafaf5", borderRadius: 8, fontSize: "0.78rem", color: "#888", textAlign: "center" }}>
-                    — Branded WOT header, Patience signature, and unsubscribe link will be added automatically when sending —
+                     -  Branded WOT header, Patience signature, and unsubscribe link will be added automatically when sending  - 
                   </div>
                 </div>
               )}

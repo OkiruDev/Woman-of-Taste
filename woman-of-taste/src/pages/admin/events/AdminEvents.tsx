@@ -24,7 +24,7 @@ interface WotEvent {
 
 // ── Helpers ───────────────────────────────────────────────────────────────────
 function fmtDate(d: string | null) {
-  if (!d) return "—";
+  if (!d) return " - ";
   return new Date(d).toLocaleDateString("en-ZA", { weekday: "short", day: "numeric", month: "long", year: "numeric" });
 }
 function R(v: number) { return `R\u202f${Number(v).toLocaleString("en-ZA", { minimumFractionDigits: 2 })}`; }
@@ -276,7 +276,7 @@ export default function AdminEvents() {
           <div>
             <h2 style={{ margin: 0, fontFamily: SERIF, fontSize: "1.6rem", color: "hsl(225,50%,22%)" }}>Events</h2>
             <p style={{ margin: "4px 0 0", fontSize: "0.82rem", color: "#888", fontFamily: FONT }}>
-              Plan and manage events — milestones, budgets &amp; bookings in one place
+              Plan and manage events  -  milestones, budgets &amp; bookings in one place
             </p>
           </div>
           <button onClick={() => setShowModal(true)} style={BTN("hsl(225,50%,22%)")}>
@@ -303,7 +303,7 @@ export default function AdminEvents() {
           </div>
         </div>
 
-        {/* Public Events — payment details & booking status */}
+        {/* Public Events  -  payment details & booking status */}
         <div style={{ marginBottom: "2rem" }}>
           <h3 style={{ margin: "0 0 0.85rem", fontFamily: FONT, fontSize: "0.72rem", fontWeight: 700, color: "#9ca3af", textTransform: "uppercase", letterSpacing: "0.1em" }}>
             Public Events ({publicEvents.length})

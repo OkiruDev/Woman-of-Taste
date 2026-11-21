@@ -11,7 +11,7 @@ const categories = [
   { icon: "🍽️", title: "Dining Experiences", desc: "Chef-led private dining, restaurant immersions, and curated tasting menus.", href: "/experiences/private-dining" },
   { icon: "🍷", title: "Wine & Beverage", desc: "Wine tasting evenings, cocktail masterclasses, and beverage-led experiences.", href: "/experiences/wine-tasting" },
   { icon: "✊", title: "Women's Community", desc: "Networking dinners, Women's Month celebrations, and community gatherings.", href: "/experiences/networking" },
-  { icon: "🌸", title: "Seasonal Celebrations", desc: "Spring gardens, winter high teas, summer braais — every season celebrated intentionally.", href: "/events" },
+  { icon: "🌸", title: "Seasonal Celebrations", desc: "Spring gardens, winter high teas, summer braais  -  every season celebrated intentionally.", href: "/events" },
   { icon: "🫖", title: "Afternoon Experiences", desc: "Intimate high teas, brunch gatherings, and daytime experiences designed for the unhurried woman.", href: "/events" },
 ];
 
@@ -22,7 +22,7 @@ export default function ExperienceLifestyle() {
     <Layout title="Lifestyle Experiences South Africa">
       <Helmet>
         <title>Lifestyle Experiences South Africa | Woman of Taste</title>
-        <meta name="description" content="Curated lifestyle experiences for women in South Africa — private dining, wine evenings, seasonal celebrations & community gatherings in Johannesburg." />
+        <meta name="description" content="Curated lifestyle experiences for women in South Africa  -  private dining, wine evenings, seasonal celebrations & community gatherings in Johannesburg." />
         <meta property="og:title" content="Lifestyle Experiences South Africa | Woman of Taste" />
         <meta property="og:description" content="Premium curated lifestyle experiences for women across South Africa. Discover WOT events." />
         <meta property="og:url" content="https://womanoftaste.co.za/experiences/lifestyle" />
@@ -41,7 +41,7 @@ export default function ExperienceLifestyle() {
               in South Africa.
             </h1>
             <p className="font-sans text-lg text-[hsl(40,25%,78%)] leading-relaxed max-w-2xl mb-10">
-              Woman of Taste curates South Africa's most premium lifestyle experiences for women — from private cinema screenings and intimate dining to seasonal outdoor celebrations and community evenings. Every experience is thoughtfully designed for women who choose how they spend their time.
+              Woman of Taste curates South Africa's most premium lifestyle experiences for women  -  from private cinema screenings and intimate dining to seasonal outdoor celebrations and community evenings. Every experience is thoughtfully designed for women who choose how they spend their time.
             </p>
             <div className="flex flex-wrap gap-4">
               <Link href="/events">
@@ -69,7 +69,7 @@ export default function ExperienceLifestyle() {
               Woman of Taste is South Africa's premium lifestyle experiences brand for women. Every event, gathering, and experience we create is held to a single standard: does it honour the women in the room?
             </p>
             <p className="font-sans text-base text-[hsl(28,18%,22%)] leading-relaxed">
-              That means beautiful settings. Thoughtful programming. Intimate numbers that allow real connection. Food and drink chosen with care. And the specific feeling — when you walk out — that the evening was worth every rand and every minute.
+              That means beautiful settings. Thoughtful programming. Intimate numbers that allow real connection. Food and drink chosen with care. And the specific feeling  -  when you walk out  -  that the evening was worth every rand and every minute.
             </p>
           </motion.div>
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -110,7 +110,7 @@ export default function ExperienceLifestyle() {
                     </div>
                     <div className="flex items-center gap-4 flex-shrink-0">
                       {event.price && <span className="font-sans text-sm font-semibold text-[hsl(38,45%,65%)]">R{event.price}</span>}
-                      <ArrowRight size={18} className="text-[hsl(38,45%,65%)] group-hover:translate-x-1 transition-transform" />
+                      <ArrowRight size={18} className="text-[hsl(225,52%,20%)] group-hover:translate-x-1 transition-transform" />
                     </div>
                   </div>
                 </Link>

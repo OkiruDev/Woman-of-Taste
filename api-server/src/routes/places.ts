@@ -81,7 +81,7 @@ function slugify(name: string): string {
 
 // ─── PUBLIC ──────────────────────────────────────────────────────────────────
 
-// GET /api/places — list all published places
+// GET /api/places  -  list all published places
 placesPublicRouter.get("/places", async (_req, res) => {
   try {
     const results = await db.select().from(placesTable)
@@ -94,7 +94,7 @@ placesPublicRouter.get("/places", async (_req, res) => {
   }
 });
 
-// GET /api/places/:slug — single place
+// GET /api/places/:slug  -  single place
 placesPublicRouter.get("/places/:slug", async (req, res) => {
   try {
     const [place] = await db.select().from(placesTable)
@@ -108,7 +108,7 @@ placesPublicRouter.get("/places/:slug", async (req, res) => {
 
 // ─── ADMIN ───────────────────────────────────────────────────────────────────
 
-// GET /api/admin/places — list all places (including drafts)
+// GET /api/admin/places  -  list all places (including drafts)
 placesAdminRouter.get("/admin/places", authMiddleware, async (req, res) => {
   try {
     const { search, status } = req.query as Record<string, string>;
@@ -157,7 +157,7 @@ async function sendApprovalEmail(place: any) {
       <p style="margin:0 0 20px;font-family:Arial,sans-serif;font-size:14px;color:#555;line-height:1.7;">
         A new place has been submitted to the <strong>Explore section</strong> of womanoftaste.co.za.
         It was saved as a <span style="background:#fef3c7;padding:1px 6px;border-radius:4px;font-weight:700;color:#92400e;">draft pending approval</span>
-        because it has <strong style="color:hsl(225,50%,22%);">${views} TikTok views</strong> — above the 10K threshold.
+        because it has <strong style="color:hsl(225,50%,22%);">${views} TikTok views</strong>  -  above the 10K threshold.
       </p>
 
       <!-- Place card -->
@@ -217,7 +217,7 @@ async function sendApprovalEmail(place: any) {
   }
 }
 
-// POST /api/admin/places — create a new place
+// POST /api/admin/places  -  create a new place
 placesAdminRouter.post("/admin/places", authMiddleware, async (req, res) => {
   try {
     const body = req.body as Record<string, any>;
@@ -276,7 +276,7 @@ placesAdminRouter.post("/admin/places", authMiddleware, async (req, res) => {
   }
 });
 
-// PUT /api/admin/places/:id — update place
+// PUT /api/admin/places/:id  -  update place
 placesAdminRouter.put("/admin/places/:id", authMiddleware, async (req, res) => {
   try {
     const id = parseInt(req.params.id, 10);
@@ -310,7 +310,7 @@ placesAdminRouter.put("/admin/places/:id", authMiddleware, async (req, res) => {
   }
 });
 
-// POST /api/admin/places/:id/approve — approve a pending place → published
+// POST /api/admin/places/:id/approve  -  approve a pending place → published
 placesAdminRouter.post("/admin/places/:id/approve", authMiddleware, async (req, res) => {
   try {
     const id = parseInt(req.params.id, 10);
@@ -352,7 +352,7 @@ placesAdminRouter.post("/admin/places/:id/approve", authMiddleware, async (req, 
   }
 });
 
-// GET /api/admin/places/pending-count — quick badge count
+// GET /api/admin/places/pending-count  -  quick badge count
 placesAdminRouter.get("/admin/places/pending-count", authMiddleware, async (req, res) => {
   try {
     const [row] = await db.select({ c: count() }).from(placesTable).where(eq(placesTable.status, "pending"));
@@ -377,7 +377,7 @@ placesAdminRouter.delete("/admin/places/:id", authMiddleware, async (req, res) =
 
 // ─── AI CONTENT GENERATION ───────────────────────────────────────────────────
 
-// POST /api/admin/places/generate — AI-generate SEO content for a new place
+// POST /api/admin/places/generate  -  AI-generate SEO content for a new place
 placesAdminRouter.post("/admin/places/generate", authMiddleware, async (req, res) => {
   const { name, category, cuisine, neighborhood, city, tiktokViews, tiktokUrl, priceRange, notes } =
     req.body as Record<string, any>;
@@ -386,7 +386,7 @@ placesAdminRouter.post("/admin/places/generate", authMiddleware, async (req, res
 
   const WOT_CONTEXT = `Woman of Taste (WOT) is a premium South African lifestyle brand founded by Patience Bwanya (PashieB, @pashieb_the_wot on TikTok/Instagram). The brand voice is warm, sophisticated, feminine, editorial, and unapologetically elevated. Think Condé Nast Traveller meets a Black women-led African luxury brand.
 
-The WOT "Explore" section features restaurants, experiences and stays that PashieB has personally visited and posted on TikTok with 10,000+ views. Content is framed as INSIGHT not formal reviews — honest, specific, helpful. No star ratings. Never use the word "review". Write for a discerning South African woman who eats, travels and experiences with intention.`;
+The WOT "Explore" section features restaurants, experiences and stays that PashieB has personally visited and posted on TikTok with 10,000+ views. Content is framed as INSIGHT not formal reviews  -  honest, specific, helpful. No star ratings. Never use the word "review". Write for a discerning South African woman who eats, travels and experiences with intention.`;
 
   const prompt = `${WOT_CONTEXT}
 

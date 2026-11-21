@@ -196,7 +196,7 @@ export default function TicketPage() {
           {/* Perforated line */}
           <div style={{ width: 0, borderLeft: "3px dashed rgba(122,28,28,0.8)", margin: "12px 0", flexShrink: 0 }} />
 
-          {/* Right stub — tears off */}
+          {/* Right stub  -  tears off */}
           <motion.div
             animate={
               !shakeDone

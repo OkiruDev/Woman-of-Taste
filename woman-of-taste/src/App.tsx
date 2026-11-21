@@ -1,4 +1,5 @@
-import { Switch, Route, Router as WouterRouter } from "wouter";
+import { useEffect } from "react";
+import { Switch, Route, Router as WouterRouter, useLocation } from "wouter";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
@@ -25,11 +26,25 @@ import RefundForm from "@/pages/RefundForm";
 import TicketPage from "@/pages/TicketPage";
 import Restaurants from "@/pages/Restaurants";
 import RestaurantPost from "@/pages/RestaurantPost";
+import Services from "@/pages/Services";
+import ExperiencesIndex from "@/pages/ExperiencesIndex";
+import ExperienceCategory from "@/pages/ExperienceCategory";
+import WhatsOn from "@/pages/WhatsOn";
+import Explore from "@/pages/Explore";
+import Redirect from "@/pages/Redirect";
 import ConsentBanner from "@/components/ConsentBanner";
 import ProfileSetup from "@/pages/ProfileSetup";
 import AttendeeDirectory from "@/pages/AttendeeDirectory";
 
 const queryClient = new QueryClient();
+
+function ScrollToTop() {
+  const [location] = useLocation();
+  useEffect(() => {
+    window.scrollTo({ top: 0, left: 0, behavior: "auto" });
+  }, [location]);
+  return null;
+}
 
 function Router() {
   return (
@@ -37,21 +52,27 @@ function Router() {
       {/* Public routes */}
       <Route path="/" component={Home} />
       <Route path="/about" component={About} />
-      <Route path="/restaurants" component={Restaurants} />
+      <Route path="/explore" component={Explore} />
+      <Route path="/explore/:slug" component={RestaurantPost} />
+      <Route path="/restaurants" component={Explore} />
       <Route path="/restaurants/:slug" component={RestaurantPost} />
       <Route path="/journal" component={Journal} />
       <Route path="/journal/:slug" component={JournalPost} />
       <Route path="/blog" component={Journal} />
       <Route path="/blog/:slug" component={JournalPost} />
+      <Route path="/whats-on" component={WhatsOn} />
       <Route path="/events" component={Events} />
       <Route path="/events/johannesburg" component={EventsJohannesburg} />
       <Route path="/events/cape-town" component={EventsCapeTown} />
       <Route path="/events/pretoria" component={EventsPretoria} />
       <Route path="/events/:id" component={EventDetail} />
+      <Route path="/experiences" component={ExperiencesIndex} />
       <Route path="/experiences/private-dining" component={ExperiencePrivateDining} />
       <Route path="/experiences/wine-tasting" component={ExperienceWineTasting} />
       <Route path="/experiences/networking" component={ExperienceNetworking} />
       <Route path="/experiences/lifestyle" component={ExperienceLifestyle} />
+      <Route path="/experiences/:slug" component={ExperienceCategory} />
+      <Route path="/services" component={Services} />
       <Route path="/partnerships" component={Partnerships} />
       <Route path="/contact" component={Contact} />
       <Route path="/bookings/approve/:token" component={BookingApprove} />
@@ -71,6 +92,7 @@ function App() {
     <QueryClientProvider client={queryClient}>
       <TooltipProvider>
         <WouterRouter base={import.meta.env.BASE_URL.replace(/\/$/, "")}>
+          <ScrollToTop />
           <Router />
           <ConsentBanner />
         </WouterRouter>

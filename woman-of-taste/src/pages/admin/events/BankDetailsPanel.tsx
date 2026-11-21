@@ -11,7 +11,7 @@ const EMPTY_BANK_DETAILS: BankDetails = {
 };
 
 // Lets an admin pick the Woman of Taste default bank details or set a
-// custom override for one event (keyed by the event's stable id) — used both
+// custom override for one event (keyed by the event's stable id)  -  used both
 // on the booking-derived EventDetail page and directly from the Events tab.
 export default function BankDetailsPanel({ eventId }: { eventId: string }) {
   const [bankDefault, setBankDefault] = useState<BankDetails>(EMPTY_BANK_DETAILS);

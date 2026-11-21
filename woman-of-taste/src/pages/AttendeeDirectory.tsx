@@ -311,7 +311,7 @@ export default function AttendeeDirectory() {
   );
 
   return (
-    <Layout title="The Room — High Tea at Buitengeluk">
+    <Layout title="The Room  -  High Tea at Buitengeluk">
       <div className="min-h-screen bg-[hsl(40,25%,96%)] pt-24 pb-20">
         <section className="bg-[hsl(225,50%,22%)] pt-28 pb-12 relative overflow-hidden">
           <div className="absolute inset-0 opacity-10" style={{ background: "radial-gradient(ellipse at top right, hsl(38,45%,60%), transparent 60%)" }} />

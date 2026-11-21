@@ -1,4 +1,4 @@
-# Woman of Taste — Site Guide
+# Woman of Taste  -  Site Guide
 
 **Domain:** womanoftaste.co.za  
 **Founded by:** Patience Bwanya (PashieB)  
@@ -31,7 +31,7 @@ instagram: "https://www.instagram.com/pashieb_the_wot",
 ```
 
 ### Journal Articles
-Edit `src/data/blog.ts` — add a new object to the `blogPosts` array:
+Edit `src/data/blog.ts`  -  add a new object to the `blogPosts` array:
 ```ts
 {
   slug: "your-article-slug",
@@ -41,18 +41,18 @@ Edit `src/data/blog.ts` — add a new object to the `blogPosts` array:
   readTime: "5 min read",
   excerpt: "Short description shown in cards.",
   content: `<p>Full HTML article content here.</p>`,
-  featured: true, // optional — marks as featured post
+  featured: true, // optional  -  marks as featured post
 }
 ```
 
 ### Events
-Edit `src/data/events.ts` — add a new object to the `events` array:
+Edit `src/data/events.ts`  -  add a new object to the `events` array:
 ```ts
 {
   id: "unique-event-id",
   title: "Event Title",
   date: "15 May 2026",
-  time: "6:00 PM — 9:00 PM",
+  time: "6:00 PM  -  9:00 PM",
   location: "Venue Name, City",
   description: "Event description.",
   type: "upcoming", // or "private"

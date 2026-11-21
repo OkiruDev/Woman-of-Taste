@@ -25,7 +25,7 @@ function parseDayMonth(dateStr: string): { day: string; monthAbbr: string } {
     const monthIdx = MONTH_FULL.indexOf(parts[1]);
     return { day: parts[0], monthAbbr: monthIdx >= 0 ? MONTH_ABBR[monthIdx] : parts[1].slice(0, 3).toUpperCase() };
   }
-  return { day: "—", monthAbbr: "—" };
+  return { day: " - ", monthAbbr: " - " };
 }
 
 function EventAgendaStrip({ events }: { events: Event[] }) {
@@ -111,8 +111,8 @@ export default function Events() {
   return (
     <Layout title="Events">
       <Helmet>
-        <title>Events | Woman of Taste — Johannesburg</title>
-        <meta name="description" content="Curated events in Johannesburg — private screenings, high tea, elegant soirées, spring celebrations & more. Book your seat at a Woman of Taste experience." />
+        <title>Events | Woman of Taste  -  Johannesburg</title>
+        <meta name="description" content="Curated events in Johannesburg  -  private screenings, high tea, elegant soirées, spring celebrations & more. Book your seat at a Woman of Taste experience." />
         <meta property="og:title" content="Events | Woman of Taste" />
         <meta property="og:description" content="Exclusive curated events in Johannesburg. Private screenings, high teas, and more." />
         <meta property="og:url" content="https://womanoftaste.co.za/events" />
@@ -132,7 +132,7 @@ export default function Events() {
               <em className="text-[hsl(38,45%,65%)] not-italic">Experiences.</em>
             </h1>
             <p className="font-sans text-base font-light text-[hsl(40,25%,75%)] max-w-xl mx-auto leading-relaxed">
-              We create spaces where women gather, connect, and celebrate the beauty of intentional living — from intimate high teas to curated evenings of culture and conversation.
+              We create spaces where women gather, connect, and celebrate the beauty of intentional living  -  from intimate high teas to curated evenings of culture and conversation.
             </p>
           </motion.div>
         </div>
@@ -164,60 +164,53 @@ export default function Events() {
                 className="group overflow-hidden rounded-3xl shadow-sm border border-[hsl(35,15%,88%)] bg-[hsl(40,30%,98%)] hover:shadow-xl transition-all duration-500 cursor-pointer"
               >
                 <Link href={`/events/${event.id}`} className="block">
-                  {/* Seasonal gradient banner */}
+                  {/* Event image/banner */}
                   <div className="h-52 relative overflow-hidden" style={{ background: event.theme.gradient }}>
-                    <div className="absolute inset-0 opacity-[0.06] pointer-events-none">
-                      <img src="/wot-logo.png" alt="" className="w-full h-full object-contain" style={{ mixBlendMode: "screen" }} />
-                    </div>
+                    {event.heroBackgroundImage ? (
+                      <>
+                        <img src={event.heroBackgroundImage} alt={event.title} className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-[1.03]" loading="lazy" />
+                        <div className="absolute inset-0 bg-gradient-to-t from-black/55 via-black/10 to-black/10" />
+                      </>
+                    ) : (
+                      <div className="absolute inset-0 opacity-[0.06] pointer-events-none">
+                        <img src="/wot-logo.png" alt="" className="w-full h-full object-contain" style={{ mixBlendMode: "screen" }} />
+                      </div>
+                    )}
 
-                    {/* Season label */}
-                    <div className="absolute top-5 left-6">
+                    <div className="absolute top-5 left-6 flex gap-2">
                       <span
                         className="font-sans text-[10px] font-semibold tracking-[0.2em] uppercase px-3 py-1 rounded-full"
                         style={{ background: "rgba(255,255,255,0.12)", color: event.theme.accent, backdropFilter: "blur(8px)", border: "1px solid rgba(255,255,255,0.15)" }}
                       >
                         {event.category}
                       </span>
+                      {event.externalUrl && (
+                        <span className="font-sans text-[10px] font-semibold tracking-[0.15em] uppercase px-3 py-1 rounded-full bg-white/15 text-white backdrop-blur-sm border border-white/15">WOT Pick</span>
+                      )}
                     </div>
 
-                    {/* Tagline overlay */}
                     <div className="absolute bottom-0 left-0 right-0 p-6">
                       <p className="font-serif text-lg lg:text-xl text-white leading-snug" style={{ textShadow: "0 2px 12px rgba(0,0,0,0.4)" }}>
                         {event.cardTagline}
                       </p>
                     </div>
 
-                    {/* Seats remaining badge — live from API */}
-                    {(() => {
+                    {!event.externalUrl && (() => {
                       const seats = seatMap[event.id];
                       const capacity = event.totalCapacity;
                       if (!capacity) return null;
-                      const taken = seats
-                        ? seats.confirmedTickets + seats.reservedTickets
-                        : 0;
+                      const taken = seats ? seats.confirmedTickets + seats.reservedTickets : 0;
                       const remaining = Math.max(0, capacity - taken);
                       const reserved = seats?.reservedTickets ?? 0;
                       const isUrgent = remaining <= 5;
                       const isSoldOut = remaining === 0;
                       return (
                         <div className="absolute top-5 right-6 flex flex-col items-end gap-1">
-                          <span
-                            className="font-sans text-[10px] font-semibold tracking-wider uppercase px-3 py-1 rounded-full"
-                            style={{
-                              background: isSoldOut ? "rgba(220,50,50,0.9)" : isUrgent ? "rgba(220,80,60,0.85)" : "rgba(0,0,0,0.45)",
-                              color: "white",
-                              backdropFilter: "blur(8px)",
-                            }}
-                          >
+                          <span className="font-sans text-[10px] font-semibold tracking-wider uppercase px-3 py-1 rounded-full" style={{ background: isSoldOut ? "rgba(220,50,50,0.9)" : isUrgent ? "rgba(220,80,60,0.85)" : "rgba(0,0,0,0.45)", color: "white", backdropFilter: "blur(8px)" }}>
                             {isSoldOut ? "Sold out" : `${remaining} of ${capacity} left`}
                           </span>
                           {reserved > 0 && !isSoldOut && (
-                            <span
-                              className="font-sans text-[9px] px-2.5 py-0.5 rounded-full"
-                              style={{ background: "rgba(0,0,0,0.35)", color: "rgba(255,255,255,0.65)", backdropFilter: "blur(6px)" }}
-                            >
-                              {reserved} reserved
-                            </span>
+                            <span className="font-sans text-[9px] px-2.5 py-0.5 rounded-full" style={{ background: "rgba(0,0,0,0.35)", color: "rgba(255,255,255,0.65)", backdropFilter: "blur(6px)" }}>{reserved} reserved</span>
                           )}
                         </div>
                       );
@@ -233,11 +226,11 @@ export default function Events() {
 
                     <div className="flex flex-wrap gap-4 mb-6">
                       <span className="flex items-center gap-1.5 font-sans text-xs text-[hsl(28,18%,28%)]">
-                        <CalendarDays size={12} className="text-[hsl(38,45%,55%)]" />
+                        <CalendarDays size={12} className="text-[hsl(225,52%,20%)]" />
                         {event.date}
                       </span>
                       <span className="flex items-center gap-1.5 font-sans text-xs text-[hsl(28,18%,28%)]">
-                        <MapPin size={12} className="text-[hsl(38,45%,55%)]" />
+                        <MapPin size={12} className="text-[hsl(225,52%,20%)]" />
                         {event.location}
                       </span>
                     </div>
@@ -315,11 +308,11 @@ export default function Events() {
 
                         <div className="flex flex-wrap gap-4 mb-6">
                           <span className="flex items-center gap-1.5 font-sans text-xs text-[rgba(255,255,255,0.6)]">
-                            <CalendarDays size={12} className="text-[hsl(38,45%,55%)]" />
+                            <CalendarDays size={12} className="text-[hsl(225,52%,20%)]" />
                             {event.date}
                           </span>
                           <span className="flex items-center gap-1.5 font-sans text-xs text-[rgba(255,255,255,0.6)]">
-                            <MapPin size={12} className="text-[hsl(38,45%,55%)]" />
+                            <MapPin size={12} className="text-[hsl(225,52%,20%)]" />
                             {event.location}
                           </span>
                         </div>
@@ -349,7 +342,7 @@ export default function Events() {
               Private Experiences
             </h2>
             <p className="font-sans text-base font-normal text-[hsl(28,18%,20%)] max-w-xl leading-relaxed">
-              Our most intimate gatherings — designed for depth, connection, and the kind of conversation that stays with you.
+              Our most intimate gatherings  -  designed for depth, connection, and the kind of conversation that stays with you.
             </p>
           </motion.div>
 
@@ -382,11 +375,11 @@ export default function Events() {
                   </div>
 
                   <div className="flex items-center gap-2 font-sans text-xs text-[hsl(28,18%,26%)] mb-5">
-                    <CalendarDays size={13} className="text-[hsl(38,45%,55%)]" />
+                    <CalendarDays size={13} className="text-[hsl(225,52%,20%)]" />
                     {event.date}
                   </div>
                   <div className="flex items-center gap-2 font-sans text-xs text-[hsl(28,18%,26%)] mb-5">
-                    <MapPin size={13} className="text-[hsl(38,45%,55%)]" />
+                    <MapPin size={13} className="text-[hsl(225,52%,20%)]" />
                     {event.location}
                   </div>
 

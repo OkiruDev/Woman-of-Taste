@@ -19,20 +19,20 @@ const GUIDE_DATA: Record<string, GuideSection> = {
     intro: "This is your command centre. Here's what you're looking at:",
     tips: [
       { icon: <LayoutDashboard size={16} />, title: "Stats Cards", body: "At-a-glance numbers: total contacts, emails sent this month, active bookings, outstanding payments, and published posts." },
-      { icon: <ChevronRight size={16} />, title: "Quick Actions", body: "Jump straight to the most common tasks — compose an email, write a post, view contacts, or check bookings." },
-      { icon: <ChevronRight size={16} />, title: "Activity Feed", body: "A live log of everything that's happened — emails sent, posts published, contacts imported, and more." },
+      { icon: <ChevronRight size={16} />, title: "Quick Actions", body: "Jump straight to the most common tasks  -  compose an email, write a post, view contacts, or check bookings." },
+      { icon: <ChevronRight size={16} />, title: "Activity Feed", body: "A live log of everything that's happened  -  emails sent, posts published, contacts imported, and more." },
     ],
   },
   "/admin/bookings": {
     heading: "Managing Bookings",
     intro: "Every booking submitted through the website lands here. Here's the flow:",
     tips: [
-      { icon: <CalendarCheck size={16} />, title: "Approve a Booking", body: "When a new booking comes in it's PENDING. Hit the green ✓ Approve button — this generates a PDF invoice and emails it to the guest automatically." },
+      { icon: <CalendarCheck size={16} />, title: "Approve a Booking", body: "When a new booking comes in it's PENDING. Hit the green ✓ Approve button  -  this generates a PDF invoice and emails it to the guest automatically." },
       { icon: <X size={16} />, title: "Decline a Booking", body: "If a booking can't be accommodated, hit the red ✗ Decline button. A polite notification email is sent to the guest." },
       { icon: <ChevronRight size={16} />, title: "Mark as Paid", body: "Once you've confirmed the EFT payment in your Investec account, hit the ✓ Paid button to update the booking status." },
       { icon: <ChevronRight size={16} />, title: "Follow-up Email", body: "The ✉ button sends a payment reminder to the guest. Automated reminders also go out on Day 7 and Day 14 after approval." },
       { icon: <ChevronRight size={16} />, title: "Download Invoice", body: "The 📄 button downloads the PDF invoice. If no invoice exists yet, it will be generated on the fly." },
-      { icon: <ChevronRight size={16} />, title: "Notes", body: "Use the sticky-note button to save internal notes on any booking — dietary requirements, special requests, or payment references." },
+      { icon: <ChevronRight size={16} />, title: "Notes", body: "Use the sticky-note button to save internal notes on any booking  -  dietary requirements, special requests, or payment references." },
     ],
   },
   "/admin/contacts": {
@@ -40,8 +40,8 @@ const GUIDE_DATA: Record<string, GuideSection> = {
     intro: "Everyone who has ever booked or signed up lives here. Tips:",
     tips: [
       { icon: <Users size={16} />, title: "Sync Bookings", body: "Click 'Sync Bookings' to pull all booking guests who aren't yet in your contacts list. Do this regularly to keep your list up to date." },
-      { icon: <ChevronRight size={16} />, title: "Add Manually", body: "Use 'Add Contact' to manually add someone — e.g. people you meet at events or who inquire via DM." },
-      { icon: <ChevronRight size={16} />, title: "Export CSV", body: "Download your full contact list as a CSV — handy for uploading to Mailchimp, Google Sheets, or sharing with a team member." },
+      { icon: <ChevronRight size={16} />, title: "Add Manually", body: "Use 'Add Contact' to manually add someone  -  e.g. people you meet at events or who inquire via DM." },
+      { icon: <ChevronRight size={16} />, title: "Export CSV", body: "Download your full contact list as a CSV  -  handy for uploading to Mailchimp, Google Sheets, or sharing with a team member." },
       { icon: <ChevronRight size={16} />, title: "Search & Filter", body: "Search by name, email, phone, or tag. Use tags like 'VIP', 'corporate', or 'cooking class' to segment your list." },
       { icon: <ChevronRight size={16} />, title: "Contact Profile", body: "Click any contact's name to see their full profile, booking history, and toggle their marketing opt-in status." },
     ],
@@ -50,8 +50,8 @@ const GUIDE_DATA: Record<string, GuideSection> = {
     heading: "Composing an Email Campaign",
     intro: "Send branded emails to your whole list, or test first before broadcasting:",
     tips: [
-      { icon: <Mail size={16} />, title: "Subject Line", body: "Write a compelling subject — this is the first thing your readers see. Keep it under 60 characters for best mobile display." },
-      { icon: <ChevronRight size={16} />, title: "Preview Text", body: "The short text that appears in the inbox below the subject line. Use it to tease the content — 90 characters max." },
+      { icon: <Mail size={16} />, title: "Subject Line", body: "Write a compelling subject  -  this is the first thing your readers see. Keep it under 60 characters for best mobile display." },
+      { icon: <ChevronRight size={16} />, title: "Preview Text", body: "The short text that appears in the inbox below the subject line. Use it to tease the content  -  90 characters max." },
       { icon: <ChevronRight size={16} />, title: "HTML Body", body: "Write your email in HTML. Use the toolbar buttons to insert bold, italic, headings, lists, and links. A branded header and unsubscribe footer are added automatically." },
       { icon: <ChevronRight size={16} />, title: "Test Send", body: "Always test before broadcasting. Click 'Test Send' to receive the email at your own address and check how it looks." },
       { icon: <ChevronRight size={16} />, title: "Preview", body: "Click 'Preview' to see a rendered version of your email before sending." },
@@ -72,17 +72,17 @@ const GUIDE_DATA: Record<string, GuideSection> = {
     intro: "All 17 original journal posts are here, seeded from the website. Here's how to use the blog manager:",
     tips: [
       { icon: <BookOpen size={16} />, title: "Publish / Unpublish", body: "The eye icon toggles a post between published (visible to website visitors) and draft (hidden). Use drafts to prepare posts in advance." },
-      { icon: <ChevronRight size={16} />, title: "New Post", body: "Click 'New Post' to open the editor. Write, style, add a cover image, set SEO metadata, then publish — the Journal page updates instantly." },
-      { icon: <ChevronRight size={16} />, title: "Featured Post", body: "Mark one post as 'Featured' in the editor — it appears in the large hero card at the top of the Journal page." },
+      { icon: <ChevronRight size={16} />, title: "New Post", body: "Click 'New Post' to open the editor. Write, style, add a cover image, set SEO metadata, then publish  -  the Journal page updates instantly." },
+      { icon: <ChevronRight size={16} />, title: "Featured Post", body: "Mark one post as 'Featured' in the editor  -  it appears in the large hero card at the top of the Journal page." },
       { icon: <ChevronRight size={16} />, title: "Categories", body: "Use categories (Editorial, Events, Dining, etc.) to organise content. Readers can filter by category on the Journal page." },
-      { icon: <ChevronRight size={16} />, title: "Archive", body: "Archiving hides a post from the public without deleting it — good for seasonal or outdated content." },
+      { icon: <ChevronRight size={16} />, title: "Archive", body: "Archiving hides a post from the public without deleting it  -  good for seasonal or outdated content." },
     ],
   },
   "/admin/analytics": {
     heading: "Analytics Overview",
     intro: "Track the performance of your emails and connect social platforms:",
     tips: [
-      { icon: <BarChart2 size={16} />, title: "Email Tab", body: "Real data from your sent campaigns — open rates, click rates, opt-outs, and a chart comparing campaign performance over time." },
+      { icon: <BarChart2 size={16} />, title: "Email Tab", body: "Real data from your sent campaigns  -  open rates, click rates, opt-outs, and a chart comparing campaign performance over time." },
       { icon: <ChevronRight size={16} />, title: "Google Analytics", body: "To see website traffic, add GA4_PROPERTY_ID and GA4_CREDENTIALS to Replit Secrets, then restart the server." },
       { icon: <ChevronRight size={16} />, title: "TikTok & Instagram", body: "Social analytics require API credentials from each platform. The setup panels show exactly which secrets are needed." },
     ],
@@ -100,7 +100,7 @@ const GUIDE_DATA: Record<string, GuideSection> = {
 };
 
 // Every path maps to a guide *section key* (one of the literal keys in
-// GUIDE_DATA) — sub-routes like /admin/blog/new or /admin/blog/generate all
+// GUIDE_DATA)  -  sub-routes like /admin/blog/new or /admin/blog/generate all
 // resolve to the "/admin/blog" section so they share one "seen" entry instead
 // of each re-triggering the same guide the first time you visit them.
 function getGuideKey(path: string): string | null {

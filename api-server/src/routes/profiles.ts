@@ -17,7 +17,7 @@ function stripAdminFields(profile: any) {
   return pub;
 }
 
-// GET /api/profile — my profile
+// GET /api/profile  -  my profile
 profilesRouter.get("/profile", userAuthMiddleware, async (req: any, res) => {
   try {
     const [profile] = await db.select().from(userProfilesTable)
@@ -29,7 +29,7 @@ profilesRouter.get("/profile", userAuthMiddleware, async (req: any, res) => {
   }
 });
 
-// PATCH /api/profile — update profile fields
+// PATCH /api/profile  -  update profile fields
 profilesRouter.patch("/profile", userAuthMiddleware, async (req: any, res) => {
   try {
     const { userId } = req.user;
@@ -68,7 +68,7 @@ profilesRouter.patch("/profile", userAuthMiddleware, async (req: any, res) => {
   }
 });
 
-// POST /api/profile/photo — upload profile photo (base64)
+// POST /api/profile/photo  -  upload profile photo (base64)
 profilesRouter.post("/profile/photo", userAuthMiddleware, async (req: any, res) => {
   try {
     const { userId } = req.user;
@@ -101,7 +101,7 @@ profilesRouter.post("/profile/photo", userAuthMiddleware, async (req: any, res) 
   }
 });
 
-// POST /api/profile/submit — submit profile for review
+// POST /api/profile/submit  -  submit profile for review
 profilesRouter.post("/profile/submit", userAuthMiddleware, async (req: any, res) => {
   try {
     const { userId, email } = req.user;
@@ -143,7 +143,7 @@ profilesRouter.post("/profile/submit", userAuthMiddleware, async (req: any, res)
       await transporter.sendMail({
         from: `"Woman of Taste" <${process.env["SMTP_USER"]}>`,
         to: email,
-        subject: "Your profile has been received — Woman of Taste High Tea",
+        subject: "Your profile has been received  -  Woman of Taste High Tea",
         html: `<!DOCTYPE html><html><head><meta charset="UTF-8"></head><body style="margin:0;padding:0;background:#f5f0e8;font-family:Georgia,serif">
 <table width="100%" cellpadding="0" cellspacing="0" style="padding:40px 16px"><tr><td align="center">
 <table width="100%" style="max-width:560px;background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 4px 24px rgba(28,20,12,.10)">
@@ -168,7 +168,7 @@ profilesRouter.post("/profile/submit", userAuthMiddleware, async (req: any, res)
   }
 });
 
-// GET /api/events/:eventId/attendees — gated attendee directory
+// GET /api/events/:eventId/attendees  -  gated attendee directory
 profilesRouter.get("/events/:eventId/attendees", userAuthMiddleware, async (req: any, res) => {
   try {
     const { userId } = req.user;

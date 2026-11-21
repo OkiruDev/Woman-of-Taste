@@ -11,7 +11,7 @@ import { useIsMobile } from "../../hooks/use-mobile";
 interface NavItem { label: string; icon: React.ReactNode; href: string; children?: { label: string; href: string }[] }
 
 // Grouped so related sections share one collapsible entry instead of each
-// living at the top level — fewer things to scan to find your way around.
+// living at the top level  -  fewer things to scan to find your way around.
 const NAV: NavItem[] = [
   { label: "Dashboard", icon: <LayoutDashboard size={16} />, href: "/admin" },
   {

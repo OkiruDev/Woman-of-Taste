@@ -49,7 +49,7 @@ export async function generateInvoicePdf(data: InvoiceData): Promise<string> {
   const muted = "#9a8268";
   const dark = "#2a1e12";
 
-  // Resolve logo — try absolute paths first, then relative to cwd
+  // Resolve logo  -  try absolute paths first, then relative to cwd
   const logoPath = (() => {
     const candidates = [
       "/home/runner/workspace/artifacts/woman-of-taste/public/wot-logo.png",
@@ -76,7 +76,7 @@ export async function generateInvoicePdf(data: InvoiceData): Promise<string> {
     // ── HEADER BLOCK ──
     doc.rect(0, 0, 595, 140).fill(navy);
 
-    // Logo image (if available) — placed left side of header
+    // Logo image (if available)  -  placed left side of header
     let textX = 50;
     if (logoPath) {
       try {

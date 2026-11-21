@@ -4,7 +4,7 @@
  * Generates a per-route HTML file for every known public route so that AI
  * crawlers, social bots, and search engines receive real page content,
  * correct metadata, and the right canonical URL in the initial HTML response
- * — without a full SSR framework migration.
+ *  -  without a full SSR framework migration.
  *
  * Why this works without React hydration errors:
  *   main.tsx uses createRoot().render(), NOT hydrateRoot(). React therefore
@@ -12,10 +12,10 @@
  *   static body HTML for crawlers causes zero hydration mismatches.
  *
  * Coverage:
- *   - Static public pages  (13 routes)  — inline content + metadata
- *   - Event detail pages   (7  routes)  — from static events data
- *   - Blog post pages      (n  routes)  — queried from PostgreSQL at build time
- *   - Restaurant pages     (n  routes)  — queried from PostgreSQL at build time
+ *   - Static public pages  (13 routes)   -  inline content + metadata
+ *   - Event detail pages   (7  routes)   -  from static events data
+ *   - Blog post pages      (n  routes)   -  queried from PostgreSQL at build time
+ *   - Restaurant pages     (n  routes)   -  queried from PostgreSQL at build time
  *   - /blog/* aliases for /journal/*
  *
  * Run via: vite build && node scripts/prerender.js
@@ -266,35 +266,41 @@ function restaurantBody(place) {
 // ---------------------------------------------------------------------------
 
 const STATIC_ROUTES = [
-  { path: "/", title: "Women's Events & Experiences in South Africa | Woman of Taste", description: "South Africa's premium women's events — private screenings, high tea, dining & Women's Month celebrations in Johannesburg. Curated by Woman of Taste.", ogImage: DEFAULT_OG_IMAGE },
-  { path: "/about", title: "About Patience Bwanya | Woman of Taste", description: "Meet Patience Bwanya (PashieB), founder of Woman of Taste — Johannesburg's lifestyle brand for savory dining, feminine elegance & the art of presence.", ogImage: DEFAULT_OG_IMAGE },
-  { path: "/journal", title: "The Journal | Woman of Taste", description: "Essays, reflections & culture dispatches from Woman of Taste — dining culture, feminine elegance, the art of presence & curated Johannesburg lifestyle.", ogImage: DEFAULT_OG_IMAGE },
-  { path: "/blog", title: "The Journal | Woman of Taste", description: "Essays, reflections & culture dispatches from Woman of Taste — dining culture, feminine elegance, the art of presence & curated Johannesburg lifestyle.", ogImage: DEFAULT_OG_IMAGE },
-  { path: "/events", title: "Events | Woman of Taste — Johannesburg", description: "Curated events in Johannesburg — private screenings, high tea, elegant soirées, spring celebrations & more. Book your seat at a Woman of Taste experience.", ogImage: DEFAULT_OG_IMAGE },
-  { path: "/events/johannesburg", title: "Women's Events in Johannesburg | Woman of Taste", description: "Premium women's events in Johannesburg — private screenings, intimate dining & seasonal celebrations curated by Woman of Taste.", ogImage: DEFAULT_OG_IMAGE },
-  { path: "/events/cape-town", title: "Women's Events in Cape Town | Woman of Taste", description: "Premium women's events in Cape Town — private screenings, intimate dining & seasonal celebrations curated by Woman of Taste.", ogImage: DEFAULT_OG_IMAGE },
-  { path: "/events/pretoria", title: "Women's Events in Pretoria | Woman of Taste", description: "Premium women's events in Pretoria — private screenings, intimate dining & seasonal celebrations curated by Woman of Taste.", ogImage: DEFAULT_OG_IMAGE },
-  { path: "/restaurants", title: "Restaurants, Experiences & Stays | Woman of Taste", description: "PashieB's curated guide to restaurants, experiences & stays in Johannesburg — only places featured on @pashieb_the_wot TikTok. Real places, real insight.", ogImage: DEFAULT_OG_IMAGE },
-  { path: "/experiences/private-dining", title: "Private Dining Experiences South Africa | Woman of Taste", description: "Exclusive private dining experiences in South Africa — chef-led evenings & intimate dining journeys in Johannesburg, curated by Woman of Taste.", ogImage: DEFAULT_OG_IMAGE },
-  { path: "/experiences/wine-tasting", title: "Wine Tasting Events South Africa | Woman of Taste", description: "Curated wine tasting events for women in South Africa — intimate evenings, expert-guided tastings & food pairings at premium Johannesburg venues.", ogImage: DEFAULT_OG_IMAGE },
-  { path: "/experiences/networking", title: "Women's Networking Events South Africa | Woman of Taste", description: "Premium women's networking events in South Africa — intimate gatherings, keynote speakers & community evenings for women who lead, build & inspire.", ogImage: DEFAULT_OG_IMAGE },
-  { path: "/experiences/lifestyle", title: "Lifestyle Experiences South Africa | Woman of Taste", description: "Curated lifestyle experiences for women in South Africa — private dining, wine evenings, seasonal celebrations & community gatherings in Johannesburg.", ogImage: DEFAULT_OG_IMAGE },
+  { path: "/", title: "Women's Events & Experiences in South Africa | Woman of Taste", description: "South Africa's premium women's events  -  private screenings, high tea, dining & Women's Month celebrations in Johannesburg. Curated by Woman of Taste.", ogImage: DEFAULT_OG_IMAGE },
+  { path: "/about", title: "About Patience Bwanya | Woman of Taste", description: "Meet Patience Bwanya (PashieB), founder of Woman of Taste  -  Johannesburg's lifestyle brand for savory dining, feminine elegance & the art of presence.", ogImage: DEFAULT_OG_IMAGE },
+  { path: "/journal", title: "The Journal | Woman of Taste", description: "Essays, reflections & culture dispatches from Woman of Taste  -  dining culture, feminine elegance, the art of presence & curated Johannesburg lifestyle.", ogImage: DEFAULT_OG_IMAGE },
+  { path: "/blog", title: "The Journal | Woman of Taste", description: "Essays, reflections & culture dispatches from Woman of Taste  -  dining culture, feminine elegance, the art of presence & curated Johannesburg lifestyle.", ogImage: DEFAULT_OG_IMAGE },
+  { path: "/events", title: "Events | Woman of Taste  -  Johannesburg", description: "Curated events in Johannesburg  -  private screenings, high tea, elegant soirées, spring celebrations & more. Book your seat at a Woman of Taste experience.", ogImage: DEFAULT_OG_IMAGE },
+  { path: "/events/johannesburg", title: "Women's Events in Johannesburg | Woman of Taste", description: "Premium women's events in Johannesburg  -  private screenings, intimate dining & seasonal celebrations curated by Woman of Taste.", ogImage: DEFAULT_OG_IMAGE },
+  { path: "/events/cape-town", title: "Women's Events in Cape Town | Woman of Taste", description: "Premium women's events in Cape Town  -  private screenings, intimate dining & seasonal celebrations curated by Woman of Taste.", ogImage: DEFAULT_OG_IMAGE },
+  { path: "/events/pretoria", title: "Women's Events in Pretoria | Woman of Taste", description: "Premium women's events in Pretoria  -  private screenings, intimate dining & seasonal celebrations curated by Woman of Taste.", ogImage: DEFAULT_OG_IMAGE },
+  { path: "/restaurants", title: "Restaurants, Experiences & Stays | Woman of Taste", description: "PashieB's curated guide to restaurants, experiences & stays in Johannesburg  -  only places featured on @pashieb_the_wot TikTok. Real places, real insight.", ogImage: DEFAULT_OG_IMAGE },
+  { path: "/experiences/private-dining", title: "Private Dining Experiences South Africa | Woman of Taste", description: "Exclusive private dining experiences in South Africa  -  chef-led evenings & intimate dining journeys in Johannesburg, curated by Woman of Taste.", ogImage: DEFAULT_OG_IMAGE },
+  { path: "/experiences/wine-tasting", title: "Wine Tasting Events South Africa | Woman of Taste", description: "Curated wine tasting events for women in South Africa  -  intimate evenings, expert-guided tastings & food pairings at premium Johannesburg venues.", ogImage: DEFAULT_OG_IMAGE },
+  { path: "/experiences/networking", title: "Women's Networking Events South Africa | Woman of Taste", description: "Premium women's networking events in South Africa  -  intimate gatherings, keynote speakers & community evenings for women who lead, build & inspire.", ogImage: DEFAULT_OG_IMAGE },
+  { path: "/experiences/lifestyle", title: "Lifestyle Experiences South Africa | Woman of Taste", description: "Curated lifestyle experiences for women in South Africa  -  private dining, wine evenings, seasonal celebrations & community gatherings in Johannesburg.", ogImage: DEFAULT_OG_IMAGE },
   { path: "/partnerships", title: "Curated Experience Partnerships | Woman of Taste", description: "Partner with Woman of Taste to market your restaurant, stay or event to women who spend intentionally. SEO, social strategy & customer analytics.", ogImage: DEFAULT_OG_IMAGE },
-  { path: "/contact", title: "Contact | Woman of Taste", description: "Get in touch with Woman of Taste — for event enquiries, restaurant partnership opportunities, press, or a simple hello. Based in Johannesburg, South Africa.", ogImage: DEFAULT_OG_IMAGE },
+  { path: "/contact", title: "Contact | Woman of Taste", description: "Get in touch with Woman of Taste  -  for event enquiries, restaurant partnership opportunities, press, or a simple hello. Based in Johannesburg, South Africa.", ogImage: DEFAULT_OG_IMAGE },
 ];
 
 // ---------------------------------------------------------------------------
-// Event data (mirrored from src/data/events.ts — keep in sync)
+// Event data (mirrored from src/data/events.ts  -  keep in sync)
 // ---------------------------------------------------------------------------
 
 const EVENTS = [
-  { id: "devil-wears-prada-screening-apr-2026", title: "The Devil Wears Prada II", subtitle: "A Private Screening Evening", date: "1 May 2026", time: "17:30 — Late", location: "Egrek Cinema, Parkhurst", locationDetail: "Venue details shared upon reservation", price: 650, dressCode: "Fashion Editorial — your most compelling look", description: "An exclusive private screening of The Devil Wears Prada sequel — curated for women who understand that style is not just what you wear, but how you live.", story: "She didn't just walk into the room. She changed the temperature of it.\n\nThe Devil Wears Prada defined a generation of women who dared to want more — who understood that ambition and elegance are not opposites, but companions. Now, the sequel arrives. And Woman of Taste is hosting an exclusive private screening for the women who understood that from the very beginning.\n\nThis is not a movie night. This is a declaration." },
-  { id: "la-femme-luna-lusa-aug-2026", title: "La Femme by Luna Lusa", subtitle: "Women of Taste Soirée", date: "9 August 2026", time: "Noon — 17:00", location: "Luna Lusa, Kyalami", locationDetail: "Corner Allandale & President Drive, Kyalami, Midrand, 1685", price: 850, dressCode: "Shades of pink and white", description: "An afternoon soirée in shades of pink and white, featuring a two-course set menu, a crafted cocktail flight, and a full pampering experience at Luna Lusa, Kyalami.", story: "Some afternoons ask you to arrive fully, dressed in softness, ready to be poured into.\n\nLa Femme by Luna Lusa is Woman of Taste's ode to that kind of afternoon. Pink and white as far as the eye can see. Prosecco that never stops arriving. A room full of women who came to be celebrated, not just to celebrate." },
-  { id: "high-tea-buitengeluk-jun-2026", title: "High Tea at Buitengeluk", subtitle: "A Winter Afternoon in the Country", date: "19 September 2026", time: "17:00 — 20:00", location: "Buitengeluk, Broadacres", locationDetail: "Buitengeluk, Broadacres, Johannesburg", price: 950, dressCode: "Garden elegance — florals, linen, your softest self", description: "An intimate late-winter high tea at the beloved Buitengeluk in Broadacres, Johannesburg. Think crisp August air, open fires, delicate tiered stands, and the kind of afternoon that stays with you long after the last cup.", story: "There is a specific kind of magic that only winter knows.\n\nWhen Johannesburg exhales its summer heat and the highveld turns gold. When the air sharpens and every warm drink becomes an act of grace." },
-  { id: "spring-bloom-sep-2026", title: "In Full Bloom", subtitle: "A Spring Celebration", date: "11 October 2026", time: "17:00 — Late", location: "Johannesburg", price: 780, dressCode: "Spring florals, pastels, and your brightest self", description: "Spring returns. The jacarandas bloom. And Woman of Taste hosts an outdoor celebration of new beginnings, beauty, and the joy of being fully, seasonally alive.", story: "There is a moment in September when Johannesburg exhales.\n\nThe jacarandas release their purple — slowly at first, then all at once — and the city remembers what it looks like to be in bloom." },
-  { id: "december-braai-farmhouse58-dec-2026", title: "The December Braai", subtitle: "A Summer Gathering at Farmhouse 58", date: "6 December 2026", time: "17:00 — Sundown", location: "Farmhouse 58, Johannesburg", locationDetail: "Farmhouse 58, Johannesburg", price: 850, dressCode: "Summer ease — linen, colour, and comfortable shoes", description: "An elevated end-of-year braai at the beautiful Farmhouse 58 — think wood smoke, warm Johannesburg sunshine, long tables, and a community of women celebrating everything the year has held.", story: "There is no better way to close a year than around a fire.\n\nDecember in Johannesburg is something specific — the air thick with heat and the smell of rain just done, the light golden and forgiving, the city finally exhaling." },
-  { id: "restaurant-immersion-experience", title: "Restaurant Immersion Experience", subtitle: "A Private Dining Journey", date: "By Invitation Only", location: "Partner Restaurant — Johannesburg", description: "A private dining experience hosted in collaboration with one of our curated restaurant partners. Guests receive a behind-the-scenes perspective on hospitality excellence.", story: "An exclusive look behind the pass at one of Johannesburg's finest establishments." },
-  { id: "wot-x-dinexp-sip-and-connect", title: "WOT × DineXP: Sip & Connect", subtitle: "A Community Gathering", date: "By Invitation Only", location: "Rotating Venues — Johannesburg & Cape Town", description: "A quarterly gathering of restaurant owners, hospitality professionals, and the Woman of Taste community around what it means to deliver truly exceptional dining experiences.", story: "An invitation-only evening of conversation and strategy for the hospitality community." },
+  { id: "taste-of-cape-town-2026", title: "Taste of Cape Town", subtitle: "A Food Festival Weekend", date: "28 November 2026", time: "Sat 11:00 - Sun 21:00", location: "Green Point Cricket Club, Cape Town", description: "Taste of Cape Town brings the city's most exciting restaurants, chefs and food lovers together for a two-day festival of flavour at Green Point Cricket Club.", story: "Cape Town knows how to set a table.\n\nTaste of Cape Town is a weekend for people who plan their days around good bites, beautiful settings and the pleasure of discovering something new." },
+  { id: "once-upon-a-time-in-joburg-2026", title: "Once Upon A Time in Joburg", subtitle: "Lucky Daye, Smino & Baby Rose", date: "5 December 2026", time: "Daytime festival", location: "Johannesburg Botanical Gardens, Emmarentia", description: "A daytime R&B, soul and hip-hop festival in Emmarentia with Lucky Daye, Smino and Baby Rose.", story: "Some concerts are loud. This one feels like a mood.\n\nOnce Upon A Time in Joburg brings Lucky Daye, Smino and Baby Rose to the Johannesburg Botanical Gardens." },
+  { id: "december-braai-farmhouse58-dec-2026", title: "The December Braai", subtitle: "A Summer Gathering at Farmhouse 58", date: "6 December 2026", time: "17:00  -  Sundown", location: "Farmhouse 58, Johannesburg", locationDetail: "Farmhouse 58, Johannesburg", price: 850, dressCode: "Summer ease  -  linen, colour, and comfortable shoes", description: "An elevated end-of-year braai at the beautiful Farmhouse 58  -  think wood smoke, warm Johannesburg sunshine, long tables, and a community of women celebrating everything the year has held.", story: "There is no better way to close a year than around a fire.\n\nDecember in Johannesburg is something specific  -  the air thick with heat and the smell of rain just done, the light golden and forgiving, the city finally exhaling." },
+  { id: "j-cole-the-fall-off-tour-jhb-2026", title: "J. Cole  -  The Fall-Off Tour", subtitle: "FNB Stadium, Johannesburg", date: "12 December 2026", time: "Evening", location: "FNB Stadium, Johannesburg", description: "J. Cole brings The Fall-Off Tour to FNB Stadium for one of Johannesburg's biggest December nights.", story: "Big stadium nights have their own electricity.\n\nJ. Cole's Fall-Off Tour lands at FNB Stadium for a December show that's set to be one of the city's major live music moments." },
+  { id: "kehlani-pretoria-2026", title: "Kehlani  -  Crash World Tour", subtitle: "SunBet Arena, Pretoria", date: "15 December 2026", time: "Evening", location: "SunBet Arena, Time Square, Pretoria", description: "Kehlani's Crash World Tour comes to Pretoria for an intimate-arena R&B night with serious style.", story: "Kehlani live is equal parts softness, power and presence.\n\nThe Crash World Tour stops at SunBet Arena in Pretoria." },
+  { id: "kaytranada-johannesburg-2026", title: "KAYTRANADA  -  Back to Nada", subtitle: "Johannesburg Day Party", date: "20 December 2026", time: "Day party", location: "Marks Park, Emmarentia, Johannesburg", description: "KAYTRANADA's Back to Nada lands in Joburg for a summer day-party with global dance energy.", story: "Some events are for sitting beautifully. This one is for moving.\n\nKAYTRANADA brings Back to Nada to Marks Park for a Johannesburg day-party." },
+  { id: "padkos-festival-2027", title: "PADKOS Festival", subtitle: "A Self-Drive Food Journey", date: "26 March 2027", time: "26 - 29 March 2027", location: "Overstrand & Greater Overberg, Western Cape", description: "A four-day self-drive food and tourism experience across the Overstrand and Greater Overberg.", story: "The best road trips start with something delicious in the passenger seat.\n\nPADKOS Festival is a relaxed, self-drive food journey across seven routes in the Overstrand and Greater Overberg." },
+  { id: "gastrobeats-cape-town-2027", title: "GastroBeats Cape Town", subtitle: "Food, Music & Community", date: "9 April 2027", time: "9 - 11 April 2027", location: "Green Point Cricket Club, Cape Town", description: "GastroBeats brings its food, music and community festival format to Cape Town for a three-day celebration.", story: "Food tastes better when there's a soundtrack.\n\nGastroBeats is planning its Cape Town edition at Green Point Cricket Club." },
+  { id: "absa-delicious-festival-2027", title: "Absa Delicious Festival", subtitle: "Food, Music & Culture", date: "10 April 2027", time: "10 - 11 April 2027", location: "Kyalami Grand Prix Circuit, Johannesburg", description: "The Absa Delicious Festival returns to Kyalami with a weekend of food, music, culture and style.", story: "Delicious is more than a food festival. It's a full-sensory Joburg weekend.\n\nReturning to Kyalami Grand Prix Circuit, the Absa Delicious Festival brings together world-class entertainment and culinary experiences." },
+  { id: "knysna-oyster-festival-2027", title: "Knysna Oyster Festival", subtitle: "A Coastal Feast of Family Fun", date: "2 July 2027", time: "2 - 11 July 2027", location: "Knysna, Western Cape", description: "Ten days of oysters, food, sport and winter-coast fun in Knysna.", story: "Knysna in winter has its own kind of charm  -  crisp air, coastal views, and the promise of something warm and briny on your plate." },
+  { id: "standard-bank-winex-jhb-2027", title: "Standard Bank WineX", subtitle: "Sandton's Premier Wine Festival", date: "27 October 2027", time: "27 - 29 October 2027, 17:00 - 21:00", location: "Sandton Convention Centre, Johannesburg", description: "Three nights of wine discovery at Sandton Convention Centre.", story: "WineX is for the curious palate.\n\nHeld at the Sandton Convention Centre, Standard Bank WineX brings together wineries, stories and tastings." },
+  { id: "restaurant-immersion-experience", title: "Restaurant Immersion Experience", subtitle: "A Private Dining Journey", date: "By Invitation Only", location: "Partner Restaurant  -  Johannesburg", description: "A private dining experience hosted in collaboration with one of our curated restaurant partners. Guests receive a behind-the-scenes perspective on hospitality excellence.", story: "An exclusive look behind the pass at one of Johannesburg's finest establishments." },
+  { id: "wot-x-dinexp-sip-and-connect", title: "WOT × DineXP: Sip & Connect", subtitle: "A Community Gathering", date: "By Invitation Only", location: "Rotating Venues  -  Johannesburg & Cape Town", description: "A quarterly gathering of restaurant owners, hospitality professionals, and the Woman of Taste community around what it means to deliver truly exceptional dining experiences.", story: "An invitation-only evening of conversation and strategy for the hospitality community." },
 ];
 
 // ---------------------------------------------------------------------------
@@ -314,7 +320,7 @@ async function loadPg() {
 
 async function fetchBlogPosts(pg) {
   const dbUrl = process.env.DATABASE_URL;
-  if (!dbUrl) { console.warn("[prerender] DATABASE_URL not set — skipping blog routes"); return []; }
+  if (!dbUrl) { console.warn("[prerender] DATABASE_URL not set  -  skipping blog routes"); return []; }
   const pool = new pg.Pool({ connectionString: dbUrl });
   try {
     const { rows } = await pool.query(
@@ -335,7 +341,7 @@ async function fetchBlogPosts(pg) {
 
 async function fetchPlaces(pg) {
   const dbUrl = process.env.DATABASE_URL;
-  if (!dbUrl) { console.warn("[prerender] DATABASE_URL not set — skipping restaurant routes"); return []; }
+  if (!dbUrl) { console.warn("[prerender] DATABASE_URL not set  -  skipping restaurant routes"); return []; }
   const pool = new pg.Pool({ connectionString: dbUrl });
   try {
     const { rows } = await pool.query(
@@ -362,7 +368,7 @@ async function fetchPlaces(pg) {
  * the #root div so that non-JS crawlers receive real page content.
  *
  * Because main.tsx uses createRoot().render() (not hydrateRoot), React will
- * fully replace the #root innerHTML on client mount — no hydration errors.
+ * fully replace the #root innerHTML on client mount  -  no hydration errors.
  */
 function buildHtml(shell, { title, description, canonical, ogImage, bodyHtml }) {
   const t = esc(title);
@@ -378,7 +384,7 @@ function buildHtml(shell, { title, description, canonical, ogImage, bodyHtml }) 
   html = html.replace(/<meta property="og:title" content="[^"]*"\s*\/>/, `<meta property="og:title" content="${t}" />`);
   html = html.replace(/<meta property="og:description" content="[^"]*"\s*\/>/, `<meta property="og:description" content="${d}" />`);
   html = html.replace(/<meta property="og:image" content="[^"]*"\s*\/>/, `<meta property="og:image" content="${img}" />`);
-  html = html.replace(/<meta property="og:image:alt" content="[^"]*"\s*\/>/, `<meta property="og:image:alt" content="${esc("Woman of Taste — curated experiences for women in South Africa")}" />`);
+  html = html.replace(/<meta property="og:image:alt" content="[^"]*"\s*\/>/, `<meta property="og:image:alt" content="${esc("Woman of Taste  -  curated experiences for women in South Africa")}" />`);
   html = html.replace(/<meta name="twitter:title" content="[^"]*"\s*\/>/, `<meta name="twitter:title" content="${t}" />`);
   html = html.replace(/<meta name="twitter:description" content="[^"]*"\s*\/>/, `<meta name="twitter:description" content="${d}" />`);
   html = html.replace(/<meta name="twitter:image" content="[^"]*"\s*\/>/, `<meta name="twitter:image" content="${img}" />`);
@@ -423,7 +429,7 @@ async function run() {
   // Event routes (static data)
   for (const ev of EVENTS) {
     const routePath = `/events/${ev.id}`;
-    const title = `${ev.title} — ${ev.subtitle} | Woman of Taste`;
+    const title = `${ev.title}  -  ${ev.subtitle} | Woman of Taste`;
     const description = ev.description;
     writeRoute(shell, routePath, title, description, DEFAULT_OG_IMAGE, eventBody(ev));
     total++;
@@ -445,7 +451,7 @@ async function run() {
     }
 
     for (const place of places) {
-      const title = `${place.name} — ${place.city} ${place.category} | Woman of Taste`;
+      const title = `${place.name}  -  ${place.city} ${place.category} | Woman of Taste`;
       const description = place.excerpt || `Discover ${place.name} on Woman of Taste.`;
       const ogImage = place.cover_image || DEFAULT_OG_IMAGE;
       writeRoute(shell, `/restaurants/${place.slug}`, title, description, ogImage, restaurantBody(place));
@@ -454,7 +460,7 @@ async function run() {
 
     console.log(`[prerender] Generated ${total} route HTML files (${posts.length} blog posts, ${places.length} restaurants).`);
   } else {
-    console.warn("[prerender] pg not found — blog and restaurant routes skipped.");
+    console.warn("[prerender] pg not found  -  blog and restaurant routes skipped.");
     console.log(`[prerender] Generated ${total} route HTML files (static + events only).`);
   }
 }

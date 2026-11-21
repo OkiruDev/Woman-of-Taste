@@ -9,7 +9,7 @@ import { requireAdminAuth as authMiddleware } from "../middlewares/adminAuth.js"
 
 const refundsRouter = Router();
 
-// POST /api/admin/bookings/:id/refund-request — create & email refund link to guest
+// POST /api/admin/bookings/:id/refund-request  -  create & email refund link to guest
 refundsRouter.post("/admin/bookings/:id/refund-request", authMiddleware, async (req, res) => {
   const id = parseInt(req.params.id);
   if (isNaN(id)) return res.status(400).json({ ok: false, error: "Invalid booking ID." });
@@ -62,7 +62,7 @@ refundsRouter.post("/admin/bookings/:id/refund-request", authMiddleware, async (
   return res.json({ ok: true, refundId: refund.id });
 });
 
-// GET /api/refund/:token — public: load form info
+// GET /api/refund/:token  -  public: load form info
 refundsRouter.get("/refund/:token", async (req, res) => {
   const { token } = req.params;
   const [refund] = await db.select().from(refundRequestsTable).where(eq(refundRequestsTable.token, token));
@@ -82,7 +82,7 @@ refundsRouter.get("/refund/:token", async (req, res) => {
   });
 });
 
-// POST /api/refund/:token — public: submit bank details
+// POST /api/refund/:token  -  public: submit bank details
 refundsRouter.post("/refund/:token", async (req, res) => {
   const { token } = req.params;
   const { accountHolder, bankName, accountNumber, branchCode, accountType } = req.body as {
@@ -141,13 +141,13 @@ refundsRouter.post("/refund/:token", async (req, res) => {
   return res.json({ ok: true });
 });
 
-// GET /api/admin/refunds — list all refund requests
+// GET /api/admin/refunds  -  list all refund requests
 refundsRouter.get("/admin/refunds", authMiddleware, async (req, res) => {
   const refunds = await db.select().from(refundRequestsTable).orderBy(desc(refundRequestsTable.createdAt));
   return res.json({ ok: true, refunds });
 });
 
-// POST /api/admin/refunds/:id/processed — mark as processed
+// POST /api/admin/refunds/:id/processed  -  mark as processed
 refundsRouter.post("/admin/refunds/:id/processed", authMiddleware, async (req, res) => {
   const id = parseInt(req.params.id);
   if (isNaN(id)) return res.status(400).json({ ok: false, error: "Invalid ID." });

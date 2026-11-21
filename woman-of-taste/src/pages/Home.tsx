@@ -8,6 +8,7 @@ import { FaTiktok, FaInstagram } from "react-icons/fa";
 import Layout from "@/components/Layout";
 import AnimatedBackground from "@/components/AnimatedBackground";
 import EventCalendarWidget from "@/components/EventCalendarWidget";
+import HeroButterflies from "@/components/HeroButterflies";
 import { socialLinks, partnerLinks } from "@/data/social";
 
 const fadeUp: Variants = {
@@ -54,9 +55,9 @@ export default function Home() {
     e?.stopPropagation();
     if (isFlipping || spread >= TOTAL_SPREADS - 1) return;
     setIsFlipping(true);
-    /* Phase 1: page lifts and swings to vertical — accelerating */
+    /* Phase 1: page lifts and swings to vertical  -  accelerating */
     await pageControls.start({ rotateY: -90,  transition: { duration: 0.40, ease: [0.36, 0, 0.66, 0] } });
-    /* Phase 2: page descends onto left side — decelerating with organic spring */
+    /* Phase 2: page descends onto left side  -  decelerating with organic spring */
     await pageControls.start({ rotateY: -180, transition: { duration: 0.52, ease: [0.34, 1.15, 0.64, 1] } });
     setSpread((s) => s + 1);
     pageControls.set({ rotateY: 0 });
@@ -78,13 +79,13 @@ export default function Home() {
     <Layout>
       <Helmet>
         <title>Women's Events & Experiences in South Africa | Woman of Taste</title>
-        <meta name="description" content="South Africa's premium women's events — private screenings, high tea, dining & Women's Month celebrations in Johannesburg. Curated by Woman of Taste." />
+        <meta name="description" content="South Africa's premium women's events  -  private screenings, high tea, dining & Women's Month celebrations in Johannesburg. Curated by Woman of Taste." />
         <meta property="og:type" content="website" />
         <meta property="og:url" content="https://womanoftaste.co.za/" />
         <meta property="og:title" content="Women's Events & Experiences in South Africa | Woman of Taste" />
         <meta property="og:description" content="South Africa's premium curated events and lifestyle experiences for women. Book your seat in Johannesburg." />
         <meta property="og:image" content="https://womanoftaste.co.za/opengraph.jpg" />
-        <meta property="og:image:alt" content="Woman of Taste — curated experiences for women in South Africa" />
+        <meta property="og:image:alt" content="Woman of Taste  -  curated experiences for women in South Africa" />
         <meta property="og:site_name" content="Woman of Taste" />
         <meta property="og:locale" content="en_ZA" />
         <meta name="twitter:card" content="summary_large_image" />
@@ -95,88 +96,81 @@ export default function Home() {
         <link rel="canonical" href="https://womanoftaste.co.za/" />
       </Helmet>
       {/* ── Hero ── */}
-      <section className="relative min-h-screen flex items-center overflow-hidden bg-[hsl(40,25%,96%)]">
-        <AnimatedBackground />
-        <div className="relative z-10 max-w-7xl mx-auto px-6 lg:px-12 w-full">
-          <div className="grid lg:grid-cols-2 gap-12 items-center pt-24 pb-16">
-            <div>
-              <motion.div
-                initial={{ opacity: 0, y: -10 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.5 }}
-                className="mb-6"
-              >
-                <span className="font-sans text-[11px] font-semibold tracking-[0.3em] uppercase text-[hsl(38,45%,50%)]">
-                  Premium Events & Experiences · South Africa
+      <section className="relative min-h-[100svh] flex items-center overflow-hidden bg-[#F5ECD8]">
+        <div className="absolute inset-0 pointer-events-none" style={{ background: "radial-gradient(ellipse 65% 70% at 68% 50%, rgba(255,248,235,0.85), transparent 70%)" }} />
+        <HeroButterflies />
+
+        <div className="relative z-30 max-w-[1400px] mx-auto px-6 lg:px-12 xl:px-16 w-full pt-28 pb-16 lg:py-16">
+          <div className="grid lg:grid-cols-12 gap-6 lg:gap-8 items-center min-h-[calc(100svh-7rem)] lg:min-h-[calc(100svh-8rem)]">
+            <div className="lg:col-span-6 xl:col-span-6 relative z-30 overflow-visible">
+              <motion.div initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }} className="mb-5 sm:mb-6">
+                <span className="font-sans text-[10px] sm:text-[11px] font-semibold tracking-[0.28em] uppercase text-[hsl(225,52%,20%)]/75 block mb-2.5">
+                  Woman of Taste · South Africa
                 </span>
+                <div className="w-14 h-px bg-[hsl(225,52%,20%)]/30" />
               </motion.div>
 
               <motion.h1
-                className="font-serif text-5xl sm:text-6xl lg:text-[4.5rem] font-light text-[hsl(225,50%,22%)] leading-[1.06] mb-8"
+                className="relative z-30 font-sans font-extrabold text-[hsl(225,52%,20%)] mb-6 sm:mb-7 overflow-visible pr-2 sm:pr-4"
+                style={{ fontSize: "clamp(2.8rem, 7vw, 6.5rem)", lineHeight: 0.96, letterSpacing: "-0.04em" }}
                 custom={0}
                 variants={fadeUp}
                 initial="hidden"
                 animate="visible"
               >
-                Curated events
-                <em className="block text-[hsl(38,45%,52%)] not-italic"> & experiences</em>
-                for women in South Africa.
+                <span className="block pb-1">Live</span>
+                <motion.span
+                  className="block pb-2 pr-2 overflow-visible"
+                  style={{
+                    backgroundImage: "linear-gradient(120deg, hsl(38,58%,54%) 0%, hsl(38,58%,54%) 35%, hsl(43,90%,78%) 50%, hsl(38,58%,54%) 65%, hsl(38,58%,54%) 100%)",
+                    backgroundSize: "220% auto",
+                    WebkitBackgroundClip: "text",
+                    WebkitTextFillColor: "transparent",
+                    backgroundClip: "text",
+                    color: "transparent",
+                    display: "inline-block",
+                    width: "max-content",
+                    maxWidth: "100%",
+                  }}
+                  animate={{ backgroundPosition: ["180% center", "-80% center"] }}
+                  transition={{ duration: 3.8, repeat: Infinity, ease: "easeInOut", repeatDelay: 1.2 }}
+                >
+                  Intentionally.
+                </motion.span>
               </motion.h1>
 
               <motion.p
-                className="font-sans text-base sm:text-lg font-normal text-[hsl(28,18%,15%)] leading-relaxed max-w-lg mb-10"
+                className="font-sans text-sm sm:text-base lg:text-lg font-light text-[hsl(225,30%,24%)]/85 leading-relaxed max-w-lg mb-7 sm:mb-8"
                 custom={1}
                 variants={fadeUp}
                 initial="hidden"
                 animate="visible"
               >
-                From private screenings and intimate dining to seasonal gatherings and Women's Month celebrations — Woman of Taste creates premium experiences for women who choose how they live.
+                The plug for anyone who wants the next great table, event and experience in South Africa.
               </motion.p>
 
-              <motion.div
-                className="flex flex-wrap gap-4"
-                custom={2}
-                variants={fadeUp}
-                initial="hidden"
-                animate="visible"
-              >
-                <Link href="/events">
-                  <button className="font-sans text-[11px] font-semibold tracking-widest uppercase px-8 py-4 bg-[hsl(225,50%,22%)] text-[hsl(40,25%,96%)] rounded-full hover:bg-[hsl(225,50%,18%)] transition-colors duration-300 shadow-md">
-                    Book Your Experience
-                  </button>
-                </Link>
-                <Link href="/events/johannesburg">
-                  <button className="font-sans text-[11px] font-semibold tracking-widest uppercase px-8 py-4 border border-[hsl(225,50%,22%)] text-[hsl(225,50%,22%)] rounded-full hover:bg-[hsl(225,50%,22%)] hover:text-white transition-all duration-300">
-                    Events in Johannesburg
-                  </button>
+              <motion.div custom={2} variants={fadeUp} initial="hidden" animate="visible">
+                <Link href="/whats-on">
+                  <a className="group inline-flex items-center gap-4 text-[hsl(225,52%,20%)] hover:text-[hsl(38,58%,45%)] transition-colors duration-300">
+                    <span className="relative flex items-center justify-center w-12 h-12 sm:w-14 sm:h-14 group-hover:border-[hsl(38,58%,50%)]/60 transition-all duration-300">
+                      <ArrowRight size={18} className="transition-transform duration-300 group-hover:translate-x-0.5" />
+                    </span>
+                    <span className="font-sans text-[11px] font-semibold tracking-[0.22em] uppercase">Explore What's On</span>
+                  </a>
                 </Link>
               </motion.div>
             </div>
 
-            {/* Right: Butterfly visual */}
-            <motion.div
-              className="relative hidden lg:flex items-center justify-center"
-              initial={{ opacity: 0, scale: 0.9, x: 30 }}
-              animate={{ opacity: 1, scale: 1, x: 0 }}
-              transition={{ duration: 0.9, delay: 0.3, ease: "easeOut" }}
-            >
-              <div className="absolute w-[460px] h-[460px] rounded-full border border-[hsl(38,45%,65%)]/30" />
-              <div className="absolute w-[400px] h-[400px] rounded-full border border-[hsl(38,45%,65%)]/15" />
-              <div className="relative z-10 w-[380px] h-[380px] rounded-full overflow-hidden shadow-2xl bg-[hsl(40,30%,98%)]"
-                style={{ border: "1px solid hsl(38,45%,72%)", boxShadow: "0 0 60px 10px rgba(180,145,80,0.12), 0 20px 60px rgba(28,20,12,0.15)" }}>
-                <img
-                  src="/butterfly.jpeg"
-                  alt="Woman of Taste, Transformation and Elegance"
-                  className="w-full h-full object-contain p-8"
-                />
-              </div>
-            </motion.div>
+            <div className="lg:col-span-6 xl:col-span-6 hidden lg:block" aria-hidden="true">
+              <div className="h-[58svh] max-h-[640px] min-h-[320px]" />
+            </div>
           </div>
         </div>
-        <div className="absolute bottom-0 left-0 right-0 h-24 bg-gradient-to-t from-[hsl(40,25%,96%)] to-transparent" />
+
+        <div className="absolute bottom-0 left-0 right-0 h-20 sm:h-24 bg-gradient-to-t from-[hsl(38,35%,96%)] to-transparent pointer-events-none z-20" />
       </section>
 
-      {/* ── DineXP Partnership — sits high to signal credibility immediately ── */}
+      {/* ── DineXP Partnership  -  sits high to signal credibility immediately ── */}
       <section className="py-20 bg-[hsl(35,12%,91%)] border-b border-[hsl(35,15%,86%)]">
         <div className="max-w-7xl mx-auto px-6 lg:px-12">
           <motion.div
@@ -196,9 +190,9 @@ export default function Home() {
               </p>
             </div>
 
-            {/* Centre: Equation — 2×2 grid on mobile, horizontal on desktop */}
+            {/* Centre: Equation  -  2×2 grid on mobile, horizontal on desktop */}
 
-            {/* Mobile grid — 3 columns: tile | symbol | tile */}
+            {/* Mobile grid  -  3 columns: tile | symbol | tile */}
             <div className="grid grid-cols-[1fr,28px,1fr] gap-x-1 gap-y-5 w-full max-w-[300px] sm:hidden mx-auto">
               {/* Row 1 */}
               <div className="text-center">
@@ -212,7 +206,7 @@ export default function Home() {
               </div>
               <div className="text-center">
                 <div className="w-full h-24 rounded-2xl flex items-center justify-center mb-2 shadow-md" style={{ background: "hsl(38,45%,55%)" }}>
-                  <span className="font-serif text-base font-medium text-white">Training</span>
+                  <span className="font-serif text-base font-medium text-white">Experience</span>
                 </div>
                 <p className="font-sans text-[8px] font-medium tracking-wide uppercase text-[hsl(28,18%,26%)]">Hospitality standards</p>
               </div>
@@ -238,7 +232,7 @@ export default function Home() {
             <div className="hidden sm:flex items-center gap-5">
               {[
                 { label: "Exposure", sub: "Digital reach & storytelling" },
-                { label: "Training", sub: "Hospitality standards" },
+                { label: "Experience", sub: "Hospitality standards" },
                 { label: "Platform", sub: "DineXP tools & systems" },
               ].map((item, i) => (
                 <div key={item.label} className="flex items-center gap-5">
@@ -279,19 +273,20 @@ export default function Home() {
                 href={partnerLinks.dinexpWebsite}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group flex items-center gap-2 font-sans text-[10px] font-semibold tracking-widest uppercase px-6 py-3 border border-[hsl(225,50%,22%)] text-[hsl(225,50%,22%)] rounded-full hover:bg-[hsl(225,50%,22%)] hover:text-white transition-all whitespace-nowrap"
+                className="group flex items-center justify-center gap-2 w-[170px] h-11 font-sans text-[10px] font-semibold tracking-widest uppercase border border-[hsl(225,50%,22%)] text-[hsl(225,50%,22%)] rounded-full hover:bg-[hsl(225,50%,22%)] hover:text-white transition-all whitespace-nowrap"
               >
-                <img src="/dinexp-logo-new.png" alt="DineXP" className="h-4 object-contain group-hover:[filter:brightness(0)_invert(1)] transition-all" style={{ filter: "brightness(0) sepia(1) hue-rotate(200deg) saturate(5)" }} />
+                <img src="/dinexp-logo-new.png" alt="DineXP" className="h-4 object-contain [filter:brightness(0)_sepia(1)_hue-rotate(200deg)_saturate(5)] group-hover:[filter:brightness(0)_invert(1)] transition-all" />
                 <ExternalLink size={11} />
               </a>
               <a
                 href={partnerLinks.okiruWebsite}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group flex items-center gap-1.5 font-sans text-[10px] font-semibold tracking-widest uppercase px-6 py-3 border border-[hsl(225,50%,22%)] text-[hsl(225,50%,22%)] rounded-full hover:bg-[hsl(225,50%,22%)] hover:text-white transition-all whitespace-nowrap"
+                aria-label="Okiru"
+                className="group flex items-center justify-center gap-2 w-[170px] h-11 border border-[hsl(225,50%,22%)] text-[hsl(225,50%,22%)] rounded-full hover:bg-[hsl(225,50%,22%)] hover:text-white transition-all whitespace-nowrap"
               >
-                <img src="/okiru-logo.png" alt="Okiru" className="h-3.5 object-contain group-hover:[filter:brightness(0)_invert(1)] transition-all" style={{ filter: "brightness(0)" }} />
-                Powered by Okiru <ExternalLink size={11} />
+                <img src="/okiru-logo.png" alt="Okiru" className="h-4 object-contain [filter:brightness(0)] group-hover:[filter:brightness(0)_invert(1)] transition-all" />
+                <ExternalLink size={11} />
               </a>
             </div>
           </motion.div>
@@ -332,32 +327,34 @@ export default function Home() {
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.6, delay: 0.1 }}
-              className="space-y-4"
+              className="flex flex-col gap-6"
             >
               {[
                 { label: "Digital Storytelling", desc: "Crafting narratives around the restaurant experience that resonate and spread." },
                 { label: "Restaurant Visibility", desc: "Putting the right restaurants in front of the right audiences through editorial content." },
                 { label: "Guest Experience", desc: "Elevating service culture so that every guest feels genuinely received." },
               ].map((item, i) => (
-                <motion.div
-                  key={item.label}
-                  initial={{ opacity: 0, y: 16 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ delay: 0.2 + i * 0.1 }}
-                  className="bg-[hsl(40,30%,98%)] border border-[hsl(35,15%,88%)] rounded-2xl p-7 flex gap-5 items-start"
-                >
-                  <div
-                    className="w-10 h-10 rounded-full flex-shrink-0 flex items-center justify-center text-white text-sm font-serif"
-                    style={{ background: "linear-gradient(135deg, hsl(225,50%,22%), hsl(38,45%,55%))" }}
+                <Link key={item.label} href="/services">
+                  <motion.div
+                    initial={{ opacity: 0, y: 16 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    whileHover={{ y: -4, scale: 1.01 }}
+                    viewport={{ once: true }}
+                    transition={{ delay: 0.2 + i * 0.1, duration: 0.25 }}
+                    className="bg-[hsl(40,30%,98%)] border border-[hsl(35,15%,88%)] rounded-2xl p-8 sm:p-9 flex gap-6 items-start cursor-pointer hover:border-[hsl(38,45%,55%)] hover:shadow-lg hover:bg-white transition-all duration-300"
                   >
-                    {i + 1}
-                  </div>
-                  <div>
-                    <h3 className="font-serif text-lg font-medium text-[hsl(225,50%,22%)] mb-1">{item.label}</h3>
-                    <p className="font-sans text-sm font-normal text-[hsl(28,18%,20%)] leading-relaxed">{item.desc}</p>
-                  </div>
-                </motion.div>
+                    <div
+                      className="w-11 h-11 rounded-full flex-shrink-0 flex items-center justify-center text-white text-base font-serif"
+                      style={{ background: "linear-gradient(135deg, hsl(225,50%,22%), hsl(38,45%,55%))" }}
+                    >
+                      {i + 1}
+                    </div>
+                    <div className="pr-2">
+                      <h3 className="font-serif text-xl font-medium text-[hsl(225,50%,22%)] mb-2">{item.label}</h3>
+                      <p className="font-sans text-sm sm:text-[15px] font-normal text-[hsl(28,18%,20%)] leading-relaxed">{item.desc}</p>
+                    </div>
+                  </motion.div>
+                </Link>
               ))}
             </motion.div>
           </div>
@@ -397,12 +394,12 @@ export default function Home() {
                   width: "min(680px, 94vw)",
                   height: "clamp(320px, 46vw, 440px)",
                   borderRadius: "4px 12px 12px 4px",
-                  /* Deep layered shadow — book sitting on a surface */
+                  /* Deep layered shadow  -  book sitting on a surface */
                   boxShadow: "0 40px 100px rgba(28,20,12,0.38), 0 12px 32px rgba(28,20,12,0.22), 0 2px 6px rgba(28,20,12,0.14)",
                   overflow: "visible",
                 }}
               >
-                {/* Book spine thickness — left edge depth illusion */}
+                {/* Book spine thickness  -  left edge depth illusion */}
                 <div style={{
                   position: "absolute",
                   left: -7,
@@ -414,7 +411,7 @@ export default function Home() {
                   zIndex: 0,
                   boxShadow: "-3px 4px 12px rgba(0,0,0,0.18)",
                 }} />
-                {/* Left page — content changes per spread; click turns back */}
+                {/* Left page  -  content changes per spread; click turns back */}
                 <div
                   className="w-1/2 h-full flex-shrink-0 relative overflow-hidden"
                   onClick={spread > 0 ? turnBack : undefined}
@@ -433,7 +430,7 @@ export default function Home() {
                   <div className="absolute right-0 top-0 bottom-0 w-12 pointer-events-none z-10"
                     style={{ background: "linear-gradient(to right, transparent, rgba(28,20,12,0.07))" }} />
 
-                  {/* Left page: Spread 0 — Intro */}
+                  {/* Left page: Spread 0  -  Intro */}
                   {spread === 0 && (
                     <div className="relative z-10 h-full flex flex-col justify-between px-8 py-7">
                       <div>
@@ -447,7 +444,7 @@ export default function Home() {
                           "Taste is not what you consume. It is how you consume it."
                         </p>
                         <p className="font-sans text-[11px] font-light text-[hsl(28,18%,40%)] leading-relaxed">
-                          Essays on dining, culture, and the beautifully lived life — stories from the tables that matter.
+                          Essays on dining, culture, and the intentionally lived life  -  stories from the tables that matter.
                         </p>
                       </div>
                       <div className="flex items-center gap-2">
@@ -458,7 +455,7 @@ export default function Home() {
                     </div>
                   )}
 
-                  {/* Left page: Spread 1 — Entries 1–3 */}
+                  {/* Left page: Spread 1  -  Entries 1–3 */}
                   {spread === 1 && (
                     <div className="relative z-10 h-full flex flex-col justify-between px-7 py-6">
                       <div>
@@ -486,7 +483,7 @@ export default function Home() {
                     </div>
                   )}
 
-                  {/* Left page: Spread 2 — See all CTA */}
+                  {/* Left page: Spread 2  -  See all CTA */}
                   {spread === 2 && (
                     <div className="relative z-10 h-full flex flex-col items-center justify-center text-center px-8">
                       <img src="/wot-logo.png" alt="" className="object-contain mb-5 opacity-20"
@@ -495,7 +492,7 @@ export default function Home() {
                         Six stories.<br />One journal.
                       </p>
                       <p className="font-sans text-[11px] font-light text-[hsl(28,18%,40%)] leading-relaxed mb-6">
-                        Essays, restaurant stories, and conversations about the beautifully lived life.
+                        Essays, restaurant stories, and conversations about the intentionally lived life.
                       </p>
                       <Link href="/journal" onClick={(e) => e.stopPropagation()}>
                         <button className="font-sans text-[10px] font-semibold tracking-widest uppercase px-6 py-2.5 border border-[hsl(225,50%,22%)] text-[hsl(225,50%,22%)] rounded-full hover:bg-[hsl(225,50%,22%)] hover:text-white transition-all">
@@ -506,7 +503,7 @@ export default function Home() {
                   )}
                 </div>
 
-                {/* Left-page shadow — grows during flip to simulate the turning page casting a shadow */}
+                {/* Left-page shadow  -  grows during flip to simulate the turning page casting a shadow */}
                 <motion.div
                   className="absolute top-0 left-0 w-1/2 h-full pointer-events-none"
                   style={{ zIndex: 9, borderRadius: "4px 0 0 4px" }}
@@ -547,7 +544,7 @@ export default function Home() {
                           <span className="font-sans text-[8px] font-semibold tracking-[0.25em] uppercase text-[hsl(38,45%,48%)]">The Journal</span>
                           <div className="flex items-center gap-1">
                             <span className="font-sans text-[7px] tracking-widest uppercase text-[hsl(28,18%,50%)]">turn</span>
-                            <ArrowRight size={8} className="text-[hsl(38,45%,55%)]" />
+                            <ArrowRight size={8} className="text-[hsl(225,52%,20%)]" />
                           </div>
                         </div>
                         <div className="absolute left-0 top-0 bottom-0 w-8 pointer-events-none"
@@ -606,7 +603,7 @@ export default function Home() {
                       </div>
                     )}
                   </div>
-                  {/* ── Page sheen — gradient sweeps across front face as page turns ── */}
+                  {/* ── Page sheen  -  gradient sweeps across front face as page turns ── */}
                   <motion.div
                     className="absolute inset-0 pointer-events-none"
                     style={{ borderRadius: "0 12px 12px 0", zIndex: 15 }}
@@ -619,7 +616,7 @@ export default function Home() {
                     }} />
                   </motion.div>
 
-                  {/* ── Dog-ear corner fold — visible hint that this page can be turned ── */}
+                  {/* ── Dog-ear corner fold  -  visible hint that this page can be turned ── */}
                   {!isFlipping && spread < TOTAL_SPREADS - 1 && (
                     <div
                       className="group absolute bottom-0 right-0 z-20 cursor-pointer"
@@ -641,7 +638,7 @@ export default function Home() {
                     </div>
                   )}
 
-                  {/* Back face — neutral inner-page shown during flip */}
+                  {/* Back face  -  neutral inner-page shown during flip */}
                   <div className="absolute inset-0 overflow-hidden"
                     style={{
                       backfaceVisibility: "hidden",
@@ -731,7 +728,7 @@ export default function Home() {
                           {entry.title}
                         </p>
                       </div>
-                      <ArrowRight size={14} className="text-[hsl(38,45%,55%)] flex-shrink-0 group-hover:translate-x-1 transition-transform" />
+                      <ArrowRight size={14} className="text-[hsl(225,52%,20%)] flex-shrink-0 group-hover:translate-x-1 transition-transform" />
                     </div>
                   </Link>
                 </motion.div>
@@ -753,25 +750,82 @@ export default function Home() {
       {/* ── Calendar Widget ── */}
       <EventCalendarWidget />
 
+      {/* ── Moments / Visual Gallery ── */}
+      <section className="py-24 bg-[hsl(38,35%,96%)] relative overflow-hidden">
+        <div className="max-w-7xl mx-auto px-6 lg:px-12">
+          <motion.div
+            className="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-12"
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6 }}
+          >
+            <div>
+              <span className="font-sans text-[11px] font-semibold tracking-[0.3em] uppercase text-[hsl(225,52%,20%)] mb-3 block">
+                Moments of Taste
+              </span>
+              <h2 className="font-serif text-4xl sm:text-5xl font-light text-[hsl(225,52%,20%)] leading-tight">
+                A life lived <em className="text-[hsl(225,52%,20%)] not-italic">intentionally.</em>
+              </h2>
+            </div>
+            <p className="font-sans text-sm font-light text-[hsl(28,16%,30%)] max-w-md leading-relaxed">
+              Dining, atmosphere, presence, and the art of gathering  -  captured in the world of Woman of Taste.
+            </p>
+          </motion.div>
+
+          <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-12 auto-rows-[170px] sm:auto-rows-[190px] lg:auto-rows-[110px] gap-4 lg:gap-5 grid-flow-dense">
+            {[
+              { src: "/images/home-collage-1.jpeg", alt: "Woman of Taste lifestyle moment", cls: "col-span-2 md:col-span-2 lg:col-span-5 row-span-2 lg:row-span-4" },
+              { src: "/images/home-collage-2.jpeg", alt: "Woman of Taste dining experience", cls: "col-span-1 md:col-span-1 lg:col-span-3 row-span-1 lg:row-span-2" },
+              { src: "/images/home-collage-3.jpeg", alt: "Woman of Taste curated moment", cls: "col-span-1 md:col-span-1 lg:col-span-4 row-span-1 lg:row-span-2" },
+              { src: "/images/moment-whatsfordinner.jpeg", alt: "Shared dining and connection", cls: "col-span-1 md:col-span-1 lg:col-span-4 row-span-1 lg:row-span-2" },
+              { src: "/images/wot-moment-1.jpeg", alt: "Elegant table and dining detail", cls: "col-span-1 md:col-span-1 lg:col-span-3 row-span-1 lg:row-span-2" },
+              { src: "/images/wot-moment-3.jpeg", alt: "Celebration and social experience", cls: "col-span-1 md:col-span-2 lg:col-span-4 row-span-1 lg:row-span-3" },
+              { src: "/images/home-collage-4.jpeg", alt: "Woman of Taste atmosphere", cls: "col-span-2 md:col-span-2 lg:col-span-8 row-span-1 lg:row-span-3" },
+            ].map((img, i) => (
+              <motion.div
+                key={img.src}
+                className={`relative overflow-hidden rounded-2xl group h-full min-h-0 ${img.cls}`}
+                initial={{ opacity: 0, y: 24 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: "-40px" }}
+                transition={{ duration: 0.55, delay: i * 0.07 }}
+              >
+                <img
+                  src={img.src}
+                  alt={img.alt}
+                  className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-[1.03]"
+                  loading="lazy"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-[hsl(225,52%,14%)/0.28] via-transparent to-transparent opacity-60 group-hover:opacity-80 transition-opacity" />
+                <div className="absolute inset-0 ring-1 ring-inset ring-black/5 rounded-2xl" />
+              </motion.div>
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* ── Social ── */}
-      <section className="py-24 bg-[hsl(225,50%,22%)] relative overflow-hidden">
+      <section className="py-24 bg-[hsl(225,52%,18%)] relative overflow-hidden">
+        <div className="absolute inset-0">
+          <img src="/images/wot-moment-1.jpeg" alt="" aria-hidden="true" className="w-full h-full object-cover object-center opacity-10" />
+          <div className="absolute inset-0 bg-[hsl(225,52%,18%)/0.75]" />
+        </div>
         <AnimatedBackground variant="dark" />
         <div className="relative z-10 max-w-3xl mx-auto px-6 text-center">
           <motion.div initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.6 }}>
             <img src="/wot-logo.png" alt="Woman of Taste" className="object-contain mx-auto mb-8" style={{ width: 120, height: 120, mixBlendMode: "screen", opacity: 0.88 }} />
-            <h2 className="font-serif text-4xl sm:text-5xl font-light text-[hsl(40,25%,96%)] mb-4">Follow the Journey</h2>
-            <p className="font-sans text-base font-light text-[hsl(40,25%,75%)] leading-relaxed mb-10">
+            <h2 className="font-serif text-4xl sm:text-5xl font-light text-[hsl(40,30%,97%)] mb-4">Follow the Journey</h2>
+            <p className="font-sans text-base font-light text-[hsl(40,20%,78%)] leading-relaxed mb-10">
               Join the Woman of Taste community on TikTok and Instagram for daily elegance, dining storytelling, and a glimpse into the art of refined living.
             </p>
             <div className="flex flex-wrap items-center justify-center gap-4">
-              <a href={socialLinks.tiktok} target="_blank" rel="noopener noreferrer" className="flex items-center gap-3 font-sans text-[11px] font-semibold tracking-widest uppercase px-8 py-4 bg-white text-[hsl(225,50%,22%)] rounded-full hover:bg-[hsl(40,25%,94%)] transition-colors shadow-lg">
+              <a href={socialLinks.tiktok} target="_blank" rel="noopener noreferrer" className="flex items-center gap-3 font-sans text-[11px] font-semibold tracking-widest uppercase px-8 py-4 bg-[hsl(38,58%,54%)] text-[hsl(225,52%,14%)] rounded-full hover:bg-[hsl(38,58%,60%)] transition-colors shadow-lg">
                 <FaTiktok size={16} /> TikTok
               </a>
-              <a href={socialLinks.instagram} target="_blank" rel="noopener noreferrer" className="flex items-center gap-3 font-sans text-[11px] font-semibold tracking-widest uppercase px-8 py-4 border border-[hsl(38,45%,65%)] text-[hsl(38,45%,65%)] rounded-full hover:bg-[hsl(38,45%,65%)] hover:text-[hsl(225,50%,22%)] transition-all">
+              <a href={socialLinks.instagram} target="_blank" rel="noopener noreferrer" className="flex items-center gap-3 font-sans text-[11px] font-semibold tracking-widest uppercase px-8 py-4 border border-[hsl(38,58%,60%)/0.7] text-[hsl(38,58%,68%)] rounded-full hover:bg-[hsl(38,58%,54%)] hover:text-[hsl(225,52%,14%)] transition-all">
                 <FaInstagram size={16} /> Instagram
               </a>
-              {/* Facebook: Add button here when ready */}
-              {/* Pinterest: Add button here when ready */}
             </div>
           </motion.div>
         </div>
@@ -782,7 +836,7 @@ export default function Home() {
         <AnimatedBackground />
         <div className="relative z-10 max-w-4xl mx-auto px-6 text-center">
           <motion.div initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.6 }}>
-            {/* 🦋 Got Questions? sticker — links to About FAQ */}
+            {/* 🦋 Got Questions? sticker  -  links to About FAQ */}
             <div className="flex justify-center mb-10">
               <Link href="/about#faq">
                 <div
@@ -801,10 +855,10 @@ export default function Home() {
             </div>
             <div className="w-px h-16 bg-gradient-to-b from-transparent via-[hsl(38,45%,60%)] to-transparent mx-auto mb-10" />
             <h2 className="font-serif text-4xl sm:text-5xl lg:text-6xl font-light text-[hsl(225,50%,22%)] mb-6 leading-tight">
-              Step into the world of<br /><em className="text-[hsl(38,45%,52%)] not-italic">Woman of Taste.</em>
+              Step into the world of<br /><em className="text-[hsl(225,52%,20%)] not-italic">Woman of Taste.</em>
             </h2>
             <p className="font-sans text-base font-normal text-[hsl(28,18%,18%)] leading-relaxed mb-10 max-w-xl mx-auto">
-              Whether you are a diner, a restaurant owner, or a brand that believes in the power of beautiful experiences — there is a place for you here.
+              Whether you are a diner, a restaurant owner, or a brand that believes in the power of beautiful experiences  -  there is a place for you here.
             </p>
             <div className="flex flex-wrap items-center justify-center gap-4">
               <Link href="/contact">

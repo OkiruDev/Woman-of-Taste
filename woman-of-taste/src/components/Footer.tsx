@@ -25,15 +25,16 @@ export default function Footer() {
             <nav className="flex flex-col gap-2">
               {[
                 { label: "Home", href: "/" },
-                { label: "About Us", href: "/about" },
-                { label: "Explore", href: "/restaurants" },
+                { label: "Explore", href: "/explore" },
+                { label: "What's On", href: "/whats-on" },
+                { label: "Experiences", href: "/experiences" },
+                { label: "Services", href: "/services" },
                 { label: "The Journal", href: "/journal" },
-                { label: "Events", href: "/events" },
-                { label: "Partnerships", href: "/partnerships" },
+                { label: "About Us", href: "/about" },
                 { label: "Contact", href: "/contact" },
               ].map((item) => (
                 <Link key={item.href} href={item.href}>
-                  <span className="font-sans text-xs font-medium text-[hsl(40,25%,68%)] hover:text-[hsl(38,45%,65%)] transition-colors cursor-pointer tracking-wide">
+                  <span className="font-sans text-xs font-medium text-[hsl(40,25%,68%)] hover:text-[hsl(38,45%,70%)] hover:translate-x-0.5 transition-all duration-200 cursor-pointer tracking-wide inline-block">
                     {item.label}
                   </span>
                 </Link>
@@ -53,7 +54,7 @@ export default function Footer() {
                 { label: "Lifestyle Events SA", href: "/experiences/lifestyle" },
               ].map((item) => (
                 <Link key={item.href + item.label} href={item.href}>
-                  <span className="font-sans text-xs font-medium text-[hsl(40,25%,68%)] hover:text-[hsl(38,45%,65%)] transition-colors cursor-pointer tracking-wide">
+                  <span className="font-sans text-xs font-medium text-[hsl(40,25%,68%)] hover:text-[hsl(38,45%,70%)] hover:translate-x-0.5 transition-all duration-200 cursor-pointer tracking-wide inline-block">
                     {item.label}
                   </span>
                 </Link>
@@ -71,7 +72,7 @@ export default function Footer() {
                 { label: "Events Pretoria", href: "/events/pretoria" },
               ].map((item) => (
                 <Link key={item.href} href={item.href}>
-                  <span className="font-sans text-xs font-medium text-[hsl(40,25%,68%)] hover:text-[hsl(38,45%,65%)] transition-colors cursor-pointer tracking-wide">
+                  <span className="font-sans text-xs font-medium text-[hsl(40,25%,68%)] hover:text-[hsl(38,45%,70%)] hover:translate-x-0.5 transition-all duration-200 cursor-pointer tracking-wide inline-block">
                     {item.label}
                   </span>
                 </Link>
@@ -79,23 +80,17 @@ export default function Footer() {
             </nav>
             <h3 className="font-serif text-base font-medium text-[hsl(38,45%,65%)] mb-3 tracking-wide">Follow the Journey</h3>
             <div className="flex flex-col gap-2">
-              <a href={socialLinks.tiktok} target="_blank" rel="noopener noreferrer"
-                aria-label={`TikTok: ${brandInfo.tiktokHandle}`}
-                className="flex items-center gap-3 font-sans text-xs font-medium text-[hsl(40,25%,68%)] hover:text-[hsl(38,45%,65%)] transition-colors">
-                <FaTiktok size={13} className="text-[hsl(38,45%,65%)]" />
-                {brandInfo.tiktokHandle}
-              </a>
-              <a href={socialLinks.instagram} target="_blank" rel="noopener noreferrer"
-                aria-label={`Instagram: ${brandInfo.instagramHandle}`}
-                className="flex items-center gap-3 font-sans text-xs font-medium text-[hsl(40,25%,68%)] hover:text-[hsl(38,45%,65%)] transition-colors">
-                <FaInstagram size={13} className="text-[hsl(38,45%,65%)]" />
-                {brandInfo.instagramHandle}
-              </a>
-              <a href={socialLinks.pinterest} target="_blank" rel="noopener noreferrer"
-                className="flex items-center gap-3 font-sans text-xs font-medium text-[hsl(40,25%,68%)] hover:text-[hsl(38,45%,65%)] transition-colors">
-                <FaPinterest size={13} className="text-[hsl(38,45%,65%)]" />
-                {brandInfo.pinterestHandle}
-              </a>
+              {[
+                { href: socialLinks.tiktok, label: `TikTok: ${brandInfo.tiktokHandle}`, Icon: FaTiktok, text: brandInfo.tiktokHandle },
+                { href: socialLinks.instagram, label: `Instagram: ${brandInfo.instagramHandle}`, Icon: FaInstagram, text: brandInfo.instagramHandle },
+                { href: socialLinks.pinterest, label: `Pinterest: ${brandInfo.pinterestHandle}`, Icon: FaPinterest, text: brandInfo.pinterestHandle },
+              ].map(({ href, label, Icon, text }) => (
+                <a key={label} href={href} target="_blank" rel="noopener noreferrer" aria-label={label}
+                  className="group flex items-center gap-3 font-sans text-xs font-medium text-[hsl(40,25%,68%)] hover:text-[hsl(38,45%,70%)] transition-all duration-200">
+                  <Icon size={13} className="text-[hsl(225,52%,20%)] transition-transform duration-200 group-hover:scale-125 group-hover:text-[hsl(225,52%,20%)]" />
+                  <span className="transition-transform duration-200 group-hover:translate-x-0.5">{text}</span>
+                </a>
+              ))}
             </div>
           </div>
 
@@ -115,7 +110,7 @@ export default function Footer() {
             </div>
             <a href={partnerLinks.okiruWebsite} target="_blank" rel="noopener noreferrer"
               className="group inline-flex items-center gap-2 mb-5 hover:opacity-90 transition-opacity">
-              <img src="/okiru-logo.png" alt="Okiru" className="h-5 object-contain" style={{ filter: "brightness(0) invert(1) opacity(0.6)" }} />
+              <img src="/okiru-logo.png" alt="Okiru" className="h-6 object-contain" style={{ filter: "brightness(0) invert(1) opacity(0.6)" }} />
               <span className="font-sans text-xs font-medium text-[hsl(40,25%,68%)] group-hover:text-[hsl(38,45%,65%)] transition-colors">Visit Okiru</span>
               <ExternalLink size={11} className="text-[hsl(40,25%,68%)]" />
             </a>

@@ -12,13 +12,13 @@ import { apiUrl } from "@/lib/api";
 
 const WELCOME: Message = {
   role: "assistant",
-  content: "Hello — I'm Aura, your Woman of Taste concierge. I can guide you around the site, tell you about PashieB's top-rated places, help with events, or connect you with the team. How may I assist you today?",
+  content: "Hello  -  I'm Aura, your Woman of Taste concierge. I can guide you around the site, tell you about PashieB's top-rated places, help with events, or connect you with the team. How may I assist you today?",
 };
 
 const NAV_CHIPS = [
   { label: "Explore reviewed places", msg: "Show me PashieB's top-rated places to eat and visit" },
   { label: "Upcoming events", msg: "What events does Woman of Taste have coming up?" },
-  { label: "Partner with us", msg: "I'm a restaurant or venue — how can we partner with Woman of Taste?" },
+  { label: "Partner with us", msg: "I'm a restaurant or venue  -  how can we partner with Woman of Taste?" },
   { label: "About PashieB", msg: "Tell me about Patience Bwanya and the Woman of Taste story" },
 ];
 
@@ -165,7 +165,7 @@ export default function ChatBot() {
         const updated = [...prev];
         updated[updated.length - 1] = {
           role: "assistant",
-          content: "I apologise — something went wrong. Please try again or reach us at info@womanoftaste.co.za.",
+          content: "I apologise  -  something went wrong. Please try again or reach us at info@womanoftaste.co.za.",
           streaming: false,
         };
         return updated;
@@ -177,7 +177,7 @@ export default function ChatBot() {
 
   return (
     <>
-      {/* Aura introduction banner — minimal speech bubble */}
+      {/* Aura introduction banner  -  minimal speech bubble */}
       <AnimatePresence>
         {banner && !open && (
           <motion.div
@@ -186,7 +186,7 @@ export default function ChatBot() {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 6, scale: 0.94 }}
             transition={{ duration: 0.28, ease: "easeOut" }}
-            className="fixed z-50 flex items-center gap-3 px-5 py-3.5 rounded-2xl bottom-28 sm:bottom-44 right-4 sm:right-6"
+            className="fixed z-50 flex items-center gap-3 px-5 py-3.5 rounded-2xl bottom-24 sm:bottom-28 right-4 sm:right-6"
             style={{
               background: "hsl(40,25%,97%)",
               boxShadow: "0 8px 32px rgba(28,20,12,0.18), 0 0 0 1px rgba(180,145,80,0.18)",
@@ -211,7 +211,7 @@ export default function ChatBot() {
         )}
       </AnimatePresence>
 
-      {/* Floating trigger — 56px on mobile, 80px on desktop */}
+      {/* Floating trigger  -  56px on mobile, 80px on desktop */}
       <div className="fixed bottom-6 right-4 sm:right-6 z-50 w-14 h-14 sm:w-20 sm:h-20">
         <motion.button
           onClick={() => {
@@ -224,7 +224,7 @@ export default function ChatBot() {
           whileTap={{ scale: 0.93 }}
           aria-label={open ? "Close chat" : "Open chat with Aura"}
         >
-          {/* 3D navy circle — fills the full container */}
+          {/* 3D navy circle  -  fills the full container */}
           <AnimatePresence>
             {!open && (
               <motion.div
@@ -266,7 +266,7 @@ export default function ChatBot() {
                 <X size={26} className="text-white opacity-90" />
               </motion.div>
             ) : (
-              /* Wheat icon — centering wrapper keeps framer-motion transforms clean */
+              /* Wheat icon  -  centering wrapper keeps framer-motion transforms clean */
               <motion.div
                 key="wheat-wrap"
                 className="absolute inset-0 flex items-center justify-center"
@@ -385,7 +385,7 @@ export default function ChatBot() {
                       )}
                     </div>
                   </motion.div>
-                  {/* Nav chips — shown only after welcome message */}
+                  {/* Nav chips  -  shown only after welcome message */}
                   {i === 0 && msg.role === "assistant" && messages.length === 1 && (
                     <motion.div
                       initial={{ opacity: 0, y: 6 }}
@@ -445,7 +445,7 @@ export default function ChatBot() {
                               }).catch(() => {
                                 setMessages((prev) => {
                                   const u = [...prev];
-                                  u[u.length - 1] = { role: "assistant", content: "I apologise — something went wrong. Please try again.", streaming: false };
+                                  u[u.length - 1] = { role: "assistant", content: "I apologise  -  something went wrong. Please try again.", streaming: false };
                                   return u;
                                 });
                               }).finally(() => setBusy(false));

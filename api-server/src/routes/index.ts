@@ -22,7 +22,7 @@ import aiProfileAssistRouter from "./ai-profile-assist";
 import eventProjectsRouter from "./event-projects";
 import contentPipelineRouter from "./content-pipeline";
 
-// Routers reachable from the public site (womanoftaste.co.za) — no admin auth required
+// Routers reachable from the public site (womanoftaste.co.za)  -  no admin auth required
 // to reach them (individual routes may still gate on customer login, e.g. userAuthRouter).
 const publicRouter: IRouter = Router();
 publicRouter.use(healthRouter);
@@ -37,7 +37,7 @@ publicRouter.use(aiProfileAssistRouter);
 publicRouter.use(placesPublicRouter);
 publicRouter.use(blogPublicRouter);
 
-// Routers reachable only from the admin portal (admin.womanoftaste.co.za) — every route in
+// Routers reachable only from the admin portal (admin.womanoftaste.co.za)  -  every route in
 // these files is already gated by requireAdminAuth (see middlewares/adminAuth.ts).
 const adminApiRouter: IRouter = Router();
 adminApiRouter.use(healthRouter);

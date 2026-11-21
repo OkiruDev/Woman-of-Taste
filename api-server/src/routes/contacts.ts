@@ -30,7 +30,7 @@ export async function syncBookingsToContacts() {
   }
 }
 
-// GET /api/admin/contacts — list with search + filter
+// GET /api/admin/contacts  -  list with search + filter
 contactsRouter.get("/admin/contacts", authMiddleware, async (req, res) => {
   const { search, source, optedOut, tag, page = "1", perPage = "50" } = req.query as Record<string, string>;
   const offset = (parseInt(page) - 1) * parseInt(perPage);
@@ -61,7 +61,7 @@ contactsRouter.get("/admin/contacts", authMiddleware, async (req, res) => {
   return res.json({ ok: true, contacts, total, page: parseInt(page), perPage: parseInt(perPage) });
 });
 
-// GET /api/admin/contacts/export — CSV export
+// GET /api/admin/contacts/export  -  CSV export
 contactsRouter.get("/admin/contacts/export", requireAdminAuthAllowQueryToken, async (_req, res) => {
   const contacts = await db.select().from(contactsTable).orderBy(desc(contactsTable.createdAt));
   const header = "ID,First Name,Last Name,Email,Phone,Company,Source,Tags,Opted Out,Emails Received,Last Email Sent,Date Added\n";
@@ -75,13 +75,13 @@ contactsRouter.get("/admin/contacts/export", requireAdminAuthAllowQueryToken, as
   return res.send(header + rows);
 });
 
-// GET /api/admin/contacts/sync — sync bookings to contacts
+// GET /api/admin/contacts/sync  -  sync bookings to contacts
 contactsRouter.post("/admin/contacts/sync", authMiddleware, async (_req, res) => {
   await syncBookingsToContacts();
   return res.json({ ok: true, message: "Sync complete." });
 });
 
-// GET /api/admin/contacts/:id — single contact with email history + booking history
+// GET /api/admin/contacts/:id  -  single contact with email history + booking history
 contactsRouter.get("/admin/contacts/:id", authMiddleware, async (req, res) => {
   const id = parseInt(req.params.id);
   if (isNaN(id)) return res.status(400).json({ ok: false, error: "Invalid ID." });
@@ -91,7 +91,7 @@ contactsRouter.get("/admin/contacts/:id", authMiddleware, async (req, res) => {
   return res.json({ ok: true, contact, bookings });
 });
 
-// POST /api/admin/contacts — create manually
+// POST /api/admin/contacts  -  create manually
 contactsRouter.post("/admin/contacts", authMiddleware, async (req, res) => {
   const { firstName, lastName, email, phone, company, tags, notes } = req.body;
   if (!firstName || !email) return res.status(400).json({ ok: false, error: "First name and email required." });
@@ -109,7 +109,7 @@ contactsRouter.post("/admin/contacts", authMiddleware, async (req, res) => {
   return res.json({ ok: true, contact });
 });
 
-// PATCH /api/admin/contacts/:id — update
+// PATCH /api/admin/contacts/:id  -  update
 contactsRouter.patch("/admin/contacts/:id", authMiddleware, async (req, res) => {
   const id = parseInt(req.params.id);
   if (isNaN(id)) return res.status(400).json({ ok: false, error: "Invalid ID." });
@@ -136,7 +136,7 @@ contactsRouter.delete("/admin/contacts/:id", authMiddleware, async (req, res) =>
   return res.json({ ok: true });
 });
 
-// POST /api/admin/contacts/import — CSV import
+// POST /api/admin/contacts/import  -  CSV import
 contactsRouter.post("/admin/contacts/import", authMiddleware, async (req, res) => {
   const { contacts: raw } = req.body as { contacts: Array<{ firstName?: string; lastName?: string; email?: string; phone?: string; company?: string }> };
   if (!Array.isArray(raw)) return res.status(400).json({ ok: false, error: "contacts array required." });
@@ -156,7 +156,7 @@ contactsRouter.post("/admin/contacts/import", authMiddleware, async (req, res) =
   return res.json({ ok: true, added, skipped });
 });
 
-// POST /api/unsubscribe/:token — public unsubscribe
+// POST /api/unsubscribe/:token  -  public unsubscribe
 contactsRouter.get("/unsubscribe/:token", async (req, res) => {
   const { token } = req.params;
   const { emailSendsTable } = await import("@workspace/db/schema");

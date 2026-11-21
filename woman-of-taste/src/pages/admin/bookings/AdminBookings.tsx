@@ -26,7 +26,7 @@ const STATUS_STYLES: Record<BookingStatus, { bg: string; text: string; label: st
 };
 
 function fmtZAR(v: number) { return `R ${v.toLocaleString("en-ZA", { minimumFractionDigits: 2 })}`; }
-function fmtDate(d: string | null) { return d ? new Date(d).toLocaleDateString("en-ZA", { day: "numeric", month: "short", year: "numeric" }) : "—"; }
+function fmtDate(d: string | null) { return d ? new Date(d).toLocaleDateString("en-ZA", { day: "numeric", month: "short", year: "numeric" }) : " - "; }
 function waLink(phone: string) {
   const digits = phone.replace(/\D/g, "");
   const intl = digits.startsWith("0") ? "27" + digits.slice(1) : digits;
@@ -58,7 +58,7 @@ function NotesModal({ booking, onClose, onSaved }: { booking: Booking; onClose: 
     <div style={{ position: "fixed", inset: 0, background: "rgba(0,0,0,0.5)", zIndex: 200, display: "flex", alignItems: "center", justifyContent: "center", padding: "1rem" }}>
       <div style={{ background: "white", borderRadius: 16, padding: "1.5rem", width: "100%", maxWidth: 480 }}>
         <div style={{ display: "flex", justifyContent: "space-between", marginBottom: "1rem" }}>
-          <h3 style={{ margin: 0, fontFamily: "Cormorant Garamond, serif", fontSize: "1.1rem" }}>Notes — {booking.firstName} {booking.surname}</h3>
+          <h3 style={{ margin: 0, fontFamily: "Cormorant Garamond, serif", fontSize: "1.1rem" }}>Notes  -  {booking.firstName} {booking.surname}</h3>
           <button onClick={onClose} style={{ background: "none", border: "none", cursor: "pointer", padding: 4 }}><X size={18} /></button>
         </div>
         <textarea value={notes} onChange={e => setNotes(e.target.value)} rows={5} placeholder="Add notes about this booking…"
@@ -130,18 +130,18 @@ function BookingCard({ b, busy, onAction, onDownload, onNotes, onDelete, onRefun
         {b.status === "APPROVED" && iconBtn("Decline", "#fee2e2", "#dc2626", <X size={15} />, () => onAction(b.id, `/admin/bookings/${b.id}/decline`))}
         {b.status === "OVERDUE" && (
           <button
-            title="Cancel — No Payment (sends cancellation email, keeps contact)"
+            title="Cancel  -  No Payment (sends cancellation email, keeps contact)"
             onClick={() => onAction(b.id, `/admin/bookings/${b.id}/cancel-nonpayment`)}
             disabled={busy}
             style={{ display: "flex", alignItems: "center", gap: 5, background: "#fff0e8", color: "#c2410c", border: "1px solid #fed7aa", borderRadius: 8, padding: "9px 12px", fontSize: "0.78rem", fontWeight: 600, cursor: "pointer", opacity: busy ? 0.5 : 1 }}
           >
-            <Ban size={14} /> Cancel — No Payment
+            <Ban size={14} /> Cancel  -  No Payment
           </button>
         )}
         {b.status !== "DECLINED" && b.status !== "PENDING" && iconBtn("Send Follow-up", "#f0f4ff", "hsl(225,50%,30%)", <Send size={15} />, () => onAction(b.id, `/admin/bookings/${b.id}/followup`))}
         {iconBtn("Download Invoice", "#f5f0ff", "hsl(270,50%,40%)", <FileText size={15} />, () => onDownload(b.id))}
         {b.status === "PAID" && (
-          <button title="Request Refund — sends a secure bank details form to the guest" onClick={() => onRefundRequest(b)} disabled={busy}
+          <button title="Request Refund  -  sends a secure bank details form to the guest" onClick={() => onRefundRequest(b)} disabled={busy}
             style={{ display: "flex", alignItems: "center", gap: 5, background: "#f0fdf4", color: "#15803d", border: "1px solid #bbf7d0", borderRadius: 8, padding: "9px 12px", fontSize: "0.78rem", fontWeight: 600, cursor: "pointer", opacity: busy ? 0.5 : 1 }}>
             <RotateCcw size={14} /> Refund
           </button>
@@ -222,7 +222,7 @@ export default function AdminBookings() {
   const visibleBookings = statusFilter ? bookings.filter(b => b.status === statusFilter) : bookings;
 
   // Group by event, preserving the createdAt-desc order the list already
-  // arrives in — so the most recently active event's group appears first.
+  // arrives in  -  so the most recently active event's group appears first.
   const groupedBookings: { eventTitle: string; eventDate: string; bookings: Booking[] }[] = [];
   {
     const byTitle = new Map<string, { eventTitle: string; eventDate: string; bookings: Booking[] }>();
@@ -251,7 +251,7 @@ export default function AdminBookings() {
       {notesBooking && <NotesModal booking={notesBooking} onClose={() => setNotesBooking(null)} onSaved={load} />}
       {statusMsg && <div style={{ position: "fixed", bottom: "1.5rem", right: "1rem", left: isMobile ? "1rem" : "auto", background: "hsl(225,50%,22%)", color: "white", padding: "0.75rem 1.25rem", borderRadius: 10, fontSize: "0.85rem", fontWeight: 600, zIndex: 300, textAlign: isMobile ? "center" : "left" }}>{statusMsg}</div>}
 
-      {/* Stats strip — click to filter */}
+      {/* Stats strip  -  click to filter */}
       <div style={{ display: "grid", gridTemplateColumns: isMobile ? "repeat(2, 1fr)" : "repeat(auto-fill, minmax(140px, 1fr))", gap: "0.6rem", marginBottom: "1rem" }}>
         {/* All Bookings tile */}
         {(() => {
@@ -286,7 +286,7 @@ export default function AdminBookings() {
             </div>
           );
         })}
-        {/* Revenue tile — display only, not filterable */}
+        {/* Revenue tile  -  display only, not filterable */}
         <div style={{ background: "white", borderRadius: 10, padding: "0.85rem 1rem", boxShadow: "0 1px 6px rgba(0,0,0,0.06)", border: "1px solid #eee" }}>
           <div style={{ fontSize: "1.2rem", fontWeight: 700, color: "hsl(225,50%,22%)" }}>{fmtZAR(stats.revenue)}</div>
           <div style={{ fontSize: "0.72rem", color: "#777" }}>Revenue</div>
@@ -386,10 +386,10 @@ export default function AdminBookings() {
                                       )}
                                       {b.status === "APPROVED" && (<button title="Mark Overdue" onClick={() => action(b.id, `/admin/bookings/${b.id}/overdue`)} disabled={busy} style={{ background: "#fee2e2", color: "#dc2626", border: "none", borderRadius: 6, padding: "4px 8px", cursor: "pointer", fontSize: "0.7rem" }}><AlertTriangle size={12} /></button>)}
                                       {b.status === "APPROVED" && (<button title="Decline" onClick={() => action(b.id, `/admin/bookings/${b.id}/decline`)} disabled={busy} style={{ background: "#fee2e2", color: "#dc2626", border: "none", borderRadius: 6, padding: "4px 8px", cursor: "pointer", fontSize: "0.7rem" }}><X size={12} /></button>)}
-                                      {b.status === "OVERDUE" && (<button title="Cancel — No Payment" onClick={() => action(b.id, `/admin/bookings/${b.id}/cancel-nonpayment`)} disabled={busy} style={{ display: "flex", alignItems: "center", gap: 3, background: "#fff0e8", color: "#c2410c", border: "1px solid #fed7aa", borderRadius: 6, padding: "4px 8px", cursor: "pointer", fontSize: "0.7rem", fontWeight: 600, opacity: busy ? 0.5 : 1 }}><Ban size={11} /> No Payment</button>)}
+                                      {b.status === "OVERDUE" && (<button title="Cancel  -  No Payment" onClick={() => action(b.id, `/admin/bookings/${b.id}/cancel-nonpayment`)} disabled={busy} style={{ display: "flex", alignItems: "center", gap: 3, background: "#fff0e8", color: "#c2410c", border: "1px solid #fed7aa", borderRadius: 6, padding: "4px 8px", cursor: "pointer", fontSize: "0.7rem", fontWeight: 600, opacity: busy ? 0.5 : 1 }}><Ban size={11} /> No Payment</button>)}
                                       {b.status !== "DECLINED" && b.status !== "PENDING" && (<button title="Send Follow-up" onClick={() => action(b.id, `/admin/bookings/${b.id}/followup`)} disabled={busy} style={{ background: "#f0f4ff", color: "hsl(225,50%,30%)", border: "none", borderRadius: 6, padding: "4px 8px", cursor: "pointer", fontSize: "0.7rem" }}><Send size={12} /></button>)}
                                       <button title="Download Invoice" onClick={() => downloadInvoice(b.id)} style={{ background: "#f5f0ff", color: "hsl(270,50%,40%)", border: "none", borderRadius: 6, padding: "4px 8px", cursor: "pointer", fontSize: "0.7rem" }}><FileText size={12} /></button>
-                                      {b.status === "PAID" && (<button title="Request Refund — sends bank details form to guest" onClick={() => requestRefund(b)} disabled={busy || refundLoading === b.id} style={{ display: "flex", alignItems: "center", gap: 3, background: "#f0fdf4", color: "#15803d", border: "1px solid #bbf7d0", borderRadius: 6, padding: "4px 8px", cursor: "pointer", fontSize: "0.7rem", fontWeight: 600, opacity: (busy || refundLoading === b.id) ? 0.5 : 1 }}><RotateCcw size={11} /> Refund</button>)}
+                                      {b.status === "PAID" && (<button title="Request Refund  -  sends bank details form to guest" onClick={() => requestRefund(b)} disabled={busy || refundLoading === b.id} style={{ display: "flex", alignItems: "center", gap: 3, background: "#f0fdf4", color: "#15803d", border: "1px solid #bbf7d0", borderRadius: 6, padding: "4px 8px", cursor: "pointer", fontSize: "0.7rem", fontWeight: 600, opacity: (busy || refundLoading === b.id) ? 0.5 : 1 }}><RotateCcw size={11} /> Refund</button>)}
                                       <button title="Notes" onClick={() => setNotesBooking(b)} style={{ background: "#fffbf0", color: "#a16207", border: "none", borderRadius: 6, padding: "4px 8px", cursor: "pointer", fontSize: "0.7rem" }}><StickyNote size={12} /></button>
                                       <button title="Delete" onClick={() => deleteBooking(b)} disabled={busy} style={{ background: "#fff0f0", color: "#dc2626", border: "1px solid #fecaca", borderRadius: 6, padding: "4px 8px", cursor: "pointer", fontSize: "0.7rem", opacity: busy ? 0.5 : 1 }}><Trash2 size={12} /></button>
                                     </div>

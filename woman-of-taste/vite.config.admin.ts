@@ -3,7 +3,7 @@ import react from "@vitejs/plugin-react";
 import tailwindcss from "@tailwindcss/vite";
 import path from "path";
 
-// Separate build for the admin portal — same source tree, different entry (admin.html →
+// Separate build for the admin portal  -  same source tree, different entry (admin.html →
 // main.admin.tsx → AdminApp.tsx) and a different output dir so it can be deployed on its
 // own Railway service/subdomain without shipping any admin code into the public bundle.
 export default defineConfig({

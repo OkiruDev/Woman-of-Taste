@@ -231,7 +231,7 @@ export default function EmailCompose() {
                   <p style={{ fontSize: "0.82rem", color: "#aaa", margin: 0 }}>No events with bookings found.</p>
                 ) : (
                   <select value={form.recipientFilter} onChange={e => set("recipientFilter", e.target.value)} style={INPUT}>
-                    <option value="">— Choose an event —</option>
+                    <option value=""> -  Choose an event  - </option>
                     {events.map(ev => (
                       <option key={ev.eventId} value={ev.eventId}>
                         {ev.eventTitle}{ev.eventDate ? ` · ${ev.eventDate}` : ""}
@@ -298,7 +298,7 @@ export default function EmailCompose() {
                     </span>
                     <span style={{ fontSize: "0.8rem", color: "#555" }}>
                       {eventCount === null ? "Counting recipients…"
-                        : eventCount === 0 ? "No recipients match — adjust status selection"
+                        : eventCount === 0 ? "No recipients match  -  adjust status selection"
                         : `recipient${eventCount === 1 ? "" : "s"} will receive this email`}
                     </span>
                     {recipientStatuses.length === 0 && (

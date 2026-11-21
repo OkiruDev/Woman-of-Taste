@@ -287,7 +287,7 @@ function SuccessState({ info }: { info: RefundInfo | null }) {
         Details Received
       </h2>
       <p style={{ color: "#16a34a", fontWeight: 700, fontSize: "0.82rem", margin: "0 0 1.25rem", letterSpacing: "0.05em" }}>
-        THANK YOU — WE'LL PROCESS YOUR REFUND SHORTLY
+        THANK YOU  -  WE'LL PROCESS YOUR REFUND SHORTLY
       </p>
       {info && (
         <div style={{ background: "hsl(40,25%,98%)", borderRadius: 12, padding: "1.1rem 1.25rem", marginBottom: "1.25rem", border: "1px solid hsl(40,25%,88%)", textAlign: "left" }}>

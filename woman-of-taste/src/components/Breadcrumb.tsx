@@ -11,7 +11,7 @@ const routeLabels: Record<string, string> = {
   partnerships: "Partnerships",
   contact: "Contact",
   blog: "Blog",
-  "devil-wears-prada-screening-apr-2026": "Devil Wears Prada II — May 2026",
+  "devil-wears-prada-screening-apr-2026": "Devil Wears Prada II  -  May 2026",
 };
 
 export default function Breadcrumb() {

@@ -153,7 +153,7 @@ newsletterRouter.post("/newsletter", async (req, res) => {
       <div class="body">
         <p class="greeting">Welcome, ${escapeHtml(displayName)}.</p>
         <p>You have joined a circle of women who believe that dining is an art, hospitality is a language, and every meal is a story worth telling.</p>
-        <p>Expect curated journal entries, exclusive event invitations, behind-the-scenes hospitality stories, and refined dining inspiration — delivered with intention.</p>
+        <p>Expect curated journal entries, exclusive event invitations, behind-the-scenes hospitality stories, and refined dining inspiration  -  delivered with intention.</p>
         <p style="font-style: italic; color: #6b5c4e;">We are delighted to have you here.</p>
         <p>With warmth,<br /><span class="gold">Patience Bwanya (PashieB)</span><br />Founder, Woman of Taste</p>
       </div>
@@ -195,7 +195,7 @@ newsletterRouter.post("/newsletter", async (req, res) => {
         mailer.sendMail({
           from: `"Woman of Taste" <${smtpUser}>`,
           to: normalized,
-          subject: "Welcome to Woman of Taste — Savory & Soulful",
+          subject: "Welcome to Woman of Taste  -  Savory & Soulful",
           html: welcomeHtml,
           text: `Welcome, ${displayName}.\n\nYou have joined the Woman of Taste community.\n\nExpect curated journal entries, exclusive event invitations, and refined dining inspiration.\n\nWith warmth,\nPatience Bwanya (PashieB)\nFounder, Woman of Taste\nwomanoftaste.co.za`,
         }),
@@ -204,7 +204,7 @@ newsletterRouter.post("/newsletter", async (req, res) => {
           to: smtpUser,
           subject: `[WOT Newsletter] New subscriber: ${normalized}`,
           html: notifyHtml,
-          text: `New subscriber: ${normalized} (${displayName}) — Total: ${subscribers.length}`,
+          text: `New subscriber: ${normalized} (${displayName})  -  Total: ${subscribers.length}`,
         }),
       ]);
     } catch (err) {

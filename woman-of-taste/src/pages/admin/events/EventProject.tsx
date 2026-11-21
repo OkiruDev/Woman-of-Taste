@@ -12,7 +12,7 @@ import {
 const R = (v: number | string | null) =>
   `R\u202f${Number(v ?? 0).toLocaleString("en-ZA", { minimumFractionDigits: 2 })}`;
 function fmtDate(d: string | null) {
-  if (!d) return "—";
+  if (!d) return " - ";
   return new Date(d).toLocaleDateString("en-ZA", { weekday: "short", day: "numeric", month: "long", year: "numeric" });
 }
 function isoDate(d: string | null) {
@@ -143,7 +143,7 @@ function OverviewTab({ project, onSave }: { project: Project; onSave: (p: Partia
             <label style={{ display: "block", fontSize: "0.68rem", fontWeight: 700, color: "#aaa", letterSpacing: "0.08em", textTransform: "uppercase", marginBottom: 4, fontFamily: FONT }}>Venue</label>
             {editing
               ? <input value={form.venue ?? ""} onChange={e => setForm(f => ({ ...f, venue: e.target.value }))} placeholder="Venue name" style={INPUT} />
-              : <div style={{ display: "flex", alignItems: "center", gap: 6, fontFamily: FONT, fontSize: "0.85rem", color: "#374151" }}><MapPin size={14} color="#8b5cf6" />{project.venue || "—"}</div>
+              : <div style={{ display: "flex", alignItems: "center", gap: 6, fontFamily: FONT, fontSize: "0.85rem", color: "#374151" }}><MapPin size={14} color="#8b5cf6" />{project.venue || " - "}</div>
             }
           </div>
           {/* Venue contact */}
@@ -151,7 +151,7 @@ function OverviewTab({ project, onSave }: { project: Project; onSave: (p: Partia
             <label style={{ display: "block", fontSize: "0.68rem", fontWeight: 700, color: "#aaa", letterSpacing: "0.08em", textTransform: "uppercase", marginBottom: 4, fontFamily: FONT }}>Venue Contact</label>
             {editing
               ? <input value={form.venue_contact ?? ""} onChange={e => setForm(f => ({ ...f, venue_contact: e.target.value }))} placeholder="Name / phone / email" style={INPUT} />
-              : <div style={{ fontFamily: FONT, fontSize: "0.85rem", color: "#374151" }}>{project.venue_contact || "—"}</div>
+              : <div style={{ fontFamily: FONT, fontSize: "0.85rem", color: "#374151" }}>{project.venue_contact || " - "}</div>
             }
           </div>
           {/* Capacity */}
@@ -159,7 +159,7 @@ function OverviewTab({ project, onSave }: { project: Project; onSave: (p: Partia
             <label style={{ display: "block", fontSize: "0.68rem", fontWeight: 700, color: "#aaa", letterSpacing: "0.08em", textTransform: "uppercase", marginBottom: 4, fontFamily: FONT }}>Capacity</label>
             {editing
               ? <input type="number" value={form.capacity ?? ""} onChange={e => setForm(f => ({ ...f, capacity: e.target.value ? parseInt(e.target.value) : undefined }))} placeholder="Max guests" style={INPUT} />
-              : <div style={{ display: "flex", alignItems: "center", gap: 6, fontFamily: FONT, fontSize: "0.85rem", color: "#374151" }}><Users size={14} color="#8b5cf6" />{project.capacity ?? "—"}</div>
+              : <div style={{ display: "flex", alignItems: "center", gap: 6, fontFamily: FONT, fontSize: "0.85rem", color: "#374151" }}><Users size={14} color="#8b5cf6" />{project.capacity ?? " - "}</div>
             }
           </div>
           {/* Status */}
@@ -177,7 +177,7 @@ function OverviewTab({ project, onSave }: { project: Project; onSave: (p: Partia
             <label style={{ display: "block", fontSize: "0.68rem", fontWeight: 700, color: "#aaa", letterSpacing: "0.08em", textTransform: "uppercase", marginBottom: 4, fontFamily: FONT }}>Total Budget</label>
             {editing
               ? <input type="number" value={form.total_budget ?? ""} onChange={e => setForm(f => ({ ...f, total_budget: e.target.value ? parseFloat(e.target.value) : undefined }))} placeholder="0.00" style={INPUT} />
-              : <div style={{ fontFamily: FONT, fontSize: "0.85rem", color: "#374151", fontWeight: 600 }}>{project.total_budget ? R(project.total_budget) : "—"}</div>
+              : <div style={{ fontFamily: FONT, fontSize: "0.85rem", color: "#374151", fontWeight: 600 }}>{project.total_budget ? R(project.total_budget) : " - "}</div>
             }
           </div>
         </div>
@@ -465,7 +465,7 @@ function BudgetTab({ project, onSave }: { project: Project; onSave: (p: Partial<
           <div>
             <div style={{ display: "flex", justifyContent: "space-between", marginBottom: 5 }}>
               <span style={{ fontFamily: FONT, fontSize: "0.72rem", color: "#9ca3af" }}>Budget used</span>
-              <span style={{ fontFamily: FONT, fontSize: "0.72rem", fontWeight: 700, color: overBudget ? "#dc2626" : "#374151" }}>{pctUsed}%{overBudget ? " — over budget!" : ""}</span>
+              <span style={{ fontFamily: FONT, fontSize: "0.72rem", fontWeight: 700, color: overBudget ? "#dc2626" : "#374151" }}>{pctUsed}%{overBudget ? "  -  over budget!" : ""}</span>
             </div>
             <div style={{ height: 8, background: "#f0f0f0", borderRadius: 99, overflow: "hidden" }}>
               <div style={{ height: "100%", width: `${Math.min(100, pctUsed)}%`, background: overBudget ? "#dc2626" : "hsl(225,50%,35%)", borderRadius: 99, transition: "width 0.4s" }} />
@@ -501,7 +501,7 @@ function BudgetTab({ project, onSave }: { project: Project; onSave: (p: Partial<
             </div>
             <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 8 }}>
               <input type="number" placeholder="Estimated (R)" value={newForm.estimatedAmount} onChange={e => setNewForm(f => ({ ...f, estimatedAmount: e.target.value }))} style={INPUT} />
-              <input type="number" placeholder="Actual (R) — optional" value={newForm.actualAmount} onChange={e => setNewForm(f => ({ ...f, actualAmount: e.target.value }))} style={INPUT} />
+              <input type="number" placeholder="Actual (R)  -  optional" value={newForm.actualAmount} onChange={e => setNewForm(f => ({ ...f, actualAmount: e.target.value }))} style={INPUT} />
             </div>
             <input placeholder="Notes (optional)" value={newForm.notes} onChange={e => setNewForm(f => ({ ...f, notes: e.target.value }))} style={INPUT} />
             <div style={{ display: "flex", gap: 8, alignItems: "center" }}>

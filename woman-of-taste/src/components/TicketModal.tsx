@@ -120,11 +120,11 @@ export default function TicketModal({ event, onClose }: Props) {
               >
                 <div className="flex items-center gap-3">
                   <div
-                    className="w-9 h-9 rounded-full flex items-center justify-center flex-shrink-0"
+                    className="w-9 h-9 flex items-center justify-center flex-shrink-0"
                     style={{ background: "rgba(201,169,110,0.2)", border: "1px solid rgba(201,169,110,0.5)" }}
                   >
-                    <Ticket size={16} className="text-[hsl(38,45%,70%)]" />
-                  </div>
+                    <Ticket size={16} className="text-[hsl(225,52%,20%)]" />
+                  </div></div>
                   <div>
                     <p className="font-serif text-base font-medium text-white leading-none">
                       Reserve Your Ticket
@@ -333,14 +333,14 @@ export default function TicketModal({ event, onClose }: Props) {
                       className="flex flex-col items-center text-center py-8 gap-4"
                     >
                       <div
-                        className="w-16 h-16 rounded-full flex items-center justify-center mb-2"
+                        className="w-16 h-16 flex items-center justify-center mb-2"
                         style={{ background: "linear-gradient(135deg, hsl(145,55%,38%), hsl(145,45%,52%))" }}
                       >
                         <CheckCircle size={30} className="text-white" />
                       </div>
                       <h3 className="font-serif text-2xl text-[hsl(225,50%,22%)]">Reservation Confirmed</h3>
                       <p className="font-sans text-sm text-[hsl(28,18%,32%)] leading-relaxed max-w-sm">
-                        Your invoice has been sent to <strong>{form.email}</strong>. Please check your inbox — including spam — for payment instructions.
+                        Your invoice has been sent to <strong>{form.email}</strong>. Please check your inbox  -  including spam  -  for payment instructions.
                       </p>
 
                       <div className="w-full mt-2 p-5 rounded-2xl border border-[hsl(35,15%,86%)] bg-white text-left">
@@ -380,10 +380,10 @@ export default function TicketModal({ event, onClose }: Props) {
                       className="flex flex-col items-center text-center py-8 gap-4"
                     >
                       <div
-                        className="w-16 h-16 rounded-full flex items-center justify-center mb-2"
+                        className="w-16 h-16 flex items-center justify-center mb-2"
                         style={{ background: "hsl(0,60%,95%)", border: "1px solid hsl(0,60%,80%)" }}
                       >
-                        <AlertCircle size={28} className="text-red-500" />
+                        <AlertCircle size={28} className="text-[hsl(225,52%,20%)]" />
                       </div>
                       <h3 className="font-serif text-xl text-[hsl(225,50%,22%)]">Something went wrong</h3>
                       <p className="font-sans text-sm text-[hsl(28,18%,40%)] leading-relaxed max-w-sm">{errorMsg}</p>

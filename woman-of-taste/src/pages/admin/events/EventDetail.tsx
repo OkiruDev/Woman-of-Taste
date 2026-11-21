@@ -36,7 +36,7 @@ const STATUS_STYLES: Record<BookingStatus, { bg: string; text: string; label: st
 };
 
 function fmtDate(d: string | null) {
-  if (!d) return "—";
+  if (!d) return " - ";
   return new Date(d).toLocaleDateString("en-ZA", { day: "numeric", month: "short", year: "numeric" });
 }
 function fmtZAR(v: number) {

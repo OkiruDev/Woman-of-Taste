@@ -6,10 +6,10 @@ import { Sparkles, ArrowLeft, ChevronDown, ChevronUp, Wand2 } from "lucide-react
 
 const CATEGORIES = ["Editorial", "Events", "Dining", "Lifestyle", "Womanhood", "Culture", "Hospitality"];
 const TONES = [
-  { value: "aspirational", label: "Aspirational — elevated, dreamy, inspiring" },
-  { value: "editorial", label: "Editorial — journalistic, opinionated, sharp" },
-  { value: "intimate", label: "Intimate — warm, personal, confessional" },
-  { value: "analytical", label: "Analytical — thoughtful, discerning, insightful" },
+  { value: "aspirational", label: "Aspirational  -  elevated, dreamy, inspiring" },
+  { value: "editorial", label: "Editorial  -  journalistic, opinionated, sharp" },
+  { value: "intimate", label: "Intimate  -  warm, personal, confessional" },
+  { value: "analytical", label: "Analytical  -  thoughtful, discerning, insightful" },
 ];
 
 const INPUT = { padding: "0.65rem 0.9rem", border: "1px solid #ddd", borderRadius: 8, fontSize: "0.85rem", fontFamily: "Raleway, sans-serif", outline: "none", width: "100%", boxSizing: "border-box" as const };
@@ -131,7 +131,7 @@ export default function BlogGenerate() {
           </div>
 
           <div style={{ marginBottom: "1.25rem" }}>
-            <label style={LABEL}>Additional Notes <span style={{ fontWeight: 400, textTransform: "none", letterSpacing: 0 }}>(optional — angle, key points, tone)</span></label>
+            <label style={LABEL}>Additional Notes <span style={{ fontWeight: 400, textTransform: "none", letterSpacing: 0 }}>(optional  -  angle, key points, tone)</span></label>
             <textarea
               value={notes}
               onChange={e => setNotes(e.target.value)}
@@ -161,7 +161,7 @@ export default function BlogGenerate() {
           {generating && (
             <div style={{ marginTop: "1rem", display: "flex", alignItems: "center", gap: 10, color: "#888", fontSize: "0.82rem" }}>
               <div style={{ width: 20, height: 20, border: "2px solid #ddd", borderTopColor: "hsl(38,45%,50%)", borderRadius: "50%", animation: "spin 0.9s linear infinite" }} />
-              Crafting your article — this takes about 10 seconds…
+              Crafting your article  -  this takes about 10 seconds…
               <style>{`@keyframes spin{to{transform:rotate(360deg)}}`}</style>
             </div>
           )}
@@ -173,7 +173,7 @@ export default function BlogGenerate() {
             {/* Success banner */}
             <div style={{ padding: "0.9rem 1.25rem", background: "linear-gradient(135deg,#f0fff4,#fafff5)", border: "1px solid #bbf7d0", borderRadius: 10, display: "flex", alignItems: "center", gap: 10 }}>
               <span style={{ fontSize: "1.1rem" }}>✨</span>
-              <span style={{ fontSize: "0.83rem", color: "#15803d", fontWeight: 600 }}>Post generated — review and save as draft below, or open in the editor to refine it.</span>
+              <span style={{ fontSize: "0.83rem", color: "#15803d", fontWeight: 600 }}>Post generated  -  review and save as draft below, or open in the editor to refine it.</span>
             </div>
 
             {/* Title & Meta */}

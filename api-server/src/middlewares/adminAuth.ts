@@ -1,6 +1,6 @@
 import jwt from "jsonwebtoken";
 
-// Throws instead of falling back to a hardcoded secret — the fallback used to be a fixed
+// Throws instead of falling back to a hardcoded secret  -  the fallback used to be a fixed
 // string ("wot-admin-fallback") committed to the repo, so anyone reading the source could
 // forge admin tokens if the env var was ever unset. Callers below fail closed (401/503)
 // on this rather than letting it crash the process, since a misconfigured secret shouldn't
@@ -33,13 +33,13 @@ function verifyAdmin(req: any, res: any, next: any, allowQueryToken: boolean) {
   }
 }
 
-// Use for all normal admin API calls (fetch/XHR) — token must come via the Authorization header.
+// Use for all normal admin API calls (fetch/XHR)  -  token must come via the Authorization header.
 export function requireAdminAuth(req: any, res: any, next: any) {
   return verifyAdmin(req, res, next, false);
 }
 
 // Use ONLY for endpoints opened via direct navigation (window.open / <a href>), where the
-// frontend can't attach an Authorization header — e.g. invoice PDF and CSV export downloads.
+// frontend can't attach an Authorization header  -  e.g. invoice PDF and CSV export downloads.
 export function requireAdminAuthAllowQueryToken(req: any, res: any, next: any) {
   return verifyAdmin(req, res, next, true);
 }

@@ -25,7 +25,7 @@ function isAdminEmail(email: string): boolean {
   return email.trim().toLowerCase().endsWith(`@${ADMIN_DOMAIN}`);
 }
 
-// POST /api/admin/auth — exchange email + password for JWT
+// POST /api/admin/auth  -  exchange email + password for JWT
 adminRouter.post("/admin/auth", (req, res) => {
   const { email, password } = req.body as { email?: string; password?: string };
   const adminPassword = process.env["ADMIN_PASSWORD"];
@@ -53,7 +53,7 @@ adminRouter.post("/admin/auth", (req, res) => {
   return res.json({ ok: true, token });
 });
 
-// GET /api/admin/bookings — list all bookings
+// GET /api/admin/bookings  -  list all bookings
 adminRouter.get("/admin/bookings", authMiddleware, async (_req, res) => {
   const bookings = await db
     .select()
@@ -62,7 +62,7 @@ adminRouter.get("/admin/bookings", authMiddleware, async (_req, res) => {
   return res.json({ ok: true, bookings });
 });
 
-// PATCH /api/admin/bookings/:id — update notes or status
+// PATCH /api/admin/bookings/:id  -  update notes or status
 adminRouter.patch("/admin/bookings/:id", authMiddleware, async (req, res) => {
   const id = parseInt(req.params.id);
   if (isNaN(id)) return res.status(400).json({ ok: false, error: "Invalid ID." });
@@ -81,7 +81,7 @@ adminRouter.patch("/admin/bookings/:id", authMiddleware, async (req, res) => {
   return res.json({ ok: true });
 });
 
-// DELETE /api/admin/bookings/:id — permanently delete a booking
+// DELETE /api/admin/bookings/:id  -  permanently delete a booking
 adminRouter.delete("/admin/bookings/:id", authMiddleware, async (req, res) => {
   const id = parseInt(req.params.id);
   if (isNaN(id)) return res.status(400).json({ ok: false, error: "Invalid ID." });
@@ -93,7 +93,7 @@ adminRouter.delete("/admin/bookings/:id", authMiddleware, async (req, res) => {
   return res.json({ ok: true, message: `Booking ${booking.invoiceNumber} deleted.` });
 });
 
-// POST /api/admin/bookings/:id/paid — mark as paid, generate QR token, send cinema ticket email
+// POST /api/admin/bookings/:id/paid  -  mark as paid, generate QR token, send cinema ticket email
 adminRouter.post("/admin/bookings/:id/paid", authMiddleware, async (req, res) => {
   const id = parseInt(req.params.id);
   if (isNaN(id)) return res.status(400).json({ ok: false, error: "Invalid ID." });
@@ -120,7 +120,7 @@ adminRouter.post("/admin/bookings/:id/paid", authMiddleware, async (req, res) =>
   const transporter = createTransporter();
   if (transporter) {
     try {
-      // Generate QR code as PNG buffer (CID attachment — works in all email clients)
+      // Generate QR code as PNG buffer (CID attachment  -  works in all email clients)
       const qrCid = `entry-qr-${booking.invoiceNumber}@wot`;
       const qrBuffer = await QRCode.toBuffer(ticketPageUrl, {
         width: 240,
@@ -187,7 +187,7 @@ adminRouter.post("/admin/bookings/:id/paid", authMiddleware, async (req, res) =>
   return res.json({ ok: true, message: "Marked as paid. Cinema ticket sent." });
 });
 
-// GET /api/ticket/:qrToken/qr.png — returns QR code as PNG image
+// GET /api/ticket/:qrToken/qr.png  -  returns QR code as PNG image
 adminRouter.get("/ticket/:qrToken/qr.png", async (req, res) => {
   const { qrToken } = req.params;
   const appUrl = process.env["APP_URL"] ?? "https://womanoftaste.co.za";
@@ -207,7 +207,7 @@ adminRouter.get("/ticket/:qrToken/qr.png", async (req, res) => {
   }
 });
 
-// GET /api/ticket/:qrToken — public endpoint to fetch ticket details for the guest ticket page
+// GET /api/ticket/:qrToken  -  public endpoint to fetch ticket details for the guest ticket page
 adminRouter.get("/ticket/:qrToken", async (req, res) => {
   const { qrToken } = req.params;
   if (!qrToken) return res.status(400).json({ ok: false, error: "Missing token." });
@@ -240,7 +240,7 @@ adminRouter.get("/ticket/:qrToken", async (req, res) => {
   });
 });
 
-// POST /api/admin/check-in/:qrToken — scan QR code to mark guest as checked in
+// POST /api/admin/check-in/:qrToken  -  scan QR code to mark guest as checked in
 adminRouter.post("/admin/check-in/:qrToken", authMiddleware, async (req, res) => {
   const { qrToken } = req.params;
   if (!qrToken) return res.status(400).json({ ok: false, error: "Missing token." });
@@ -288,7 +288,7 @@ adminRouter.post("/admin/check-in/:qrToken", authMiddleware, async (req, res) =>
   });
 });
 
-// POST /api/admin/bookings/:id/check-in — check in a guest by booking ID (from register)
+// POST /api/admin/bookings/:id/check-in  -  check in a guest by booking ID (from register)
 adminRouter.post("/admin/bookings/:id/check-in", authMiddleware, async (req, res) => {
   const id = parseInt(req.params.id);
   if (isNaN(id)) return res.status(400).json({ ok: false, error: "Invalid ID." });
@@ -324,7 +324,7 @@ adminRouter.post("/admin/bookings/:id/check-in", authMiddleware, async (req, res
   });
 });
 
-// GET /api/admin/attendance — get attendance list (optionally filter by eventId)
+// GET /api/admin/attendance  -  get attendance list (optionally filter by eventId)
 adminRouter.get("/admin/attendance", authMiddleware, async (req, res) => {
   const { eventId } = req.query as { eventId?: string };
 
@@ -359,7 +359,7 @@ adminRouter.get("/admin/attendance", authMiddleware, async (req, res) => {
   return res.json({ ok: true, guests: result, events });
 });
 
-// POST /api/admin/bookings/:id/overdue — mark as overdue + send personal payment reminder
+// POST /api/admin/bookings/:id/overdue  -  mark as overdue + send personal payment reminder
 adminRouter.post("/admin/bookings/:id/overdue", authMiddleware, async (req, res) => {
   const id = parseInt(req.params.id);
   if (isNaN(id)) return res.status(400).json({ ok: false, error: "Invalid ID." });
@@ -379,7 +379,7 @@ adminRouter.post("/admin/bookings/:id/overdue", authMiddleware, async (req, res)
 
   const transporter = createTransporter();
   if (!transporter) {
-    console.warn("[admin] Overdue email skipped — SMTP not configured.");
+    console.warn("[admin] Overdue email skipped  -  SMTP not configured.");
     return res.json({ ok: true, message: "Marked overdue. Email not sent (SMTP not configured)." });
   }
 
@@ -402,20 +402,20 @@ adminRouter.post("/admin/bookings/:id/overdue", authMiddleware, async (req, res)
 
   try {
     await transporter.sendMail({
-      from: `"Patience Bwanya — Woman of Taste" <${smtpUser}>`,
+      from: `"Patience Bwanya  -  Woman of Taste" <${smtpUser}>`,
       to: booking.email,
       cc: smtpUser,
-      subject: `Re: Your booking is confirmed — invoice attached — Woman of Taste`,
+      subject: `Re: Your booking is confirmed  -  invoice attached  -  Woman of Taste`,
       html: await buildOverdueReminderEmail(emailData),
     });
     return res.json({ ok: true, message: "Marked overdue. Payment reminder sent." });
   } catch (err) {
     console.error("[admin] Overdue reminder email failed:", err);
-    return res.json({ ok: true, message: "Marked overdue. Email delivery failed — check SMTP logs." });
+    return res.json({ ok: true, message: "Marked overdue. Email delivery failed  -  check SMTP logs." });
   }
 });
 
-// POST /api/admin/bookings/:id/followup — send manual follow-up email
+// POST /api/admin/bookings/:id/followup  -  send manual follow-up email
 adminRouter.post("/admin/bookings/:id/followup", authMiddleware, async (req, res) => {
   const id = parseInt(req.params.id);
   if (isNaN(id)) return res.status(400).json({ ok: false, error: "Invalid ID." });
@@ -452,7 +452,7 @@ adminRouter.post("/admin/bookings/:id/followup", authMiddleware, async (req, res
     await transporter.sendMail({
       from: `"Woman of Taste Events" <${smtpUser}>`,
       to: booking.email,
-      subject: `Friendly reminder — your Woman of Taste booking payment`,
+      subject: `Friendly reminder  -  your Woman of Taste booking payment`,
       html: await buildFollowup1Email(emailData),
     });
 
@@ -468,7 +468,7 @@ adminRouter.post("/admin/bookings/:id/followup", authMiddleware, async (req, res
   }
 });
 
-// POST /api/admin/bookings/:id/approve — approve & send invoice email
+// POST /api/admin/bookings/:id/approve  -  approve & send invoice email
 adminRouter.post("/admin/bookings/:id/approve", authMiddleware, async (req, res) => {
   const id = parseInt(req.params.id);
   if (isNaN(id)) return res.status(400).json({ ok: false, error: "Invalid ID." });
@@ -503,7 +503,7 @@ adminRouter.post("/admin/bookings/:id/approve", authMiddleware, async (req, res)
       const mailOptions: Parameters<typeof transporter.sendMail>[0] = {
         from: `"Woman of Taste Events" <${smtpUser}>`,
         to: booking.email,
-        subject: `Your booking is confirmed — invoice attached — Woman of Taste`,
+        subject: `Your booking is confirmed  -  invoice attached  -  Woman of Taste`,
         html: await buildInvoiceConfirmationEmail(emailData, dueDate),
       };
       if (pdfPath && fs.existsSync(pdfPath)) {
@@ -518,7 +518,7 @@ adminRouter.post("/admin/bookings/:id/approve", authMiddleware, async (req, res)
   return res.json({ ok: true, emailSent, message: `Booking approved. Invoice ${emailSent ? "sent to " + booking.email : "generated (email failed)."}` });
 });
 
-// POST /api/admin/bookings/:id/decline — decline & notify guest
+// POST /api/admin/bookings/:id/decline  -  decline & notify guest
 adminRouter.post("/admin/bookings/:id/decline", authMiddleware, async (req, res) => {
   const id = parseInt(req.params.id);
   if (isNaN(id)) return res.status(400).json({ ok: false, error: "Invalid ID." });
@@ -556,7 +556,7 @@ adminRouter.post("/admin/bookings/:id/decline", authMiddleware, async (req, res)
   return res.json({ ok: true, emailSent, message: `Booking declined. Guest ${emailSent ? "notified at " + booking.email : "notification failed."}` });
 });
 
-// POST /api/admin/bookings/:id/cancel-nonpayment — cancel due to non-payment, keep contact, send warm email
+// POST /api/admin/bookings/:id/cancel-nonpayment  -  cancel due to non-payment, keep contact, send warm email
 adminRouter.post("/admin/bookings/:id/cancel-nonpayment", authMiddleware, async (req, res) => {
   const id = parseInt(req.params.id);
   if (isNaN(id)) return res.status(400).json({ ok: false, error: "Invalid ID." });
@@ -597,10 +597,10 @@ adminRouter.post("/admin/bookings/:id/cancel-nonpayment", authMiddleware, async 
   if (transporter) {
     try {
       await transporter.sendMail({
-        from: `"Patience Bwanya — Woman of Taste" <${smtpUser}>`,
+        from: `"Patience Bwanya  -  Woman of Taste" <${smtpUser}>`,
         to: booking.email,
         cc: smtpUser,
-        subject: `Your Woman of Taste reservation — ${booking.eventTitle}`,
+        subject: `Your Woman of Taste reservation  -  ${booking.eventTitle}`,
         html: buildNonPaymentCancellationEmail(emailData),
       });
       emailSent = true;
@@ -613,11 +613,11 @@ adminRouter.post("/admin/bookings/:id/cancel-nonpayment", authMiddleware, async 
   return res.json({
     ok: true,
     emailSent,
-    message: `Reservation cancelled. Contact kept on record. ${emailSent ? `Cancellation email sent to ${booking.email}.` : "Email delivery failed — check SMTP logs."}`,
+    message: `Reservation cancelled. Contact kept on record. ${emailSent ? `Cancellation email sent to ${booking.email}.` : "Email delivery failed  -  check SMTP logs."}`,
   });
 });
 
-// GET /api/admin/bookings/:id/invoice — download PDF (navigated to directly, so it accepts ?token= too)
+// GET /api/admin/bookings/:id/invoice  -  download PDF (navigated to directly, so it accepts ?token= too)
 adminRouter.get("/admin/bookings/:id/invoice", requireAdminAuthAllowQueryToken, async (req, res) => {
   const id = parseInt(req.params.id);
   if (isNaN(id)) return res.status(400).json({ ok: false, error: "Invalid ID." });
@@ -664,8 +664,8 @@ adminRouter.get("/admin/bookings/:id/invoice", requireAdminAuthAllowQueryToken, 
   return res.sendFile(path.resolve(pdfPath!));
 });
 
-/* ── POST /api/admin/content-reminder/send — manual trigger (JWT required) ── */
-// GET /api/admin/events — distinct events with aggregated stats
+/* ── POST /api/admin/content-reminder/send  -  manual trigger (JWT required) ── */
+// GET /api/admin/events  -  distinct events with aggregated stats
 adminRouter.get("/admin/events", authMiddleware, async (_req, res) => {
   try {
     const result = await db.execute(sql`
@@ -690,7 +690,7 @@ adminRouter.get("/admin/events", authMiddleware, async (_req, res) => {
   }
 });
 
-// GET /api/admin/events/:eventTitle/bookings — bookings for one event
+// GET /api/admin/events/:eventTitle/bookings  -  bookings for one event
 adminRouter.get("/admin/events/:eventTitle/bookings", authMiddleware, async (req, res) => {
   try {
     const { eventTitle } = req.params;
@@ -705,7 +705,7 @@ adminRouter.get("/admin/events/:eventTitle/bookings", authMiddleware, async (req
   }
 });
 
-// GET /api/admin/events/:eventId/bank-details — the Woman of Taste default plus
+// GET /api/admin/events/:eventId/bank-details  -  the Woman of Taste default plus
 // any custom override configured for this one event
 adminRouter.get("/admin/events/:eventId/bank-details", authMiddleware, async (req, res) => {
   try {
@@ -719,7 +719,7 @@ adminRouter.get("/admin/events/:eventId/bank-details", authMiddleware, async (re
   }
 });
 
-// PUT /api/admin/events/:eventId/bank-details — set a custom bank details
+// PUT /api/admin/events/:eventId/bank-details  -  set a custom bank details
 // override for this event, or pass bankDetails: null to clear it and revert
 // to the Woman of Taste default
 adminRouter.put("/admin/events/:eventId/bank-details", authMiddleware, async (req, res) => {
@@ -734,7 +734,7 @@ adminRouter.put("/admin/events/:eventId/bank-details", authMiddleware, async (re
   }
 });
 
-// GET /api/admin/events/:eventId/booking-status — the current admin override
+// GET /api/admin/events/:eventId/booking-status  -  the current admin override
 // for whether this event accepts bookings (null = using the code default)
 adminRouter.get("/admin/events/:eventId/booking-status", authMiddleware, async (req, res) => {
   try {
@@ -747,7 +747,7 @@ adminRouter.get("/admin/events/:eventId/booking-status", authMiddleware, async (
   }
 });
 
-// PUT /api/admin/events/:eventId/booking-status — force bookings open/closed
+// PUT /api/admin/events/:eventId/booking-status  -  force bookings open/closed
 // for this event, or pass open: null to clear the override and use the code default
 adminRouter.put("/admin/events/:eventId/booking-status", authMiddleware, async (req, res) => {
   try {
@@ -771,7 +771,7 @@ adminRouter.post("/admin/content-reminder/send", authMiddleware, async (_req, re
   }
 });
 
-/* ── POST /api/admin/social-reminder/send — manual trigger (JWT required) ── */
+/* ── POST /api/admin/social-reminder/send  -  manual trigger (JWT required) ── */
 adminRouter.post("/admin/social-reminder/send", authMiddleware, async (_req, res) => {
   try {
     await sendMonthlySocialReminder();

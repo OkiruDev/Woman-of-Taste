@@ -94,7 +94,7 @@ export default function ConsentBanner() {
           >
             We use cookies to understand how visitors engage with our site and
             to improve your experience. You can accept or decline analytics
-            tracking — essential cookies are always active.{" "}
+            tracking  -  essential cookies are always active.{" "}
             <a
               href="/contact"
               style={{

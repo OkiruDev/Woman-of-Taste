@@ -27,7 +27,7 @@ function weekMonday() {
 const ANIMATED_DIVIDER = `<div style="text-align:center;margin:2.5rem 0;"><svg xmlns="http://www.w3.org/2000/svg" width="300" height="32" viewBox="0 0 300 32"><style>@keyframes wotFade{0%,100%{opacity:.45}50%{opacity:1}}.d1{animation:wotFade 2.8s ease-in-out infinite}.d2{animation:wotFade 2.8s ease-in-out infinite .5s}.d3{animation:wotFade 2.8s ease-in-out infinite 1s}</style><line x1="0" y1="16" x2="108" y2="16" stroke="#c9a96e" stroke-width="0.9" class="d1"/><path d="M116 16 L123 9 L130 16 L123 23 Z" fill="none" stroke="#c9a96e" stroke-width="1.2" class="d2"/><circle cx="150" cy="16" r="4.5" fill="#c9a96e" class="d3"/><path d="M170 16 L177 9 L184 16 L177 23 Z" fill="none" stroke="#c9a96e" stroke-width="1.2" class="d2"/><line x1="192" y1="16" x2="300" y2="16" stroke="#c9a96e" stroke-width="0.9" class="d1"/></svg></div>`;
 const ANIMATED_HEADER_ORNAMENT = `<div style="text-align:center;margin:0 0 2rem;"><svg xmlns="http://www.w3.org/2000/svg" width="180" height="24" viewBox="0 0 180 24"><style>@keyframes wotShimmer{0%,100%{opacity:.5;transform:scaleX(.95)}50%{opacity:1;transform:scaleX(1)}}.sh{animation:wotShimmer 3s ease-in-out infinite;transform-origin:center}</style><g class="sh"><line x1="0" y1="12" x2="60" y2="12" stroke="#c9a96e" stroke-width="0.8"/><polygon points="66,12 72,7 78,12 72,17" fill="none" stroke="#c9a96e" stroke-width="1"/><circle cx="90" cy="12" r="3.5" fill="#c9a96e"/><polygon points="102,12 108,7 114,12 108,17" fill="none" stroke="#c9a96e" stroke-width="1"/><line x1="120" y1="12" x2="180" y2="12" stroke="#c9a96e" stroke-width="0.8"/></g></svg></div>`;
 
-const WOT_BRAND = `Woman of Taste (WOT) is a premium South African lifestyle, dining and hospitality brand founded by Patience Bwanya (@pashieb_the_wot on TikTok & Instagram). Voice: warm, sophisticated, feminine, editorial, intellectually curious — Condé Nast Traveller meets Black women-led African luxury. Never preachy. Always intentional.`;
+const WOT_BRAND = `Woman of Taste (WOT) is a premium South African lifestyle, dining and hospitality brand founded by Patience Bwanya (@pashieb_the_wot on TikTok & Instagram). Voice: warm, sophisticated, feminine, editorial, intellectually curious  -  Condé Nast Traveller meets Black women-led African luxury. Never preachy. Always intentional.`;
 
 // ── GET /api/admin/content-direction ─────────────────────────────────────────
 router.get("/admin/content-direction", authMiddleware, async (_req, res) => {
@@ -169,14 +169,14 @@ This week's blog post topic: "${blogData.title}"
 
 Write an engaging WOT email newsletter that:
 1. Connects to this week's blog content and invites readers to read the full post
-2. Incorporates Patience's TikTok vibe — personal, relatable, aspirational
+2. Incorporates Patience's TikTok vibe  -  personal, relatable, aspirational
 3. Includes a CTA to follow @pashieb_the_wot on TikTok
 4. Feels like a personal note from Patience to her community
 
 Requirements:
 - Warm personal greeting (e.g. "Hello beautiful," or "Dear WOT family,")
 - 2-3 sections with HTML subheadings
-- Body only — no header, footer, unsubscribe link
+- Body only  -  no header, footer, unsubscribe link
 - Use this animated divider between sections: ${dividerHtml}
 - HTML: <p>, <h2>, <h3>, <strong>, <em>, <ul><li>, <a href="">
 - 280-400 words

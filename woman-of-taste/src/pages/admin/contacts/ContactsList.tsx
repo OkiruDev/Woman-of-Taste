@@ -91,7 +91,7 @@ export default function ContactsList() {
     load();
   }
 
-  function fmtDate(d: string | null) { return d ? new Date(d).toLocaleDateString("en-ZA", { day: "numeric", month: "short", year: "numeric" }) : "—"; }
+  function fmtDate(d: string | null) { return d ? new Date(d).toLocaleDateString("en-ZA", { day: "numeric", month: "short", year: "numeric" }) : " - "; }
   const totalPages = Math.ceil(total / PER);
 
   return (
@@ -183,11 +183,11 @@ export default function ContactsList() {
                       {c.optedOut && <span style={{ marginLeft: 6, fontSize: "0.65rem", background: "#fee2e2", color: "#dc2626", padding: "1px 6px", borderRadius: 99 }}>Opted Out</span>}
                     </td>
                     <td style={{ padding: "0.7rem 1rem", borderBottom: "1px solid #f0f0f5", color: "#555" }}>{c.email}</td>
-                    <td style={{ padding: "0.7rem 1rem", borderBottom: "1px solid #f0f0f5", color: "#777" }}>{c.phone || "—"}</td>
+                    <td style={{ padding: "0.7rem 1rem", borderBottom: "1px solid #f0f0f5", color: "#777" }}>{c.phone || " - "}</td>
                     <td style={{ padding: "0.7rem 1rem", borderBottom: "1px solid #f0f0f5" }}>
                       <span style={{ background: "#f0f4ff", color: "hsl(225,50%,40%)", fontSize: "0.7rem", padding: "2px 8px", borderRadius: 99, fontWeight: 600 }}>{c.source}</span>
                     </td>
-                    <td style={{ padding: "0.7rem 1rem", borderBottom: "1px solid #f0f0f5", color: "#777", maxWidth: 150, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{c.tags || "—"}</td>
+                    <td style={{ padding: "0.7rem 1rem", borderBottom: "1px solid #f0f0f5", color: "#777", maxWidth: 150, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{c.tags || " - "}</td>
                     <td style={{ padding: "0.7rem 1rem", borderBottom: "1px solid #f0f0f5", color: "#555", textAlign: "center" }}>{c.emailsReceived}</td>
                     <td style={{ padding: "0.7rem 1rem", borderBottom: "1px solid #f0f0f5", color: "#888", whiteSpace: "nowrap" }}>{fmtDate(c.createdAt)}</td>
                     <td style={{ padding: "0.7rem 1rem", borderBottom: "1px solid #f0f0f5" }}>

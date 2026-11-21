@@ -105,7 +105,7 @@ function DirectionTab() {
           Set Patience's content strategy. The AI uses this to generate weekly blog posts, emails, and SEO topics that align with her TikTok themes and drive cross-platform engagement.
         </p>
 
-        <label style={LABEL}>Focus Areas — what to target for traffic</label>
+        <label style={LABEL}>Focus Areas  -  what to target for traffic</label>
         <div style={{ display: "flex", flexWrap: "wrap", gap: 8, marginBottom: "1.25rem" }}>
           {FOCUS_AREAS.map(fa => (
             <button key={fa.key} onClick={() => toggleFocus(fa.key)} style={{
@@ -173,7 +173,7 @@ function DirectionTab() {
           <div>
             <label style={LABEL}>Additional Notes for AI</label>
             <textarea rows={3} value={form.notes} onChange={e => setForm(f => ({ ...f, notes: e.target.value }))} style={TEXTAREA}
-              placeholder="Any other context — upcoming events Patience is attending, partnerships, seasonal themes, things to avoid…" />
+              placeholder="Any other context  -  upcoming events Patience is attending, partnerships, seasonal themes, things to avoid…" />
           </div>
         </div>
       </div>
@@ -500,7 +500,7 @@ export default function ContentEngine() {
             <h2 style={{ margin: 0, fontFamily: SERIF, fontSize: "1.6rem", color: "hsl(225,50%,22%)" }}>Content Engine</h2>
           </div>
           <p style={{ margin: 0, fontFamily: FONT, fontSize: "0.82rem", color: "#888" }}>
-            Set Patience's content direction, auto-generate weekly blog + email drafts, and get AI-powered SEO topic ideas — all tied to her TikTok strategy.
+            Set Patience's content direction, auto-generate weekly blog + email drafts, and get AI-powered SEO topic ideas  -  all tied to her TikTok strategy.
           </p>
         </div>
 

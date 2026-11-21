@@ -45,7 +45,7 @@ export default function BlogList() {
     load();
   }
 
-  function fmtDate(d: string | null) { return d ? new Date(d).toLocaleDateString("en-ZA", { day: "numeric", month: "short", year: "numeric" }) : "—"; }
+  function fmtDate(d: string | null) { return d ? new Date(d).toLocaleDateString("en-ZA", { day: "numeric", month: "short", year: "numeric" }) : " - "; }
 
   return (
     <AdminLayout title="Blog Manager">

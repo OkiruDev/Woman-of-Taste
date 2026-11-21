@@ -18,8 +18,8 @@ export default function EventsCapeTown() {
   return (
     <Layout title="Women's Events in Cape Town">
       <Helmet>
-        <title>Women's Events in Cape Town | Woman of Taste — Coming Soon</title>
-        <meta name="description" content="Woman of Taste is expanding to Cape Town with curated women's events — wine experiences, coastal gatherings & dining events. Join the waitlist." />
+        <title>Women's Events in Cape Town | Woman of Taste  -  Coming Soon</title>
+        <meta name="description" content="Woman of Taste is expanding to Cape Town with curated women's events  -  wine experiences, coastal gatherings & dining events. Join the waitlist." />
         <meta property="og:title" content="Women's Events in Cape Town | Woman of Taste" />
         <meta property="og:description" content="Premium curated events for women coming to Cape Town. Join the waitlist for early access." />
         <meta property="og:url" content="https://womanoftaste.co.za/events/cape-town" />
@@ -32,7 +32,7 @@ export default function EventsCapeTown() {
         <div className="relative z-10 max-w-5xl mx-auto px-6 lg:px-12">
           <motion.div initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }}>
             <div className="flex items-center gap-2 mb-6">
-              <MapPin size={14} className="text-[hsl(38,45%,65%)]" />
+              <MapPin size={14} className="text-[hsl(225,52%,20%)]" />
               <span className="font-sans text-[11px] font-semibold tracking-[0.25em] uppercase text-[hsl(38,45%,65%)]">Cape Town, South Africa</span>
             </div>
             <span className="inline-block font-sans text-[10px] font-bold tracking-[0.3em] uppercase text-white/60 bg-white/10 px-4 py-2 rounded-full mb-6">Coming to Cape Town</span>
@@ -41,7 +41,7 @@ export default function EventsCapeTown() {
               <em className="text-[hsl(38,45%,65%)] not-italic">in Cape Town.</em>
             </h1>
             <p className="font-sans text-lg text-[hsl(40,25%,78%)] leading-relaxed max-w-2xl mb-10">
-              Cape Town is one of the most beautiful cities in the world — and it deserves events to match. Woman of Taste is bringing its curated experiences to the Cape. Be among the first to know when we arrive.
+              Cape Town is one of the most beautiful cities in the world  -  and it deserves events to match. Woman of Taste is bringing its curated experiences to the Cape. Be among the first to know when we arrive.
             </p>
             <div className="flex flex-wrap gap-4">
               <Link href="/contact">
@@ -69,7 +69,7 @@ export default function EventsCapeTown() {
               Cape Town is a city of incredible beauty, world-class cuisine, and a community of women who understand the art of living well. From the Winelands to the Waterfront, the Cape offers a backdrop for events unlike anywhere else in South Africa.
             </p>
             <p className="font-sans text-base text-[hsl(28,18%,22%)] leading-relaxed">
-              Woman of Taste is planning its Cape Town expansion — bringing the same premium curation, intimate atmosphere, and community spirit that has made our Johannesburg events sell out consistently. Register your interest now to be among the first invited when we launch.
+              Woman of Taste is planning its Cape Town expansion  -  bringing the same premium curation, intimate atmosphere, and community spirit that has made our Johannesburg events sell out consistently. Register your interest now to be among the first invited when we launch.
             </p>
           </motion.div>
         </div>
@@ -99,7 +99,7 @@ export default function EventsCapeTown() {
       <section className="py-16 bg-[hsl(225,50%,22%)]">
         <div className="max-w-3xl mx-auto px-6 lg:px-12 text-center">
           <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.6 }}>
-            <Mail size={28} className="text-[hsl(38,45%,65%)] mx-auto mb-6" />
+            <Mail size={28} className="text-[hsl(225,52%,20%)] mx-auto mb-6" />
             <h2 className="font-serif text-4xl font-light text-[hsl(40,25%,96%)] mb-4">Be first on the Cape Town list.</h2>
             <p className="font-sans text-base text-[hsl(40,25%,72%)] leading-relaxed mb-8">
               Register your interest and we'll contact you before Cape Town events are listed publicly. Priority access for waitlist members.

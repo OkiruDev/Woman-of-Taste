@@ -11,7 +11,7 @@ import { requireAdminAuth as authMiddleware } from "../middlewares/adminAuth.js"
 
 const statsRouter = Router();
 
-// GET /api/admin/stats — dashboard stats
+// GET /api/admin/stats  -  dashboard stats
 statsRouter.get("/admin/stats", authMiddleware, async (_req, res) => {
   const now = new Date();
   const monthStart = new Date(now.getFullYear(), now.getMonth(), 1);
@@ -42,13 +42,13 @@ statsRouter.get("/admin/stats", authMiddleware, async (_req, res) => {
   });
 });
 
-// GET /api/admin/activity — recent activity feed
+// GET /api/admin/activity  -  recent activity feed
 statsRouter.get("/admin/activity", authMiddleware, async (_req, res) => {
   const activity = await db.select().from(activityLogTable).orderBy(desc(activityLogTable.createdAt)).limit(20);
   return res.json({ ok: true, activity });
 });
 
-// GET /api/admin/dashboard — urgent action items + trend data for the home tab
+// GET /api/admin/dashboard  -  urgent action items + trend data for the home tab
 statsRouter.get("/admin/dashboard", authMiddleware, async (_req, res) => {
   const now = new Date();
   const thirtyDaysAgo = new Date(now.getTime() - 30 * 24 * 60 * 60 * 1000);
@@ -122,7 +122,7 @@ statsRouter.get("/admin/dashboard", authMiddleware, async (_req, res) => {
   });
 });
 
-// GET /api/admin/settings — all settings
+// GET /api/admin/settings  -  all settings
 statsRouter.get("/admin/settings", authMiddleware, async (_req, res) => {
   const rows = await db.select().from(adminSettingsTable);
   const settings: Record<string, string> = {};
@@ -130,7 +130,7 @@ statsRouter.get("/admin/settings", authMiddleware, async (_req, res) => {
   return res.json({ ok: true, settings });
 });
 
-// PATCH /api/admin/settings — update settings
+// PATCH /api/admin/settings  -  update settings
 statsRouter.patch("/admin/settings", authMiddleware, async (req, res) => {
   const updates = req.body as Record<string, string>;
   for (const [key, value] of Object.entries(updates)) {
@@ -144,7 +144,7 @@ statsRouter.patch("/admin/settings", authMiddleware, async (req, res) => {
   return res.json({ ok: true });
 });
 
-// POST /api/admin/settings/password — change admin password
+// POST /api/admin/settings/password  -  change admin password
 statsRouter.post("/admin/settings/password", authMiddleware, async (req, res) => {
   const { currentPassword, newPassword } = req.body;
   const adminPassword = process.env["ADMIN_PASSWORD"];
@@ -153,7 +153,7 @@ statsRouter.post("/admin/settings/password", authMiddleware, async (req, res) =>
   return res.json({ ok: false, error: "To change the password, update the ADMIN_PASSWORD secret in Replit Secrets and restart the server." });
 });
 
-// POST /api/admin/settings/test-openai — validate an OpenAI API key
+// POST /api/admin/settings/test-openai  -  validate an OpenAI API key
 statsRouter.post("/admin/settings/test-openai", authMiddleware, async (req, res) => {
   const { key } = req.body;
   if (!key || typeof key !== "string" || !key.startsWith("sk-")) {
@@ -167,11 +167,11 @@ statsRouter.post("/admin/settings/test-openai", authMiddleware, async (req, res)
   } catch (err: any) {
     const msg = err?.message ?? "Unknown error";
     const isAuth = msg.includes("Incorrect API key") || msg.includes("invalid_api_key") || err?.status === 401;
-    return res.status(400).json({ ok: false, error: isAuth ? "Invalid API key — check it at platform.openai.com." : `OpenAI error: ${msg}` });
+    return res.status(400).json({ ok: false, error: isAuth ? "Invalid API key  -  check it at platform.openai.com." : `OpenAI error: ${msg}` });
   }
 });
 
-// GET /api/admin/analytics/overview — comprehensive growth & financial dashboard
+// GET /api/admin/analytics/overview  -  comprehensive growth & financial dashboard
 statsRouter.get("/admin/analytics/overview", authMiddleware, async (_req, res) => {
   const now = new Date();
   const monthStart = new Date(now.getFullYear(), now.getMonth(), 1);
@@ -193,7 +193,7 @@ statsRouter.get("/admin/analytics/overview", authMiddleware, async (_req, res) =
   ).length;
   const newThisMonth = allContacts.filter(c => new Date(c.createdAt) >= monthStart).length;
 
-  // Monthly contact growth — last 6 months
+  // Monthly contact growth  -  last 6 months
   const contactsByMonth: Record<string, number> = {};
   for (let i = 5; i >= 0; i--) {
     const d = new Date(now.getFullYear(), now.getMonth() - i, 1);
@@ -238,7 +238,7 @@ statsRouter.get("/admin/analytics/overview", authMiddleware, async (_req, res) =
     .filter(b => b.paidAt && new Date(b.paidAt) >= lastMonthStart && new Date(b.paidAt) < monthStart)
     .reduce((s, b) => s + b.totalAmount, 0);
 
-  // Monthly revenue — last 6 months
+  // Monthly revenue  -  last 6 months
   const revenueByMonth: Record<string, { revenue: number; tickets: number }> = {};
   for (let i = 5; i >= 0; i--) {
     const d = new Date(now.getFullYear(), now.getMonth() - i, 1);
@@ -255,7 +255,7 @@ statsRouter.get("/admin/analytics/overview", authMiddleware, async (_req, res) =
   }
   const monthlyRevenue = Object.entries(revenueByMonth).map(([month, v]) => ({ month, ...v }));
 
-  // Monthly booking requests — last 6 months
+  // Monthly booking requests  -  last 6 months
   const bookingsByMonth: Record<string, { requests: number; paid: number; approved: number }> = {};
   for (let i = 5; i >= 0; i--) {
     const d = new Date(now.getFullYear(), now.getMonth() - i, 1);
@@ -326,7 +326,7 @@ statsRouter.get("/admin/analytics/overview", authMiddleware, async (_req, res) =
   });
 });
 
-// GET /api/admin/email/stats — email performance
+// GET /api/admin/email/stats  -  email performance
 statsRouter.get("/admin/email/stats", authMiddleware, async (_req, res) => {
   const campaigns = await db.select().from(emailCampaignsTable)
     .where(and(eq(emailCampaignsTable.isTemplate, false), eq(emailCampaignsTable.status, "sent")))
@@ -346,7 +346,7 @@ statsRouter.get("/admin/email/stats", authMiddleware, async (_req, res) => {
   return res.json({ ok: true, stats: { totalSent, totalOpens, totalClicks, totalOptOuts, avgOpenRate, avgClickRate, campaigns: topCampaigns } });
 });
 
-// GET /api/admin/analytics/insights — AI-generated growth analysis
+// GET /api/admin/analytics/insights  -  AI-generated growth analysis
 statsRouter.get("/admin/analytics/insights", authMiddleware, async (_req, res) => {
   // Load targets from settings
   const settingsRows = await db.select().from(adminSettingsTable);
@@ -402,9 +402,9 @@ statsRouter.get("/admin/analytics/insights", authMiddleware, async (_req, res) =
 
   // Build analytics context for Claude
   const analyticsContext = `
-Woman of Taste — Analytics Snapshot (${now.toLocaleDateString("en-ZA", { month: "long", year: "numeric" })})
+Woman of Taste  -  Analytics Snapshot (${now.toLocaleDateString("en-ZA", { month: "long", year: "numeric" })})
 Founder: Patience Bwanya (@pashieb_the_wot on TikTok & Instagram)
-Business: Premium lifestyle brand — curated events, screenings, networking experiences for women
+Business: Premium lifestyle brand  -  curated events, screenings, networking experiences for women
 Location: South Africa
 
 AUDIENCE
@@ -437,7 +437,7 @@ ${targets.instagram_followers > 0 ? `- Instagram follower target: ${targets.inst
 `;
 
   // Build the shared prompt
-  const insightPrompt = `You are a sharp business analyst advising Patience Bwanya, founder of Woman of Taste — a premium South African lifestyle brand for women that runs curated events and experiences. She is building her brand primarily on TikTok and Instagram and monetising through ticket sales.
+  const insightPrompt = `You are a sharp business analyst advising Patience Bwanya, founder of Woman of Taste  -  a premium South African lifestyle brand for women that runs curated events and experiences. She is building her brand primarily on TikTok and Instagram and monetising through ticket sales.
 
 Here is her current analytics data:
 ${analyticsContext}
@@ -468,8 +468,8 @@ Produce exactly 4 insights and 4 growth suggestions. Be specific to her brand, S
 
 CRITICAL JSON RULES:
 - Output ONLY raw JSON with no markdown, no code fences, no backticks
-- Every string value must be on a single line — NO newlines, NO line breaks inside strings
-- Use only standard JSON characters — no special unicode, no smart quotes
+- Every string value must be on a single line  -  NO newlines, NO line breaks inside strings
+- Use only standard JSON characters  -  no special unicode, no smart quotes
 - Keep each string under 200 characters`;
 
   function cleanJsonResponse(raw: string): string {
@@ -480,7 +480,7 @@ CRITICAL JSON RULES:
     return s.replace(/\t/g, " ").replace(/\r/g, "").replace(/\n/g, " ");
   }
 
-  // Always OpenAI — the admin's own saved key if present, otherwise the
+  // Always OpenAI  -  the admin's own saved key if present, otherwise the
   // built-in Replit AI Integrations OpenAI key used everywhere else in the app.
   const ownKey = settings["openai_api_key"] ?? "";
   const hasOwnKey = ownKey.length > 0;

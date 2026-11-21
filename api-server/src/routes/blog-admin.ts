@@ -14,7 +14,7 @@ async function logActivity(actionType: string, description: string, entityType =
   try { await db.insert(activityLogTable).values({ actionType, description, entityType, entityId }); } catch {}
 }
 
-// File upload setup — buffered in memory, then pushed to object storage (see objectStorage.ts)
+// File upload setup  -  buffered in memory, then pushed to object storage (see objectStorage.ts)
 const upload = multer({
   storage: multer.memoryStorage(),
   limits: { fileSize: 5 * 1024 * 1024 },
@@ -24,7 +24,7 @@ const upload = multer({
   },
 });
 
-// POST /api/admin/upload — image upload
+// POST /api/admin/upload  -  image upload
 blogAdminRouter.post("/admin/upload", authMiddleware, upload.single("image"), async (req: any, res) => {
   if (!req.file) return res.status(400).json({ ok: false, error: "No file uploaded." });
   try {
@@ -38,7 +38,7 @@ blogAdminRouter.post("/admin/upload", authMiddleware, upload.single("image"), as
   }
 });
 
-// GET /api/admin/blog — list posts
+// GET /api/admin/blog  -  list posts
 blogAdminRouter.get("/admin/blog", authMiddleware, async (req, res) => {
   const { status, search } = req.query as Record<string, string>;
   let query = db.select().from(blogPostsTable).$dynamic();
@@ -50,13 +50,13 @@ blogAdminRouter.get("/admin/blog", authMiddleware, async (req, res) => {
   return res.json({ ok: true, posts });
 });
 
-// GET /api/admin/blog/categories — list categories
+// GET /api/admin/blog/categories  -  list categories
 blogAdminRouter.get("/admin/blog/categories", authMiddleware, async (_req, res) => {
   const cats = await db.select().from(blogCategoriesTable).orderBy(blogCategoriesTable.name);
   return res.json({ ok: true, categories: cats });
 });
 
-// GET /api/admin/blog/:id — single post
+// GET /api/admin/blog/:id  -  single post
 blogAdminRouter.get("/admin/blog/:id", authMiddleware, async (req, res) => {
   const id = parseInt(req.params.id);
   if (isNaN(id)) return res.status(400).json({ ok: false, error: "Invalid ID." });
@@ -65,7 +65,7 @@ blogAdminRouter.get("/admin/blog/:id", authMiddleware, async (req, res) => {
   return res.json({ ok: true, post });
 });
 
-// POST /api/admin/blog — create post
+// POST /api/admin/blog  -  create post
 blogAdminRouter.post("/admin/blog", authMiddleware, async (req, res) => {
   const { title, slug, category, author, excerpt, content, coverImageUrl, readTime,
     metaTitle, metaDescription, focusKeyword, status, featured, publishedAt } = req.body;
@@ -91,7 +91,7 @@ blogAdminRouter.post("/admin/blog", authMiddleware, async (req, res) => {
   return res.json({ ok: true, post });
 });
 
-// PATCH /api/admin/blog/:id — update post
+// PATCH /api/admin/blog/:id  -  update post
 blogAdminRouter.patch("/admin/blog/:id", authMiddleware, async (req, res) => {
   const id = parseInt(req.params.id);
   if (isNaN(id)) return res.status(400).json({ ok: false, error: "Invalid ID." });
@@ -122,7 +122,7 @@ blogAdminRouter.patch("/admin/blog/:id", authMiddleware, async (req, res) => {
   return res.json({ ok: true, post });
 });
 
-// DELETE /api/admin/blog/:id — soft delete (archive)
+// DELETE /api/admin/blog/:id  -  soft delete (archive)
 blogAdminRouter.delete("/admin/blog/:id", authMiddleware, async (req, res) => {
   const id = parseInt(req.params.id);
   if (isNaN(id)) return res.status(400).json({ ok: false, error: "Invalid ID." });
@@ -138,7 +138,7 @@ blogAdminRouter.delete("/admin/blog/:id", authMiddleware, async (req, res) => {
 
 // ── Public blog routes ────────────────────────────────────────────────────────
 
-// GET /api/blog — public list (published only)
+// GET /api/blog  -  public list (published only)
 blogPublicRouter.get("/blog", async (_req, res) => {
   const posts = await db.select({
     id: blogPostsTable.id, slug: blogPostsTable.slug, title: blogPostsTable.title,
@@ -150,13 +150,13 @@ blogPublicRouter.get("/blog", async (_req, res) => {
   return res.json({ ok: true, posts });
 });
 
-// GET /api/blog/categories — public categories
+// GET /api/blog/categories  -  public categories
 blogPublicRouter.get("/blog/categories", async (_req, res) => {
   const cats = await db.select().from(blogCategoriesTable).orderBy(blogCategoriesTable.name);
   return res.json({ ok: true, categories: cats.map(c => c.name) });
 });
 
-// GET /api/blog/:slug — single post
+// GET /api/blog/:slug  -  single post
 blogPublicRouter.get("/blog/:slug", async (req, res) => {
   const [post] = await db.select().from(blogPostsTable)
     .where(and(eq(blogPostsTable.slug, req.params.slug), eq(blogPostsTable.status, "published"))).limit(1);

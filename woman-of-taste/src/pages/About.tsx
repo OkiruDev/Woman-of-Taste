@@ -1,3 +1,4 @@
+import { useEffect, useRef } from "react";
 import { motion } from "framer-motion";
 import { Helmet } from "react-helmet-async";
 import { Link } from "wouter";
@@ -17,13 +18,49 @@ const values = [
 ];
 
 export default function About() {
+  const butterflyHostRef = useRef<HTMLDivElement>(null);
+  const butterflyRef = useRef<HTMLDivElement>(null);
+  const wingLRef = useRef<HTMLDivElement>(null);
+  const wingRRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const host = butterflyHostRef.current;
+    const big = butterflyRef.current;
+    const bwl = wingLRef.current;
+    const bwr = wingRRef.current;
+    if (!host || !big || !bwl || !bwr) return;
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let last = performance.now(), t = 0, running = true, raf = 0;
+    const io = new IntersectionObserver((e) => { running = e[0]?.isIntersecting ?? true; });
+    io.observe(host);
+    const frame = (now: number) => {
+      raf = requestAnimationFrame(frame);
+      if (!running || document.hidden) { last = now; return; }
+      const dt = Math.min((now - last) / 1000, 0.05); last = now; t += dt;
+      const W = host.clientWidth, H = host.clientHeight;
+      const bigSize = Math.min(W * 0.88, H * 0.92, 520);
+      const bx = W * 0.5;
+      const by = H * 0.52;
+      const breath = reduce ? 0 : Math.sin(t * 0.8) * 0.018;
+      const bob = reduce ? 0 : Math.sin(t * 0.55) * 10;
+      const sway = reduce ? 0 : Math.sin(t * 0.35 + 0.4) * 6;
+      const bigAngle = reduce ? 12 : 8 + (Math.sin(t * 0.9) + 1) * 10;
+      big.style.width = `${bigSize}px`;
+      big.style.transform = `translate3d(${bx - bigSize / 2 + sway}px,${by - bigSize * 0.44 + bob}px,0) scale(${1 + breath})`;
+      bwl.style.transform = `rotateY(${bigAngle}deg)`;
+      bwr.style.transform = `rotateY(${-bigAngle}deg)`;
+    };
+    raf = requestAnimationFrame(frame);
+    return () => { cancelAnimationFrame(raf); io.disconnect(); };
+  }, []);
+
   return (
     <Layout title="About Us">
       <Helmet>
         <title>About Patience Bwanya | Woman of Taste</title>
-        <meta name="description" content="Meet Patience Bwanya (PashieB), founder of Woman of Taste — Johannesburg's lifestyle brand for savory dining, feminine elegance & the art of presence." />
+        <meta name="description" content="Meet Patience Bwanya (PashieB), founder of Woman of Taste  -  Johannesburg's lifestyle brand for savory dining, feminine elegance & the art of presence." />
         <meta property="og:title" content="About Patience Bwanya | Woman of Taste" />
-        <meta property="og:description" content="The story behind Woman of Taste — founded by Patience Bwanya (PashieB)." />
+        <meta property="og:description" content="The story behind Woman of Taste  -  founded by Patience Bwanya (PashieB)." />
         <meta property="og:url" content="https://womanoftaste.co.za/about" />
         <link rel="canonical" href="https://womanoftaste.co.za/about" />
       </Helmet>
@@ -55,15 +92,11 @@ export default function About() {
               transition={{ duration: 0.8, delay: 0.2 }}
               className="hidden lg:block"
             >
-              <div className="relative">
-                <div className="absolute -inset-6 rounded-full opacity-20"
-                  style={{ background: "radial-gradient(circle, hsl(38,45%,65%), transparent)" }}
-                />
-                <img
-                  src="/butterfly-art.png"
-                  alt="Transformation, Woman of Taste"
-                  className="w-full max-w-sm mx-auto object-contain drop-shadow-2xl"
-                />
+              <div ref={butterflyHostRef} className="relative flex items-center justify-center min-h-[420px]">
+                <div ref={butterflyRef} className="bfly bfly-hero-static" style={{ ["--img" as any]: "url(/img/hero-butterfly-1.webp)" }}>
+                  <div ref={wingLRef} className="wing l" />
+                  <div ref={wingRRef} className="wing r" />
+                </div>
               </div>
             </motion.div>
           </div>
@@ -86,13 +119,13 @@ export default function About() {
               </span>
               <h2 className="font-serif text-4xl sm:text-5xl font-light text-[hsl(225,50%,22%)] mb-6 leading-tight">
                 {brandInfo.founder}<br />
-                <span className="text-[hsl(38,45%,52%)]">{brandInfo.founderAlias}</span>
+                <span className="text-[hsl(225,52%,20%)]">{brandInfo.founderAlias}</span>
               </h2>
               <p className="font-sans text-base font-normal text-[hsl(28,18%,18%)] leading-relaxed mb-5">
                 {brandInfo.founder}, known as {brandInfo.founderAlias}, is the creator, voice, and vision behind Woman of Taste. She is a storyteller, a food enthusiast, and a firm believer that taste is not simply a sensory experience. It is a way of moving through the world.
               </p>
               <p className="font-sans text-base font-normal text-[hsl(28,18%,18%)] leading-relaxed mb-5">
-                Through her platform, she celebrates the intersection of food, culture, hospitality, and refined living. Her content, which began on TikTok and has grown to inspire a devoted community, is built on a single conviction: that every woman deserves to experience life at its most beautifully realised.
+                Through her platform, she celebrates the intersection of food, culture, hospitality, and refined living. Her content, which began on TikTok and has grown to inspire a devoted community, is built on a single conviction: that every woman deserves to experience life at its most intentionally realised.
               </p>
               <p className="font-sans text-base font-normal text-[hsl(28,18%,18%)] leading-relaxed">
                 She believes taste is not just about flavour, it is about presence, elegance, and intention. It is about knowing what you value and building a life that reflects that knowledge.
@@ -115,7 +148,7 @@ export default function About() {
                   style={{ boxShadow: "0 20px 60px rgba(28,20,12,0.18), 0 0 0 1px rgba(180,145,80,0.2)" }}>
                   <img
                     src="/founder-patience.jpeg"
-                    alt="Patience Bwanya — Founder of Woman of Taste"
+                    alt="Patience Bwanya  -  Founder of Woman of Taste"
                     className="w-full object-cover object-top"
                     style={{ aspectRatio: "3/4", maxHeight: "520px" }}
                   />

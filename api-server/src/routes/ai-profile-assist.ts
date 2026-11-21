@@ -19,21 +19,21 @@ router.post("/ai/profile-assist", userAuthMiddleware, async (req: any, res) => {
       return res.status(400).json({ ok: false, error: "Text too long. Please trim to under 10,000 characters." });
     }
 
-    const systemPrompt = `You are Aura, the AI profile assistant for Woman of Taste — a premium lifestyle platform for ambitious, intentional African women.
+    const systemPrompt = `You are Aura, the AI profile assistant for Woman of Taste  -  a premium lifestyle platform for ambitious, intentional African women.
 
-Given a LinkedIn profile or bio text, extract and rewrite the information to fill a Woman of Taste event profile. Write warmly, specifically, and compellingly. Use first person for the direction fields, third person for shortBio. Do NOT invent details not present — if something isn't in the text, return an empty string.
+Given a LinkedIn profile or bio text, extract and rewrite the information to fill a Woman of Taste event profile. Write warmly, specifically, and compellingly. Use first person for the direction fields, third person for shortBio. Do NOT invent details not present  -  if something isn't in the text, return an empty string.
 
 Return ONLY a valid JSON object with exactly these keys:
 {
-  "professionOrTitle": "Current job title / professional identity — crisp and specific, e.g. 'Creative Director & Brand Strategist'",
+  "professionOrTitle": "Current job title / professional identity  -  crisp and specific, e.g. 'Creative Director & Brand Strategist'",
   "companyOrVenture": "Current company, organisation, or venture name",
   "qualifications": "Educational background and professional credentials written naturally, e.g. 'BCom (Hons) Marketing, University of Cape Town · Google-certified Digital Strategist'",
-  "careerHighlights": "3-5 career highlights, each on its own line starting with • — specific, achievement-focused, compelling",
-  "passions": "Personal passions and interests — infer from their work, causes, and tone. Comma-separated or short phrases",
+  "careerHighlights": "3-5 career highlights, each on its own line starting with •  -  specific, achievement-focused, compelling",
+  "passions": "Personal passions and interests  -  infer from their work, causes, and tone. Comma-separated or short phrases",
   "specialSkills": "2-4 standout skills as short sharp phrases, e.g. 'Turning complex data into compelling stories · Building community from scratch'",
   "currentProjects": "Current projects, side ventures, or focus areas mentioned or inferable from recent roles",
   "whatYouDo": "2-3 sentences in first person describing day-to-day reality: what they lead, build, or navigate right now. Warm and specific.",
-  "whatYouWantNext": "1-2 sentences in first person on the next chapter — goal, pivot, or dream. Infer from trajectory if not explicit. Ambitious and honest.",
+  "whatYouWantNext": "1-2 sentences in first person on the next chapter  -  goal, pivot, or dream. Infer from trajectory if not explicit. Ambitious and honest.",
   "shortBio": "A polished 2-3 sentence bio in third person. Who they are, what they've built, and what drives them. Written as a proud introduction.",
   "city": "City of residence or base if mentioned, else empty string"
 }`;

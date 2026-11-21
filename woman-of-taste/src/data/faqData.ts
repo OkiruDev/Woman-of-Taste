@@ -6,310 +6,291 @@ export interface FAQItem {
 export const faqsByPage: Record<string, FAQItem[]> = {
   home: [
     {
-      q: "What is Woman of Taste?",
-      a: "Woman of Taste (WOT) is a premium lifestyle and hospitality platform founded by Patience Bwanya (PashieB) in Johannesburg, South Africa. It curates exclusive dining events, editorial content, and intentional lifestyle experiences for discerning women who appreciate food, culture, and refined living.",
+      q: "What are the best things to do in Johannesburg this weekend?",
+      a: "Johannesburg has no shortage of great plans  -  from curated dining experiences and live music to markets, pop-ups and lifestyle events. Woman of Taste brings the best of it together on our What's On page, with WOT-hosted events and handpicked picks around the city. Check What's On for dates, venues and ticket links.",
     },
     {
-      q: "Who is PashieB?",
-      a: "PashieB is the creative alias of Patience Bwanya — the founder and curator of Woman of Taste. She is a Johannesburg-based hospitality storyteller and lifestyle influencer known for her content on TikTok and Instagram (@pashieb_the_wot), where she shares premium dining discoveries, event experiences, and intentional living.",
+      q: "Where can I find upcoming events and experiences in Johannesburg?",
+      a: "You can find upcoming events on the Woman of Taste What's On page. We list our own curated gatherings, plus selected experiences around Johannesburg and South Africa, including concerts, dining experiences and cultural moments worth planning for.",
     },
     {
-      q: "What are the best upscale dining experiences in Johannesburg?",
-      a: "Johannesburg has a thriving fine dining scene — from contemporary African cuisine to international tasting menus. Woman of Taste curates and features the best of these experiences through its WOT Journal, events, and social content. Follow @pashieb_the_wot for regularly updated dining recommendations across Johannesburg and Pretoria.",
+      q: "What are the best things to do in Cape Town for food, culture and experiences?",
+      a: "Cape Town is packed with standout experiences  -  from the V&A Waterfront, Camps Bay and Constantia wine farms to live music, markets and fine dining. Woman of Taste features Cape Town picks on What's On and Experiences when they're worth planning for, and we're expanding our city guides to help you find the best things to do in Cape Town.",
     },
     {
-      q: "What kind of events does Woman of Taste host?",
-      a: "Woman of Taste hosts intimate, curated lifestyle events including private cinema screenings, high tea gatherings, sip-and-connect sessions, Women's Month celebrations, and seasonal dining experiences. All events are designed for a sophisticated, intentional audience and held at premium venues across Johannesburg.",
+      q: "How do I book tickets for Woman of Taste events?",
+      a: "Open the event on our Events or What's On page, choose your ticket option, and complete checkout on the event page. For external concerts or partner experiences we list as WOT Picks, we link you directly to the official ticket seller so you can book safely.",
     },
     {
-      q: "Is Woman of Taste on TikTok and Instagram?",
-      a: "Yes — Woman of Taste is active on both TikTok and Instagram under @pashieb_the_wot. You'll find curated restaurant features, event highlights, dining culture content, and lifestyle storytelling updated regularly across both platforms.",
+      q: "What kind of experiences does Woman of Taste curate?",
+      a: "Woman of Taste curates premium lifestyle experiences  -  intimate dining events, high tea, private screenings, girls' nights out, concerts and live music picks, outdoor experiences, and hidden-gem restaurant discoveries. Everything is chosen for atmosphere, quality and a memorable night out.",
     },
     {
-      q: "How do I find out about upcoming luxury events and experiences in Johannesburg?",
-      a: "The best ways to stay informed are: following @pashieb_the_wot on TikTok and Instagram, signing up for the WOT newsletter on this site, and checking the Events page regularly. Newsletter subscribers get early access to ticket releases before they go public.",
+      q: "Are there fun things to do in Johannesburg, Cape Town or Durban for adults?",
+      a: "Yes. Johannesburg offers fine dining, rooftop bars and curated events; Cape Town has wine farms, beaches, markets and live shows; Durban brings beachfront dining, cultural experiences and warm-weather getaways. Woman of Taste highlights experiences across major South African cities so you can book with confidence.",
     },
     {
-      q: "What is the difference between high tea and afternoon tea?",
-      a: "Afternoon tea is a light, elegant mid-afternoon affair — think finger sandwiches, scones with clotted cream, and pastries served with fine tea, typically between 2–5pm. High tea is a heartier, early-evening meal with more substantial food, originally a working-class tradition. Woman of Taste's High Tea events blend the elegance of afternoon tea with an elevated WOT experience starting at 17:00.",
-    },
-    {
-      q: "What does 'Savory and Soulful' mean?",
-      a: "'Savory and Soulful' is the Woman of Taste tagline — capturing the dual essence of what the brand celebrates. Savory speaks to the physical pleasure of exceptional food and dining. Soulful speaks to the deeper meaning, connection, and culture that great dining creates. Together they define the WOT philosophy.",
-    },
-    {
-      q: "How can I book a luxury dining experience for a birthday or special occasion in South Africa?",
-      a: "Contact the Woman of Taste team through the Contact page or speak to Aura (our AI concierge) for guidance on selecting and booking premium dining experiences tailored to your celebration. WOT connects you with curated venues offering exceptional service for birthdays, anniversaries, and corporate occasions.",
-    },
-    {
-      q: "What is experiential dining and why does it matter?",
-      a: "Experiential dining goes beyond food — it encompasses atmosphere, service culture, storytelling, and intentional guest experience. Rather than just eating a meal, guests are immersed in a crafted environment where every detail is considered. Woman of Taste champions this elevated approach through its events, editorial content, and hospitality partnerships.",
+      q: "How do I find hidden gem restaurants in Johannesburg?",
+      a: "Start with Woman of Taste Explore, where we share restaurants and experiences personally visited and featured by PashieB. We look beyond hype  -  focusing on places with great atmosphere, service, food and a reason to go. You can also follow @pashieb_the_wot on TikTok and Instagram for real-time finds.",
     },
   ],
 
   about: [
     {
-      q: "Who founded Woman of Taste and why?",
-      a: "Woman of Taste was founded by Patience Bwanya (PashieB) — a Johannesburg-based hospitality storyteller driven by a passion for elevating dining culture, celebrating intentional living, and creating spaces where women feel seen, celebrated, and inspired. The platform was born from a belief that great food is culture, and culture deserves to be beautifully told.",
+      q: "What is Woman of Taste?",
+      a: "Woman of Taste is a Johannesburg-based lifestyle and hospitality platform founded by Patience Bwanya, also known as PashieB. We curate events, restaurant discoveries, experiences and content for people who want to eat well, go out well and live intentionally.",
+    },
+    {
+      q: "Who is PashieB?",
+      a: "PashieB is the founder and curator behind Woman of Taste. She shares restaurant finds, experiences and lifestyle content on TikTok and Instagram at @pashieb_the_wot, helping her community discover where to go and what's worth booking.",
+    },
+    {
+      q: "Is Woman of Taste only for women?",
+      a: "Woman of Taste is created with women in mind, but many experiences are open to anyone who appreciates good food, culture and intentional living. Each event listing will note who it's for, so check the event details before booking.",
+    },
+    {
+      q: "What kind of events does Woman of Taste host?",
+      a: "We host curated experiences like private screenings, high tea, sip-and-connect gatherings, dining events and seasonal celebrations. We also highlight selected concerts and experiences around South Africa that fit the Woman of Taste vibe.",
     },
     {
       q: "Where is Woman of Taste based?",
-      a: "Woman of Taste is based in Johannesburg, Gauteng, South Africa. While the brand is rooted in Johannesburg's vibrant dining and lifestyle scene, it serves and reaches audiences across South Africa and beyond through its digital platforms, events, and editorial content.",
+      a: "Woman of Taste is based in Johannesburg, South Africa. Most of our hosted events are in Johannesburg and Gauteng, while our guides, picks and content also cover experiences across South Africa.",
     },
     {
-      q: "How is Woman of Taste different from other food and lifestyle platforms in South Africa?",
-      a: "Woman of Taste is not a review site or food blog — it is a full-ecosystem lifestyle platform. It combines premium editorial storytelling (the WOT Journal), curated live events, strategic hospitality partnerships (DineXP and Okiru), and a growing community of discerning women. The result is a brand that operates at the intersection of food, culture, and intentional living.",
-    },
-    {
-      q: "What are Woman of Taste's core values?",
-      a: "Woman of Taste is guided by five core values: Elegance — beauty in every detail. Presence — being fully in the moment. Intentionality — choosing quality over convenience. Storytelling — giving voice to great dining and culture. Community — building a space where women who care about quality can belong.",
-    },
-    {
-      q: "What is the relationship between Woman of Taste, DineXP, and Okiru?",
-      a: "Woman of Taste, DineXP, and Okiru form a strategic three-way partnership. WOT provides storytelling reach and curated audience access. DineXP provides hospitality systems, guest experience training, and restaurant management tools. Okiru contributes AI intelligence — including Aura, WOT's digital concierge. Together they offer a comprehensive ecosystem for premium hospitality.",
-    },
-    {
-      q: "How does Woman of Taste support women in the hospitality and food industry?",
-      a: "Woman of Taste actively amplifies women in food and hospitality — from female chefs and restaurateurs to women shaping food culture — through editorial features, event platforms, and collaborative storytelling. The brand creates space for women to lead, share, and be celebrated in an industry they have long shaped quietly.",
-    },
-    {
-      q: "What social media does PashieB / Woman of Taste use?",
-      a: "Woman of Taste is primarily active on TikTok and Instagram under the handle @pashieb_the_wot. The content covers curated restaurant experiences, premium dining discoveries, lifestyle moments, and behind-the-scenes glimpses of the WOT world. Both platforms are updated regularly.",
-    },
-    {
-      q: "What is Aura and how does it work?",
-      a: "Aura is Woman of Taste's AI-powered digital concierge, built in partnership with Okiru. She assists visitors with event enquiries, dining recommendations, booking guidance, and general questions about the WOT world — available 24/7 via the chat icon on this site. Aura is designed to feel like a knowledgeable, gracious host rather than a generic chatbot.",
-    },
-    {
-      q: "How has Woman of Taste influenced dining culture in South Africa?",
-      a: "By setting a consistently high standard for how dining experiences are portrayed, curated, and celebrated, Woman of Taste has helped shift conversations around intentional hospitality and food culture in South Africa — encouraging both diners and restaurateurs to think more deeply about the quality of the experience they create and expect.",
-    },
-    {
-      q: "How can I collaborate with Woman of Taste as a content creator or brand?",
-      a: "Woman of Taste selects collaborations carefully — based on aesthetic alignment, shared values, and audience relevance. If you're a creator or brand whose work resonates with premium lifestyle, food culture, and intentional living, share your details through the Contact page and the team will explore suitable opportunities with you.",
-    },
-  ],
-
-  journal: [
-    {
-      q: "What is the WOT Journal?",
-      a: "The WOT Journal is Woman of Taste's premium editorial platform — a curated space for in-depth restaurant features, dining culture essays, lifestyle guides, hospitality insights, and stories celebrating the art of intentional living. It goes beyond standard food reviews to offer a richer, more immersive perspective on South Africa's dining world.",
-    },
-    {
-      q: "What are the best restaurants in Johannesburg right now?",
-      a: "The WOT Journal regularly features and recommends Johannesburg's most exceptional dining destinations — from fine dining institutions to intimate hidden gems. Check the latest Journal entries and follow @pashieb_the_wot on Instagram and TikTok for PashieB's most current picks.",
-    },
-    {
-      q: "What is the best food blog in South Africa?",
-      a: "The WOT Journal is one of South Africa's leading editorial platforms for premium restaurant discovery and dining culture — written from a lifestyle and hospitality perspective rather than a traditional critic's lens. It is consistently updated with in-depth features, curated guides, and thoughtful commentary on the South African dining experience.",
-    },
-    {
-      q: "Where can I find romantic restaurant recommendations in Johannesburg?",
-      a: "The WOT Journal features curated dining guides that include the best restaurants for romantic evenings in Johannesburg — venues with exceptional ambience, intimate settings, and attentive service. Browse the Events and Lifestyle categories for curated romantic dining suggestions.",
-    },
-    {
-      q: "What new restaurants have opened in Johannesburg recently?",
-      a: "Follow the WOT Journal and @pashieb_the_wot on social media for first-look coverage of notable new restaurant openings across Johannesburg and South Africa. Woman of Taste is often among the first to discover and feature exciting new dining destinations.",
-    },
-    {
-      q: "How is Woman of Taste's restaurant writing different from traditional food reviews?",
-      a: "Rather than scoring dishes in isolation, Woman of Taste tells the full story of a dining experience — the restaurateur's vision, the service culture, the atmosphere, the emotional resonance of the meal. The WOT Journal treats dining as culture worthy of serious, beautiful storytelling — not just a checklist of scores.",
-    },
-    {
-      q: "What categories of content can I find in the WOT Journal?",
-      a: "The WOT Journal covers seven core categories: Editorial (long-form features and essays), Events (WOT event recaps and previews), Dining (restaurant discoveries and guides), Lifestyle (intentional living content), Womanhood (celebrating women's stories and experiences), Culture (food culture, heritage, and trends), and Hospitality (industry insights and service excellence).",
-    },
-    {
-      q: "Can I subscribe to the WOT Journal to receive new articles by email?",
-      a: "Yes — sign up for the WOT newsletter through the subscription section on this site. Subscribers receive curated Journal content, early event announcements, exclusive dining discoveries, and first access to ticket releases directly to their inbox.",
-    },
-    {
-      q: "How do I submit my restaurant or dining experience for a WOT Journal feature?",
-      a: "Submit a feature request through the Contact page, selecting 'Partnership Enquiry' and sharing your restaurant name, location, what makes your dining experience exceptional, and any relevant images or media. The WOT editorial team reviews all submissions based on service quality, food excellence, ambience, and brand alignment.",
-    },
-    {
-      q: "Does Woman of Taste cover wine, cocktails, and beverage culture?",
-      a: "Yes — the WOT Journal includes features on wine culture, curated beverage pairings, cocktail experiences, and the sommeliers, mixologists, and drinks directors shaping South Africa's premium dining experience. Beverage storytelling is a valued part of the WOT editorial lens.",
+      q: "How can I collaborate with Woman of Taste?",
+      a: "Brands, restaurants, venues and creators can reach out through our Contact or Partnerships page. Share what you're offering, your audience, and what kind of collaboration you have in mind. We look for partnerships that align with quality, experience and audience fit.",
     },
   ],
 
   events: [
     {
-      q: "How do I buy tickets for Woman of Taste events?",
-      a: "Tickets are available through the Events page on this site. Each event listing has a 'Book Your Place' section where you can select your ticket type and complete your booking. Sign up for the WOT newsletter to receive early access to ticket releases before they go public.",
+      q: "What events are happening in Johannesburg this weekend?",
+      a: "Johannesburg has a packed weekend calendar  -  from food markets, live music and comedy to rooftop sundowners, festivals and pop-up dining. Check listings like our What's On page, local venue calendars, and ticket platforms for up-to-date dates. For a curated shortlist, Woman of Taste highlights events worth planning for across Joburg.",
     },
     {
-      q: "How much do Woman of Taste event tickets cost?",
-      a: "Ticket prices vary by event based on the venue, experience, and inclusions. The Devil Wears Prada II Private Screening tickets are currently priced at R650 per person. Pricing for upcoming events is listed on each event's detail page once booking opens.",
+      q: "What are the best things to do in Cape Town?",
+      a: "Top things to do in Cape Town include visiting the V&A Waterfront, Table Mountain, Camps Bay, Kirstenbosch Gardens, the Cape Winelands, and the Old Biscuit Mill. For experiences, look out for food festivals, sunset cruises, wine tastings, live music and markets. Always check weather and booking availability, especially in peak season.",
     },
     {
-      q: "What is the refund and cancellation policy for WOT events?",
-      a: "All ticket sales are final. In line with South Africa's Consumer Protection Act, Woman of Taste does not offer cash refunds for cancellations made by the attendee. However, you may transfer your ticket to another person at no charge. If an event is postponed or cancelled by Woman of Taste, full refunds or transfer credits will be issued.",
+      q: "Where can I find food festivals and markets in South Africa?",
+      a: "South Africa has great food festivals year-round, including Taste of Cape Town, Knysna Oyster Festival, local night markets, wine-and-food weekends and regional food fairs. Look for official event websites and trusted ticket sellers for dates and prices. Woman of Taste also curates food festival picks on our Events and What's On pages.",
     },
     {
-      q: "What should I wear to a Woman of Taste event?",
-      a: "Woman of Taste events are curated for a sophisticated, intentional audience. Each event has its own dress code — the Devil Wears Prada II Screening calls for a Fashion Editorial dress code (think chic, bold, fashion-forward). High Tea events call for Smart Elegant attire. Specific dress code guidance is included on every event's detail page.",
+      q: "How do I find concerts and live music events near me in South Africa?",
+      a: "Search by city and date on official ticket platforms like Ticketmaster, Howler, Webtickets or Quicket, and check venue pages for lineups. In Johannesburg, Cape Town, Durban and Pretoria, major arenas, theatres and outdoor venues post calendars early. For curated picks, browse Woman of Taste's event listings and official ticket links.",
     },
     {
-      q: "Where are Woman of Taste events held in Johannesburg?",
-      a: "Woman of Taste events take place at carefully selected premium venues across Johannesburg — chosen for exceptional hospitality, ambience, and culinary excellence. Exact venue details are shared with confirmed ticket holders closer to the event date to maintain the element of curated surprise.",
+      q: "What are fun things to do in Durban or Pretoria for adults?",
+      a: "In Durban, popular options include beachfront dining, uShaka Marine World, Florida Road nightlife, markets and live events. In Pretoria, try the Pretoria National Botanical Garden, Hazel Food Market, Menlyn Maine, live shows and restaurant experiences. Check local event calendars for weekend-specific festivals, concerts and pop-ups.",
     },
     {
-      q: "How do I get notified when tickets go on sale for upcoming WOT events?",
-      a: "Subscribe to the WOT newsletter on this site — subscribers are the first to receive ticket release notifications. You can also follow @pashieb_the_wot on Instagram and TikTok, or use the 'Notify Me When Tickets Open' option on individual event pages.",
+      q: "How do I buy tickets safely for events in South Africa?",
+      a: "Buy tickets from official event websites or trusted ticket sellers like Ticketmaster, Howler, Webtickets, Quicket or Computicket. Avoid social media DMs, screenshots of tickets, or deals that seem too cheap. Check the event date, venue, refund policy and ticket transfer rules before paying. Woman of Taste links to official ticket sources for external events we feature.",
+    },
+  ],
+
+  whatsOn: [
+    {
+      q: "What events are happening in Johannesburg this month?",
+      a: "Our What's On page is the quickest place to see upcoming events in Johannesburg and nearby. We include Woman of Taste hosted experiences and selected WOT Picks like concerts, dining moments and cultural events, with dates, venues and ticket links.",
     },
     {
-      q: "Is the Devil Wears Prada II being screened in Johannesburg?",
-      a: "Yes — Woman of Taste is hosting an exclusive private screening of The Devil Wears Prada II on 1 May 2026 in Johannesburg. The evening includes a Bubbly Reception, a Fashion Editorial dress code, premium cinema seating, and WOT gifting. Tickets are R650 per person. Book your place on the Events page.",
+      q: "How do I find concerts and events in Cape Town, Durban or Pretoria?",
+      a: "Use What's On to browse verified picks by city and date. We cover major South African cities including Johannesburg, Cape Town, Durban and Pretoria, with venue details, why we like it, and official ticket links so you can book directly with trusted sellers.",
     },
     {
-      q: "Are Woman of Taste events only for women?",
-      a: "Woman of Taste events are primarily curated with women in mind — celebrating femininity, culture, and community. However, most events welcome guests of any gender. Event-specific guest policies are noted in each event's listing. If you're unsure, reach out to the team or ask Aura.",
+      q: "How do I find concerts in South Africa in December 2026?",
+      a: "Check our What's On page and the Concerts & Live Music experience category. We list verified December 2026 concert picks with the date, city, venue, price-from when available, why we like it, and a link to the official ticket page.",
     },
     {
-      q: "Can I book a Woman of Taste event for a corporate group or private function?",
-      a: "Yes — Woman of Taste offers group bookings and private event arrangements for corporate teams, client entertaining, and special occasions. Contact the team through the Contact page to discuss private or group arrangements for any upcoming event, or to explore bespoke experiences for your team.",
+      q: "Where can I buy tickets for Kehlani or Kaytranada in South Africa?",
+      a: "For Kehlani and Kaytranada's December 2026 South Africa dates, use the official ticket links on our What's On and Concerts pages. We only link to official sellers or trusted ticketing partners so you can avoid fake listings.",
     },
     {
-      q: "How far in advance should I book for a WOT event?",
-      a: "Woman of Taste events are intentionally intimate with limited capacity — spaces fill quickly, especially after newsletter announcements. It is strongly advisable to book as soon as tickets become available. Joining the newsletter ensures you're never caught off guard by a sold-out event.",
+      q: "Are the events on What's On hosted by Woman of Taste?",
+      a: "Some are hosted by Woman of Taste, and others are WOT Picks  -  external events we've selected because they fit our community. We clearly label WOT Picks and link you to the official event or ticket page for booking.",
     },
     {
-      q: "What is included in a Woman of Taste event ticket?",
-      a: "Inclusions vary by event but typically cover entry to the curated experience, welcome bubbly or refreshments on arrival, a curated programme for the evening (screening, dining experience, or networking), and WOT event gifting. Full inclusions are listed on each event's dedicated page.",
+      q: "How often is the What's On page updated?",
+      a: "We update What's On as new Woman of Taste events open and as we verify new experiences worth sharing. For fast-moving concerts and popular events, always confirm final details on the official ticket page before booking.",
     },
     {
-      q: "Does Woman of Taste host events outside Johannesburg?",
-      a: "Woman of Taste is currently based in Johannesburg and hosts its events primarily in Gauteng. Expansion to Cape Town, Durban, and other major cities is planned as the community grows. Follow @pashieb_the_wot and subscribe to the newsletter for announcements about regional events.",
+      q: "Can I submit an event to be featured on Woman of Taste?",
+      a: "Yes. If you have an event, concert, restaurant experience or pop-up that fits the Woman of Taste audience, send it through our Contact page. Include the event name, date, venue, ticket link, images and why it's a good fit.",
+    },
+  ],
+
+  experiences: [
+    {
+      q: "What are unique date ideas in Johannesburg?",
+      a: "Try something beyond dinner and a movie  -  a curated tasting experience, outdoor cinema, live music night, art-and-food outing, or a hidden-gem restaurant booking. Our Experiences pages group ideas by mood so you can find something memorable for date night.",
+    },
+    {
+      q: "Where can I find girls' night out ideas in Johannesburg?",
+      a: "Woman of Taste Experiences includes girls' night out ideas like high tea, sip-and-connect events, live music, food experiences and stylish social outings. Browse by category to find something that matches your vibe, budget and schedule.",
+    },
+    {
+      q: "What are the best things to do in Cape Town, Durban or the Winelands?",
+      a: "Cape Town is great for wine farms, V&A Waterfront outings, beach days and live shows; Durban for beachfront dining and warm-weather experiences; and Stellenbosch/Franschhoek for wine tastings and scenic weekend escapes. We feature verified picks across these tourist hotspots as WOT Picks when they fit our audience.",
+    },
+    {
+      q: "What are the best live music and concert experiences in South Africa?",
+      a: "Our Concerts & Live Music category highlights shows worth planning for, from intimate performances to major tours. We include date, city, venue, ticket links and why we think it's worth your time, especially for big seasonal moments like December.",
+    },
+    {
+      q: "How do I plan a special birthday experience in Johannesburg?",
+      a: "Start with the kind of experience you want  -  dining, live music, outdoor activity, or a private curated event. Then check What's On and Experiences for options, or contact Woman of Taste for help planning a more personal or group celebration.",
+    },
+    {
+      q: "Are Woman of Taste experiences only in Johannesburg?",
+      a: "Many experiences are in Johannesburg and Gauteng, but we also feature standout picks across South Africa, including Cape Town, Durban, Pretoria, Stellenbosch and other travel-worthy destinations. Each listing includes the city and venue so you can plan easily.",
+    },
+    {
+      q: "How do I know if an experience is worth booking?",
+      a: "We look for experiences with strong atmosphere, good service, clear value and something memorable. Where it's a WOT Pick, we explain why we like it and link to the official source. For hosted WOT events, you'll see inclusions, dress code and booking details upfront.",
+    },
+  ],
+
+  services: [
+    {
+      q: "What services does Woman of Taste offer?",
+      a: "Woman of Taste offers brand partnerships, event curation, restaurant and experience features, content collaborations, and private or corporate experience planning. We help brands and venues connect with an audience that values quality, culture and great experiences.",
+    },
+    {
+      q: "How can my restaurant get featured by Woman of Taste?",
+      a: "Submit your restaurant through our Contact or Partnerships page with your location, concept, what makes the experience special, and any relevant links or images. We look for places with strong hospitality, atmosphere and a story worth sharing.",
+    },
+    {
+      q: "Does Woman of Taste do event planning or private experiences?",
+      a: "Yes. We can help curate private dining experiences, celebrations, brand activations and group outings. Share your date, guest count, city, budget range and desired vibe, and we'll recommend the right format.",
+    },
+    {
+      q: "How do brand partnerships with Woman of Taste work?",
+      a: "Partnerships are tailored to the brand's goal  -  whether that's awareness, event attendance, content, or positioning. We collaborate on experiences, storytelling, social content and curated placements that feel natural to the Woman of Taste audience.",
+    },
+    {
+      q: "Can Woman of Taste promote my event or concert?",
+      a: "If your event fits our audience, we may feature it as a WOT Pick or explore a paid partnership. Send the event details, target audience, dates, venue, ticket link and campaign goals through our Contact page.",
+    },
+    {
+      q: "How much does it cost to work with Woman of Taste?",
+      a: "Pricing depends on the scope  -  a feature, event partnership, content package or curated experience all have different requirements. Contact us with your goals and timeline, and we'll recommend the most suitable option.",
+    },
+  ],
+
+  explore: [
+    {
+      q: "Where are the best restaurants to try in Johannesburg?",
+      a: "The best restaurant depends on your mood  -  date night, brunch, group dinner, or a hidden gem. Woman of Taste Explore highlights places personally visited and featured by PashieB, with practical insight on what to expect, the vibe, and why it's worth going.",
+    },
+    {
+      q: "What are the best places to eat in Cape Town, Durban or Pretoria?",
+      a: "Each city has its own flavour: Cape Town for waterfront dining and Winelands day trips, Durban for curry and beachfront spots, Pretoria for relaxed neighbourhood gems. We're expanding Explore beyond Johannesburg with verified city guides  -  in the meantime, check What's On for curated picks in major cities and tourist areas.",
+    },
+    {
+      q: "What are the best hidden gem restaurants in Johannesburg?",
+      a: "Hidden gems are usually the places with great food, atmosphere and personality that haven't been overhyped yet. On Explore, we feature spots PashieB has actually visited, so you get real insight before you book.",
+    },
+    {
+      q: "Where should I go for a birthday dinner in Johannesburg?",
+      a: "For a birthday dinner, look for a venue with great ambience, shareable food, good service and space for your group. Use Explore to find restaurants by vibe, or check What's On for special experiences happening around your date.",
+    },
+    {
+      q: "What are the best date night restaurants in Johannesburg?",
+      a: "A great date night spot needs atmosphere, good pacing, and food worth talking about. Browse Woman of Taste Explore for curated picks, from intimate restaurants to lively spots that turn dinner into a full night out.",
+    },
+    {
+      q: "What are top tourist spots in South Africa to pair with great food experiences?",
+      a: "Popular tourist spots include the V&A Waterfront and Table Mountain in Cape Town, the Kruger National Park area for getaway dining, Stellenbosch and Franschhoek Winelands, Durban's Golden Mile, and Sandton/Rosebank in Johannesburg. Woman of Taste pairs destination inspiration with food, events and experiences worth booking.",
+    },
+    {
+      q: "How does Woman of Taste choose places to feature?",
+      a: "We prioritise places that offer a strong experience  -  food, service, ambience, and something memorable. Many Explore features are based on PashieB's personal visits and community response, with honest insight rather than generic listings.",
+    },
+    {
+      q: "Can I recommend a restaurant or experience to Woman of Taste?",
+      a: "Yes. Send your recommendation through the Contact page with the place name, location, social links and why it's worth a visit. We love discovering new spots, especially hidden gems and experience-led venues.",
+    },
+  ],
+
+  restaurants: [
+    {
+      q: "What are the best restaurants in Johannesburg right now?",
+      a: "Johannesburg's best restaurants change by mood and occasion  -  fine dining, casual gems, date night spots and group-friendly venues all shine differently. Woman of Taste Explore features places PashieB has personally visited, with honest insight on vibe, what to expect and why it's worth booking.",
+    },
+    {
+      q: "Where can I find romantic restaurants in Johannesburg?",
+      a: "Look for places with intimate lighting, good acoustics, attentive service and a menu made for lingering. Our Explore picks highlight romantic spots for anniversaries, date nights and special celebrations, with practical notes on atmosphere and booking.",
+    },
+    {
+      q: "What are good restaurants for a birthday dinner in Johannesburg?",
+      a: "The best birthday restaurants have great energy, group-friendly seating, memorable food and a setting that feels special. Browse Explore for vibe-led picks, and contact the venue ahead for cake, decor or group booking policies.",
+    },
+    {
+      q: "Which Johannesburg restaurants are good for groups?",
+      a: "Group-friendly restaurants should have flexible seating, a menu that suits different tastes, and easy booking. Woman of Taste highlights spots that work well for celebrations, girls' nights and social dinners  -  check each listing for the vibe and occasion fit.",
+    },
+    {
+      q: "How do I find new restaurants to try in Johannesburg?",
+      a: "Follow @pashieb_the_wot for fresh finds and check Woman of Taste Explore for curated picks. We focus on places worth your time, not just what's trending, so you can discover new restaurants with confidence.",
+    },
+    {
+      q: "Does Woman of Taste review restaurants?",
+      a: "We share experience-led insight rather than traditional star ratings. Our features focus on what it felt like to be there  -  the atmosphere, service, food, crowd and whether it's right for a date night, celebration or casual outing.",
     },
   ],
 
   partnerships: [
     {
-      q: "How do I partner with Woman of Taste as a restaurant or hospitality brand?",
-      a: "Start by submitting your details through the Partnerships page or the Contact form. Share your restaurant or brand name, your goals, and what makes your offering exceptional. A Woman of Taste team member will follow up within 48–72 hours to arrange an introductory conversation.",
+      q: "How do I partner with Woman of Taste as a brand or restaurant?",
+      a: "Use the Partnerships or Contact page to send your brand name, offering, goals, timeline and budget range. We review fit based on audience alignment, experience quality and how naturally the partnership can serve our community.",
     },
     {
-      q: "What does a Woman of Taste restaurant partnership include?",
-      a: "Partnerships are tailored to each restaurant's goals, but typically include: editorial features in the WOT Journal, social media storytelling on TikTok and Instagram, event hosting opportunities at your venue, brand positioning within the WOT ecosystem, and access to WOT's curated, high-value audience of discerning diners.",
+      q: "What types of partnerships does Woman of Taste offer?",
+      a: "We offer content collaborations, event partnerships, restaurant features, sponsored WOT Picks, brand activations and curated experiences. The right format depends on whether you want awareness, bookings, foot traffic or community engagement.",
     },
     {
-      q: "How much does it cost to partner with Woman of Taste?",
-      a: "Partnership investment is scoped based on your specific objectives, the type of collaboration, and the duration of engagement. Woman of Taste does not use fixed pricing packages — each partnership is structured around what will genuinely deliver value. Contact the team to receive a tailored proposal.",
+      q: "How can a restaurant get more customers through Woman of Taste?",
+      a: "We help restaurants reach people actively looking for where to go next through curated features, social storytelling, event placement and experience-led recommendations. The strongest results come from venues with a clear vibe, good service and a bookable experience.",
     },
     {
-      q: "How can a food or lifestyle brand collaborate with Woman of Taste on content or event sponsorship?",
-      a: "Brands whose values align with premium dining, intentional lifestyle, and hospitality excellence are invited to explore collaborations including co-created content, event sponsorships, product features, and brand experiences. Submit your details through the Partnerships page and the team will discuss suitable structures.",
+      q: "Does Woman of Taste work with event organisers and concert promoters?",
+      a: "Yes. If your event fits our audience, we can feature it as a WOT Pick or discuss a partnership package. Share the date, venue, ticket link, audience, and what makes the event special.",
     },
     {
-      q: "What kind of restaurants does Woman of Taste work with?",
-      a: "Woman of Taste works with restaurants of all sizes — from intimate independent establishments to larger premium venues — across all cuisine types. The key criteria are quality of hospitality, intentionality of the dining experience, and alignment with WOT's values of elegance, service excellence, and cultural richness.",
+      q: "How much does a Woman of Taste partnership cost?",
+      a: "Costs depend on scope, deliverables, timeline and usage. A social feature, event listing, content package or full campaign will be priced differently. Reach out with your objective and we'll propose the best-fit option.",
     },
     {
-      q: "How does Woman of Taste help restaurants get more high-value customers?",
-      a: "Through targeted content marketing on TikTok and Instagram, premium editorial features in the WOT Journal, and curated events at partner venues, Woman of Taste positions restaurants in front of discerning diners who actively seek and invest in elevated dining experiences — a high-intent, high-value audience.",
-    },
-    {
-      q: "What is DineXP and how does it benefit restaurant partners?",
-      a: "DineXP is Woman of Taste's strategic hospitality partner — a specialist in restaurant management systems, guest experience frameworks, and service culture training. Through the WOT partnership, restaurants gain access to DineXP's tools and expertise to elevate their hospitality from the inside out, not just their marketing.",
-    },
-    {
-      q: "Can Woman of Taste help with a restaurant relaunch or rebrand?",
-      a: "Yes — a WOT partnership during a relaunch or rebrand includes a strategic content rollout, social storytelling, curated event introductions, and brand positioning that ensures your refreshed restaurant is introduced to the right audience at the right moment. Contact the team to discuss timing and approach.",
-    },
-    {
-      q: "How do I get my restaurant featured in the WOT Journal or on their social media?",
-      a: "Submit a feature request through the Contact page. Include your restaurant name, location, a brief description of what makes your dining experience exceptional, and any relevant images or media links. The WOT editorial team reviews submissions based on service quality, food excellence, ambience, and brand fit.",
-    },
-    {
-      q: "Does Woman of Taste offer hospitality training for restaurant staff?",
-      a: "Through the DineXP partnership, Woman of Taste provides access to structured hospitality training and service culture frameworks — designed to transform restaurant teams and elevate every touchpoint of the guest journey, from the first greeting to the final farewell. Contact the team to explore training options.",
+      q: "How do I get my venue featured on Explore or What's On?",
+      a: "Send your venue or event details through our Contact page. Include location, images, links, pricing/ticket info and why it fits Woman of Taste. We prioritise experiences that are genuinely useful and exciting for our audience.",
     },
   ],
 
   contact: [
     {
       q: "How do I contact Woman of Taste?",
-      a: "You can reach the Woman of Taste team via the contact form on this page, by emailing info@womanoftaste.co.za directly, or by speaking to Aura — our AI concierge — for immediate assistance. The team aims to respond to all enquiries within 48–72 business hours.",
+      a: "You can reach us through the contact form on this page or by emailing info@womanoftaste.co.za. For quick questions about events, experiences or partnerships, you can also use Aura, our site assistant.",
     },
     {
-      q: "What is the Woman of Taste email address?",
-      a: "The Woman of Taste team can be reached at info@womanoftaste.co.za for all general, partnership, event, and media enquiries. Alternatively, use the contact form on this page for a structured, trackable message.",
+      q: "How do I submit an event or restaurant to Woman of Taste?",
+      a: "Send the details through the contact form  -  include the name, location, date or opening hours, website/ticket link, social media, and why it fits the Woman of Taste audience. If it's time-sensitive, add the deadline in your message.",
     },
     {
-      q: "How long does it take to hear back from Woman of Taste?",
-      a: "The Woman of Taste team responds to all enquiries within 48–72 business hours. If your request is time-sensitive, please note your deadline in your message and the team will prioritise accordingly.",
+      q: "How do I enquire about tickets or bookings?",
+      a: "For Woman of Taste-hosted events, use the event page or contact form and include the event name and date. For external WOT Picks, the official ticket link on the listing is the best place to book, as those tickets are sold by the event organiser.",
     },
     {
-      q: "How do I get my restaurant reviewed or featured by Woman of Taste?",
-      a: "Submit a feature request through the contact form, selecting 'Partnership Enquiry' as your subject. Include your restaurant name, location, what makes your dining experience exceptional, and any relevant images or press links. The WOT editorial team reviews all submissions based on quality, aesthetic, and brand alignment.",
+      q: "How long does Woman of Taste take to respond?",
+      a: "We aim to respond within 48–72 business hours. If your enquiry is urgent  -  like a same-week event, press deadline or partnership launch  -  mention the date in your message so we can prioritise it.",
     },
     {
-      q: "How do I enquire about attending or sponsoring a Woman of Taste event?",
-      a: "Use the contact form with 'Event Enquiry' or 'Sponsorship' as your subject. Include your name, organisation, the event you're interested in, and the nature of your enquiry — whether attendance, group bookings, or brand sponsorship. The team will follow up with relevant details.",
+      q: "Can I book Woman of Taste for a private or corporate experience?",
+      a: "Yes. Share your event type, preferred date, city, number of guests, budget range and the vibe you're after. We'll advise on the best experience format, whether it's a private dining moment, group outing or brand event.",
     },
     {
-      q: "Can I request a meeting with the Woman of Taste founder or team?",
-      a: "Yes — use the contact form to request a meeting and specify your preferred format (virtual or in-person in Johannesburg) and available times. The team will confirm a suitable appointment. For time-sensitive meetings, mention this clearly in your message.",
-    },
-    {
-      q: "How do I reach Woman of Taste on social media?",
-      a: "Woman of Taste is active on TikTok and Instagram at @pashieb_the_wot. For formal enquiries — partnerships, event bookings, media collaborations — the contact form or email (info@womanoftaste.co.za) is preferred for a proper, trackable response.",
-    },
-    {
-      q: "What information should I include when contacting WOT about a partnership?",
-      a: "For partnership enquiries, include: your name and role, your restaurant or brand name, a brief description of what you offer, your target audience, your partnership goals, and any context that helps the team understand your vision. The more specific you are, the more tailored the team's response will be.",
-    },
-    {
-      q: "Can I follow up on a previous Woman of Taste enquiry?",
-      a: "Yes — use the contact form or email info@womanoftaste.co.za and reference your previous enquiry in the message, including the approximate date of your first contact. This helps the team locate your earlier correspondence and respond efficiently.",
-    },
-    {
-      q: "How does Aura help with enquiries on the Woman of Taste website?",
-      a: "Aura is Woman of Taste's AI-powered digital concierge — available 24/7 via the chat icon on this site. She can answer questions about events, dining recommendations, ticket availability, partnership enquiries, and general WOT information instantly. For complex or formal enquiries, she will direct you to the team.",
-    },
-  ],
-
-  restaurants: [
-    {
-      q: "Which places has Woman of Taste featured in Johannesburg?",
-      a: "Woman of Taste founder Patience Bwanya (PashieB) has personally visited and featured restaurants, experiences and stays across Johannesburg — including Marble in Rosebank (191K views), Farmhouse 58 in Muldersdrift (166K views), Egrek Cinema in Parkhurst (69.5K views), SAINT in Sandton, The Potato Shed in Waterfall, Nineteen on Fourth in Parkhurst, ETHOS in Rosebank, Artistry in Sandton, and more. Only places with 10K+ TikTok views are featured on this page.",
-    },
-    {
-      q: "What is the most popular restaurant on PashieB's TikTok?",
-      a: "Marble in Rosebank is the single most-viewed restaurant feature on the Woman of Taste TikTok page (@pashieb_the_wot) with over 191K views. It is followed by Farmhouse 58 in Muldersdrift (166K views, a stay and experience) and Egrek Cinema in Parkhurst (69.5K views, an outdoor cinema experience). These three represent the most-engaged WOT content.",
-    },
-    {
-      q: "What are the best restaurants in Sandton for a special occasion?",
-      a: "For Sandton, Woman of Taste has featured SAINT (a dining-bar hybrid with 24.6K TikTok views), Artistry (contemporary dining with creative plating, 21.8K views), and Chuay Chau (Pan-Asian fusion, 39.4K views). Each has been personally visited by PashieB and featured on @pashieb_the_wot.",
-    },
-    {
-      q: "Where should I eat in Rosebank Johannesburg?",
-      a: "For Rosebank, Woman of Taste features Marble Restaurant (191K TikTok views, wood-fired South African cuisine — the go-to for a special dinner) and ETHOS (21.1K views, a considered all-day café for morning coffee and lunch). Both have been personally visited by PashieB.",
-    },
-    {
-      q: "What is PashieB's TikTok content about?",
-      a: "PashieB (@pashieb_the_wot on TikTok and Instagram) creates South African restaurant, experience, and stays content — sharing her honest insight on where to go, what to expect, and what makes each place worth your time. Her content covers restaurants, outdoor experiences like Egrek Cinema, and stays like Farmhouse 58 in Muldersdrift. The framing is always insight, not formal review.",
-    },
-    {
-      q: "What experiences in Johannesburg does Woman of Taste recommend?",
-      a: "The top Johannesburg experience featured on Woman of Taste is Egrek Cinema at Parkhurst Square — an outdoor cinema with 69.5K TikTok views. It is an accessible, beautiful evening experience ideal for dates, girl's nights out, and birthday celebrations. PashieB has personally attended and featured it on @pashieb_the_wot.",
-    },
-    {
-      q: "Are there any farm stays near Johannesburg that Woman of Taste recommends?",
-      a: "Yes — Farmhouse 58 in Muldersdrift is one of the highest-performing features on the entire Woman of Taste TikTok page, with 166K views. It offers farm accommodation with a pool, approximately one hour from central Johannesburg, and is ideal for weekend getaways, girls' trips, and birthday escapes.",
-    },
-    {
-      q: "What are the best restaurants in Parkhurst Johannesburg?",
-      a: "Woman of Taste features two Parkhurst entries: Nineteen on Fourth (30.2K TikTok views) — a reliable all-day dining destination on the beloved 4th Avenue strip; and Egrek Cinema (69.5K views) — an outdoor cinema experience at Parkhurst Square. Both have been personally visited and featured by PashieB.",
-    },
-    {
-      q: "What restaurants in Waterfall has Woman of Taste featured?",
-      a: "Woman of Taste has featured two Waterfall restaurants: The Potato Shed (25.3K TikTok views, comfort-forward South African cooking ideal for groups) and Life Grand Café (10.5K views, a European-style grand café at Waterfall Corner). Both have been personally visited by PashieB (@pashieb_the_wot).",
-    },
-    {
-      q: "How are places selected and featured by Woman of Taste?",
-      a: "Every place on the Woman of Taste Explore page has been personally visited by Patience Bwanya (PashieB). Only places featured on @pashieb_the_wot TikTok with 10,000 or more views are included — because that engagement level indicates the community found the content genuinely valuable. The framing is always insight: what to expect, what to order, and why it's worth going.",
+      q: "Where can I follow Woman of Taste for updates?",
+      a: "Follow @pashieb_the_wot on TikTok and Instagram for restaurant finds, events and experiences. You can also subscribe to our newsletter for early ticket drops, curated picks and What's On updates.",
     },
   ],
 };

@@ -13,16 +13,16 @@ function getGA4Client(): { client: BetaAnalyticsDataClient; propertyId: string }
   try {
     credentials = JSON.parse(credRaw);
   } catch {
-    return { error: "GA4_CREDENTIALS is not valid JSON — make sure the whole service account key file was pasted in, unmodified." };
+    return { error: "GA4_CREDENTIALS is not valid JSON  -  make sure the whole service account key file was pasted in, unmodified." };
   }
   if (!credentials.client_email || !credentials.private_key) {
-    return { error: "GA4_CREDENTIALS is valid JSON but missing client_email or private_key — check it's the full key file, not a partial paste." };
+    return { error: "GA4_CREDENTIALS is valid JSON but missing client_email or private_key  -  check it's the full key file, not a partial paste." };
   }
   const client = new BetaAnalyticsDataClient({ credentials });
   return { client, propertyId };
 }
 
-// GET /api/admin/analytics/website — GA4 website stats
+// GET /api/admin/analytics/website  -  GA4 website stats
 websiteAnalyticsRouter.get("/admin/analytics/website", authMiddleware, async (_req, res) => {
   const ga = getGA4Client();
   if ("error" in ga) {
@@ -33,7 +33,7 @@ websiteAnalyticsRouter.get("/admin/analytics/website", authMiddleware, async (_r
     const { client, propertyId } = ga;
 
     const [summary, topPages, sources, daily] = await Promise.all([
-      // Summary metrics — last 30 days
+      // Summary metrics  -  last 30 days
       client.runReport({
         property: `properties/${propertyId}`,
         dateRanges: [{ startDate: "30daysAgo", endDate: "today" }],
@@ -47,7 +47,7 @@ websiteAnalyticsRouter.get("/admin/analytics/website", authMiddleware, async (_r
         ],
       }),
 
-      // Top pages — last 30 days
+      // Top pages  -  last 30 days
       client.runReport({
         property: `properties/${propertyId}`,
         dateRanges: [{ startDate: "30daysAgo", endDate: "today" }],
@@ -57,7 +57,7 @@ websiteAnalyticsRouter.get("/admin/analytics/website", authMiddleware, async (_r
         limit: 8,
       }),
 
-      // Traffic sources — last 30 days
+      // Traffic sources  -  last 30 days
       client.runReport({
         property: `properties/${propertyId}`,
         dateRanges: [{ startDate: "30daysAgo", endDate: "today" }],
@@ -67,7 +67,7 @@ websiteAnalyticsRouter.get("/admin/analytics/website", authMiddleware, async (_r
         limit: 8,
       }),
 
-      // Daily sessions — last 14 days
+      // Daily sessions  -  last 14 days
       client.runReport({
         property: `properties/${propertyId}`,
         dateRanges: [{ startDate: "13daysAgo", endDate: "today" }],

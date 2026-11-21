@@ -92,7 +92,7 @@ export default function Contact() {
     <Layout title="Contact">
       <Helmet>
         <title>Contact | Woman of Taste</title>
-        <meta name="description" content="Get in touch with Woman of Taste — for event enquiries, restaurant partnership opportunities, press, or a simple hello. Based in Johannesburg, South Africa." />
+        <meta name="description" content="Get in touch with Woman of Taste  -  for event enquiries, restaurant partnership opportunities, press, or a simple hello. Based in Johannesburg, South Africa." />
         <meta property="og:title" content="Contact | Woman of Taste" />
         <meta property="og:description" content="Reach out to Woman of Taste for events, partnerships, and enquiries." />
         <meta property="og:url" content="https://womanoftaste.co.za/contact" />
@@ -218,7 +218,7 @@ export default function Contact() {
                         transition={{ type: "spring", stiffness: 200, delay: 0.1 }}
                         className="mb-6"
                       >
-                        <CheckCircle size={56} className="mx-auto text-[hsl(38,45%,55%)]" />
+                        <CheckCircle size={56} className="mx-auto text-[hsl(225,52%,20%)]" />
                       </motion.div>
                       <h3 className="font-serif text-3xl font-medium text-[hsl(225,50%,22%)] mb-3">
                         Thank you, {form.name.split(" ")[0]}.

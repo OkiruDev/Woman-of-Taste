@@ -8,7 +8,7 @@ function settingsKey(eventId: string): string {
 
 // Admin override for whether an event accepts bookings, on top of the code
 // default (Event.bookingOpen in woman-of-taste/src/data/events.ts). Null means
-// "no override — use the code default."
+// "no override  -  use the code default."
 export async function getBookingOpenOverride(eventId: string): Promise<boolean | null> {
   const [row] = await db.select().from(adminSettingsTable).where(eq(adminSettingsTable.key, settingsKey(eventId))).limit(1);
   if (!row) return null;

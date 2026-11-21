@@ -107,7 +107,7 @@ export default function EventDetail() {
     const schema: Record<string, unknown> = {
       "@context": "https://schema.org",
       "@type": "Event",
-      "name": `${event.title} — ${event.subtitle}`,
+      "name": `${event.title}  -  ${event.subtitle}`,
       "description": event.description,
       "startDate": event.startDateIso,
       "eventStatus": "https://schema.org/EventScheduled",
@@ -230,9 +230,9 @@ export default function EventDetail() {
   return (
     <Layout title={event.title}>
       <Helmet>
-        <title>{event.title} — {event.subtitle} | Woman of Taste</title>
+        <title>{event.title}  -  {event.subtitle} | Woman of Taste</title>
         <meta name="description" content={event.description} />
-        <meta property="og:title" content={`${event.title} — ${event.subtitle}`} />
+        <meta property="og:title" content={`${event.title}  -  ${event.subtitle}`} />
         <meta property="og:description" content={event.description} />
         <meta property="og:type" content="website" />
         <meta property="og:url" content={`https://womanoftaste.co.za/events/${event.id}`} />
@@ -364,6 +364,13 @@ export default function EventDetail() {
           className="relative min-h-[85vh] flex flex-col justify-center overflow-hidden"
           style={{ background: theme.gradient }}
         >
+          {event.heroBackgroundImage && (
+            <>
+              <img src={event.heroBackgroundImage} alt={event.title} className="absolute inset-0 w-full h-full object-cover" />
+              <div className="absolute inset-0 bg-black/45" />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/55 via-transparent to-black/20" />
+            </>
+          )}
           {/* Atmospheric texture overlays */}
           <div className="absolute inset-0 opacity-30"
             style={{ backgroundImage: "radial-gradient(ellipse at 20% 50%, rgba(255,255,255,0.08) 0%, transparent 60%), radial-gradient(ellipse at 80% 20%, rgba(255,255,255,0.05) 0%, transparent 50%)" }} />
@@ -624,8 +631,10 @@ export default function EventDetail() {
                   ...(event.time ? [{ label: "Time", value: event.time, icon: "🕐" }] : []),
                   { label: "Venue", value: event.location, icon: "📍", link: event.venueUrl },
                   ...(event.locationDetail ? [{ label: "Location Note", value: event.locationDetail, icon: "🗺️" }] : []),
+                  ...(event.host ? [{ label: "Hosted By", value: event.host, icon: "🦋" }] : []),
                   ...(event.dressCode ? [{ label: "Dress Code", value: event.dressCode, icon: "✨" }] : []),
                   ...(event.ticketsLeft ? [{ label: "Seats Remaining", value: `${event.ticketsLeft} available`, icon: "🎟️" }] : []),
+                  ...(event.externalUrl ? [{ label: "Official Site", value: event.externalLabel || "Visit official website", icon: "🔗", link: event.externalUrl }] : []),
                 ].map((detail) => (
                   <div
                     key={detail.label}
@@ -724,7 +733,7 @@ export default function EventDetail() {
                       ) : profile?.profileStatus === "approved" ? (
                         <div className="space-y-3">
                           <div className="rounded-xl px-4 py-3 text-center" style={{ background: "rgba(100,200,120,0.15)", border: "1px solid rgba(100,200,120,0.3)" }}>
-                            <CheckCircle size={20} className="inline mr-2 text-green-400" />
+                            <CheckCircle size={20} className="inline mr-2 text-[hsl(225,52%,20%)]" />
                             <span className="font-sans text-sm text-green-300">You're confirmed!</span>
                           </div>
                           <button onClick={() => navigate(`/events/${event.id}/attendees`)}
@@ -753,8 +762,35 @@ export default function EventDetail() {
                     </motion.div>
                   )}
 
+                  {/* ── EXTERNAL / OFFICIAL EVENT ── */}
+                  {step === "form" && !isPast && event.externalUrl && !isPrivate && (
+                    <motion.div key="external" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
+                      <div className="rounded-2xl p-6 mb-6 text-center" style={{ background: "rgba(255,255,255,0.08)", border: `1px solid ${theme.accent}55` }}>
+                        <div className="w-12 h-12 rounded-full flex items-center justify-center mx-auto mb-4 text-2xl"
+                          style={{ background: `${theme.accent}22`, border: `1px solid ${theme.accent}55` }}>
+                          🎟️
+                        </div>
+                        <span className="font-sans text-xs font-semibold tracking-[0.3em] uppercase mb-2 block" style={{ color: theme.accent }}>
+                          Woman of Taste Pick
+                        </span>
+                        <h3 className="font-serif text-2xl text-white mb-3">Get Tickets</h3>
+                        <p className="font-sans text-sm leading-relaxed mb-6" style={{ color: theme.textLight }}>
+                          This event is hosted by its official organisers. Book directly on their site for the latest tickets, pricing, and updates.
+                        </p>
+                        <a href={event.externalUrl} target="_blank" rel="noopener noreferrer"
+                          className="font-sans text-xs font-semibold tracking-widest uppercase px-8 py-4 rounded-full inline-block transition-all"
+                          style={{ background: `linear-gradient(135deg, ${theme.accentDark}, ${theme.accent})`, color: "#1a0808" }}>
+                          {event.externalLabel || "Visit Official Site"} →
+                        </a>
+                      </div>
+                      <p className="font-sans text-[11px] text-center leading-relaxed" style={{ color: "rgba(255,248,235,0.55)" }}>
+                        Always confirm dates, prices, and availability on the official event page before booking.
+                      </p>
+                    </motion.div>
+                  )}
+
                   {/* ── TICKETS AVAILABLE SOON (locked events) ── */}
-                  {step === "form" && !isPast && bookingLocked && event.id !== "high-tea-buitengeluk-jun-2026" && (
+                  {step === "form" && !isPast && bookingLocked && !event.externalUrl && event.id !== "high-tea-buitengeluk-jun-2026" && (
                     <motion.div key="locked" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
                       {/* Coming soon banner */}
                       <div className="rounded-2xl p-6 mb-6 text-center" style={{ background: "rgba(255,255,255,0.08)", border: `1px solid ${theme.accent}55` }}>
@@ -794,7 +830,7 @@ export default function EventDetail() {
                   )}
 
                   {/* ── FORM (public events, booking open) ── */}
-                  {step === "form" && !isPast && !isPrivate && !bookingLocked && event.id !== "high-tea-buitengeluk-jun-2026" && (
+                  {step === "form" && !isPast && !isPrivate && !bookingLocked && !event.externalUrl && event.id !== "high-tea-buitengeluk-jun-2026" && (
                     <motion.form
                       key="form"
                       initial={{ opacity: 0 }}
@@ -837,7 +873,7 @@ export default function EventDetail() {
                         <input value={form.dietary} onChange={(e) => set("dietary", e.target.value)} className={inputClass} placeholder="e.g. Vegetarian, Halaal, Gluten-free…" />
                       </div>
 
-                      {/* Ticket counter — hidden when sold out */}
+                      {/* Ticket counter  -  hidden when sold out */}
                       {!isSoldOut && (
                         <div
                           className="rounded-2xl p-5 mb-6"
@@ -953,7 +989,7 @@ export default function EventDetail() {
                   {step === "success" && (
                     <motion.div key="success" initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }}
                       className="flex flex-col items-center text-center gap-5 py-4">
-                      <div className="w-16 h-16 rounded-full flex items-center justify-center"
+                      <div className="w-16 h-16 flex items-center justify-center"
                         style={{ background: waitlisted ? "rgba(201,169,110,0.2)" : "rgba(100,200,120,0.2)", border: `1px solid ${waitlisted ? "rgba(201,169,110,0.5)" : "rgba(100,200,120,0.5)"}` }}>
                         <CheckCircle size={28} style={{ color: waitlisted ? "#c9a96e" : "#4ade80" }} />
                       </div>
@@ -963,7 +999,7 @@ export default function EventDetail() {
                       <p className="font-sans text-sm leading-relaxed" style={{ color: theme.textLight }}>
                         {waitlisted
                           ? <>We've added you to the waitlist for <strong className="text-white">{event.title}</strong>. A confirmation email has been sent to <strong className="text-white">{form.email}</strong>.</>
-                          : <>Your invoice has been sent to <strong className="text-white">{form.email}</strong>. Please check your inbox — including spam.</>
+                          : <>Your invoice has been sent to <strong className="text-white">{form.email}</strong>. Please check your inbox  -  including spam.</>
                         }
                       </p>
                       <div className="w-full rounded-2xl p-5 text-left"
@@ -995,7 +1031,7 @@ export default function EventDetail() {
                   {step === "error" && (
                     <motion.div key="error" initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }}
                       className="flex flex-col items-center text-center gap-4 py-4">
-                      <AlertCircle size={40} className="text-red-400" />
+                      <AlertCircle size={40} className="text-[hsl(225,52%,20%)]" />
                       <h3 className="font-serif text-xl text-white">Something went wrong</h3>
                       <p className="font-sans text-sm leading-relaxed" style={{ color: theme.textLight }}>{errorMsg}</p>
                       <div className="flex gap-3">

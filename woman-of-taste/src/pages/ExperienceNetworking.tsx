@@ -7,12 +7,12 @@ import AnimatedBackground from "@/components/AnimatedBackground";
 import { getUpcomingEvents } from "@/data/events";
 
 const pillars = [
-  { icon: "✊", title: "Community Over Competition", desc: "Events designed to build genuine connections between women — not transactional networking, but real relationships." },
+  { icon: "✊", title: "Community Over Competition", desc: "Events designed to build genuine connections between women  -  not transactional networking, but real relationships." },
   { icon: "🎤", title: "Curated Voices", desc: "Speakers, leaders, and women of substance sharing insight that moves the room and stays with you." },
-  { icon: "🍽️", title: "Beautiful Settings", desc: "Premium venues and dining settings — because the environment shapes the conversation." },
+  { icon: "🍽️", title: "Beautiful Settings", desc: "Premium venues and dining settings  -  because the environment shapes the conversation." },
   { icon: "✦", title: "Intimate Numbers", desc: "Small enough to have real conversations. Large enough to make meaningful new connections." },
   { icon: "💛", title: "Intentional Curation", desc: "Every guest is there for a reason. The room is curated as carefully as the menu." },
-  { icon: "🎁", title: "WOT Experience", desc: "Every element — from welcome drinks to gifting — is designed to honour the women in the room." },
+  { icon: "🎁", title: "WOT Experience", desc: "Every element  -  from welcome drinks to gifting  -  is designed to honour the women in the room." },
 ];
 
 export default function ExperienceNetworking() {
@@ -25,9 +25,9 @@ export default function ExperienceNetworking() {
     <Layout title="Women's Networking Events South Africa">
       <Helmet>
         <title>Women's Networking Events South Africa | Woman of Taste</title>
-        <meta name="description" content="Premium women's networking events in South Africa — intimate gatherings, keynote speakers & community evenings for women who lead, build & inspire." />
+        <meta name="description" content="Premium women's networking events in South Africa  -  intimate gatherings, keynote speakers & community evenings for women who lead, build & inspire." />
         <meta property="og:title" content="Women's Networking Events South Africa | Woman of Taste" />
-        <meta property="og:description" content="Premium women's networking events curated by Woman of Taste — Johannesburg and beyond." />
+        <meta property="og:description" content="Premium women's networking events curated by Woman of Taste  -  Johannesburg and beyond." />
         <meta property="og:url" content="https://womanoftaste.co.za/experiences/networking" />
         <link rel="canonical" href="https://womanoftaste.co.za/experiences/networking" />
       </Helmet>
@@ -44,7 +44,7 @@ export default function ExperienceNetworking() {
               South Africa.
             </h1>
             <p className="font-sans text-lg text-[hsl(40,25%,78%)] leading-relaxed max-w-2xl mb-10">
-              Woman of Taste creates community gatherings that feel nothing like traditional networking — no name badges, no elevator pitches. Just intentionally curated evenings where remarkable women meet, connect, and leave knowing they were in the right room.
+              Woman of Taste creates community gatherings that feel nothing like traditional networking  -  no name badges, no elevator pitches. Just intentionally curated evenings where remarkable women meet, connect, and leave knowing they were in the right room.
             </p>
             <div className="flex flex-wrap gap-4">
               <Link href="/events">
@@ -70,10 +70,10 @@ export default function ExperienceNetworking() {
               <span className="font-sans text-[10px] font-semibold tracking-[0.25em] uppercase text-[hsl(38,45%,50%)] mb-4 block">Our Philosophy</span>
               <h2 className="font-serif text-4xl font-light text-[hsl(225,50%,22%)] mb-6">Networking that feels like belonging.</h2>
               <p className="font-sans text-base text-[hsl(28,18%,22%)] leading-relaxed mb-4">
-                The best connections happen not when people are trying to connect, but when they are sharing something meaningful — a beautiful space, a delicious meal, a conversation about something that matters. That is the Woman of Taste approach to community.
+                The best connections happen not when people are trying to connect, but when they are sharing something meaningful  -  a beautiful space, a delicious meal, a conversation about something that matters. That is the Woman of Taste approach to community.
               </p>
               <p className="font-sans text-base text-[hsl(28,18%,22%)] leading-relaxed mb-6">
-                Our community evenings, Women's Month celebrations, and gathering events are designed to create the conditions for genuine connection — where the women in the room are selected for their energy and ambition as much as their industry.
+                Our community evenings, Women's Month celebrations, and gathering events are designed to create the conditions for genuine connection  -  where the women in the room are selected for their energy and ambition as much as their industry.
               </p>
             </motion.div>
             <motion.div initial={{ opacity: 0, x: 20 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} transition={{ duration: 0.6 }}
@@ -127,7 +127,7 @@ export default function ExperienceNetworking() {
                       <p className="font-serif text-xl text-[hsl(225,50%,22%)] font-medium">{event.title}</p>
                       <p className="font-sans text-sm text-[hsl(28,18%,40%)]">{event.subtitle}</p>
                     </div>
-                    <ArrowRight size={18} className="text-[hsl(38,45%,55%)] group-hover:translate-x-1 transition-transform flex-shrink-0" />
+                    <ArrowRight size={18} className="text-[hsl(225,52%,20%)] group-hover:translate-x-1 transition-transform flex-shrink-0" />
                   </div>
                 </Link>
               </motion.div>

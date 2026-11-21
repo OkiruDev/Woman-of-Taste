@@ -89,7 +89,7 @@ export default function Restaurants() {
     "@context": "https://schema.org",
     "@type": "CollectionPage",
     "name": "Restaurants, Experiences & Stays | Woman of Taste",
-    "description": "PashieB's (Patience Bwanya) curated guide to South African restaurants, experiences and stays — only featuring content with 10K+ TikTok views from @pashieb_the_wot.",
+    "description": "PashieB's (Patience Bwanya) curated guide to South African restaurants, experiences and stays  -  only featuring content with 10K+ TikTok views from @pashieb_the_wot.",
     "url": "https://womanoftaste.co.za/restaurants",
     "creator": { "@type": "Person", "name": "Patience Bwanya", "alternateName": "PashieB", "sameAs": ["https://www.tiktok.com/@pashieb_the_wot"] },
   };
@@ -98,9 +98,9 @@ export default function Restaurants() {
     <Layout title="Restaurants, Experiences & Stays">
       <Helmet>
         <title>Restaurants, Experiences & Stays | Woman of Taste</title>
-        <meta name="description" content="PashieB's curated guide to restaurants, experiences & stays in Johannesburg — only places featured on @pashieb_the_wot TikTok. Real places, real insight." />
+        <meta name="description" content="PashieB's curated guide to restaurants, experiences & stays in Johannesburg  -  only places featured on @pashieb_the_wot TikTok. Real places, real insight." />
         <meta property="og:title" content="Restaurants, Experiences & Stays | Woman of Taste" />
-        <meta property="og:description" content="South African dining, experiences and stays as featured by PashieB of Woman of Taste on TikTok — only the places that resonated most." />
+        <meta property="og:description" content="South African dining, experiences and stays as featured by PashieB of Woman of Taste on TikTok  -  only the places that resonated most." />
         <meta property="og:url" content="https://womanoftaste.co.za/restaurants" />
         {featured && <meta property="og:image" content={featured.coverImage} />}
         <link rel="canonical" href="https://womanoftaste.co.za/restaurants" />
@@ -118,7 +118,7 @@ export default function Restaurants() {
             Restaurants, Experiences<br />& Stays
           </h1>
           <p style={{ fontFamily: "Raleway, sans-serif", fontSize: "0.95rem", color: "rgba(255,255,255,0.72)", lineHeight: 1.8, maxWidth: 520, margin: "0 auto 1.75rem" }}>
-            Only the places PashieB has featured on TikTok with 10K+ views. Real visits, honest insight — so you know exactly what to expect before you go.
+            Only the places PashieB has featured on TikTok with 10K+ views. Real visits, honest insight  -  so you know exactly what to expect before you go.
           </p>
           <a href="https://www.tiktok.com/@pashieb_the_wot" target="_blank" rel="noopener noreferrer"
             style={{ display: "inline-flex", alignItems: "center", gap: 8, padding: "0.65rem 1.5rem", background: GOLD, color: NAVY, borderRadius: 99, fontFamily: "Raleway, sans-serif", fontWeight: 700, fontSize: "0.82rem", textDecoration: "none" }}>
@@ -153,7 +153,7 @@ export default function Restaurants() {
                 <p style={{ fontFamily: "Raleway, sans-serif", fontSize: "0.82rem", color: GOLD, marginBottom: "1rem", fontStyle: "italic" }}>{featured.tagline}</p>
                 <p style={{ fontFamily: "Raleway, sans-serif", fontSize: "0.88rem", color: "#555", lineHeight: 1.75, marginBottom: "1.5rem" }}>{featured.excerpt}</p>
                 <div style={{ display: "flex", alignItems: "center", gap: 5 }}>
-                  <MapPin size={13} color={GOLD} />
+                  <MapPin size={13} color="hsl(225,52%,20%)" />
                   <span style={{ fontFamily: "Raleway, sans-serif", fontSize: "0.78rem", color: "#888" }}>{featured.neighborhood}, {featured.city}</span>
                 </div>
                 <div style={{ marginTop: "1.5rem", display: "inline-flex", alignItems: "center", gap: 6, color: NAVY, fontFamily: "Raleway, sans-serif", fontSize: "0.82rem", fontWeight: 700 }}>

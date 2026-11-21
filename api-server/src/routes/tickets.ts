@@ -58,7 +58,7 @@ ticketsRouter.post("/tickets", async (req, res) => {
   }
 
   // An event that has already happened never accepts bookings, regardless of
-  // any admin override — this is a hard physical constraint, not a toggle.
+  // any admin override  -  this is a hard physical constraint, not a toggle.
   if (payload.eventStartDateIso && new Date(payload.eventStartDateIso).getTime() < Date.now()) {
     return res.status(400).json({ ok: false, error: "This event has already taken place. Bookings are closed." });
   }
@@ -175,7 +175,7 @@ ticketsRouter.post("/tickets", async (req, res) => {
           await transporter.sendMail({
             from: `"Woman of Taste Events" <${smtpUser}>`,
             to: email,
-            subject: `You're on the waitlist — ${eventTitle} — Woman of Taste`,
+            subject: `You're on the waitlist  -  ${eventTitle}  -  Woman of Taste`,
             html: buildWaitlistConfirmationEmail(emailData),
           });
           console.log(`[tickets] Waitlist booking ${invoiceNumber} saved → waitlist email → ${email}`);
@@ -185,13 +185,13 @@ ticketsRouter.post("/tickets", async (req, res) => {
             transporter.sendMail({
               from: `"Woman of Taste Events" <${smtpUser}>`,
               to: "info@womanoftaste.co.za",
-              subject: `New booking request — ${eventTitle} — ${firstName} ${surname}`,
+              subject: `New booking request  -  ${eventTitle}  -  ${firstName} ${surname}`,
               html: buildApprovalAdminEmail(emailData, approveUrl, declineUrl),
             }),
             transporter.sendMail({
               from: `"Woman of Taste Events" <${smtpUser}>`,
               to: email,
-              subject: `We've received your booking request — Woman of Taste`,
+              subject: `We've received your booking request  -  Woman of Taste`,
               html: buildClientConfirmationEmail(emailData),
             }),
           ]);

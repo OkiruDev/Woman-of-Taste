@@ -24,32 +24,32 @@ const TIPS: Record<number, { heading: string; bullets: string[] }> = {
   0: {
     heading: "First impressions matter",
     bullets: [
-      "Use the name people know you by — not necessarily your legal name.",
+      "Use the name people know you by  -  not necessarily your legal name.",
       "A clear, warm, well-lit headshot makes your card stand out in the room.",
-      "LinkedIn profile photos work well — copy the image URL or download and upload.",
+      "LinkedIn profile photos work well  -  copy the image URL or download and upload.",
     ],
   },
   1: {
     heading: "Make your career legible at a glance",
     bullets: [
-      "Your title should reflect what you *do*, not just your job description — 'Entrepreneur & Brand Strategist' is more compelling than 'Director'.",
+      "Your title should reflect what you *do*, not just your job description  -  'Entrepreneur & Brand Strategist' is more compelling than 'Director'.",
       "Career highlights should be specific: numbers, names, moments. 'Launched a brand into 3 markets' beats 'managed projects'.",
-      "You don't need a full CV — pick the 3 things that define your arc.",
+      "You don't need a full CV  -  pick the 3 things that define your arc.",
     ],
   },
   2: {
     heading: "Let people see beyond the title",
     bullets: [
-      "Passions are conversation starters — be honest, not performative.",
+      "Passions are conversation starters  -  be honest, not performative.",
       "Special skills are your superpower: the specific, rare thing you do better than most.",
-      "Mention current projects even if they're early-stage — the room is a safe space for seeds.",
+      "Mention current projects even if they're early-stage  -  the room is a safe space for seeds.",
     ],
   },
   3: {
     heading: "This is the most powerful section",
     bullets: [
-      "Be honest and specific — 'right now I'm navigating X while building Y' is far more interesting than a polished summary.",
-      "'What's next' doesn't need to be certain. A direction, a question, a door you're trying to open — all of that is valid.",
+      "Be honest and specific  -  'right now I'm navigating X while building Y' is far more interesting than a polished summary.",
+      "'What's next' doesn't need to be certain. A direction, a question, a door you're trying to open  -  all of that is valid.",
       "These answers spark the most meaningful conversations at the table.",
     ],
   },
@@ -58,11 +58,11 @@ const TIPS: Record<number, { heading: string; bullets: string[] }> = {
     bullets: [
       "Write your bio as if a friend who admires your work is introducing you to the room.",
       "Three sentences: who you are, what you've built or led, and what drives you.",
-      "What brings you is optional but powerful — it signals openness and intentionality.",
+      "What brings you is optional but powerful  -  it signals openness and intentionality.",
     ],
   },
   5: {
-    heading: "Just logistics — completely private",
+    heading: "Just logistics  -  completely private",
     bullets: [
       "Dietary requirements go directly to the kitchen team. Please be specific.",
       "Your mobile number is only used by organisers if we need to reach you on the day.",
@@ -114,10 +114,10 @@ function TipsPanel({ step }: { step: number }) {
       <button type="button" onClick={() => setOpen(o => !o)}
         className="w-full flex items-center justify-between px-4 py-3 bg-[hsl(38,45%,96%)] hover:bg-[hsl(38,45%,93%)] transition-colors">
         <div className="flex items-center gap-2">
-          <Sparkles size={13} className="text-[hsl(38,45%,45%)]" />
+          <Sparkles size={13} className="text-[hsl(225,52%,20%)]" />
           <span className="font-sans text-[11px] font-semibold tracking-[0.12em] uppercase text-[hsl(38,40%,35%)]">Aura's Guide · {tip.heading}</span>
         </div>
-        {open ? <ChevronUp size={13} className="text-[hsl(38,45%,45%)]" /> : <ChevronDown size={13} className="text-[hsl(38,45%,45%)]" />}
+        {open ? <ChevronUp size={13} className="text-[hsl(225,52%,20%)]" /> : <ChevronDown size={13} className="text-[hsl(225,52%,20%)]" />}
       </button>
       <AnimatePresence initial={false}>
         {open && (
@@ -167,7 +167,7 @@ function AuraImport({ onApply }: { onApply: (fields: Record<string, string>) => 
       <button type="button" onClick={() => setOpen(o => !o)}
         className="w-full flex items-center justify-between px-5 py-3.5 bg-gradient-to-r from-[hsl(225,50%,22%)] to-[hsl(225,50%,30%)] hover:from-[hsl(225,50%,18%)] hover:to-[hsl(225,50%,26%)] transition-colors">
         <div className="flex items-center gap-2.5">
-          <Sparkles size={14} className="text-[hsl(38,45%,65%)]" />
+          <Sparkles size={14} className="text-[hsl(225,52%,20%)]" />
           <span className="font-sans text-[11px] font-bold tracking-[0.18em] uppercase text-white">Write with Aura · Import from LinkedIn</span>
         </div>
         {open
@@ -185,7 +185,7 @@ function AuraImport({ onApply }: { onApply: (fields: Record<string, string>) => 
                 <motion.div initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }}
                   className="flex items-center gap-3 py-4 justify-center">
                   <CheckCircle size={20} className="text-[hsl(225,50%,35%)]" />
-                  <span className="font-sans text-sm font-semibold text-[hsl(225,50%,25%)]">Profile filled — review each step and personalise as needed.</span>
+                  <span className="font-sans text-sm font-semibold text-[hsl(225,50%,25%)]">Profile filled  -  review each step and personalise as needed.</span>
                 </motion.div>
               ) : (
                 <>
@@ -194,7 +194,7 @@ function AuraImport({ onApply }: { onApply: (fields: Record<string, string>) => 
                       Open your <strong>LinkedIn profile</strong>, select all the text on the page (Ctrl+A / Cmd+A), and paste it below. Aura will read your experience and write your profile for you.
                     </p>
                     <p className="font-sans text-[11px] text-[hsl(28,18%,48%)]">
-                      Your text is used only to generate your profile — it is not stored.
+                      Your text is used only to generate your profile  -  it is not stored.
                     </p>
                   </div>
 
@@ -386,7 +386,7 @@ export default function ProfileSetup() {
     <Layout title="Application Received">
       <div className="min-h-screen flex items-center justify-center bg-[hsl(40,25%,96%)] px-6">
         <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="max-w-lg w-full text-center">
-          <CheckCircle size={64} className="text-[hsl(38,45%,55%)] mx-auto mb-6" />
+          <CheckCircle size={64} className="text-[hsl(225,52%,20%)] mx-auto mb-6" />
           <h1 className="font-serif text-4xl font-light text-[hsl(225,50%,22%)] mb-4">Application Received</h1>
           <p className="font-sans text-base text-[hsl(28,18%,30%)] leading-relaxed mb-6">
             Your profile has been received. The Woman of Taste team will review and confirm within 48 hours.
@@ -430,7 +430,7 @@ export default function ProfileSetup() {
             ))}
           </div>
 
-          {/* Aura import — shown on steps 0–4 only */}
+          {/* Aura import  -  shown on steps 0–4 only */}
           {step < 5 && (
             <div className="mb-4">
               <AuraImport onApply={applyAura} />
@@ -470,7 +470,7 @@ export default function ProfileSetup() {
                     {form.profilePhotoUrl ? (
                       <img src={form.profilePhotoUrl} alt="Profile" className="w-20 h-20 rounded-full object-cover border-2 border-[hsl(35,15%,82%)] flex-shrink-0" />
                     ) : (
-                      <div className="w-20 h-20 rounded-full bg-[hsl(35,15%,90%)] flex items-center justify-center flex-shrink-0">
+                      <div className="w-20 h-20 flex items-center justify-center flex-shrink-0">
                         <Camera size={22} className="text-[hsl(28,18%,52%)]" />
                       </div>
                     )}
@@ -530,12 +530,12 @@ export default function ProfileSetup() {
                     onChange={v => setVis("showCompany", v)} />
                 </Field>
                 <Field label="Qualifications" note="optional"
-                  hint="Education, certifications, professional designations — whatever shaped your path.">
+                  hint="Education, certifications, professional designations  -  whatever shaped your path.">
                   <textarea className={textareaCls} rows={3} value={form.qualifications} onChange={e => set("qualifications", e.target.value)}
                     placeholder="e.g. BA Honours in Communications · Chartered Accountant · Self-taught Developer" />
                 </Field>
                 <Field label="Career Highlights" note="optional"
-                  hint="2–5 milestones you're proud of — launches, awards, pivotal moments.">
+                  hint="2–5 milestones you're proud of  -  launches, awards, pivotal moments.">
                   <textarea className={textareaCls} rows={5} value={form.careerHighlights} onChange={e => set("careerHighlights", e.target.value)}
                     placeholder="• Built a team of 40 from scratch&#10;• Launched a brand into 3 African markets&#10;• Founded a social enterprise reaching 10,000 women" />
                   <WordCount text={form.careerHighlights} />
@@ -545,12 +545,12 @@ export default function ProfileSetup() {
               {/* ── STEP 2: Passions & Skills ── */}
               {step === 2 && (<>
                 <Field label="Passions" note="optional"
-                  hint="What genuinely excites you outside of work — causes, interests, creative pursuits.">
+                  hint="What genuinely excites you outside of work  -  causes, interests, creative pursuits.">
                   <textarea className={textareaCls} rows={3} value={form.passions} onChange={e => set("passions", e.target.value)}
                     placeholder="e.g. Food systems · Women's leadership · Afrofuturism · Fine wine · Mentoring young creatives" />
                 </Field>
                 <Field label="Special Skills" note="optional"
-                  hint="The unique, specific capabilities that make you remarkable — technical, creative, interpersonal.">
+                  hint="The unique, specific capabilities that make you remarkable  -  technical, creative, interpersonal.">
                   <textarea className={textareaCls} rows={3} value={form.specialSkills} onChange={e => set("specialSkills", e.target.value)}
                     placeholder="e.g. Turning complex data into compelling narratives · Fluent in 4 languages · Expert at building community from scratch" />
                 </Field>
@@ -567,13 +567,13 @@ export default function ProfileSetup() {
               {/* ── STEP 3: Your Direction ── */}
               {step === 3 && (<>
                 <Field label="What are you currently doing?" note="required"
-                  hint="A fuller picture of your day-to-day life right now — what you're building, leading, or navigating.">
+                  hint="A fuller picture of your day-to-day life right now  -  what you're building, leading, or navigating.">
                   <textarea className={textareaCls} rows={5} value={form.whatYouDo} onChange={e => set("whatYouDo", e.target.value)}
                     placeholder="Right now I'm running a marketing consultancy that works with mid-size African brands, while also co-hosting a weekly podcast on women and wealth…" />
                   <WordCount text={form.whatYouDo} />
                 </Field>
                 <Field label="What do you want to do next?" note="required"
-                  hint="Your next chapter — the goal, pivot, dream, or door you're trying to open.">
+                  hint="Your next chapter  -  the goal, pivot, dream, or door you're trying to open.">
                   <textarea className={textareaCls} rows={5} value={form.whatYouWantNext} onChange={e => set("whatYouWantNext", e.target.value)}
                     placeholder="In the next 12 months I want to close funding and go full-time on the startup, publish my first long-form piece, and build a proper creative community for women doing things like me." />
                   <WordCount text={form.whatYouWantNext} />
@@ -588,7 +588,7 @@ export default function ProfileSetup() {
                 <Field label="Short Bio" note="shown on your card"
                   hint="2–4 sentences. How would a friend who admires your work introduce you to the room?">
                   <textarea className={textareaCls} rows={5} value={form.shortBio} onChange={e => set("shortBio", e.target.value)}
-                    placeholder="Patience is the founder of Woman of Taste — a lifestyle platform celebrating women who live with intention. She has spent 10 years at the intersection of food, culture, and community…" />
+                    placeholder="Patience is the founder of Woman of Taste  -  a lifestyle platform celebrating women who live with intention. She has spent 10 years at the intersection of food, culture, and community…" />
                   <WordCount text={form.shortBio} />
                 </Field>
                 <Field label="What brings you to this event?" note="optional">
@@ -648,7 +648,7 @@ export default function ProfileSetup() {
                     {form.profilePhotoUrl ? (
                       <img src={form.profilePhotoUrl} alt="" className="w-16 h-16 rounded-full object-cover border-2 border-[hsl(35,15%,85%)] flex-shrink-0" />
                     ) : (
-                      <div className="w-16 h-16 rounded-full bg-[hsl(35,15%,90%)] flex items-center justify-center flex-shrink-0">
+                      <div className="w-16 h-16 flex items-center justify-center flex-shrink-0">
                         <Camera size={20} className="text-[hsl(28,18%,50%)]" />
                       </div>
                     )}
@@ -689,7 +689,7 @@ export default function ProfileSetup() {
             </motion.div>
           </AnimatePresence>
 
-          {/* Tips panel — below card, above nav */}
+          {/* Tips panel  -  below card, above nav */}
           {step < 6 && (
             <div className="mt-4">
               <TipsPanel step={step} />

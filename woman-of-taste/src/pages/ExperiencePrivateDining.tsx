@@ -6,11 +6,11 @@ import Layout from "@/components/Layout";
 import AnimatedBackground from "@/components/AnimatedBackground";
 
 const benefits = [
-  { icon: "🍽️", title: "Exclusive Access", desc: "Behind-the-scenes perspectives at Johannesburg's finest restaurants — including areas guests never normally see." },
-  { icon: "👨‍🍳", title: "Chef-Led Experiences", desc: "Direct interaction with the chefs who craft each plate — understanding the philosophy behind the food." },
+  { icon: "🍽️", title: "Exclusive Access", desc: "Behind-the-scenes perspectives at Johannesburg's finest restaurants  -  including areas guests never normally see." },
+  { icon: "👨‍🍳", title: "Chef-Led Experiences", desc: "Direct interaction with the chefs who craft each plate  -  understanding the philosophy behind the food." },
   { icon: "🥂", title: "Curated Pairings", desc: "Wine, cocktail, and beverage pairings selected specifically for each dining experience." },
-  { icon: "✦", title: "Intimate Groups", desc: "Small, curated groups only — never a mass event. Every experience is designed to feel personal." },
-  { icon: "📸", title: "Designed Spaces", desc: "Dining settings styled with intention — visually beautiful, atmospherically perfect." },
+  { icon: "✦", title: "Intimate Groups", desc: "Small, curated groups only  -  never a mass event. Every experience is designed to feel personal." },
+  { icon: "📸", title: "Designed Spaces", desc: "Dining settings styled with intention  -  visually beautiful, atmospherically perfect." },
   { icon: "🎁", title: "WOT Gifting", desc: "Every private dining guest receives a curated Woman of Taste gifting element." },
 ];
 
@@ -19,7 +19,7 @@ export default function ExperiencePrivateDining() {
     <Layout title="Private Dining Experiences">
       <Helmet>
         <title>Private Dining Experiences South Africa | Woman of Taste</title>
-        <meta name="description" content="Exclusive private dining experiences in South Africa — chef-led evenings & intimate dining journeys in Johannesburg, curated by Woman of Taste." />
+        <meta name="description" content="Exclusive private dining experiences in South Africa  -  chef-led evenings & intimate dining journeys in Johannesburg, curated by Woman of Taste." />
         <meta property="og:title" content="Private Dining Experiences South Africa | Woman of Taste" />
         <meta property="og:description" content="Exclusive chef-led private dining experiences in Johannesburg. Curated by Woman of Taste." />
         <meta property="og:url" content="https://womanoftaste.co.za/experiences/private-dining" />
@@ -38,7 +38,7 @@ export default function ExperiencePrivateDining() {
               South Africa.
             </h1>
             <p className="font-sans text-lg text-[hsl(40,25%,78%)] leading-relaxed max-w-2xl mb-10">
-              Woman of Taste curates exclusive private dining experiences for women in Johannesburg and across South Africa — behind-the-scenes restaurant immersions, chef-led evenings, and intimate dining journeys that go far beyond the menu.
+              Woman of Taste curates exclusive private dining experiences for women in Johannesburg and across South Africa  -  behind-the-scenes restaurant immersions, chef-led evenings, and intimate dining journeys that go far beyond the menu.
             </p>
             <Link href="/events">
               <button className="font-sans text-[11px] font-semibold tracking-widest uppercase px-8 py-4 bg-[hsl(38,45%,65%)] text-[hsl(225,50%,16%)] rounded-full hover:bg-[hsl(38,45%,72%)] transition-colors duration-300 shadow-md">
@@ -57,10 +57,10 @@ export default function ExperiencePrivateDining() {
               <span className="font-sans text-[10px] font-semibold tracking-[0.25em] uppercase text-[hsl(38,45%,50%)] mb-4 block">What We Create</span>
               <h2 className="font-serif text-4xl font-light text-[hsl(225,50%,22%)] mb-6">Dining as an experience, not just a meal.</h2>
               <p className="font-sans text-base text-[hsl(28,18%,22%)] leading-relaxed mb-4">
-                A private dining experience curated by Woman of Taste is not a restaurant booking. It is an immersive journey into the world of a particular kitchen — the story behind it, the hands that craft it, and the thoughtfulness that elevates it beyond sustenance into art.
+                A private dining experience curated by Woman of Taste is not a restaurant booking. It is an immersive journey into the world of a particular kitchen  -  the story behind it, the hands that craft it, and the thoughtfulness that elevates it beyond sustenance into art.
               </p>
               <p className="font-sans text-base text-[hsl(28,18%,22%)] leading-relaxed mb-6">
-                Our Restaurant Immersion Experience takes a small group of women behind the pass at one of Johannesburg's partner restaurants — where the executive chef guides the evening, courses are explained as they arrive, and the meal becomes a masterclass in hospitality at its finest.
+                Our Restaurant Immersion Experience takes a small group of women behind the pass at one of Johannesburg's partner restaurants  -  where the executive chef guides the evening, courses are explained as they arrive, and the meal becomes a masterclass in hospitality at its finest.
               </p>
               <Link href={`/events/restaurant-immersion-experience`}>
                 <button className="flex items-center gap-2 font-sans text-[11px] font-semibold tracking-widest uppercase text-[hsl(225,50%,22%)] hover:text-[hsl(38,45%,50%)] transition-colors">
@@ -72,7 +72,7 @@ export default function ExperiencePrivateDining() {
               className="bg-[hsl(225,50%,22%)] rounded-3xl p-10 text-center">
               <div className="text-6xl mb-6">🍽️</div>
               <p className="font-serif text-2xl font-light text-[hsl(40,25%,96%)] leading-relaxed italic">
-                "Every great meal is a story. Woman of Taste ensures you experience the whole narrative — from the first mise en place to the final course."
+                "Every great meal is a story. Woman of Taste ensures you experience the whole narrative  -  from the first mise en place to the final course."
               </p>
             </motion.div>
           </div>

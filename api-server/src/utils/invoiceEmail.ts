@@ -9,7 +9,7 @@ function logoUrl(): string {
 function auraSignatureBlock(): string {
   const base = process.env["APP_URL"] ?? "https://womanoftaste.co.za";
   return `<div style="padding:0;">
-    <img src="${base}/aura-signature.gif" alt="Aura — Administrative Assistant, Woman of Taste"
+    <img src="${base}/aura-signature.gif" alt="Aura  -  Administrative Assistant, Woman of Taste"
       style="width:100%;display:block;border:none;" />
   </div>`;
 }
@@ -17,7 +17,7 @@ function auraSignatureBlock(): string {
 function patienceSignatureBlock(): string {
   const base = process.env["APP_URL"] ?? "https://womanoftaste.co.za";
   return `<div style="padding:0;">
-    <img src="${base}/patience-signature.gif" alt="Patience Bwanya — Founder, Woman of Taste"
+    <img src="${base}/patience-signature.gif" alt="Patience Bwanya  -  Founder, Woman of Taste"
       style="width:100%;display:block;border:none;" />
   </div>`;
 }
@@ -99,7 +99,7 @@ export function buildApprovalAdminEmail(
 </style></head>
 <body>
 <div class="page"><div class="card">
-  <div class="hdr">${emailHeader("New Booking Request", "Action required — Woman of Taste")}</div>
+  <div class="hdr">${emailHeader("New Booking Request", "Action required  -  Woman of Taste")}</div>
   <div class="body">
     <div class="ref">Invoice / Reference</div>
     <div class="ref-num">${data.invoiceNumber}</div>
@@ -210,7 +210,7 @@ export async function buildInvoiceConfirmationEmail(
   <div class="header">${emailHeader("Woman of Taste", "Savory &amp; Soulful")}</div>
   <div class="body">
     <p>Dear ${data.firstName},</p>
-    <p>🎉 Wonderful news — <strong>your booking has been confirmed!</strong> Please find your invoice attached to this email.</p>
+    <p>🎉 Wonderful news  -  <strong>your booking has been confirmed!</strong> Please find your invoice attached to this email.</p>
 
     <div class="chip">
       <strong>${data.eventTitle}</strong>
@@ -296,7 +296,7 @@ export function buildNonPaymentCancellationEmail(data: InvoiceEmailData): string
       We truly would have loved to have you with us. Your presence would have meant so much, and we are genuinely sorry that it did not work out for this one.
     </div>
     <p>Please know that your details remain with us and you will be among the very first to hear about our upcoming events and experiences. We hope with all our hearts to see you at the next one.</p>
-    <p>If you believe this was a mistake or would like to discuss your booking, please do not hesitate to reply to this email or reach out to us at <a href="mailto:info@womanoftaste.co.za" style="color:#c9a96e;">info@womanoftaste.co.za</a> — we are always happy to help.</p>
+    <p>If you believe this was a mistake or would like to discuss your booking, please do not hesitate to reply to this email or reach out to us at <a href="mailto:info@womanoftaste.co.za" style="color:#c9a96e;">info@womanoftaste.co.za</a>  -  we are always happy to help.</p>
     <p>Kind Regards</p>
   </div>
   ${patienceSignatureBlock()}
@@ -335,7 +335,7 @@ export async function buildOverdueReminderEmail(data: InvoiceEmailData): Promise
     <p>Hope you are well.</p>
     <p>Thank you so much for your incredible support!</p>
     <p>I just wanted to finalise catering numbers and wanted to check in on the timeline for receipt of payment for your ticket to <strong>${data.eventTitle}</strong>.</p>
-    <p>When you are ready, please use the payment details below — your reference number ensures we can match your payment straight away:</p>
+    <p>When you are ready, please use the payment details below  -  your reference number ensures we can match your payment straight away:</p>
     <div class="ref-box">
       <div class="rl">Bank</div><div class="rv">${bankName}</div>
       <div class="rl">Account Name</div><div class="rv">${accountName}</div>
@@ -470,8 +470,8 @@ export function buildDWP2HypeEmail(data: EventHypeData): string {
   <div class="header">${emailHeader("The Devil Wears Prada II", "Your Screening is 1 May 2026 · Egrek Cinema, Parkhurst")}</div>
   <div class="body">
     <p>Dear ${data.firstName},</p>
-    <p>We are counting down — and we want to make sure you arrive <em>ready</em>. Your seat for <strong>The Devil Wears Prada II</strong> private screening is confirmed, and this evening deserves your most compelling look.</p>
-    <p>First things first — watch the official trailer and let the goosebumps set in:</p>
+    <p>We are counting down  -  and we want to make sure you arrive <em>ready</em>. Your seat for <strong>The Devil Wears Prada II</strong> private screening is confirmed, and this evening deserves your most compelling look.</p>
+    <p>First things first  -  watch the official trailer and let the goosebumps set in:</p>
 
     <a href="${trailerUrl}" class="trailer-btn">▶&nbsp;&nbsp;Watch the Official Trailer</a>
 
@@ -481,29 +481,29 @@ export function buildDWP2HypeEmail(data: EventHypeData): string {
       <div class="look-item">
         <div class="look-number">I</div>
         <div class="look-title">Power Editorial Black</div>
-        <div class="look-body">Miranda Priestly built an empire in monochrome. A sharp blazer, tailored trousers, a sleek column dress — black is never boring when it's worn with intention. Add one statement accessory and let your presence do the rest. This is the look that owns every room before you say a word.</div>
+        <div class="look-body">Miranda Priestly built an empire in monochrome. A sharp blazer, tailored trousers, a sleek column dress  -  black is never boring when it's worn with intention. Add one statement accessory and let your presence do the rest. This is the look that owns every room before you say a word.</div>
       </div>
 
       <div class="look-item">
         <div class="look-number">II</div>
         <div class="look-title">The Cerulean Moment</div>
-        <div class="look-body">"That blue represents millions of dollars and countless jobs." If you know, you know. Cerulean, cobalt, sapphire — a nod to the film's most iconic scene signals you're not just a fan, you're fluent. Style it with clean lines and minimal accessories. The colour is the statement.</div>
+        <div class="look-body">"That blue represents millions of dollars and countless jobs." If you know, you know. Cerulean, cobalt, sapphire  -  a nod to the film's most iconic scene signals you're not just a fan, you're fluent. Style it with clean lines and minimal accessories. The colour is the statement.</div>
       </div>
 
       <div class="look-item">
         <div class="look-number">III</div>
         <div class="look-title">Andy's Glow-Up Energy</div>
-        <div class="look-body">Channel the transformation arc. Bold silhouette, structured shoulders, a heel that means business — and enough confidence to walk into a Parisian atelier unannounced. Think fashion-forward, intentional, and dressed for every version of your ambition. The glow-up is the point.</div>
+        <div class="look-body">Channel the transformation arc. Bold silhouette, structured shoulders, a heel that means business  -  and enough confidence to walk into a Parisian atelier unannounced. Think fashion-forward, intentional, and dressed for every version of your ambition. The glow-up is the point.</div>
       </div>
     </div>
 
     <div class="dress-badge">
       <span class="icon">📸</span>
-      <p>Come dressed to impress — there will be a styled reception, gorgeous people, and every reason to document this evening. Bring your best angles and your most memorable look. We'll be capturing content throughout the night.</p>
+      <p>Come dressed to impress  -  there will be a styled reception, gorgeous people, and every reason to document this evening. Bring your best angles and your most memorable look. We'll be capturing content throughout the night.</p>
     </div>
 
-    <p>Your booking reference is <strong>${data.invoiceNumber}</strong>. Doors open at <strong>17:30</strong> at <strong>Egrek Cinema, Parkhurst</strong>. Arrive a little early — the reception is part of the experience.</p>
-    <p style="font-style:italic;color:rgba(201,169,110,0.75);">We cannot wait to see you there. Dress as the editor of your own life — and have the most magnificent time.</p>
+    <p>Your booking reference is <strong>${data.invoiceNumber}</strong>. Doors open at <strong>17:30</strong> at <strong>Egrek Cinema, Parkhurst</strong>. Arrive a little early  -  the reception is part of the experience.</p>
+    <p style="font-style:italic;color:rgba(201,169,110,0.75);">We cannot wait to see you there. Dress as the editor of your own life  -  and have the most magnificent time.</p>
   </div>
   ${patienceSignatureBlock()}
   <div class="footer">Woman of Taste · womanoftaste.co.za · info@womanoftaste.co.za<br/>Your booking: ${data.invoiceNumber} · ${data.eventDate} · ${data.eventLocation}</div>
@@ -531,17 +531,17 @@ export function buildWaitlistConfirmationEmail(data: InvoiceEmailData): string {
 </style></head>
 <body>
 <div class="page"><div class="card">
-  <div class="header">${emailHeader("You're on the Waitlist", "Woman of Taste — Savory &amp; Soulful")}</div>
+  <div class="header">${emailHeader("You're on the Waitlist", "Woman of Taste  -  Savory &amp; Soulful")}</div>
   <div class="body">
     <div class="ref">Waitlist Reference</div>
     <div class="ref-num">${data.invoiceNumber}</div>
     <p>Dear ${data.firstName},</p>
-    <p>Thank you for your interest in <strong>${data.eventTitle}</strong>. This event is currently fully booked — but we have added you to the waitlist.</p>
+    <p>Thank you for your interest in <strong>${data.eventTitle}</strong>. This event is currently fully booked  -  but we have added you to the waitlist.</p>
     <div class="chip">📅 &nbsp;<strong>${data.eventTitle}</strong> &nbsp;·&nbsp; ${data.eventDate} &nbsp;·&nbsp; 📍 ${data.eventLocation}</div>
     <div class="notice">
       🕐 <strong>What happens next?</strong> If a seat becomes available, we will contact you directly at this email address. Waitlist spots are offered on a first-come, first-served basis, and you will have <strong>48 hours</strong> to confirm and pay before the seat is offered to the next person.
     </div>
-    <p>In the meantime, keep an eye on our upcoming events — there's always something exciting at Woman of Taste.</p>
+    <p>In the meantime, keep an eye on our upcoming events  -  there's always something exciting at Woman of Taste.</p>
     <p>If you have any questions, reach us at <a href="mailto:info@womanoftaste.co.za" style="color:#c9a96e">info@womanoftaste.co.za</a>.</p>
     <p style="font-style:italic;color:#9a8268;">We hope to welcome you soon.</p>
   </div>
@@ -566,7 +566,7 @@ export function buildPaymentConfirmedEmail(
 ): { subject: string; html: string } {
   const subject = arrival
     ? `${arrival.subjectPrefix}: ${data.eventTitle} | ${data.eventDate}`
-    : `✅ You're Confirmed — ${data.eventTitle} | ${data.eventDate}`;
+    : `✅ You're Confirmed  -  ${data.eventTitle} | ${data.eventDate}`;
 
   const scheduleRows = arrival
     ? arrival.schedule.map((s) => `
@@ -610,7 +610,7 @@ export function buildPaymentConfirmedEmail(
   const closingNote = arrival?.closingNote ?? "We look forward to welcoming you.";
 
   const html = `<!DOCTYPE html><html><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
-<title>You're Confirmed — ${data.eventTitle}</title>
+<title>You're Confirmed  -  ${data.eventTitle}</title>
 <style>
   * { margin:0; padding:0; box-sizing:border-box; }
   body { font-family:Georgia,serif; background:#f4f1ec; color:#2a1e12; }
@@ -624,7 +624,7 @@ export function buildPaymentConfirmedEmail(
 </head>
 <body>
 <div class="page"><div class="card">
-  <div class="header">${emailHeader("You're In!", "Payment received — Woman of Taste")}</div>
+  <div class="header">${emailHeader("You're In!", "Payment received  -  Woman of Taste")}</div>
   <div class="body">
     <p>Hello ${data.firstName},</p>
     <p>Thank you for completing your booking! We are <strong>thrilled</strong> to have you join us for this exclusive experience.</p>
@@ -670,12 +670,12 @@ export interface TicketEmailData {
 }
 
 export function buildTicketEmail(data: TicketEmailData): { subject: string; html: string } {
-  const subject = `🎟️ Your Ticket — ${data.eventTitle}`;
+  const subject = `🎟️ Your Ticket  -  ${data.eventTitle}`;
   const base = process.env["APP_URL"] ?? "https://womanoftaste.co.za";
   const logoSrc = `${base}/wot-logo.png`;
 
   const html = `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
-<title>Your Ticket — ${data.eventTitle}</title>
+<title>Your Ticket  -  ${data.eventTitle}</title>
 </head>
 <body style="margin:0;padding:0;background:#1a0a0a;font-family:Georgia,serif;">
 <div style="max-width:640px;margin:0 auto;padding:32px 16px;">
@@ -778,7 +778,7 @@ export function buildRefundRequestEmail(data: {
   totalAmount: number;
   refundUrl: string;
 }): { subject: string; html: string } {
-  const subject = `Your Refund — ${data.eventTitle}`;
+  const subject = `Your Refund  -  ${data.eventTitle}`;
   const amount = `R ${data.totalAmount.toLocaleString("en-ZA", { minimumFractionDigits: 2 })}`;
   const html = `<!DOCTYPE html>
 <html><head><meta charset="utf-8"/></head>
@@ -842,7 +842,7 @@ export function buildRefundSubmittedAdminEmail(data: {
   accountType: string;
   adminUrl: string;
 }): { subject: string; html: string } {
-  const subject = `Bank Details Received — ${data.firstName} ${data.surname} (${data.invoiceNumber})`;
+  const subject = `Bank Details Received  -  ${data.firstName} ${data.surname} (${data.invoiceNumber})`;
   const amount = `R ${data.totalAmount.toLocaleString("en-ZA", { minimumFractionDigits: 2 })}`;
   const html = `<!DOCTYPE html>
 <html><head><meta charset="utf-8"/></head>

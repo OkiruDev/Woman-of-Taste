@@ -53,7 +53,7 @@ export async function upsertContact(input: UpsertContactInput): Promise<void> {
       updates.tags = existingTags ? `${existingTags},${input.tag}` : input.tag;
     }
 
-    // Fill in blank fields only — never overwrite existing data
+    // Fill in blank fields only  -  never overwrite existing data
     if (!existing.firstName && input.firstName?.trim()) updates.firstName = input.firstName.trim();
     if (!existing.lastName && input.lastName?.trim()) updates.lastName = input.lastName.trim();
     if (!existing.phone && input.phone?.trim()) updates.phone = input.phone.trim();

@@ -135,7 +135,7 @@ userAuthRouter.post("/auth/login", async (req, res) => {
   }
 });
 
-// POST /api/auth/google — verify Google ID token, create or login user
+// POST /api/auth/google  -  verify Google ID token, create or login user
 userAuthRouter.post("/auth/google", async (req, res) => {
   try {
     const { credential } = req.body as { credential?: string };

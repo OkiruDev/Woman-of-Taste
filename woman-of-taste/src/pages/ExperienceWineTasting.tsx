@@ -5,12 +5,12 @@ import Layout from "@/components/Layout";
 import AnimatedBackground from "@/components/AnimatedBackground";
 
 const highlights = [
-  { icon: "🍷", title: "Curated Wine Selection", desc: "South African wines selected with intention — from the Cape Winelands to emerging producers." },
-  { icon: "👩‍🍳", title: "Expert Guidance", desc: "Wine educators and sommeliers guiding the experience — from nose to finish." },
+  { icon: "🍷", title: "Curated Wine Selection", desc: "South African wines selected with intention  -  from the Cape Winelands to emerging producers." },
+  { icon: "👩‍🍳", title: "Expert Guidance", desc: "Wine educators and sommeliers guiding the experience  -  from nose to finish." },
   { icon: "🧀", title: "Food Pairings", desc: "Artisan cheese boards, charcuterie, and small plates curated to complement each wine." },
-  { icon: "✦", title: "Intimate Groups", desc: "Small, curated groups only — an experience that feels personal, not commercial." },
-  { icon: "🌿", title: "Setting Matters", desc: "Beautiful venues — gardens, loft spaces, heritage estates — because atmosphere is half the experience." },
-  { icon: "📚", title: "Wine Education", desc: "Leave with more than just a good evening — leave knowing more about the wines you love." },
+  { icon: "✦", title: "Intimate Groups", desc: "Small, curated groups only  -  an experience that feels personal, not commercial." },
+  { icon: "🌿", title: "Setting Matters", desc: "Beautiful venues  -  gardens, loft spaces, heritage estates  -  because atmosphere is half the experience." },
+  { icon: "📚", title: "Wine Education", desc: "Leave with more than just a good evening  -  leave knowing more about the wines you love." },
 ];
 
 export default function ExperienceWineTasting() {
@@ -18,7 +18,7 @@ export default function ExperienceWineTasting() {
     <Layout title="Wine Tasting Events South Africa">
       <Helmet>
         <title>Wine Tasting Events South Africa | Woman of Taste</title>
-        <meta name="description" content="Curated wine tasting events for women in South Africa — intimate evenings, expert-guided tastings & food pairings at premium Johannesburg venues." />
+        <meta name="description" content="Curated wine tasting events for women in South Africa  -  intimate evenings, expert-guided tastings & food pairings at premium Johannesburg venues." />
         <meta property="og:title" content="Wine Tasting Events South Africa | Woman of Taste" />
         <meta property="og:description" content="Intimate curated wine tasting experiences for women in South Africa. Join the waitlist." />
         <meta property="og:url" content="https://womanoftaste.co.za/experiences/wine-tasting" />
@@ -36,7 +36,7 @@ export default function ExperienceWineTasting() {
               <em className="text-[hsl(38,45%,65%)] not-italic">South Africa.</em>
             </h1>
             <p className="font-sans text-lg text-[hsl(40,25%,78%)] leading-relaxed max-w-2xl mb-10">
-              South Africa produces some of the world's most remarkable wines — and Woman of Taste is creating intimate, expert-guided tasting events that honour them. Curated evenings where the glass tells a story and the company makes it unforgettable.
+              South Africa produces some of the world's most remarkable wines  -  and Woman of Taste is creating intimate, expert-guided tasting events that honour them. Curated evenings where the glass tells a story and the company makes it unforgettable.
             </p>
             <div className="flex flex-wrap gap-4">
               <Link href="/contact">
@@ -61,10 +61,10 @@ export default function ExperienceWineTasting() {
             <span className="font-sans text-[10px] font-semibold tracking-[0.25em] uppercase text-[hsl(38,45%,50%)] mb-4 block">South Africa's Wine Story</span>
             <h2 className="font-serif text-4xl font-light text-[hsl(225,50%,22%)] mb-6">Wine is not just a drink. It is a culture.</h2>
             <p className="font-sans text-base text-[hsl(28,18%,22%)] leading-relaxed mb-4">
-              South Africa has one of the world's oldest and most distinguished wine cultures — a 350-year tradition rooted in the Cape Winelands, and now expanding to include bold new producers across the country. For the woman of taste, exploring South African wine is exploring the country itself.
+              South Africa has one of the world's oldest and most distinguished wine cultures  -  a 350-year tradition rooted in the Cape Winelands, and now expanding to include bold new producers across the country. For the woman of taste, exploring South African wine is exploring the country itself.
             </p>
             <p className="font-sans text-base text-[hsl(28,18%,22%)] leading-relaxed">
-              Woman of Taste is developing a programme of intimate wine tasting events — evenings designed not as education but as experience. Where the conversation is as rich as the Syrah, and the company transforms a good wine into a great memory.
+              Woman of Taste is developing a programme of intimate wine tasting events  -  evenings designed not as education but as experience. Where the conversation is as rich as the Syrah, and the company transforms a good wine into a great memory.
             </p>
           </motion.div>
         </div>
@@ -97,7 +97,7 @@ export default function ExperienceWineTasting() {
             <div className="text-5xl mb-6">🍷</div>
             <h2 className="font-serif text-4xl font-light text-[hsl(40,25%,96%)] mb-4">Be first to the cellar.</h2>
             <p className="font-sans text-base text-[hsl(40,25%,72%)] leading-relaxed mb-8">
-              Wine tasting evenings are in development. Join the waitlist and receive priority access when dates are announced — with early-bird pricing for registered members.
+              Wine tasting evenings are in development. Join the waitlist and receive priority access when dates are announced  -  with early-bird pricing for registered members.
             </p>
             <Link href="/contact">
               <button className="font-sans text-[11px] font-semibold tracking-widest uppercase px-10 py-4 bg-[hsl(38,45%,65%)] text-[hsl(225,50%,16%)] rounded-full hover:bg-[hsl(38,45%,72%)] transition-colors shadow-md">

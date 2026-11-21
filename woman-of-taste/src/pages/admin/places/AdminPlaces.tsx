@@ -150,7 +150,7 @@ export default function AdminPlaces() {
         <div>
           <h1 style={{ fontFamily: "Cormorant Garamond, serif", fontSize: "2rem", color: NAVY, margin: 0 }}>Explore Manager</h1>
           <p style={{ fontFamily: "Raleway, sans-serif", fontSize: "0.82rem", color: "#888", margin: "4px 0 0" }}>
-            Restaurants, Experiences & Stays — only places with 10K+ TikTok views
+            Restaurants, Experiences & Stays  -  only places with 10K+ TikTok views
           </p>
         </div>
         <div style={{ display: "flex", gap: "0.75rem" }}>
@@ -192,7 +192,7 @@ export default function AdminPlaces() {
                 {pending.length} place{pending.length > 1 ? "s" : ""} awaiting approval
               </p>
               <p style={{ fontFamily: "Raleway, sans-serif", fontSize: "0.78rem", color: "#a16207", margin: "2px 0 0" }}>
-                An approval email was sent to info@womanoftaste.co.za — review and approve below.
+                An approval email was sent to info@womanoftaste.co.za  -  review and approve below.
               </p>
             </div>
             <button onClick={() => setStatusFilter("pending")}

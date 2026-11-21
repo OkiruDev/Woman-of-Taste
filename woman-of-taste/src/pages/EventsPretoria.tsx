@@ -18,8 +18,8 @@ export default function EventsPretoria() {
   return (
     <Layout title="Women's Events in Pretoria">
       <Helmet>
-        <title>Women's Events in Pretoria | Woman of Taste — Coming Soon</title>
-        <meta name="description" content="Woman of Taste is expanding to Pretoria with curated women's events — dining experiences, seasonal celebrations & community gatherings. Join the waitlist." />
+        <title>Women's Events in Pretoria | Woman of Taste  -  Coming Soon</title>
+        <meta name="description" content="Woman of Taste is expanding to Pretoria with curated women's events  -  dining experiences, seasonal celebrations & community gatherings. Join the waitlist." />
         <meta property="og:title" content="Women's Events in Pretoria | Woman of Taste" />
         <meta property="og:description" content="Curated premium women's events coming to Pretoria. Join the waitlist for early access." />
         <meta property="og:url" content="https://womanoftaste.co.za/events/pretoria" />
@@ -32,7 +32,7 @@ export default function EventsPretoria() {
         <div className="relative z-10 max-w-5xl mx-auto px-6 lg:px-12">
           <motion.div initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }}>
             <div className="flex items-center gap-2 mb-6">
-              <MapPin size={14} className="text-[hsl(38,45%,65%)]" />
+              <MapPin size={14} className="text-[hsl(225,52%,20%)]" />
               <span className="font-sans text-[11px] font-semibold tracking-[0.25em] uppercase text-[hsl(38,45%,65%)]">Pretoria / Tshwane, South Africa</span>
             </div>
             <span className="inline-block font-sans text-[10px] font-bold tracking-[0.3em] uppercase text-white/60 bg-white/10 px-4 py-2 rounded-full mb-6">Coming to Pretoria</span>
@@ -41,7 +41,7 @@ export default function EventsPretoria() {
               <em className="text-[hsl(38,45%,65%)] not-italic">in Pretoria.</em>
             </h1>
             <p className="font-sans text-lg text-[hsl(40,25%,78%)] leading-relaxed max-w-2xl mb-10">
-              The Jacaranda City is home to some of South Africa's most remarkable women — and it deserves events crafted for them. Woman of Taste is bringing curated experiences to Pretoria. Join the waitlist and be first to know.
+              The Jacaranda City is home to some of South Africa's most remarkable women  -  and it deserves events crafted for them. Woman of Taste is bringing curated experiences to Pretoria. Join the waitlist and be first to know.
             </p>
             <div className="flex flex-wrap gap-4">
               <Link href="/contact">
@@ -66,10 +66,10 @@ export default function EventsPretoria() {
             <span className="font-sans text-[10px] font-semibold tracking-[0.25em] uppercase text-[hsl(38,45%,50%)] mb-4 block">The Jacaranda City</span>
             <h2 className="font-serif text-4xl font-light text-[hsl(225,50%,22%)] mb-6">Pretoria's women deserve premium experiences.</h2>
             <p className="font-sans text-base text-[hsl(28,18%,22%)] leading-relaxed mb-4">
-              Pretoria is the administrative heart of South Africa — but it is also a city of culture, beauty, and some of the country's most accomplished women. From Menlyn to Brooklyn to the historic Union Buildings surrounds, Pretoria has a sophisticated backdrop that deserves events to match.
+              Pretoria is the administrative heart of South Africa  -  but it is also a city of culture, beauty, and some of the country's most accomplished women. From Menlyn to Brooklyn to the historic Union Buildings surrounds, Pretoria has a sophisticated backdrop that deserves events to match.
             </p>
             <p className="font-sans text-base text-[hsl(28,18%,22%)] leading-relaxed">
-              Woman of Taste is expanding its event footprint to Tshwane — bringing curated dining experiences, seasonal gatherings, and community evenings to the women of Pretoria. Register your interest now to receive early access when we launch.
+              Woman of Taste is expanding its event footprint to Tshwane  -  bringing curated dining experiences, seasonal gatherings, and community evenings to the women of Pretoria. Register your interest now to receive early access when we launch.
             </p>
           </motion.div>
         </div>
@@ -99,10 +99,10 @@ export default function EventsPretoria() {
       <section className="py-16 bg-[hsl(225,50%,22%)]">
         <div className="max-w-3xl mx-auto px-6 lg:px-12 text-center">
           <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.6 }}>
-            <Mail size={28} className="text-[hsl(38,45%,65%)] mx-auto mb-6" />
+            <Mail size={28} className="text-[hsl(225,52%,20%)] mx-auto mb-6" />
             <h2 className="font-serif text-4xl font-light text-[hsl(40,25%,96%)] mb-4">Register your interest.</h2>
             <p className="font-sans text-base text-[hsl(40,25%,72%)] leading-relaxed mb-8">
-              Pretoria waitlist members receive invitations before events are publicly listed. Don't miss out — register now.
+              Pretoria waitlist members receive invitations before events are publicly listed. Don't miss out  -  register now.
             </p>
             <Link href="/contact">
               <button className="font-sans text-[11px] font-semibold tracking-widest uppercase px-10 py-4 bg-[hsl(38,45%,65%)] text-[hsl(225,50%,16%)] rounded-full hover:bg-[hsl(38,45%,72%)] transition-colors shadow-md">

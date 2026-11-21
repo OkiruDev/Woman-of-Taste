@@ -14,9 +14,9 @@ export default function FAQ({ items, title = "Frequently Asked Questions" }: FAQ
 
   return (
     <section className="py-20 px-6 lg:px-10" style={{ background: "hsl(40,25%,97%)" }}>
-      <div className="max-w-4xl mx-auto">
+      <div className="max-w-6xl mx-auto">
         <div className="text-center mb-12">
-          <p className="font-sans text-[10px] tracking-[0.25em] uppercase text-[hsl(38,45%,52%)] mb-3">
+          <p className="font-sans text-[10px] tracking-[0.25em] uppercase text-[hsl(225,52%,20%)] mb-3">
             Have Questions?
           </p>
           <h2
@@ -31,7 +31,7 @@ export default function FAQ({ items, title = "Frequently Asked Questions" }: FAQ
           />
         </div>
 
-        <div className="space-y-2">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-3 items-start">
           {items.map((item, i) => (
             <motion.div
               key={i}
@@ -41,7 +41,7 @@ export default function FAQ({ items, title = "Frequently Asked Questions" }: FAQ
             >
               <button
                 onClick={() => setOpen(open === i ? null : i)}
-                className="w-full flex items-start justify-between gap-4 px-6 py-4 text-left transition-colors"
+                className="w-full flex items-start justify-between gap-4 px-5 py-4 text-left transition-colors hover:bg-white/70"
                 aria-expanded={open === i}
               >
                 <span
@@ -71,7 +71,7 @@ export default function FAQ({ items, title = "Frequently Asked Questions" }: FAQ
                     style={{ overflow: "hidden" }}
                   >
                     <div
-                      className="px-6 pb-5 font-sans text-sm leading-relaxed border-t border-[hsl(35,15%,90%)] pt-4"
+                      className="px-5 pb-5 font-sans text-sm leading-relaxed border-t border-[hsl(35,15%,90%)] pt-4"
                       style={{ color: "hsl(28,18%,28%)" }}
                     >
                       {item.a}

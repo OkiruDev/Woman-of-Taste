@@ -304,6 +304,43 @@ const EVENTS = [
 ];
 
 // ---------------------------------------------------------------------------
+// Static blog fallback (used when DB is unavailable)
+// ---------------------------------------------------------------------------
+
+const STATIC_BLOG_POSTS = [
+  {
+    slug: "december-done-properly-concerts-tables-festivals-joburg-cape-town-durban",
+    title: "December, Done Properly: Concerts, Tables and Festivals in Joburg, Cape Town and Durban",
+    excerpt: "December 2026 brings J. Cole and Limp Bizkit to FNB Stadium, Sean Paul to all three cities' arenas, and a Durban chef to Cape Town for the summer.",
+    category: "Events",
+    date: "22 November 2026",
+    cover_image_url: null,
+    content: `<p>December 2026 brings J. Cole and Limp Bizkit to FNB Stadium, Sean Paul to all three cities' arenas, and a Durban chef to Cape Town for the summer. The month is busy, but it rewards a plan: choose your city, book the ticket, then build the table around it.</p>
+<h2>Johannesburg: the stadium weekend</h2>
+<p>Joburg takes the loudest December of the three. The weekend of 12 and 13 December is the one to plan around: J. Cole plays FNB Stadium on Saturday 12 December, his only South African date, with doors at 16:00 and the show from 18:00. Limp Bizkit follow on Sunday 13 December at the same stadium, their first South African stadium show, on the same 16:00 doors and 18:00 start. Tickets for both go through Ticketmaster and Big Concerts, and J. Cole tickets started at R715. Check availability before you commit, and avoid resale sites.</p>
+<p>The same Saturday has a gentler option. Fatboy Slim plays James &amp; Ethel Gray Park in Melrose from midday to 22:00, with general tickets listed at R500 to R700, VIP standing at R850 to R1,500 and tables at R2,000 to R2,500 on Howler. It is the better choice if a stadium sounds like a lot.</p>
+<p>A few more dates worth a diary entry:</p>
+<ul><li><strong>3 December:</strong> The Mzansi Philharmonic at the Linder Auditorium, 19:30, for something formal before the festive rush.</li><li><strong>5 December:</strong> Afrotrax at The Canvas, the day after its Cape Town debut.</li><li><strong>11 December:</strong> French Montana at The Old Park Station in Newtown, 17:00 to 23:00.</li><li><strong>20 December:</strong> KAYTRANADA at the Expo Centre Nasrec, 17:00 (listed by third-party sellers, so confirm with the promoter).</li></ul>
+<p>Pretoria is a short drive away and has its own run: Sean Paul at SunBet Arena on 4 December and Kehlani there on 15 December.</p>
+<h2>Cape Town: sunsets, beaches and a botanical garden</h2>
+<p>The Mother City does December outdoors, and the calendar rewards early planning.</p>
+<p><strong>The arena nights.</strong> Sean Paul opens his three-city tour at the Grand Arena, GrandWest, on Thursday 3 December, with Scorpion Kings supporting. Doors are at 18:00, he is on at 21:00, and tickets started at R750. Kehlani follows at the same venue on Thursday 17 December, with tickets from R915.</p>
+<p><strong>The beach party.</strong> Fatboy Slim plays Cabo Beach at the V&amp;A Waterfront on 15 December, which sold out, and a second show on 16 December was added. Tickets start at R600, and it is strictly 18 and over.</p>
+<p><strong>The garden concerts.</strong> Live play Kirstenbosch National Botanical Garden on 8 December (one listing gives the 9th, so confirm before you go). Cape Open Air returns to Muizenberg Park on Saturday 12 December with Jeremy Loops, a local act on home ground.</p>
+<p><strong>The summer series.</strong> GoodLuck's Get Lucky Summer runs on Saturdays: 5 December at the German International School, 12 December at Table View Primary with Prime Circle, and 19 December at Claremont Cricket Club in Constantia. It moves to Hermanus on 23 December with The Parlotones.</p>
+<p>Also on:</p>
+<ul><li><strong>4 December:</strong> Afrotrax makes its Cape Town debut at The Ostrich Farm, with French Montana headlining.</li><li><strong>6 December:</strong> The Mzansi Philharmonic at the City Hall, 18:00.</li><li><strong>8 to 11 December:</strong> O Holy Night at St George's Cathedral, 18:00.</li><li><strong>19 December:</strong> Unity on the Square, a free-feeling evening of live music at Greenmarket Square, now in its sixth edition.</li><li><strong>Until 11 December:</strong> Madame JoJo's cabaret run at 72 Barrack Street, Thursdays.</li></ul>
+<p>Tyla's Cape Town show at Green Point falls on 4 January 2027, so it just misses the month.</p>
+<h2>Durban: fewer headliners, more atmosphere</h2>
+<p>Durban is often left off the big tour posters, so the headline here is Sean Paul closing his South African run at the Durban ICC on Sunday 6 December, with DJ Tira reported on the bill. The promoter lists Sean Paul on stage at 21:00.</p>
+<ul><li><strong>4 to 6 December:</strong> A Noel weekend of performances, including a talent showcase and Noel Concert on the 5th and a Noel Gala on the 6th.</li><li><strong>28 November to 5 December:</strong> Rage Festival in Ballito, with passports on Howler.</li><li><strong>5 December:</strong> A day-long event at the Moses Mabhida Stadium precinct, gates at 10:00 until midnight, tickets via Ticketpro.</li><li><strong>16 December:</strong> Bucie in Faithful With Bucie at the Olive Convention Centre, North Beach. Doors 17:00, show 19:00 to 23:30.</li><li><strong>19 and 20 December:</strong> Anywhere in Your City festival, 12:00 to midnight, tickets from R250 on Webtickets.</li><li><strong>From 9 December:</strong> The Durban Botanic Gardens Trail of Lights, running to 2 January 2027 in timed entry slots.</li><li><strong>11 to 28 December:</strong> A Christmas light event at Chris Saunders Park in Umhlanga (not 25 December), 18:00 to 22:00, with a Hillcrest run at Camp Orchards to 22 December.</li><li><strong>4 to 20 December:</strong> The Playhouse Drama Theatre season, for a cooler evening when the city wants performance over volume.</li></ul>
+<h2>Make it a table, not just a ticket</h2>
+<p>The best December plans leave room for the before and after. In Joburg, book dinner in Rosebank, Parkhurst or Melrose before a stadium night, or make the next morning a slow brunch. In Cape Town, pair a Kirstenbosch afternoon with a Constantia lunch, or turn a GrandWest show into a V&amp;A Waterfront weekend. In Durban, let the beach set the pace, then dress up for the ICC, the Olive Convention Centre, or a lights walk with something cold in hand.</p>
+<p>December is loud enough on its own. The Woman of Taste way is to choose the moment, secure the ticket, and give it the setting it deserves.</p>`,
+  },
+];
+
+// ---------------------------------------------------------------------------
 // Database helpers
 // ---------------------------------------------------------------------------
 
@@ -435,34 +472,40 @@ async function run() {
     total++;
   }
 
-  // Dynamic routes via DB
+  // Dynamic routes via DB, with static blog fallback
   const pg = await loadPg();
+  let posts = [...STATIC_BLOG_POSTS];
+  let places = [];
   if (pg) {
-    const [posts, places] = await Promise.all([fetchBlogPosts(pg), fetchPlaces(pg)]);
-
-    for (const post of posts) {
-      const title = `${post.title} | Woman of Taste`;
-      const description = post.excerpt || `Read "${post.title}" on the Woman of Taste Journal.`;
-      const ogImage = post.cover_image_url || DEFAULT_OG_IMAGE;
-      // Write under both /journal/:slug and /blog/:slug
-      writeRoute(shell, `/journal/${post.slug}`, title, description, ogImage, journalBody(post));
-      writeRoute(shell, `/blog/${post.slug}`, title, description, ogImage, journalBody(post));
-      total += 2;
+    try {
+      const [dbPosts, dbPlaces] = await Promise.all([fetchBlogPosts(pg), fetchPlaces(pg)]);
+      if (dbPosts.length) posts = dbPosts;
+      places = dbPlaces;
+    } catch (err) {
+      console.warn("[prerender] DB fetch failed, using static blog fallback:", err.message);
     }
-
-    for (const place of places) {
-      const title = `${place.name}  -  ${place.city} ${place.category} | Woman of Taste`;
-      const description = place.excerpt || `Discover ${place.name} on Woman of Taste.`;
-      const ogImage = place.cover_image || DEFAULT_OG_IMAGE;
-      writeRoute(shell, `/restaurants/${place.slug}`, title, description, ogImage, restaurantBody(place));
-      total++;
-    }
-
-    console.log(`[prerender] Generated ${total} route HTML files (${posts.length} blog posts, ${places.length} restaurants).`);
   } else {
-    console.warn("[prerender] pg not found  -  blog and restaurant routes skipped.");
-    console.log(`[prerender] Generated ${total} route HTML files (static + events only).`);
+    console.warn("[prerender] pg not found  -  using static blog fallback, restaurant routes skipped.");
   }
+
+  for (const post of posts) {
+    const title = `${post.title} | Woman of Taste`;
+    const description = post.excerpt || `Read "${post.title}" on the Woman of Taste Journal.`;
+    const ogImage = post.cover_image_url || post.coverImageUrl || DEFAULT_OG_IMAGE;
+    writeRoute(shell, `/journal/${post.slug}`, title, description, ogImage, journalBody(post));
+    writeRoute(shell, `/blog/${post.slug}`, title, description, ogImage, journalBody(post));
+    total += 2;
+  }
+
+  for (const place of places) {
+    const title = `${place.name}  -  ${place.city} ${place.category} | Woman of Taste`;
+    const description = place.excerpt || `Discover ${place.name} on Woman of Taste.`;
+    const ogImage = place.cover_image || DEFAULT_OG_IMAGE;
+    writeRoute(shell, `/restaurants/${place.slug}`, title, description, ogImage, restaurantBody(place));
+    total++;
+  }
+
+  console.log(`[prerender] Generated ${total} route HTML files (${posts.length} blog posts, ${places.length} restaurants).`);
 }
 
 run().catch((err) => {

@@ -7,6 +7,7 @@ import { Clock, ArrowLeft, Calendar } from "lucide-react";
 import Layout from "@/components/Layout";
 import BlogCard from "@/components/BlogCard";
 import { brandInfo } from "@/data/social";
+import { blogPosts as localPosts } from "@/data/blog";
 
 interface Post {
   slug: string; title: string; excerpt: string; category: string;
@@ -35,18 +36,34 @@ export default function JournalPost() {
   useEffect(() => {
     if (!params.slug) return;
     setLoading(true); setNotFound(false);
+    const local = localPosts.find(p => p.slug === params.slug);
+    const localMapped: Post | null = local ? {
+      slug: local.slug, title: local.title, excerpt: local.excerpt, category: local.category,
+      readTime: local.readTime, date: local.date, dateIso: local.date ? new Date(local.date).toISOString() : "",
+      content: local.content, author: "Woman of Taste Editorial", featured: !!local.featured, coverImageUrl: local.coverImageUrl ?? null,
+    } : null;
     fetch(apiUrl(`/api/blog/${params.slug}`)).then(r => r.json()).then(d => {
-      if (d.ok && d.post) {
-        const p = mapPost(d.post);
+      const p = (d.ok && d.post) ? mapPost(d.post) : localMapped;
+      if (p) {
         setPost(p);
-        // Load related posts
         fetch(apiUrl("/api/blog")).then(r2 => r2.json()).then(d2 => {
-          if (d2.ok && d2.posts) {
-            const rel = d2.posts.filter((r: any) => r.slug !== p.slug && r.category === p.category).slice(0, 3).map(mapPost);
-            setRelated(rel);
-          }
+          const apiPosts = (d2.ok && d2.posts) ? d2.posts.map(mapPost) : [];
+          const bySlug = new Map<string, Post>();
+          for (const lp of localPosts.map(lp => ({ slug: lp.slug, title: lp.title, excerpt: lp.excerpt, category: lp.category, readTime: lp.readTime, date: lp.date, dateIso: lp.date ? new Date(lp.date).toISOString() : "", content: lp.content, author: "Woman of Taste Editorial", featured: !!lp.featured, coverImageUrl: lp.coverImageUrl ?? null } as Post))) bySlug.set(lp.slug, lp);
+          for (const ap of apiPosts) bySlug.set(ap.slug, ap);
+          const rel = Array.from(bySlug.values()).filter(r => r.slug !== p.slug && r.category === p.category).slice(0, 3);
+          setRelated(rel);
+        }).catch(() => {
+          const rel = localPosts.filter(r => r.slug !== p.slug && r.category === p.category).slice(0, 3).map(lp => ({ slug: lp.slug, title: lp.title, excerpt: lp.excerpt, category: lp.category, readTime: lp.readTime, date: lp.date, dateIso: "", content: lp.content, author: "Woman of Taste Editorial", featured: !!lp.featured, coverImageUrl: lp.coverImageUrl ?? null } as Post));
+          setRelated(rel);
         });
       } else { setNotFound(true); }
+    }).catch(() => {
+      if (localMapped) setPost(localMapped); else setNotFound(true);
+      if (localMapped) {
+        const rel = localPosts.filter(r => r.slug !== localMapped.slug && r.category === localMapped.category).slice(0, 3).map(lp => ({ slug: lp.slug, title: lp.title, excerpt: lp.excerpt, category: lp.category, readTime: lp.readTime, date: lp.date, dateIso: "", content: lp.content, author: "Woman of Taste Editorial", featured: !!lp.featured, coverImageUrl: lp.coverImageUrl ?? null } as Post));
+        setRelated(rel);
+      }
     }).finally(() => setLoading(false));
   }, [params.slug]);
 

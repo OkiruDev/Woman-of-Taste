@@ -9,6 +9,7 @@ import FAQ from "@/components/FAQ";
 import { faqsByPage } from "@/data/faqData";
 import AnimatedBackground from "@/components/AnimatedBackground";
 import BlogCard from "@/components/BlogCard";
+import { blogPosts as localPosts } from "@/data/blog";
 
 interface Post {
   slug: string; title: string; excerpt: string; category: string;
@@ -34,13 +35,24 @@ export default function Journal() {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
+    const fallback: Post[] = localPosts.map(p => ({
+      slug: p.slug, title: p.title, excerpt: p.excerpt, category: p.category,
+      readTime: p.readTime, date: p.date, featured: !!p.featured, content: p.content, coverImageUrl: p.coverImageUrl ?? null,
+    }));
     fetch(apiUrl("/api/blog")).then(r => r.json()).then(d => {
-      if (d.ok && d.posts) {
-        const mapped: Post[] = d.posts.map(mapPost);
-        setPosts(mapped);
-        const cats = ["All", ...Array.from(new Set(mapped.map(p => p.category)))];
-        setCategories(cats as string[]);
-      }
+      const apiPosts: Post[] = (d.ok && d.posts) ? d.posts.map(mapPost) : [];
+      const bySlug = new Map<string, Post>();
+      for (const p of [...fallback, ...apiPosts]) bySlug.set(p.slug, p);
+      const merged = Array.from(bySlug.values()).sort((a,b) => {
+        const da = Date.parse(a.date) || 0; const db = Date.parse(b.date) || 0;
+        return db - da;
+      });
+      setPosts(merged.length ? merged : fallback);
+      const cats = ["All", ...Array.from(new Set((merged.length ? merged : fallback).map(p => p.category)))];
+      setCategories(cats as string[]);
+    }).catch(() => {
+      setPosts(fallback);
+      setCategories(["All", ...Array.from(new Set(fallback.map(p => p.category)))] as string[]);
     }).finally(() => setLoading(false));
   }, []);
 

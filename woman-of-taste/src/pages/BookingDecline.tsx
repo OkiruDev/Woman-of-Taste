@@ -1,8 +1,6 @@
 import { apiUrl } from "@/lib/api";
 import { useEffect, useState } from "react";
-import { apiUrl } from "@/lib/api";
 import { useParams } from "wouter";
-import { apiUrl } from "@/lib/api";
 import { ADMIN_URL } from "@/lib/adminUrl";
 
 type State = "loading" | "success" | "already" | "expired" | "invalid" | "error";

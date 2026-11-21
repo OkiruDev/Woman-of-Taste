@@ -1,12 +1,8 @@
 import { apiUrl } from "@/lib/api";
 import { useEffect, useState, useRef } from "react";
-import { apiUrl } from "@/lib/api";
 import { useParams, useLocation, Link } from "wouter";
-import { apiUrl } from "@/lib/api";
 import { useAdminAuth, adminFetch } from "../AdminLogin";
-import { apiUrl } from "@/lib/api";
 import AdminLayout from "../AdminLayout";
-import { apiUrl } from "@/lib/api";
 import { Save, Eye, ArrowLeft, Upload, X, ChevronDown, ChevronUp } from "lucide-react";
 
 const CATEGORIES = ["Editorial", "Events", "Dining", "Lifestyle", "Womanhood", "Culture", "Hospitality"];

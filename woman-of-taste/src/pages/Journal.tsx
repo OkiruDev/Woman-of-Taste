@@ -1,22 +1,13 @@
 import { apiUrl } from "@/lib/api";
 import { useState, useEffect } from "react";
-import { apiUrl } from "@/lib/api";
 import { Helmet } from "react-helmet-async";
-import { apiUrl } from "@/lib/api";
 import { motion } from "framer-motion";
-import { apiUrl } from "@/lib/api";
 import { Clock, ArrowRight } from "lucide-react";
-import { apiUrl } from "@/lib/api";
 import { Link } from "wouter";
-import { apiUrl } from "@/lib/api";
 import Layout from "@/components/Layout";
-import { apiUrl } from "@/lib/api";
 import FAQ from "@/components/FAQ";
-import { apiUrl } from "@/lib/api";
 import { faqsByPage } from "@/data/faqData";
-import { apiUrl } from "@/lib/api";
 import AnimatedBackground from "@/components/AnimatedBackground";
-import { apiUrl } from "@/lib/api";
 import BlogCard from "@/components/BlogCard";
 
 interface Post {

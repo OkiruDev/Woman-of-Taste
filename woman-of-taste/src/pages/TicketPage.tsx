@@ -1,10 +1,7 @@
 import { apiUrl } from "@/lib/api";
 import { useState, useEffect, useRef } from "react";
-import { apiUrl } from "@/lib/api";
 import { useRoute } from "wouter";
-import { apiUrl } from "@/lib/api";
 import { motion, AnimatePresence } from "framer-motion";
-import { apiUrl } from "@/lib/api";
 import { CheckCircle, MapPin, Calendar, Users, AlertCircle } from "lucide-react";
 
 interface TicketInfo {

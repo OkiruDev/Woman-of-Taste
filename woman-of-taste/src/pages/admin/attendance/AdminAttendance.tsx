@@ -1,12 +1,8 @@
 import { apiUrl } from "@/lib/api";
 import { useState, useEffect, useRef, useCallback } from "react";
-import { apiUrl } from "@/lib/api";
 import { useAdminAuth, adminFetch } from "../AdminLogin";
-import { apiUrl } from "@/lib/api";
 import AdminLayout from "../AdminLayout";
-import { apiUrl } from "@/lib/api";
 import { Camera, CameraOff, RefreshCw, CheckCircle, XCircle, Users, QrCode, Filter, Search } from "lucide-react";
-import { apiUrl } from "@/lib/api";
 import jsQR from "jsqr";
 
 interface Guest {

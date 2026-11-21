@@ -182,7 +182,7 @@ function Dashboard({ token, onLogout }: { token: string; onLogout: () => void })
   async function saveNotes(b: Booking) {
     const notes = editingNotes[b.id] ?? b.notes ?? "";
     await action(`notes-${b.id}`, async () => {
-      await fetch(apiUrl("/api/admin/bookings/${b.id}"), {
+      await fetch(apiUrl(`/api/admin/bookings/${b.id}`), {
         method: "PATCH",
         headers,
         body: JSON.stringify({ notes }),
@@ -193,7 +193,7 @@ function Dashboard({ token, onLogout }: { token: string; onLogout: () => void })
   }
 
   function downloadInvoice(b: Booking) {
-    window.open(`${API}/admin/bookings/${b.id}/invoice?token=${token}`, "_blank");
+    window.open(apiUrl(`/api/admin/bookings/${b.id}/invoice?token=${token}`), "_blank");
   }
 
   // Summary stats

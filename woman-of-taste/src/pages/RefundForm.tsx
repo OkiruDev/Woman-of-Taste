@@ -1,6 +1,5 @@
 import { apiUrl } from "@/lib/api";
 import { useEffect, useState } from "react";
-import { apiUrl } from "@/lib/api";
 import { useParams, Link } from "wouter";
 
 type Stage = "loading" | "form" | "submitting" | "success" | "already" | "invalid" | "error";

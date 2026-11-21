@@ -252,9 +252,9 @@
 @media (max-width: 1023px) {
   .hero-butterflies { z-index: 0; }
   .bfly-hero {
-    width: min(62vw, 40vh);
+    width: min(78vw, 44vh);
     z-index: 0;
-    opacity: 0.78;
+    opacity: 0.82;
     filter: drop-shadow(0 10px 12px rgba(35, 24, 14, 0.18)) drop-shadow(0 24px 30px rgba(35, 24, 14, 0.1));
   }
   .bfly-small {

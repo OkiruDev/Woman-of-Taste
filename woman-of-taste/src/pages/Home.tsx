@@ -193,38 +193,38 @@ export default function Home() {
             {/* Centre: Equation  -  2×2 grid on mobile, horizontal on desktop */}
 
             {/* Mobile grid  -  3 columns: tile | symbol | tile */}
-            <div className="grid grid-cols-[1fr,28px,1fr] gap-x-1 gap-y-5 w-full max-w-[300px] sm:hidden mx-auto">
+            <div className="grid grid-cols-[1fr_32px_1fr] gap-x-3 gap-y-6 w-full max-w-[320px] sm:hidden mx-auto items-start">
               {/* Row 1 */}
-              <div className="text-center">
+              <div className="text-center flex flex-col items-center">
                 <div className="w-full h-24 rounded-2xl flex items-center justify-center mb-2 shadow-md" style={{ background: "hsl(225,50%,22%)" }}>
                   <span className="font-serif text-base font-medium text-white">Exposure</span>
                 </div>
-                <p className="font-sans text-[8px] font-medium tracking-wide uppercase text-[hsl(28,18%,26%)]">Digital reach & storytelling</p>
+                <p className="font-sans text-[8px] font-medium tracking-wide uppercase text-[hsl(28,18%,26%)] min-h-[2rem] flex items-start justify-center leading-tight px-1">Digital reach & storytelling</p>
               </div>
-              <div className="flex items-center justify-center pb-5">
-                <span className="font-serif text-xl text-[hsl(38,45%,55%)] font-light">+</span>
+              <div className="flex h-24 items-center justify-center">
+                <span className="font-serif text-2xl leading-none text-[hsl(38,45%,55%)] font-light">+</span>
               </div>
-              <div className="text-center">
+              <div className="text-center flex flex-col items-center">
                 <div className="w-full h-24 rounded-2xl flex items-center justify-center mb-2 shadow-md" style={{ background: "hsl(38,45%,55%)" }}>
                   <span className="font-serif text-base font-medium text-white">Experience</span>
                 </div>
-                <p className="font-sans text-[8px] font-medium tracking-wide uppercase text-[hsl(28,18%,26%)]">Hospitality standards</p>
+                <p className="font-sans text-[8px] font-medium tracking-wide uppercase text-[hsl(28,18%,26%)] min-h-[2rem] flex items-start justify-center leading-tight px-1">Hospitality standards</p>
               </div>
               {/* Row 2 */}
-              <div className="text-center">
+              <div className="text-center flex flex-col items-center">
                 <div className="w-full h-24 rounded-2xl flex items-center justify-center mb-2 shadow-md" style={{ background: "hsl(225,40%,34%)" }}>
                   <span className="font-serif text-base font-medium text-white">Platform</span>
                 </div>
-                <p className="font-sans text-[8px] font-medium tracking-wide uppercase text-[hsl(28,18%,26%)]">DineXP tools & systems</p>
+                <p className="font-sans text-[8px] font-medium tracking-wide uppercase text-[hsl(28,18%,26%)] min-h-[2rem] flex items-start justify-center leading-tight px-1">DineXP tools & systems</p>
               </div>
-              <div className="flex items-center justify-center pb-5">
-                <span className="font-serif text-xl text-[hsl(38,45%,55%)] font-light">=</span>
+              <div className="flex h-24 items-center justify-center">
+                <span className="font-serif text-2xl leading-none text-[hsl(38,45%,55%)] font-light">=</span>
               </div>
-              <div className="text-center">
+              <div className="text-center flex flex-col items-center">
                 <div className="w-full h-24 rounded-2xl flex items-center justify-center mb-2 shadow-md" style={{ background: "linear-gradient(135deg, hsl(225,50%,22%), hsl(38,45%,52%))" }}>
                   <span className="font-serif text-base font-semibold text-white">Value</span>
                 </div>
-                <p className="font-sans text-[8px] font-medium tracking-wide uppercase text-[hsl(28,18%,26%)]">Restaurant growth</p>
+                <p className="font-sans text-[8px] font-medium tracking-wide uppercase text-[hsl(28,18%,26%)] min-h-[2rem] flex items-start justify-center leading-tight px-1">Restaurant growth</p>
               </div>
             </div>
 

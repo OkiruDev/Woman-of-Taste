@@ -9,7 +9,7 @@ import NotFound from "@/pages/not-found";
 import FAQ from "@/components/FAQ";
 import { faqsByPage } from "@/data/faqData";
 
-const CONCERT_LISTINGS = [
+const LIVE_MUSIC_LISTINGS = [
   { title: "Once Upon A Time in Joburg  -  Lucky Daye, Smino & Baby Rose", date: "5 December 2026", venue: "Johannesburg Botanical Gardens, Emmarentia", city: "Johannesburg", price: "From R750", href: "https://www.howler.co.za/events/once-upon-a-time-in-joburg-aa68", why: "Daytime R&B, soul and hip-hop in the gardens  -  Lucky Daye, Smino and Baby Rose on one bill." },
   { title: "J. Cole  -  The Fall-Off Tour", date: "12 December 2026", venue: "FNB Stadium, Nasrec", city: "Johannesburg", price: "From R715", href: "https://www.ticketmaster.co.za/artist/j-cole-tickets/3967451", why: "A stadium-scale hip-hop night for the crew that knows every lyric." },
   { title: "Limp Bizkit Live", date: "13 December 2026", venue: "Venue via Big Concerts", city: "Johannesburg", price: "Check tickets", href: "https://www.bigconcerts.co.za/event/allevents", why: "Nostalgia, volume and a proper release before year-end." },
@@ -60,13 +60,13 @@ export default function ExperienceCategory() {
           <div className="max-w-5xl mx-auto px-6 lg:px-12 mt-16">
             <div className="mb-8">
               <span className="font-sans text-[11px] font-semibold tracking-[0.3em] uppercase text-[hsl(225,52%,20%)] mb-2 block">December 2026 Picks</span>
-              <h2 className="font-serif text-4xl font-light text-[hsl(225,52%,20%)]">Concerts worth planning for</h2>
+              <h2 className="font-serif text-4xl font-light text-[hsl(225,52%,20%)]">Live music worth planning for</h2>
               <p className="font-sans text-sm text-[hsl(28,16%,30%)] mt-3 max-w-2xl">Curated by Woman of Taste. These are external events  -  we link you to the official ticket pages.</p>
             </div>
             <div className="grid sm:grid-cols-2 gap-6">
-              {CONCERT_LISTINGS.map((c) => (
+              {LIVE_MUSIC_LISTINGS.map((c) => (
                 <article key={`${c.title}-${c.date}-${c.city}`} className="bg-white rounded-3xl p-6 border border-[hsl(36,16%,87%)] shadow-sm hover:shadow-lg transition-shadow">
-                  <p className="font-sans text-[10px] font-semibold tracking-[0.18em] uppercase text-[hsl(225,52%,20%)] mb-3">WOT Pick · Concert</p>
+                  <p className="font-sans text-[10px] font-semibold tracking-[0.18em] uppercase text-[hsl(225,52%,20%)] mb-3">WOT Pick · Live Music</p>
                   <h3 className="font-serif text-2xl text-[hsl(225,52%,20%)] mb-3 leading-snug">{c.title}</h3>
                   <div className="space-y-2 font-sans text-sm text-[hsl(28,16%,30%)] mb-4">
                     <p className="inline-flex items-center gap-2"><CalendarDays size={14} className="text-[hsl(225,52%,20%)]" />{c.date}</p>

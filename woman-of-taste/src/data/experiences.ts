@@ -46,14 +46,14 @@ export const experienceCategories: ExperienceCategory[] = [
   },
   {
     slug: "concerts-live-music",
-    title: "Concerts & Live Music",
+    title: "Live Music",
     cardLine: "Live music nights curated for our community.",
     searchPhrase: "live music events Johannesburg",
-    intro: "From intimate live sets to big concert nights, we gather women around music that moves. Discover nights out worth dressing up for.",
-    includes: ["Curated live music or concert outings", "Community meetup point", "Ticket/access guidance", "Optional pre- or post-event social moment"],
+    intro: "From intimate live sets to big nights out, we gather women around music that moves. Discover nights out worth dressing up for.",
+    includes: ["Curated live music outings", "Community meetup point", "Ticket/access guidance", "Optional pre- or post-event social moment"],
     image: "/images/exp-11.jpeg",
     seoTitle: "Live Music Events in Johannesburg | Woman of Taste",
-    seoDescription: "Live music nights and concert experiences for women in Johannesburg, curated by Woman of Taste. See what's on and join us.",
+    seoDescription: "Live music nights and experiences for women in Johannesburg, curated by Woman of Taste. See what's on and join us.",
   },
   {
     slug: "high-tea-dining",

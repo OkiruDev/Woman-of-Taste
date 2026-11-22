@@ -12,8 +12,8 @@ export interface BlogPost {
 
 export const blogPosts: BlogPost[] = [
   {
-    slug: "december-done-properly-concerts-tables-festivals-joburg-cape-town-durban",
-    title: "December, Done Properly: Concerts, Tables and Festivals in Joburg, Cape Town and Durban",
+    slug: "december-done-properly-live music-tables-festivals-joburg-cape-town-durban",
+    title: "December, Done Properly: Live Music, Tables and Festivals in Joburg, Cape Town and Durban",
     category: "Events",
     date: "22 November 2026",
     readTime: "8 min read",
@@ -25,7 +25,7 @@ export const blogPosts: BlogPost[] = [
 
 <h2>Johannesburg: the stadium weekend</h2>
 
-<p>Joburg takes the loudest December of the three. The weekend of 12 and 13 December is the one to plan around: J. Cole plays FNB Stadium on Saturday 12 December, his only South African date, with doors at 16:00 and the show from 18:00. Limp Bizkit follow on Sunday 13 December at the same stadium, their first South African stadium show, on the same 16:00 doors and 18:00 start. Tickets for both go through Ticketmaster and Big Concerts, and J. Cole tickets started at R715. Check availability before you commit, and avoid resale sites.</p>
+<p>Joburg takes the loudest December of the three. The weekend of 12 and 13 December is the one to plan around: J. Cole plays FNB Stadium on Saturday 12 December, his only South African date, with doors at 16:00 and the show from 18:00. Limp Bizkit follow on Sunday 13 December at the same stadium, their first South African stadium show, on the same 16:00 doors and 18:00 start. Tickets for both go through Ticketmaster and Big Live Music, and J. Cole tickets started at R715. Check availability before you commit, and avoid resale sites.</p>
 
 <p>The same Saturday has a gentler option. Fatboy Slim plays James &amp; Ethel Gray Park in Melrose from midday to 22:00, with general tickets listed at R500 to R700, VIP standing at R850 to R1,500 and tables at R2,000 to R2,500 on Howler. It is the better choice if a stadium sounds like a lot.</p>
 
@@ -47,7 +47,7 @@ export const blogPosts: BlogPost[] = [
 
 <p><strong>The beach party.</strong> Fatboy Slim plays Cabo Beach at the V&amp;A Waterfront on 15 December, which sold out, and a second show on 16 December was added. Tickets start at R600, and it is strictly 18 and over.</p>
 
-<p><strong>The garden concerts.</strong> Live play Kirstenbosch National Botanical Garden on 8 December (one listing gives the 9th, so confirm before you go). Cape Open Air returns to Muizenberg Park on Saturday 12 December with Jeremy Loops, a local act on home ground.</p>
+<p><strong>The garden live music.</strong> Live play Kirstenbosch National Botanical Garden on 8 December (one listing gives the 9th, so confirm before you go). Cape Open Air returns to Muizenberg Park on Saturday 12 December with Jeremy Loops, a local act on home ground.</p>
 
 <p><strong>The summer series.</strong> GoodLuck's Get Lucky Summer runs on Saturdays: 5 December at the German International School, 12 December at Table View Primary with Prime Circle, and 19 December at Claremont Cricket Club in Constantia. It moves to Hermanus on 23 December with The Parlotones.</p>
 
@@ -67,7 +67,7 @@ export const blogPosts: BlogPost[] = [
 <p>Durban is often left off the big tour posters, so the headline here is Sean Paul closing his South African run at the Durban ICC on Sunday 6 December, with DJ Tira reported on the bill. The promoter lists Sean Paul on stage at 21:00.</p>
 
 <ul>
-  <li><strong>4 to 6 December:</strong> A Noel weekend of performances, including a talent showcase and Noel Concert on the 5th and a Noel Gala on the 6th.</li>
+  <li><strong>4 to 6 December:</strong> A Noel weekend of performances, including a talent showcase and Noel Live Music on the 5th and a Noel Gala on the 6th.</li>
   <li><strong>28 November to 5 December:</strong> Rage Festival in Ballito, with passports on Howler.</li>
   <li><strong>5 December:</strong> A day-long event at the Moses Mabhida Stadium precinct, gates at 10:00 until midnight, tickets via Ticketpro.</li>
   <li><strong>16 December:</strong> Bucie in Faithful With Bucie at the Olive Convention Centre, North Beach. Doors 17:00, show 19:00 to 23:30.</li>

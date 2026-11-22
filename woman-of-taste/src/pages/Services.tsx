@@ -12,7 +12,7 @@ const offers = [
     icon: Sparkles,
     title: "Host",
     subtitle: "Experiences for our community",
-    body: "We design and host events women book out: screenings, sip and paint, picnics, high tea, concerts and getaways. You bring the venue or the brand, we bring the guest list, the concept and the story.",
+    body: "We design and host events women book out: screenings, sip and paint, picnics, high tea, live music and getaways. You bring the venue or the brand, we bring the guest list, the concept and the story.",
     items: ["Concept and programme", "Ticketing and guest list", "Hosting on the day", "Photo and video of the event"],
     outcome: "A full room of the right guests.",
     cta: "Host with us",

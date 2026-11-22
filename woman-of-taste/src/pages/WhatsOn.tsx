@@ -19,7 +19,7 @@ const PICKS: Array<{ title: string; date: string; venue: string; city: string; p
     venue: "Johannesburg Botanical Gardens, Emmarentia",
     city: "Johannesburg",
     price: "From R750",
-    type: "Concert",
+    type: "Live Music",
     why: "A daytime R&B, soul and hip-hop festival with Lucky Daye, Smino and Baby Rose  -  easy picnic energy, great lineup, and a beautiful garden setting.",
     href: "https://www.howler.co.za/events/once-upon-a-time-in-joburg-aa68",
     image: "https://images.unsplash.com/photo-1506157786151-b8491531f063?w=1200&q=80",
@@ -52,7 +52,7 @@ const PICKS: Array<{ title: string; date: string; venue: string; city: string; p
     venue: "FNB Stadium, Nasrec",
     city: "Johannesburg",
     price: "From R715",
-    type: "Concert",
+    type: "Live Music",
     why: "A rare stadium night with one of hip-hop's sharpest storytellers  -  go with your crew and make it a full evening out.",
     href: "https://www.ticketmaster.co.za/artist/j-cole-tickets/3967451",
     image: "https://images.unsplash.com/photo-1470229722913-7c0e2dbbafd3?w=1200&q=80",
@@ -60,12 +60,12 @@ const PICKS: Array<{ title: string; date: string; venue: string; city: string; p
   {
     title: "Limp Bizkit Live",
     date: "13 December 2026",
-    venue: "Johannesburg (venue TBA via Big Concerts)",
+    venue: "Johannesburg (venue TBA via Big Live Music)",
     city: "Johannesburg",
     price: "Check tickets",
-    type: "Concert",
+    type: "Live Music",
     why: "If your nostalgia has a mosh-pit edge, this is the loud, cathartic December release you didn't know you needed.",
-    href: "https://www.bigconcerts.co.za/event/allevents",
+    href: "https://www.biglive music.co.za/event/allevents",
     image: "https://images.unsplash.com/photo-1501386761578-eac5c94b800a?w=1200&q=80",
   },
   {
@@ -85,9 +85,9 @@ const PICKS: Array<{ title: string; date: string; venue: string; city: string; p
     venue: "SunBet Arena, Time Square",
     city: "Pretoria",
     price: "Check Ticketmaster",
-    type: "Concert",
+    type: "Live Music",
     why: "R&B, vulnerability and big vocals in one night  -  perfect for a dressed-up girls' night before the holidays hit full speed.",
-    href: "https://www.bigconcerts.co.za/kehlani-tickets-adp767163",
+    href: "https://www.biglive music.co.za/kehlani-tickets-adp767163",
     image: "https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?w=1200&q=80",
   },
   {
@@ -96,9 +96,9 @@ const PICKS: Array<{ title: string; date: string; venue: string; city: string; p
     venue: "Grand Arena, GrandWest",
     city: "Cape Town",
     price: "Check Ticketmaster",
-    type: "Concert",
+    type: "Live Music",
     why: "Cape Town gets the same soulful world-tour energy  -  book dinner nearby and make it a whole evening.",
-    href: "https://www.bigconcerts.co.za/kehlani-tickets-adp767163",
+    href: "https://www.biglive music.co.za/kehlani-tickets-adp767163",
     image: "https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?w=1200&q=80",
   },
   {
@@ -107,7 +107,7 @@ const PICKS: Array<{ title: string; date: string; venue: string; city: string; p
     venue: "Hollywoodbets Kenilworth Racecourse",
     city: "Cape Town",
     price: "From R849",
-    type: "Concert",
+    type: "Live Music",
     why: "A groove-heavy summer dance night with one of electronic music's coolest producers  -  come for the beat, stay for the crowd.",
     href: "https://mcmw.howler.co.za/events/kaytranada-back-to-nada-dcf7",
     image: "https://images.unsplash.com/photo-1514525253161-7a46d19cd819?w=1200&q=80",
@@ -118,7 +118,7 @@ const PICKS: Array<{ title: string; date: string; venue: string; city: string; p
     venue: "Johannesburg Expo Centre, Nasrec",
     city: "Johannesburg",
     price: "From R849",
-    type: "Concert",
+    type: "Live Music",
     why: "Joburg's turn for the Kaytranada dancefloor  -  ideal for a year-end crew outing with serious sound.",
     href: "https://whatsonincapetown.com/event/kaytranada-back-to-nada",
     image: "https://images.unsplash.com/photo-1429962714451-bb934ecdc4ec?w=1200&q=80",
@@ -146,7 +146,7 @@ export default function WhatsOn() {
     <Layout title="What's On">
       <Helmet>
         <title>Events This Weekend in Johannesburg for Women | WOT</title>
-        <meta name="description" content="Concerts, sip and paint, screenings, picnics and more. Upcoming events for women in Johannesburg, Cape Town and Pretoria, picked by PashieB." />
+        <meta name="description" content="Live music, sip and paint, screenings, picnics and more. Upcoming events for women in Johannesburg, Cape Town and Pretoria, picked by PashieB." />
         <link rel="canonical" href="https://womanoftaste.co.za/whats-on" />
       </Helmet>
 
@@ -156,7 +156,7 @@ export default function WhatsOn() {
           <motion.div initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }}>
             <span className="font-sans text-[11px] font-semibold tracking-[0.3em] uppercase text-[hsl(38,58%,68%)] mb-4 block">The Plug · What's On</span>
             <h1 className="font-serif text-5xl sm:text-6xl font-light text-[hsl(40,30%,97%)] mb-6">What's on for women <em className="text-[hsl(38,58%,66%)] not-italic">in South Africa.</em></h1>
-            <p className="font-sans text-base font-light text-[hsl(40,20%,82%)] max-w-2xl mx-auto leading-relaxed">Concerts, sip and paint, screenings, picnics, stays and more. The best of what is happening  -  hosted by us and picked by PashieB.</p>
+            <p className="font-sans text-base font-light text-[hsl(40,20%,82%)] max-w-2xl mx-auto leading-relaxed">Live music, sip and paint, screenings, picnics, stays and more. The best of what is happening  -  curated by us and picked by PashieB.</p>
           </motion.div>
         </div>
       </section>
@@ -181,7 +181,7 @@ export default function WhatsOn() {
                   )}
                   <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-black/10" />
                   <div className="absolute top-5 left-5 flex gap-2 z-10">
-                    <span className="font-sans text-[10px] font-semibold tracking-[0.15em] uppercase px-3 py-1 rounded-full bg-white/15 text-white border border-white/20 backdrop-blur-sm">WOT Hosted</span>
+                    <span className="font-sans text-[10px] font-semibold tracking-[0.15em] uppercase px-3 py-1 rounded-full bg-white/15 text-white border border-white/20 backdrop-blur-sm">WOT</span>
                     <span className="font-sans text-[10px] font-semibold tracking-[0.15em] uppercase px-3 py-1 rounded-full bg-white/15 text-white border border-white/20 backdrop-blur-sm">{event.category}</span>
                   </div>
                   <div className="absolute bottom-5 left-5 right-5 z-10"><p className="font-serif text-2xl text-white">{event.title}</p><p className="font-sans text-sm text-white/80">{event.subtitle}</p></div>

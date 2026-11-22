@@ -11,7 +11,7 @@ export const faqsByPage: Record<string, FAQItem[]> = {
     },
     {
       q: "Where can I find upcoming events and experiences in Johannesburg?",
-      a: "You can find upcoming events on the Woman of Taste What's On page. We list our own curated gatherings, plus selected experiences around Johannesburg and South Africa, including concerts, dining experiences and cultural moments worth planning for.",
+      a: "You can find upcoming events on the Woman of Taste What's On page. We list our own curated gatherings, plus selected experiences around Johannesburg and South Africa, including live music, dining experiences and cultural moments worth planning for.",
     },
     {
       q: "What are the best things to do in Cape Town for food, culture and experiences?",
@@ -19,11 +19,11 @@ export const faqsByPage: Record<string, FAQItem[]> = {
     },
     {
       q: "How do I book tickets for Woman of Taste events?",
-      a: "Open the event on our Events or What's On page, choose your ticket option, and complete checkout on the event page. For external concerts or partner experiences we list as WOT Picks, we link you directly to the official ticket seller so you can book safely.",
+      a: "Open the event on our Events or What's On page, choose your ticket option, and complete checkout on the event page. For external live music or partner experiences we list as WOT Picks, we link you directly to the official ticket seller so you can book safely.",
     },
     {
       q: "What kind of experiences does Woman of Taste curate?",
-      a: "Woman of Taste curates premium lifestyle experiences  -  intimate dining events, high tea, private screenings, girls' nights out, concerts and live music picks, outdoor experiences, and hidden-gem restaurant discoveries. Everything is chosen for atmosphere, quality and a memorable night out.",
+      a: "Woman of Taste curates premium lifestyle experiences  -  intimate dining events, high tea, private screenings, girls' nights out, live music and live music picks, outdoor experiences, and hidden-gem restaurant discoveries. Everything is chosen for atmosphere, quality and a memorable night out.",
     },
     {
       q: "Are there fun things to do in Johannesburg, Cape Town or Durban for adults?",
@@ -50,7 +50,7 @@ export const faqsByPage: Record<string, FAQItem[]> = {
     },
     {
       q: "What kind of events does Woman of Taste host?",
-      a: "We host curated experiences like private screenings, high tea, sip-and-connect gatherings, dining events and seasonal celebrations. We also highlight selected concerts and experiences around South Africa that fit the Woman of Taste vibe.",
+      a: "We host curated experiences like private screenings, high tea, sip-and-connect gatherings, dining events and seasonal celebrations. We also highlight selected live music and experiences around South Africa that fit the Woman of Taste vibe.",
     },
     {
       q: "Where is Woman of Taste based?",
@@ -76,12 +76,12 @@ export const faqsByPage: Record<string, FAQItem[]> = {
       a: "South Africa has great food festivals year-round, including Taste of Cape Town, Knysna Oyster Festival, local night markets, wine-and-food weekends and regional food fairs. Look for official event websites and trusted ticket sellers for dates and prices. Woman of Taste also curates food festival picks on our Events and What's On pages.",
     },
     {
-      q: "How do I find concerts and live music events near me in South Africa?",
+      q: "How do I find live music and live music events near me in South Africa?",
       a: "Search by city and date on official ticket platforms like Ticketmaster, Howler, Webtickets or Quicket, and check venue pages for lineups. In Johannesburg, Cape Town, Durban and Pretoria, major arenas, theatres and outdoor venues post calendars early. For curated picks, browse Woman of Taste's event listings and official ticket links.",
     },
     {
       q: "What are fun things to do in Durban or Pretoria for adults?",
-      a: "In Durban, popular options include beachfront dining, uShaka Marine World, Florida Road nightlife, markets and live events. In Pretoria, try the Pretoria National Botanical Garden, Hazel Food Market, Menlyn Maine, live shows and restaurant experiences. Check local event calendars for weekend-specific festivals, concerts and pop-ups.",
+      a: "In Durban, popular options include beachfront dining, uShaka Marine World, Florida Road nightlife, markets and live events. In Pretoria, try the Pretoria National Botanical Garden, Hazel Food Market, Menlyn Maine, live shows and restaurant experiences. Check local event calendars for weekend-specific festivals, live music and pop-ups.",
     },
     {
       q: "How do I buy tickets safely for events in South Africa?",
@@ -92,31 +92,31 @@ export const faqsByPage: Record<string, FAQItem[]> = {
   whatsOn: [
     {
       q: "What events are happening in Johannesburg this month?",
-      a: "Our What's On page is the quickest place to see upcoming events in Johannesburg and nearby. We include Woman of Taste hosted experiences and selected WOT Picks like concerts, dining moments and cultural events, with dates, venues and ticket links.",
+      a: "Our What's On page is the quickest place to see upcoming events in Johannesburg and nearby. We include Woman of Taste hosted experiences and selected WOT Picks like live music, dining moments and cultural events, with dates, venues and ticket links.",
     },
     {
-      q: "How do I find concerts and events in Cape Town, Durban or Pretoria?",
+      q: "How do I find live music and events in Cape Town, Durban or Pretoria?",
       a: "Use What's On to browse verified picks by city and date. We cover major South African cities including Johannesburg, Cape Town, Durban and Pretoria, with venue details, why we like it, and official ticket links so you can book directly with trusted sellers.",
     },
     {
-      q: "How do I find concerts in South Africa in December 2026?",
-      a: "Check our What's On page and the Concerts & Live Music experience category. We list verified December 2026 concert picks with the date, city, venue, price-from when available, why we like it, and a link to the official ticket page.",
+      q: "How do I find live music in South Africa in December 2026?",
+      a: "Check our What's On page and the Live Music experience category. We list verified December 2026 live music picks with the date, city, venue, price-from when available, why we like it, and a link to the official ticket page.",
     },
     {
       q: "Where can I buy tickets for Kehlani or Kaytranada in South Africa?",
-      a: "For Kehlani and Kaytranada's December 2026 South Africa dates, use the official ticket links on our What's On and Concerts pages. We only link to official sellers or trusted ticketing partners so you can avoid fake listings.",
+      a: "For Kehlani and Kaytranada's December 2026 South Africa dates, use the official ticket links on our What's On and Live Music pages. We only link to official sellers or trusted ticketing partners so you can avoid fake listings.",
     },
     {
-      q: "Are the events on What's On hosted by Woman of Taste?",
-      a: "Some are hosted by Woman of Taste, and others are WOT Picks  -  external events we've selected because they fit our community. We clearly label WOT Picks and link you to the official event or ticket page for booking.",
+      q: "Are the events on What's On curated by Woman of Taste?",
+      a: "Some are Woman of Taste experiences, and others are WOT Picks  -  external events we've selected because they fit our community. We clearly label WOT Picks and link you to the official event or ticket page for booking.",
     },
     {
       q: "How often is the What's On page updated?",
-      a: "We update What's On as new Woman of Taste events open and as we verify new experiences worth sharing. For fast-moving concerts and popular events, always confirm final details on the official ticket page before booking.",
+      a: "We update What's On as new Woman of Taste events open and as we verify new experiences worth sharing. For fast-moving live music and popular events, always confirm final details on the official ticket page before booking.",
     },
     {
       q: "Can I submit an event to be featured on Woman of Taste?",
-      a: "Yes. If you have an event, concert, restaurant experience or pop-up that fits the Woman of Taste audience, send it through our Contact page. Include the event name, date, venue, ticket link, images and why it's a good fit.",
+      a: "Yes. If you have an event, live music, restaurant experience or pop-up that fits the Woman of Taste audience, send it through our Contact page. Include the event name, date, venue, ticket link, images and why it's a good fit.",
     },
   ],
 
@@ -134,8 +134,8 @@ export const faqsByPage: Record<string, FAQItem[]> = {
       a: "Cape Town is great for wine farms, V&A Waterfront outings, beach days and live shows; Durban for beachfront dining and warm-weather experiences; and Stellenbosch/Franschhoek for wine tastings and scenic weekend escapes. We feature verified picks across these tourist hotspots as WOT Picks when they fit our audience.",
     },
     {
-      q: "What are the best live music and concert experiences in South Africa?",
-      a: "Our Concerts & Live Music category highlights shows worth planning for, from intimate performances to major tours. We include date, city, venue, ticket links and why we think it's worth your time, especially for big seasonal moments like December.",
+      q: "What are the best live music and live music experiences in South Africa?",
+      a: "Our Live Music category highlights shows worth planning for, from intimate performances to major tours. We include date, city, venue, ticket links and why we think it's worth your time, especially for big seasonal moments like December.",
     },
     {
       q: "How do I plan a special birthday experience in Johannesburg?",
@@ -169,7 +169,7 @@ export const faqsByPage: Record<string, FAQItem[]> = {
       a: "Partnerships are tailored to the brand's goal  -  whether that's awareness, event attendance, content, or positioning. We collaborate on experiences, storytelling, social content and curated placements that feel natural to the Woman of Taste audience.",
     },
     {
-      q: "Can Woman of Taste promote my event or concert?",
+      q: "Can Woman of Taste promote my event or live music?",
       a: "If your event fits our audience, we may feature it as a WOT Pick or explore a paid partnership. Send the event details, target audience, dates, venue, ticket link and campaign goals through our Contact page.",
     },
     {
@@ -254,7 +254,7 @@ export const faqsByPage: Record<string, FAQItem[]> = {
       a: "We help restaurants reach people actively looking for where to go next through curated features, social storytelling, event placement and experience-led recommendations. The strongest results come from venues with a clear vibe, good service and a bookable experience.",
     },
     {
-      q: "Does Woman of Taste work with event organisers and concert promoters?",
+      q: "Does Woman of Taste work with event organisers and live music promoters?",
       a: "Yes. If your event fits our audience, we can feature it as a WOT Pick or discuss a partnership package. Share the date, venue, ticket link, audience, and what makes the event special.",
     },
     {

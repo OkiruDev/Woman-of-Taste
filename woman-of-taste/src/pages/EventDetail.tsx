@@ -775,7 +775,7 @@ export default function EventDetail() {
                         </span>
                         <h3 className="font-serif text-2xl text-white mb-3">Get Tickets</h3>
                         <p className="font-sans text-sm leading-relaxed mb-6" style={{ color: theme.textLight }}>
-                          This event is hosted by its official organisers. Book directly on their site for the latest tickets, pricing, and updates.
+                          This event is listed by its official organisers. Book directly on their site for the latest tickets, pricing, and updates.
                         </p>
                         <a href={event.externalUrl} target="_blank" rel="noopener noreferrer"
                           className="font-sans text-xs font-semibold tracking-widest uppercase px-8 py-4 rounded-full inline-block transition-all"

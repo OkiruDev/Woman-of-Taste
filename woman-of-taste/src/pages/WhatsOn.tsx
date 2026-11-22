@@ -14,114 +14,26 @@ type Listing = Event & { host: "Woman of Taste"; ticketHref: string; why: string
 
 const PICKS: Array<{ title: string; date: string; venue: string; city: string; price: string; type: string; why: string; href: string; image: string }> = [
   {
-    title: "Once Upon A Time in Joburg  -  Lucky Daye, Smino & Baby Rose",
-    date: "5 December 2026",
-    venue: "Johannesburg Botanical Gardens, Emmarentia",
-    city: "Johannesburg",
-    price: "From R750",
-    type: "Live Music",
-    why: "A daytime R&B, soul and hip-hop festival with Lucky Daye, Smino and Baby Rose  -  easy picnic energy, great lineup, and a beautiful garden setting.",
-    href: "https://www.howler.co.za/events/once-upon-a-time-in-joburg-aa68",
-    image: "https://images.unsplash.com/photo-1506157786151-b8491531f063?w=1200&q=80",
-  },
-  {
-    title: "The People’s Picnic  -  Boxing Day Edition",
-    date: "26 December 2026",
-    venue: "Fourways Farmers Market, Modderfontein",
-    city: "Johannesburg",
-    price: "From R350",
-    type: "Food & Music",
-    why: "A laid-back Boxing Day picnic with gourmet food vendors, soulful sounds and stylish outdoor vibes  -  bring your people and make a day of it.",
-    href: "https://www.howler.co.za/events/the-people-s-picnic-boxing-day-edition-90fd",
-    image: "https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=1200&q=80",
-  },
-  {
-    title: "Cape Town Chilli Festival",
-    date: "13 December 2026",
-    venue: "Sunningdale Sports Complex",
+    title: "Taste of Cape Town",
+    date: "28  -  29 November 2026",
+    venue: "Green Point Cricket Club",
     city: "Cape Town",
-    price: "Check Quicket",
-    type: "Food & Drink",
-    why: "A flavour-packed summer day out with chilli tastings, food trucks, craft drinks and makers  -  great if you want an event that's as much about food as the vibe.",
-    href: "https://www.quicket.co.za/events/394034-cape-town-chilli-festival-3/#/",
-    image: "https://images.unsplash.com/photo-1555939594-58d7cb561ad1?w=1200&q=80",
-  },
-  {
-    title: "J. Cole  -  The Fall-Off Tour",
-    date: "12 December 2026",
-    venue: "FNB Stadium, Nasrec",
-    city: "Johannesburg",
-    price: "From R715",
-    type: "Live Music",
-    why: "A rare stadium night with one of hip-hop's sharpest storytellers  -  go with your crew and make it a full evening out.",
-    href: "https://www.ticketmaster.co.za/artist/j-cole-tickets/3967451",
-    image: "https://images.unsplash.com/photo-1470229722913-7c0e2dbbafd3?w=1200&q=80",
-  },
-  {
-    title: "Limp Bizkit Live",
-    date: "13 December 2026",
-    venue: "Johannesburg (venue TBA via Big Live Music)",
-    city: "Johannesburg",
     price: "Check tickets",
-    type: "Live Music",
-    why: "If your nostalgia has a mosh-pit edge, this is the loud, cathartic December release you didn't know you needed.",
-    href: "https://www.biglive music.co.za/event/allevents",
-    image: "https://images.unsplash.com/photo-1501386761578-eac5c94b800a?w=1200&q=80",
+    type: "Food Festival",
+    why: "Cape Town's most exciting restaurants and chefs in one walkable weekend  -  come hungry, leave with a new favourite.",
+    href: "https://tasteofcapetown.co/",
+    image: "/images/events/taste-cape-town.jpg",
   },
   {
-    title: "Deep In The City  -  Open Air Festival",
-    date: "13 December 2026",
-    venue: "Fourways Farmers Market, Modderfontein",
-    city: "Johannesburg",
-    price: "From R400",
-    type: "Food & Music",
-    why: "Deep house, open-air summer energy and some of Joburg’s best street-food vendors in one spot  -  come hungry and stay for the music.",
-    href: "https://soulcandi.howler.co.za/events/deep-in-the-city-open-air-festival-2dc2",
-    image: "https://images.unsplash.com/photo-1470337458703-46ad1756a187?w=1200&q=80",
-  },
-  {
-    title: "Kehlani  -  The Kehlani World Tour",
-    date: "15 December 2026",
-    venue: "SunBet Arena, Time Square",
-    city: "Pretoria",
-    price: "Check Ticketmaster",
-    type: "Live Music",
-    why: "R&B, vulnerability and big vocals in one night  -  perfect for a dressed-up girls' night before the holidays hit full speed.",
-    href: "https://www.biglive music.co.za/kehlani-tickets-adp767163",
-    image: "https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?w=1200&q=80",
-  },
-  {
-    title: "Kehlani  -  The Kehlani World Tour",
-    date: "17 December 2026",
-    venue: "Grand Arena, GrandWest",
-    city: "Cape Town",
-    price: "Check Ticketmaster",
-    type: "Live Music",
-    why: "Cape Town gets the same soulful world-tour energy  -  book dinner nearby and make it a whole evening.",
-    href: "https://www.biglive music.co.za/kehlani-tickets-adp767163",
-    image: "https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?w=1200&q=80",
-  },
-  {
-    title: "KAYTRANADA: Back to Nada  -  Milk + Cookies Music Week",
-    date: "18 December 2026",
-    venue: "Hollywoodbets Kenilworth Racecourse",
-    city: "Cape Town",
-    price: "From R849",
-    type: "Live Music",
-    why: "A groove-heavy summer dance night with one of electronic music's coolest producers  -  come for the beat, stay for the crowd.",
-    href: "https://mcmw.howler.co.za/events/kaytranada-back-to-nada-dcf7",
-    image: "https://images.unsplash.com/photo-1514525253161-7a46d19cd819?w=1200&q=80",
-  },
-  {
-    title: "KAYTRANADA: Back to Nada  -  Milk + Cookies Music Week",
-    date: "20 December 2026",
-    venue: "Johannesburg Expo Centre, Nasrec",
-    city: "Johannesburg",
-    price: "From R849",
-    type: "Live Music",
-    why: "Joburg's turn for the Kaytranada dancefloor  -  ideal for a year-end crew outing with serious sound.",
-    href: "https://whatsonincapetown.com/event/kaytranada-back-to-nada",
-    image: "https://images.unsplash.com/photo-1429962714451-bb934ecdc4ec?w=1200&q=80",
+    title: "Padkos Food Truck Festival",
+    date: "12  -  14 December 2026",
+    venue: "Redberry Farm, Geelhoutboom, George",
+    city: "George",
+    price: "Check tickets",
+    type: "Food Festival",
+    why: "A Garden Route food-truck weekend  -  the perfect excuse for a December road trip with your favourite people.",
+    href: "https://allevents.in/george/padkos-food-truck-festival-12-to-14-december-2026/80003483701159",
+    image: "/images/events/padkos-festival.jpg",
   },
 ];
 
@@ -146,7 +58,7 @@ export default function WhatsOn() {
     <Layout title="What's On">
       <Helmet>
         <title>Events This Weekend in Johannesburg for Women | WOT</title>
-        <meta name="description" content="Live music, sip and paint, screenings, picnics and more. Upcoming events for women in Johannesburg, Cape Town and Pretoria, picked by PashieB." />
+        <meta name="description" content="Sip and paint, screenings, picnics, food festivals and more. Upcoming events for women in Johannesburg, Cape Town and Pretoria, picked by PashieB." />
         <link rel="canonical" href="https://womanoftaste.co.za/whats-on" />
       </Helmet>
 
@@ -156,7 +68,7 @@ export default function WhatsOn() {
           <motion.div initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }}>
             <span className="font-sans text-[11px] font-semibold tracking-[0.3em] uppercase text-[hsl(38,58%,68%)] mb-4 block">The Plug · What's On</span>
             <h1 className="font-serif text-5xl sm:text-6xl font-light text-[hsl(40,30%,97%)] mb-6">What's on for women <em className="text-[hsl(38,58%,66%)] not-italic">in South Africa.</em></h1>
-            <p className="font-sans text-base font-light text-[hsl(40,20%,82%)] max-w-2xl mx-auto leading-relaxed">Live music, sip and paint, screenings, picnics, stays and more. The best of what is happening  -  curated by us and picked by PashieB.</p>
+            <p className="font-sans text-base font-light text-[hsl(40,20%,82%)] max-w-2xl mx-auto leading-relaxed">Sip and paint, screenings, picnics, stays and more. The best of what is happening  -  curated by us and picked by PashieB.</p>
           </motion.div>
         </div>
       </section>
@@ -181,7 +93,7 @@ export default function WhatsOn() {
                   )}
                   <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-black/10" />
                   <div className="absolute top-5 left-5 flex gap-2 z-10">
-                    <span className="font-sans text-[10px] font-semibold tracking-[0.15em] uppercase px-3 py-1 rounded-full bg-white/15 text-white border border-white/20 backdrop-blur-sm">WOT</span>
+                    <span className="font-sans text-[10px] font-semibold tracking-[0.15em] uppercase px-3 py-1 rounded-full bg-white/15 text-white border border-white/20 backdrop-blur-sm">WOT Pick</span>
                     <span className="font-sans text-[10px] font-semibold tracking-[0.15em] uppercase px-3 py-1 rounded-full bg-white/15 text-white border border-white/20 backdrop-blur-sm">{event.category}</span>
                   </div>
                   <div className="absolute bottom-5 left-5 right-5 z-10"><p className="font-serif text-2xl text-white">{event.title}</p><p className="font-sans text-sm text-white/80">{event.subtitle}</p></div>

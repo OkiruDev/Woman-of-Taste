@@ -13,7 +13,7 @@ export default function ExperiencesIndex() {
     <Layout title="Experiences">
       <Helmet>
         <title>Women's Experiences in Johannesburg | Woman of Taste</title>
-        <meta name="description" content="Private screenings, sip and paint, picnics, live music, high tea and getaways for women, curated by Woman of Taste. Book your seat." />
+        <meta name="description" content="Private screenings, sip and paint, picnics, high tea and getaways for women, curated by Woman of Taste. Book your seat." />
         <link rel="canonical" href="https://womanoftaste.co.za/experiences" />
       </Helmet>
       <section className="relative min-h-[60vh] flex items-center bg-[hsl(225,52%,20%)] overflow-hidden pt-28 pb-16">
@@ -22,7 +22,7 @@ export default function ExperiencesIndex() {
           <motion.div initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }}>
             <span className="font-sans text-[11px] font-semibold tracking-[0.3em] uppercase text-[hsl(38,58%,68%)] mb-4 block">Curated by Woman of Taste</span>
             <h1 className="font-serif text-5xl sm:text-6xl font-light text-[hsl(40,30%,97%)] mb-6 leading-tight">Experiences made for women who <em className="text-[hsl(38,58%,66%)] not-italic">choose</em> how they spend their time.</h1>
-            <p className="font-sans text-base font-light text-[hsl(40,20%,82%)] max-w-2xl mx-auto mb-8">Screenings, sip and paint, picnics, live music, high tea, stays and getaways  -  curated by Woman of Taste.</p>
+            <p className="font-sans text-base font-light text-[hsl(40,20%,82%)] max-w-2xl mx-auto mb-8">Screenings, sip and paint, picnics, high tea, stays and getaways  -  curated by Woman of Taste.</p>
             <Link href="/whats-on"><button className="font-sans text-[11px] font-semibold tracking-widest uppercase px-8 py-4 bg-[hsl(38,58%,54%)] text-[hsl(225,52%,14%)] rounded-full hover:bg-[hsl(38,58%,60%)] transition-colors">See upcoming dates</button></Link>
           </motion.div>
         </div>

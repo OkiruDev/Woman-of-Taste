@@ -12,6 +12,8 @@ COPY lib ./lib
 RUN pnpm install --ignore-scripts --frozen-lockfile
 
 COPY . .
+ARG VITE_API_BASE_URL=/api
+ARG VITE_SITE_API_BASE_URL
 RUN pnpm run build
 
 EXPOSE 3000

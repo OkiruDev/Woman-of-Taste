@@ -338,10 +338,9 @@ export default function Home() {
                   <motion.div
                     initial={{ opacity: 0, y: 16 }}
                     whileInView={{ opacity: 1, y: 0 }}
-                    whileHover={{ y: -4, scale: 1.01 }}
                     viewport={{ once: true }}
                     transition={{ delay: 0.2 + i * 0.1, duration: 0.25 }}
-                    className="bg-[hsl(40,30%,98%)] border border-[hsl(35,15%,88%)] rounded-2xl p-8 sm:p-9 flex gap-6 items-start cursor-pointer hover:border-[hsl(38,45%,55%)] hover:shadow-lg hover:bg-white transition-all duration-300"
+                    className="bg-[hsl(40,30%,98%)] border border-[hsl(35,15%,88%)] rounded-2xl p-8 sm:p-9 flex gap-6 items-start cursor-pointer wot-tile hover:bg-white"
                   >
                     <div
                       className="w-11 h-11 rounded-full flex-shrink-0 flex items-center justify-center text-white text-base font-serif"
@@ -721,7 +720,7 @@ export default function Home() {
                   transition={{ delay: i * 0.07 }}
                 >
                   <Link href={`/journal/${entry.slug}`}>
-                    <div className="group flex items-center justify-between gap-3 bg-[hsl(40,28%,97%)] border border-[hsl(35,15%,87%)] rounded-xl px-4 py-3.5 hover:border-[hsl(38,45%,62%)] hover:shadow-sm transition-all cursor-pointer">
+                    <div className="group flex items-center justify-between gap-3 bg-[hsl(40,28%,97%)] border border-[hsl(35,15%,87%)] rounded-xl px-4 py-3.5 wot-tile wot-tile-sm cursor-pointer">
                       <div className="min-w-0">
                         <span className="font-sans text-[8px] tracking-[0.2em] uppercase text-[hsl(38,45%,48%)] block mb-0.5">{entry.category} · {entry.readTime}</span>
                         <p className="font-serif text-[13px] font-medium text-[hsl(225,50%,22%)] leading-snug group-hover:text-[hsl(38,45%,42%)] transition-colors truncate">

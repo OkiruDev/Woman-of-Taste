@@ -3,6 +3,7 @@ import Navbar from "./Navbar";
 import Footer from "./Footer";
 import NewsletterSignup from "./NewsletterSignup";
 import Breadcrumb from "./Breadcrumb";
+import BackToTop from "./BackToTop";
 import { motion } from "framer-motion";
 
 const ChatBot = lazy(() => import("./ChatBot"));
@@ -24,12 +25,7 @@ export default function Layout({ children, title }: LayoutProps) {
   return (
     <div className="min-h-screen flex flex-col">
       <Navbar />
-      <div
-        className="sticky z-40 w-full"
-        style={{ top: "80px" }}
-      >
-        <Breadcrumb />
-      </div>
+      <Breadcrumb currentLabel={title} />
       <motion.main
         className="flex-1"
         initial={{ opacity: 0 }}
@@ -40,6 +36,7 @@ export default function Layout({ children, title }: LayoutProps) {
       </motion.main>
       <NewsletterSignup />
       <Footer />
+      <BackToTop />
       <Suspense fallback={null}>
         <ChatBot />
       </Suspense>

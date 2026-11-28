@@ -74,7 +74,7 @@ export default function Explore() {
       {!loading && featured && (
         <section style={{ maxWidth: 1200, margin: "0 auto", padding: "2rem 1.5rem 0" }}>
           <Link href={`/explore/${featured.slug}`} style={{ textDecoration: "none" }}>
-            <motion.div whileHover={{ y: -4 }} className="explore-featured" style={{ borderRadius: 20, overflow: "hidden", display: "grid", gridTemplateColumns: "1fr 1fr", background: "white", boxShadow: "0 4px 32px rgba(0,0,0,0.1)" }}>
+            <motion.div className="explore-featured wot-tile" style={{ borderRadius: 20, overflow: "hidden", display: "grid", gridTemplateColumns: "1fr 1fr", background: "white", border: "1px solid hsl(36,16%,88%)" }}>
               <div style={{ position: "relative", minHeight: 360 }}>
                 <CoverImage place={featured} alt={featured.name} style={{ width: "100%", height: "100%", objectFit: "cover", position: "absolute", inset: 0 }} />
                 <div style={{ position: "absolute", top: 16, left: 16 }}><span style={{ background: `${CATEGORY_COLOR[featured.category] || NAVY}18`, color: CATEGORY_COLOR[featured.category] || NAVY, border: `1px solid ${CATEGORY_COLOR[featured.category] || NAVY}30`, padding: "3px 10px", borderRadius: 99, fontSize: "0.7rem", fontWeight: 700, fontFamily: "Raleway, sans-serif" }}>{featured.category}</span></div>
@@ -106,8 +106,8 @@ export default function Explore() {
             {filtered.filter(p => p.slug !== featured?.slug).map((place, i) => (
               <motion.div key={place.slug} initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: i * 0.05 }}>
                 <Link href={`/explore/${place.slug}`} style={{ textDecoration: "none" }}>
-                  <article style={{ background: "white", borderRadius: 18, overflow: "hidden", boxShadow: "0 2px 14px rgba(0,0,0,0.07)", height: "100%" }}>
-                    <div style={{ position: "relative", height: 220 }}>
+                  <article className="wot-tile" style={{ background: "white", borderRadius: 18, overflow: "hidden", border: "1px solid hsl(36,16%,88%)", height: "100%" }}>
+                    <div className="wot-zoom" style={{ position: "relative", height: 220, overflow: "hidden" }}>
                       <CoverImage place={place} alt={place.name} style={{ width: "100%", height: "100%", objectFit: "cover" }} />
                       <div style={{ position: "absolute", top: 12, left: 14 }}><span style={{ color: "white", fontSize: "0.7rem", fontWeight: 700, fontFamily: "Raleway, sans-serif", letterSpacing: "0.04em" }}>{place.category}</span></div>
                       <div style={{ position: "absolute", bottom: 12, left: 14, right: 14, display: "flex", justifyContent: "space-between", alignItems: "flex-end" }}>

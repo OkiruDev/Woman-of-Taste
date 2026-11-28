@@ -58,9 +58,8 @@ export default function Blog() {
             <motion.article
               initial={{ opacity: 0, y: 24 }}
               whileInView={{ opacity: 1, y: 0 }}
-              whileHover={{ y: -6, boxShadow: "0 24px 48px rgba(28,20,12,0.14)" }}
               viewport={{ once: true }}
-              className="group grid lg:grid-cols-5 bg-[hsl(40,30%,98%)] border border-[hsl(35,15%,88%)] rounded-3xl overflow-hidden shadow-sm cursor-pointer"
+              className="group wot-tile grid lg:grid-cols-5 bg-[hsl(40,30%,98%)] border border-[hsl(35,15%,88%)] rounded-3xl overflow-hidden cursor-pointer"
             >
               {/* Image */}
               <div

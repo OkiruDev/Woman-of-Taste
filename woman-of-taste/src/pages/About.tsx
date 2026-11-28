@@ -228,10 +228,9 @@ export default function About() {
                 key={v.title}
                 initial={{ opacity: 0, y: 24 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                whileHover={{ y: -5, boxShadow: "0 16px 32px rgba(28,20,12,0.11)" }}
                 viewport={{ once: true }}
                 transition={{ delay: i * 0.1, duration: 0.5 }}
-                className="bg-[hsl(40,30%,98%)] border border-[hsl(35,15%,88%)] rounded-2xl p-8 group"
+                className="wot-tile-static bg-[hsl(40,30%,98%)] border border-[hsl(35,15%,88%)] rounded-2xl p-8 group"
               >
                 <div className="text-2xl text-[hsl(38,45%,55%)] mb-4">{v.icon}</div>
                 <h3 className="font-serif text-xl font-medium text-[hsl(225,50%,22%)] mb-3 group-hover:text-[hsl(38,45%,45%)] transition-colors">{v.title}</h3>

@@ -138,8 +138,8 @@ export default function Restaurants() {
             <div style={{ flex: 1, height: 1, background: "#e5e5e5" }} />
           </div>
           <Link href={`/restaurants/${featured.slug}`} style={{ textDecoration: "none" }}>
-            <motion.div whileHover={{ y: -4 }} className="explore-featured"
-              style={{ borderRadius: 20, overflow: "hidden", display: "grid", gridTemplateColumns: "1fr 1fr", background: "white", boxShadow: "0 4px 32px rgba(0,0,0,0.1)", cursor: "pointer" }}>
+            <motion.div className="explore-featured wot-tile"
+              style={{ borderRadius: 20, overflow: "hidden", display: "grid", gridTemplateColumns: "1fr 1fr", background: "white", border: "1px solid hsl(36,16%,88%)", cursor: "pointer" }}>
               <div style={{ position: "relative", minHeight: 360 }}>
                 <CoverImage place={featured} alt={featured.name} style={{ width: "100%", height: "100%", objectFit: "cover", position: "absolute", inset: 0, display: "block" }} />
                 <div style={{ position: "absolute", inset: 0, background: "linear-gradient(135deg, rgba(25,35,80,0.25) 0%, transparent 60%)" }} />
@@ -194,9 +194,9 @@ export default function Restaurants() {
             {filtered.filter(p => p.slug !== featured?.slug).map((place, i) => (
               <motion.div key={place.slug} initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: i * 0.05, duration: 0.45 }}>
                 <Link href={`/restaurants/${place.slug}`} style={{ textDecoration: "none" }}>
-                  <motion.article whileHover={{ y: -5, boxShadow: "0 12px 40px rgba(0,0,0,0.12)" }}
-                    style={{ background: "white", borderRadius: 18, overflow: "hidden", boxShadow: "0 2px 14px rgba(0,0,0,0.07)", cursor: "pointer", height: "100%", display: "flex", flexDirection: "column" }}>
-                    <div style={{ position: "relative", height: 220 }}>
+                  <motion.article className="wot-tile"
+                    style={{ background: "white", borderRadius: 18, overflow: "hidden", border: "1px solid hsl(36,16%,88%)", cursor: "pointer", height: "100%", display: "flex", flexDirection: "column" }}>
+                    <div className="wot-zoom" style={{ position: "relative", height: 220, overflow: "hidden" }}>
                       <CoverImage place={place} alt={place.name} style={{ width: "100%", height: "100%", objectFit: "cover" }} />
                       <div style={{ position: "absolute", inset: 0, background: "linear-gradient(to bottom, transparent 35%, rgba(0,0,0,0.6))" }} />
                       <div style={{ position: "absolute", top: 12, left: 14 }}><CategoryBadge category={place.category} /></div>

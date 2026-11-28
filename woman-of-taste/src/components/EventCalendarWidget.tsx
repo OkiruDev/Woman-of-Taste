@@ -76,8 +76,8 @@ export default function EventCalendarWidget() {
                 <Link href={`/events/${event.id}`}>
                   <motion.div
                     className="group relative rounded-2xl overflow-hidden cursor-pointer h-full"
-                    whileHover={{ y: -5, scale: 1.015 }}
-                    transition={{ duration: 0.25 }}
+                    whileHover={{ y: -5, boxShadow: "inset 0 1px 0 rgba(255,255,255,0.1), 0 26px 50px -24px rgba(5,9,30,0.7), 0 0 40px -14px rgba(201,162,92,0.3)", borderColor: "rgba(201,162,92,0.45)" }}
+                    transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
                     style={{
                       background: "rgba(255,255,255,0.04)",
                       border: "1px solid rgba(255,255,255,0.09)",

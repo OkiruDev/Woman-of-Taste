@@ -86,7 +86,7 @@ export default function WhatsOn() {
           <div className="grid lg:grid-cols-2 gap-8">
             {upcoming.map((event, i) => (
               <motion.article key={event.id} initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: i * 0.05 }}
-                className="bg-white rounded-3xl overflow-hidden border border-[hsl(36,16%,87%)] hover:shadow-xl transition-shadow">
+                className="wot-tile-static bg-white rounded-3xl overflow-hidden border border-[hsl(36,16%,87%)]">
                 <div className="h-52 relative overflow-hidden" style={{ background: event.theme.gradient }}>
                   {event.heroBackgroundImage && (
                     <img src={event.heroBackgroundImage} alt={event.title} className="absolute inset-0 w-full h-full object-cover" />
@@ -143,7 +143,7 @@ export default function WhatsOn() {
             <h2 className="font-serif text-3xl font-light text-[hsl(225,52%,20%)] mb-8">Past events</h2>
             <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
               {past.map((e) => (
-                <Link key={e.id} href={`/events/${e.id}`}><article className="bg-white rounded-2xl p-5 border border-[hsl(36,16%,87%)] cursor-pointer hover:shadow-md transition-shadow"><p className="font-sans text-[10px] tracking-widest uppercase text-[hsl(225,52%,20%)] mb-2">{e.date}</p><h3 className="font-serif text-2xl text-[hsl(225,52%,20%)]">{e.title}</h3><p className="font-sans text-sm text-[hsl(28,16%,30%)] mt-2">{e.location}</p></article></Link>
+                <Link key={e.id} href={`/events/${e.id}`}><article className="wot-tile wot-tile-sm bg-white rounded-2xl p-5 border border-[hsl(36,16%,87%)] cursor-pointer"><p className="font-sans text-[10px] tracking-widest uppercase text-[hsl(225,52%,20%)] mb-2">{e.date}</p><h3 className="font-serif text-2xl text-[hsl(225,52%,20%)]">{e.title}</h3><p className="font-sans text-sm text-[hsl(28,16%,30%)] mt-2">{e.location}</p></article></Link>
               ))}
             </div>
           </div>

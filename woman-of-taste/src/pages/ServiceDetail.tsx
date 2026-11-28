@@ -97,7 +97,7 @@ export default function ServiceDetail({ params }: { params: { slug: string } }) 
           </motion.div>
 
           <motion.aside initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, delay: 0.15 }}
-            className="rounded-3xl border border-white/15 bg-white/[0.06] backdrop-blur-sm p-7">
+            className="wot-tile-static wot-tile-dark rounded-3xl border border-white/15 bg-white/[0.06] backdrop-blur-sm p-7">
             <p className="font-sans text-[10px] font-semibold tracking-[0.25em] uppercase text-[hsl(38,58%,68%)] mb-4">Who it is for</p>
             <ul className="space-y-3">
               {page.audience.map((a) => (
@@ -121,7 +121,7 @@ export default function ServiceDetail({ params }: { params: { slug: string } }) 
           <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
             {page.includes.map((it, i) => (
               <motion.div key={it.t} initial={{ opacity: 0, y: 18 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: (i % 4) * 0.06 }}
-                className="bg-white rounded-3xl border border-[hsl(36,16%,87%)] shadow-sm p-6">
+                className="wot-tile-static bg-white rounded-3xl border border-[hsl(36,16%,87%)] p-6">
                 <Check size={18} strokeWidth={2} className="mb-3 text-[hsl(38,58%,50%)]" />
                 <h3 className="font-sans text-sm leading-snug mb-2">
                   <mark className="font-semibold px-0.5 rounded-[2px]" style={{ ...mark, color: NAVY }}>{it.t}</mark>
@@ -151,7 +151,7 @@ export default function ServiceDetail({ params }: { params: { slug: string } }) 
                   initial={{ opacity: 0, x: right ? 40 : -40 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true, margin: "-40px" }} transition={{ duration: 0.55 }}
                   className="relative grid lg:grid-cols-2 gap-6 lg:gap-16 pl-14 lg:pl-0 mb-8 lg:mb-10">
                   <span className="lining-nums absolute left-5 lg:left-1/2 top-5 -translate-x-1/2 w-10 h-10 rounded-full flex items-center justify-center font-serif text-lg text-[hsl(38,58%,68%)] ring-4 ring-white" style={{ background: NAVY }}>{i + 1}</span>
-                  <div className={`bg-[hsl(40,40%,99%)] rounded-3xl border border-[hsl(36,16%,87%)] shadow-sm p-6 sm:p-7 ${right ? "lg:col-start-2" : "lg:col-start-1"}`}>
+                  <div className={`bg-[hsl(40,40%,99%)] wot-tile-static rounded-3xl border border-[hsl(36,16%,87%)] p-6 sm:p-7 ${right ? "lg:col-start-2" : "lg:col-start-1"}`}>
                     <p className="font-sans text-[10px] font-semibold tracking-[0.25em] uppercase text-[hsl(38,58%,40%)] mb-1">Stage {i + 1}</p>
                     <h3 className="font-serif text-2xl sm:text-3xl font-normal mb-3" style={{ color: NAVY }}>{st.t}</h3>
                     <p className="font-sans text-sm text-[hsl(28,16%,28%)] leading-relaxed mb-4">{renderRich(st.what, place("stage"))}</p>
@@ -188,7 +188,7 @@ export default function ServiceDetail({ params }: { params: { slug: string } }) 
       {/* Pricing and terms */}
       <section className="py-20 bg-[hsl(38,35%,96%)]">
         <div className="max-w-6xl mx-auto px-6 lg:px-12 grid lg:grid-cols-[1fr_1.1fr] gap-6">
-          <div className="bg-white rounded-3xl border border-[hsl(36,16%,87%)] shadow-sm p-8 sm:p-10">
+          <div className="wot-tile-static bg-white rounded-3xl border border-[hsl(36,16%,87%)] p-8 sm:p-10">
             <p className="font-sans text-[10px] font-semibold tracking-[0.25em] uppercase text-[hsl(38,58%,40%)] mb-3">{page.pricing.label}</p>
             {page.pricing.amount && (
               <p className="lining-nums font-serif font-light text-5xl leading-none mb-1" style={{ color: NAVY }}>{page.pricing.amount}</p>
@@ -205,7 +205,7 @@ export default function ServiceDetail({ params }: { params: { slug: string } }) 
             </Link>
           </div>
 
-          <div className="rounded-3xl border border-[hsl(38,58%,54%)] bg-[hsl(40,40%,99%)] p-8 sm:p-10">
+          <div className="wot-tile-static rounded-3xl border border-[hsl(38,58%,54%)] bg-[hsl(40,40%,99%)] p-8 sm:p-10">
             <p className="font-sans text-[10px] font-semibold tracking-[0.25em] uppercase text-[hsl(38,58%,40%)] mb-4">Scope and terms</p>
             <ul className="space-y-4">
               {page.terms.map((t) => (
@@ -237,7 +237,7 @@ export default function ServiceDetail({ params }: { params: { slug: string } }) 
               const RIcon = ICONS[r.slug] ?? Sparkles;
               return (
                 <Link key={r.slug} href={`/services/${r.slug}`}>
-                  <div className="group cursor-pointer rounded-3xl border border-[hsl(36,16%,87%)] bg-[hsl(38,35%,96%)] p-7 hover:shadow-lg transition-shadow">
+                  <div className="group wot-tile cursor-pointer rounded-3xl border border-[hsl(36,16%,87%)] bg-[hsl(38,35%,96%)] p-7">
                     <div className="flex items-center gap-3 text-[hsl(38,58%,40%)] mb-3"><RIcon size={20} strokeWidth={1.5} /><span className="font-sans text-[10px] font-semibold tracking-[0.25em] uppercase">Service {r.no}</span></div>
                     <h3 className="font-serif text-2xl font-normal mb-1" style={{ color: NAVY }}>{r.name}</h3>
                     <p className="font-serif italic text-base text-[hsl(28,16%,34%)] mb-4">{r.tagline}</p>

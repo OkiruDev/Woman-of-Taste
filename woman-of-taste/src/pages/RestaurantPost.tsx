@@ -414,7 +414,7 @@ export default function RestaurantPost() {
             <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(290px, 1fr))", gap: "1.25rem" }}>
               {related.map(r => (
                 <Link key={r.slug} href={`/restaurants/${r.slug}`} style={{ textDecoration: "none" }}>
-                  <motion.div whileHover={{ y: -4 }} style={{ background: "white", borderRadius: 16, overflow: "hidden", boxShadow: "0 2px 12px rgba(0,0,0,0.07)", cursor: "pointer" }}>
+                  <motion.div className="wot-tile" style={{ background: "white", borderRadius: 16, overflow: "hidden", border: "1px solid hsl(36,16%,88%)", cursor: "pointer" }}>
                     <div style={{ position: "relative", height: 170 }}>
                       <CoverImage place={r} alt={r.name} style={{ width: "100%", height: "100%", objectFit: "cover" }} />
                       <div style={{ position: "absolute", inset: 0, background: "linear-gradient(to bottom, transparent 40%, rgba(0,0,0,0.55))" }} />

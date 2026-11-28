@@ -76,7 +76,7 @@ export default function ExperienceLifestyle() {
             {categories.map((cat, i) => (
               <motion.div key={cat.title} initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.5, delay: i * 0.08 }}>
                 <Link href={cat.href}>
-                  <div className="group p-6 rounded-2xl border border-[hsl(35,15%,88%)] bg-white hover:border-[hsl(38,45%,60%)] hover:shadow-md transition-all cursor-pointer h-full">
+                  <div className="group p-6 rounded-2xl border border-[hsl(35,15%,88%)] bg-white wot-tile cursor-pointer h-full">
                     <div className="text-2xl mb-3">{cat.icon}</div>
                     <h3 className="font-serif text-lg font-medium text-[hsl(225,50%,22%)] mb-2">{cat.title}</h3>
                     <p className="font-sans text-sm text-[hsl(28,18%,35%)] leading-relaxed mb-4">{cat.desc}</p>

@@ -33,7 +33,7 @@ export default function ExperiencesIndex() {
           {experienceCategories.map((c, i) => (
             <motion.div key={c.slug} initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: i * 0.04 }}>
               <Link href={`/experiences/${c.slug}`}>
-                <article className="group bg-white rounded-2xl overflow-hidden border border-[hsl(36,16%,87%)] hover:shadow-xl transition-all cursor-pointer h-full">
+                <article className="group wot-tile bg-white rounded-2xl overflow-hidden border border-[hsl(36,16%,87%)] cursor-pointer h-full">
                   <div className="h-44 overflow-hidden"><img src={c.image} alt={c.title} className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-500" loading="lazy" /></div>
                   <div className="p-5">
                     <h2 className="font-serif text-2xl text-[hsl(225,52%,20%)] mb-2">{c.title}</h2>

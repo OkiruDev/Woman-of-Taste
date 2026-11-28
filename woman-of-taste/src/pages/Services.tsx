@@ -20,11 +20,11 @@ const pillars: {
     no: "01",
     title: "Brand management",
     subtitle: "Your brand, looked after",
-    intro: "We shape how your business **looks and sounds**, so the right women want to book.",
+    intro: "We shape how your business **looks and sounds**, so the right people want to book.",
     items: [
       { k: "Positioning and tone of voice", w: "so every post and page sounds like you" },
       { k: "Photography and video direction", w: "so you have content ready to use" },
-      { k: "Website design and SEO", w: "so women find you when they search" },
+      { k: "Website design and SEO", w: "so people find you when they search" },
       { k: "Coaching and camera preparedness", w: "for interviews, podcasts and TV, so you come across confident" },
       { k: "Guest experience review", w: "so what you promise matches what guests feel" },
     ],
@@ -64,7 +64,7 @@ const pillars: {
       { k: "Replies", w: "to comments, messages and reviews, so people hear back" },
       { k: "Strategy and campaigns", w: "so your posts work towards a goal" },
     ],
-    outcome: "**More bookings** from women who spend with intention.",
+    outcome: "**More bookings** from people who spend with intention.",
     note: "Priced in the monthly plan below.",
     cta: "See pricing",
     href: "#monthly-plan",
@@ -168,12 +168,17 @@ const planIncludes = [
   "Business email",
 ];
 
+// One pill-button style for both actions in a service tile: same height, padding, type and gap.
+const pillBtn = "inline-flex items-center justify-center gap-2 font-sans text-[11px] font-semibold tracking-widest uppercase px-7 py-3.5 rounded-full border transition-all duration-300 cursor-pointer";
+const pillBtnPrimary = "bg-[hsl(38,58%,54%)] border-[hsl(38,58%,54%)] text-[hsl(225,52%,14%)] hover:bg-[hsl(38,58%,62%)] hover:border-[hsl(38,58%,62%)] hover:-translate-y-0.5";
+const pillBtnGhost = "bg-transparent border-[hsl(38,58%,54%)]/60 text-[hsl(38,58%,72%)] hover:bg-[hsl(38,58%,54%)]/12 hover:border-[hsl(38,58%,62%)] hover:text-white hover:-translate-y-0.5";
+
 export default function Services() {
   return (
     <Layout title="Services">
       <Helmet>
         <title>Restaurant & Brand Marketing in Johannesburg | WOT</title>
-        <meta name="description" content="Brand, imagery and exposure for restaurants, stays and brands that want to reach women who spend with intention." />
+        <meta name="description" content="Brand, imagery and exposure for restaurants, stays and brands that want to reach people who spend with intention." />
         <link rel="canonical" href="https://www.womanoftaste.co.za/services" />
         <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&display=swap" />
       </Helmet>
@@ -205,7 +210,7 @@ export default function Services() {
               We partner with you.<br />We bring the network.<br /><em className="text-[hsl(38,58%,66%)] not-italic">We get you seen.</em>
             </h1>
             <p className="font-sans text-base font-light text-[hsl(40,20%,86%)] leading-relaxed max-w-xl mb-6">
-              Woman of Taste brings together <strong className="font-semibold text-white">service providers</strong>, <strong className="font-semibold text-white">content creators</strong> and <strong className="font-semibold text-white">attendees</strong>. We partner with restaurants, stays and brands to put you in front of women who choose where they go. We also <strong className="font-semibold text-white">coach you for the camera</strong>, for interviews, podcasts and TV.
+              Woman of Taste brings together <strong className="font-semibold text-white">service providers</strong>, <strong className="font-semibold text-white">content creators</strong> and <strong className="font-semibold text-white">attendees</strong>. We partner with restaurants, stays and brands to put you in front of people who choose where they go. We also <strong className="font-semibold text-white">coach you for the camera</strong>, for interviews, podcasts and TV.
             </p>
             <nav aria-label="Explore the network" className="flex flex-wrap items-center gap-x-6 gap-y-4 mb-9">
               {heroLinks.map((l) => <HandLink key={l.label} {...l} />)}
@@ -242,7 +247,7 @@ export default function Services() {
                   className={`scroll-mt-28 grid gap-4 lg:gap-6 ${flip ? "lg:grid-cols-[1fr_1.55fr]" : "lg:grid-cols-[1.55fr_1fr]"}`}
                 >
                   {/* detail tile */}
-                  <div className={`bg-white rounded-3xl border border-[hsl(36,16%,87%)] shadow-sm p-7 sm:p-9 order-2 ${flip ? "lg:order-2" : "lg:order-1"}`}>
+                  <div className={`wot-tile-static bg-white rounded-3xl border border-[hsl(36,16%,87%)] p-7 sm:p-9 order-2 ${flip ? "lg:order-2" : "lg:order-1"}`}>
                     <p className="font-serif text-xl sm:text-[22px] text-[hsl(28,16%,22%)] leading-relaxed mb-6"><Rich text={pl.intro} /></p>
                     <p className="font-sans text-[10px] font-semibold tracking-[0.25em] uppercase text-[hsl(38,58%,40%)] mb-4">What we take off your plate</p>
                     <ul className="grid sm:grid-cols-2 gap-x-8 gap-y-4">
@@ -256,7 +261,7 @@ export default function Services() {
                   </div>
 
                   {/* result tile */}
-                  <div className={`relative overflow-hidden bg-[hsl(225,52%,20%)] text-[hsl(40,30%,97%)] rounded-3xl p-7 sm:p-9 flex flex-col order-1 ${flip ? "lg:order-1" : "lg:order-2"}`}>
+                  <div className={`wot-tile-static wot-tile-dark border relative overflow-hidden bg-[hsl(225,52%,20%)] text-[hsl(40,30%,97%)] rounded-3xl p-7 sm:p-9 flex flex-col order-1 ${flip ? "lg:order-1" : "lg:order-2"}`}>
                     <span aria-hidden="true" className="lining-nums absolute -right-2 -top-4 font-serif font-light text-[9rem] leading-none text-white/[0.06] select-none">{pl.no}</span>
                     <div className="relative flex items-center gap-3 text-[hsl(38,58%,68%)] mb-4">
                       <Icon size={22} strokeWidth={1.5} />
@@ -268,14 +273,14 @@ export default function Services() {
                       <p className="font-sans text-[10px] font-semibold tracking-[0.25em] uppercase text-[hsl(40,20%,75%)] mb-2">What you gain</p>
                       <p className="font-serif italic text-2xl leading-snug text-[hsl(40,30%,95%)] mb-6"><Rich text={pl.outcome} tone="dark" /></p>
                       {pl.note && <p className="font-sans text-xs text-[hsl(40,20%,78%)] mb-4">{pl.note}</p>}
-                      {pl.href.startsWith("#") ? (
-                        <a href={pl.href}><button className="font-sans text-[11px] font-semibold tracking-widest uppercase px-7 py-3.5 bg-[hsl(38,58%,54%)] text-[hsl(225,52%,14%)] rounded-full hover:bg-[hsl(38,58%,60%)] transition-colors inline-flex items-center gap-2">{pl.cta} <ArrowRight size={14} /></button></a>
-                      ) : (
-                        <Link href={pl.href}><button className="font-sans text-[11px] font-semibold tracking-widest uppercase px-7 py-3.5 bg-[hsl(38,58%,54%)] text-[hsl(225,52%,14%)] rounded-full hover:bg-[hsl(38,58%,60%)] transition-colors inline-flex items-center gap-2">{pl.cta} <ArrowRight size={14} /></button></Link>
-                      )}
-                      <Link href={`/services/${pl.id}`}>
-                        <span className="mt-5 inline-flex items-center gap-2 font-sans text-[11px] font-semibold tracking-widest uppercase text-[hsl(38,58%,72%)] hover:text-white cursor-pointer transition-colors">See the full process <ArrowRight size={13} /></span>
-                      </Link>
+                      <div className="flex flex-wrap items-center gap-3">
+                        {pl.href.startsWith("#") ? (
+                          <a href={pl.href} className={`${pillBtn} ${pillBtnPrimary}`}>{pl.cta} <ArrowRight size={14} /></a>
+                        ) : (
+                          <Link href={pl.href} className={`${pillBtn} ${pillBtnPrimary}`}>{pl.cta} <ArrowRight size={14} /></Link>
+                        )}
+                        <Link href={`/services/${pl.id}`} className={`${pillBtn} ${pillBtnGhost}`}>See the full process <ArrowRight size={14} /></Link>
+                      </div>
                     </div>
                   </div>
                 </motion.div>
@@ -298,7 +303,7 @@ export default function Services() {
           </div>
 
           <div className="grid lg:grid-cols-[1.15fr_1fr] gap-8 items-stretch">
-            <div className="bg-[hsl(225,52%,20%)] rounded-3xl p-8 sm:p-10 text-[hsl(40,30%,97%)] flex flex-col">
+            <div className="wot-tile-static wot-tile-dark border bg-[hsl(225,52%,20%)] rounded-3xl p-8 sm:p-10 text-[hsl(40,30%,97%)] flex flex-col">
               <p className="font-sans text-[10px] font-semibold tracking-[0.25em] uppercase text-[hsl(38,58%,68%)] mb-3">Woman of Taste services</p>
               <p className="lining-nums font-serif font-light text-6xl text-[hsl(38,58%,66%)] leading-none mb-1">R999</p>
               <p className="font-sans text-sm text-[hsl(40,20%,82%)] mb-8">per month</p>
@@ -319,7 +324,7 @@ export default function Services() {
               </div>
             </div>
 
-            <div className="bg-[hsl(38,35%,96%)] rounded-3xl p-8 sm:p-10 border border-[hsl(38,58%,54%)] flex flex-col">
+            <div className="wot-tile-static bg-[hsl(38,35%,96%)] rounded-3xl p-8 sm:p-10 border border-[hsl(38,58%,54%)] flex flex-col">
               <p className="font-sans text-[10px] font-semibold tracking-[0.25em] uppercase text-[hsl(225,52%,20%)] mb-3">Add social media management</p>
               <h3 className="font-serif text-3xl font-light text-[hsl(225,52%,20%)] mb-4">Done through <HeyTeammateLink placement="services-plan-heading" className="font-normal" /></h3>
               <p className="lining-nums font-serif font-light text-5xl text-[hsl(225,52%,20%)] leading-none mb-1">from R699</p>

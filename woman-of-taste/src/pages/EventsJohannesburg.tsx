@@ -108,7 +108,7 @@ export default function EventsJohannesburg() {
             {upcoming.map((event, i) => (
               <motion.div key={event.id} initial={{ opacity: 0, x: -20 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} transition={{ duration: 0.5, delay: i * 0.08 }}>
                 <Link href={`/events/${event.id}`}>
-                  <div className="group flex items-center justify-between gap-6 p-6 rounded-2xl bg-white border border-[hsl(35,15%,88%)] hover:border-[hsl(38,45%,60%)] hover:shadow-md transition-all cursor-pointer">
+                  <div className="group flex items-center justify-between gap-6 p-6 rounded-2xl bg-white border border-[hsl(35,15%,88%)] wot-tile cursor-pointer">
                     <div className="flex items-center gap-6">
                       <div className="hidden sm:flex flex-col items-center justify-center text-[hsl(225,52%,20%)] flex-shrink-0">
                         <CalendarDays size={20} />

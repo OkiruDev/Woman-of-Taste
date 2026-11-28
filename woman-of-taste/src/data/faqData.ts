@@ -56,7 +56,7 @@ export const faqsByPage: Record<string, FAQItem[]> = {
     },
     {
       q: "Is Woman of Taste only for women?",
-      a: "Woman of Taste is created with women in mind, but many experiences are open to anyone who appreciates good food, culture and intentional living. Each event listing will note who it's for, so check the event details before booking.",
+      a: "No. Woman of Taste is for everyone who appreciates good food, culture and intentional living, and our services work for people and businesses of every kind. Some experiences are designed with women in mind. Each event listing will note who it's for, so check the event details before booking.",
     },
     {
       q: "What kind of events does Woman of Taste host and partner on?",

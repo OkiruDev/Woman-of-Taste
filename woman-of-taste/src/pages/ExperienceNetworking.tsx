@@ -121,7 +121,7 @@ export default function ExperienceNetworking() {
             {allEvents.slice(0, 3).map((event, i) => (
               <motion.div key={event.id} initial={{ opacity: 0, x: -20 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} transition={{ duration: 0.5, delay: i * 0.08 }}>
                 <Link href={`/events/${event.id}`}>
-                  <div className="group flex items-center justify-between gap-6 p-6 rounded-2xl bg-white border border-[hsl(35,15%,88%)] hover:border-[hsl(38,45%,60%)] hover:shadow-md transition-all cursor-pointer">
+                  <div className="group flex items-center justify-between gap-6 p-6 rounded-2xl bg-white border border-[hsl(35,15%,88%)] wot-tile cursor-pointer">
                     <div>
                       <span className="font-sans text-[10px] font-semibold tracking-widest uppercase text-[hsl(38,45%,50%)] block mb-1">{event.date}</span>
                       <p className="font-serif text-xl text-[hsl(225,50%,22%)] font-medium">{event.title}</p>

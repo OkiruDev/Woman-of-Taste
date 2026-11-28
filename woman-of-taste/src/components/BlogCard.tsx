@@ -35,10 +35,9 @@ export default function BlogCard({ post, index = 0, basePath = "/journal" }: Blo
     <motion.article
       initial={{ opacity: 0, y: 24 }}
       whileInView={{ opacity: 1, y: 0 }}
-      whileHover={{ y: -6, boxShadow: "0 20px 40px rgba(28,20,12,0.13)" }}
       viewport={{ once: true, margin: "-40px" }}
       transition={{ duration: 0.5, delay: index * 0.08 }}
-      className="group bg-[hsl(40,30%,98%)] rounded-2xl overflow-hidden border border-[hsl(35,15%,88%)] shadow-sm cursor-pointer"
+      className="group wot-tile bg-[hsl(40,30%,98%)] rounded-2xl overflow-hidden border border-[hsl(35,15%,88%)] cursor-pointer"
     >
       <Link href={`${basePath}/${post.slug}`} className="block">
         <div className="h-48 relative overflow-hidden" style={{ background: post.coverImageUrl ? undefined : placeholderBg }}>

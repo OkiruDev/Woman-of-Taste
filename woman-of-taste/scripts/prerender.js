@@ -245,10 +245,10 @@ const PAGE_BODIES = {
   "/partnerships": () => wrapBody(`
     <nav aria-label="Breadcrumb"><a href="/">Home</a> &rsaquo; Partnerships</nav>
     <h1>Curated Experience Partnerships | Woman of Taste</h1>
-    <p>Partner with Woman of Taste to market your restaurant, stay or event to women who spend intentionally. SEO, social strategy &amp; customer analytics.</p>
+    <p>Partner with Woman of Taste to market your restaurant, stay or event to people who spend intentionally. SEO, social strategy &amp; customer analytics.</p>
     <section aria-labelledby="partner-heading">
       <h2 id="partner-heading">The Savory &amp; Soulful Strategy</h2>
-      <p>Woman of Taste partners with restaurants, hospitality venues, and lifestyle brands that want to connect authentically with South Africa&rsquo;s premium women&rsquo;s market. Our audience is curated, engaged, and makes deliberate spending decisions.</p>
+      <p>Woman of Taste partners with restaurants, hospitality venues, and lifestyle brands that want to connect authentically with South Africa&rsquo;s premium lifestyle audience. Our audience is curated, engaged, and makes deliberate spending decisions.</p>
       <p>Partnership offerings include digital storytelling, restaurant visibility campaigns, guest experience consulting, and branded event hosting through DineXP and Okiru.</p>
     </section>
     <section aria-labelledby="dinexp-heading">
@@ -343,7 +343,7 @@ const STATIC_ROUTES = [
   { path: "/experiences/wine-tasting", title: "Wine Tasting Events South Africa | Woman of Taste", description: "Curated wine tasting events for women in South Africa  -  intimate evenings, expert-guided tastings & food pairings at premium Johannesburg venues.", ogImage: DEFAULT_OG_IMAGE },
   { path: "/experiences/networking", title: "Women's Networking Events South Africa | Woman of Taste", description: "Premium women's networking events in South Africa  -  intimate gatherings, keynote speakers & community evenings for women who lead, build & inspire.", ogImage: DEFAULT_OG_IMAGE },
   { path: "/experiences/lifestyle", title: "Lifestyle Experiences South Africa | Woman of Taste", description: "Curated lifestyle experiences for women in South Africa  -  private dining, wine evenings, seasonal celebrations & community gatherings in Johannesburg.", ogImage: DEFAULT_OG_IMAGE },
-  { path: "/partnerships", title: "Curated Experience Partnerships | Woman of Taste", description: "Partner with Woman of Taste to market your restaurant, stay or event to women who spend intentionally. SEO, social strategy & customer analytics.", ogImage: DEFAULT_OG_IMAGE },
+  { path: "/partnerships", title: "Curated Experience Partnerships | Woman of Taste", description: "Partner with Woman of Taste to market your restaurant, stay or event to people who spend intentionally. SEO, social strategy & customer analytics.", ogImage: DEFAULT_OG_IMAGE },
   { path: "/contact", title: "Contact | Woman of Taste", description: "Get in touch with Woman of Taste  -  for event enquiries, restaurant partnership opportunities, press, or a simple hello. Based in Johannesburg, South Africa.", ogImage: DEFAULT_OG_IMAGE },
 ];
 

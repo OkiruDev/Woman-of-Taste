@@ -161,7 +161,7 @@ export default function Events() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: i * 0.1, duration: 0.5 }}
-                className="group overflow-hidden rounded-3xl shadow-sm border border-[hsl(35,15%,88%)] bg-[hsl(40,30%,98%)] hover:shadow-xl transition-all duration-500 cursor-pointer"
+                className="group wot-tile overflow-hidden rounded-3xl border border-[hsl(35,15%,88%)] bg-[hsl(40,30%,98%)] cursor-pointer"
               >
                 <Link href={`/events/${event.id}`} className="block">
                   {/* Event image/banner */}
@@ -354,7 +354,7 @@ export default function Events() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: i * 0.12, duration: 0.5 }}
-                className="bg-[hsl(40,30%,98%)] border border-[hsl(35,15%,88%)] rounded-2xl group hover:shadow-md transition-all duration-300 cursor-pointer"
+                className="wot-tile bg-[hsl(40,30%,98%)] border border-[hsl(35,15%,88%)] rounded-2xl group cursor-pointer"
               >
                 <Link href="/contact" className="block p-10">
                   <div className="flex items-start gap-4 mb-6">

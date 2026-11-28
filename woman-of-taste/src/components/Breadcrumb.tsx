@@ -1,79 +1,129 @@
-import { useState, useEffect } from "react";
 import { Link, useLocation } from "wouter";
-import { motion, AnimatePresence } from "framer-motion";
-import { ChevronRight, Home } from "lucide-react";
+import { ChevronRight, Home, ArrowLeft } from "lucide-react";
 
+// Labels for single-level pages and for the section a detail page belongs to.
 const routeLabels: Record<string, string> = {
-  "": "Home",
   about: "About",
+  explore: "Explore",
+  restaurants: "Explore",
   journal: "Journal",
+  blog: "Journal",
   events: "Events",
+  "whats-on": "What's On",
+  experiences: "Experiences",
+  services: "Services",
   partnerships: "Partnerships",
   contact: "Contact",
-  blog: "Blog",
-  "devil-wears-prada-screening-apr-2026": "Devil Wears Prada II  -  May 2026",
+  profile: "Profile",
+  bookings: "Booking",
+  refund: "Refund",
+  ticket: "Ticket",
+  johannesburg: "Johannesburg",
+  "cape-town": "Cape Town",
+  pretoria: "Pretoria",
 };
 
-export default function Breadcrumb() {
-  const [location] = useLocation();
-  const [scrolled, setScrolled] = useState(false);
+// Where a detail page's "parent" lives. restaurants and blog reuse the Explore and Journal pages.
+const sectionHome: Record<string, string> = {
+  explore: "/explore",
+  restaurants: "/explore",
+  journal: "/journal",
+  blog: "/journal",
+  events: "/events",
+  experiences: "/experiences",
+  services: "/services",
+};
 
-  useEffect(() => {
-    setScrolled(false);
-    const onScroll = () => setScrolled(window.scrollY > 8);
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, [location]);
+// Segments that are only action words or tokens in the URL, never a page of their own.
+const hiddenSegments = new Set(["approve", "decline", "setup", "attendees"]);
 
+type Crumb = { label: string; href: string };
+
+const titleCase = (s: string) => s.replace(/-/g, " ").replace(/\b\w/g, (c) => c.toUpperCase());
+
+export function buildCrumbs(location: string, currentLabel?: string): Crumb[] {
   const segments = location.split("/").filter(Boolean);
+  if (segments.length === 0) return [];
+  const crumbs: Crumb[] = [{ label: "Home", href: "/" }];
+  const first = segments[0];
 
-  const crumbs = [
-    { label: "Home", href: "/" },
-    ...segments.map((seg, i) => ({
-      label: routeLabels[seg] ?? seg.replace(/-/g, " ").replace(/\b\w/g, (c) => c.toUpperCase()),
-      href: "/" + segments.slice(0, i + 1).join("/"),
-    })),
-  ];
+  if (segments.length === 1) {
+    crumbs.push({ label: currentLabel || routeLabels[first] || titleCase(first), href: location });
+    return crumbs;
+  }
+
+  // Detail page: Home > Section > current page
+  if (sectionHome[first]) {
+    crumbs.push({ label: routeLabels[first], href: sectionHome[first] });
+  } else {
+    crumbs.push({ label: routeLabels[first] || titleCase(first), href: "/" + first });
+  }
+  const rest = segments.slice(1).filter((s) => !hiddenSegments.has(s));
+  const last = rest[rest.length - 1];
+  const fallback = routeLabels[last] || titleCase(last ?? first);
+  crumbs.push({ label: currentLabel || fallback, href: location });
+  return crumbs;
+}
+
+/**
+ * Always-visible strip under the navbar on every page except Home.
+ * It carries the trail (Home > Section > Page) and one clear way back to the parent page.
+ */
+export default function Breadcrumb({ currentLabel }: { currentLabel?: string }) {
+  const [location] = useLocation();
+  const crumbs = buildCrumbs(location, currentLabel);
+  if (crumbs.length === 0) return null;
+
+  const parent = crumbs[crumbs.length - 2];
 
   return (
-    <AnimatePresence>
-      {scrolled && (
-        <motion.nav
-          key="breadcrumb"
-          aria-label="Breadcrumb"
-          initial={{ opacity: 0, y: -12 }}
-          animate={{ opacity: 1, y: 0 }}
-          exit={{ opacity: 0, y: -12 }}
-          transition={{ duration: 0.22, ease: "easeOut" }}
-          className="w-full px-6 lg:px-10 py-3 flex items-center gap-1.5 font-sans text-[11px] flex-wrap"
-          style={{
-            background: "rgba(255,255,255,0.82)",
-            backdropFilter: "blur(12px)",
-            borderBottom: "1px solid hsl(35,15%,90%)",
-          }}
-        >
-          {crumbs.map((crumb, i) => (
-            <span key={crumb.href} className="flex items-center gap-1.5">
-              {i === 0 && <Home size={11} style={{ color: "hsl(38,45%,52%)" }} />}
-              {i < crumbs.length - 1 ? (
-                <>
-                  <Link href={crumb.href}>
-                    <span
-                      className="cursor-pointer transition-colors hover:underline"
-                      style={{ color: "hsl(225,50%,32%)" }}
-                    >
-                      {crumb.label}
-                    </span>
-                  </Link>
-                  <ChevronRight size={11} style={{ color: "hsl(35,15%,70%)" }} />
-                </>
-              ) : (
-                <span style={{ color: "hsl(28,18%,35%)" }}>{crumb.label}</span>
-              )}
-            </span>
-          ))}
-        </motion.nav>
-      )}
-    </AnimatePresence>
+    <div
+      className="fixed left-0 right-0 z-40 border-b"
+      style={{
+        top: "80px",
+        background: "hsla(40,25%,97%,0.94)",
+        backdropFilter: "blur(10px)",
+        WebkitBackdropFilter: "blur(10px)",
+        borderColor: "hsl(35,15%,88%)",
+      }}
+    >
+      <div className="max-w-7xl mx-auto px-6 lg:px-12 h-[34px] flex items-center justify-between gap-4 font-sans text-[11px]">
+        <Link href={parent.href}>
+          <span
+            className="inline-flex items-center gap-1.5 font-semibold tracking-wide cursor-pointer whitespace-nowrap transition-colors text-[hsl(225,50%,28%)] hover:text-[hsl(38,58%,40%)]"
+            aria-label={`Back to ${parent.label}`}
+          >
+            <ArrowLeft size={12} /> Back to {parent.label}
+          </span>
+        </Link>
+
+        <nav aria-label="Breadcrumb" className="hidden sm:flex items-center gap-1.5 min-w-0">
+          {crumbs.map((crumb, i) => {
+            const isLast = i === crumbs.length - 1;
+            return (
+              <span key={crumb.href + i} className={`flex items-center gap-1.5 ${isLast ? "min-w-0" : ""}`}>
+                {i === 0 && <Home size={11} style={{ color: "hsl(38,45%,52%)" }} />}
+                {isLast ? (
+                  <span aria-current="page" className="truncate max-w-[34ch] text-[hsl(28,18%,35%)]">
+                    {crumb.label}
+                  </span>
+                ) : (
+                  <>
+                    <Link href={crumb.href}>
+                      <span className="cursor-pointer transition-colors hover:underline text-[hsl(225,50%,32%)]">
+                        {crumb.label}
+                      </span>
+                    </Link>
+                    <ChevronRight size={11} style={{ color: "hsl(35,15%,70%)" }} />
+                  </>
+                )}
+              </span>
+            );
+          })}
+        </nav>
+
+        <span className="sm:hidden truncate text-[hsl(28,18%,35%)] min-w-0">{crumbs[crumbs.length - 1].label}</span>
+      </div>
+    </div>
   );
 }

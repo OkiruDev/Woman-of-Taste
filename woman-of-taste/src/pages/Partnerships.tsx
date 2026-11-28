@@ -9,12 +9,12 @@ import AnimatedBackground from "@/components/AnimatedBackground";
 import { partnerLinks } from "@/data/social";
 
 const benefits = [
-  { icon: "◈", title: "Digital Exposure", desc: "Your venue featured through premium, editorial-quality content that reaches a highly engaged audience of discerning women who trust our voice and act on our recommendations." },
+  { icon: "◈", title: "Digital Exposure", desc: "Your venue featured through premium, editorial-quality content that reaches a highly engaged audience of discerning people who trust our voice and act on our recommendations." },
   { icon: "✦", title: "Experience Marketing", desc: "A content-led marketing strategy built around your unique identity  -  storytelling that sells the feeling of being there before a guest even arrives." },
-  { icon: "❋", title: "Guest Experience Training", desc: "Hospitality standards training that helps your team deliver the kind of service women return for, talk about, and bring their circles back to." },
+  { icon: "❋", title: "Guest Experience Training", desc: "Hospitality standards training that helps your team deliver the kind of service people return for, talk about, and bring their circles back to." },
   { icon: "⟡", title: "Hospitality Strategy", desc: "Systemic support for designing the full experience  -  from the welcome to the farewell  -  so that every touchpoint leaves a lasting impression." },
   { icon: "◌", title: "Service Culture Development", desc: "Building the human dimension of hospitality: the warmth, the attentiveness, the care that makes every woman feel genuinely received and safe." },
-  { icon: "✧", title: "TikTok Audience Reach", desc: "Direct access to an active, lifestyle-engaged TikTok community with an authentic voice that women trust to guide their next dining, stay, or event experience." },
+  { icon: "✧", title: "TikTok Audience Reach", desc: "Direct access to an active, lifestyle-engaged TikTok community with an authentic voice that people trust to guide their next dining, stay, or event experience." },
 ];
 
 const services = [
@@ -22,7 +22,7 @@ const services = [
     icon: <TrendingUp size={22} />,
     label: "Marketing Presence",
     headline: "Make your venue impossible to ignore.",
-    desc: "We build your brand's digital footprint through premium, editorial-quality storytelling  -  the kind that sells the experience before a guest even walks through the door. Your restaurant, stay, or event is featured across our platforms, reaching a curated audience of discerning women who trust our voice.",
+    desc: "We build your brand's digital footprint through premium, editorial-quality storytelling  -  the kind that sells the experience before a guest even walks through the door. Your restaurant, stay, or event is featured across our platforms, reaching a curated audience of discerning people who trust our voice.",
     bullets: [
       "Feature placement on womanoftaste.co.za with SEO-indexed place page",
       "Editorial content written in PashieB's authentic first-person voice",
@@ -52,11 +52,11 @@ const services = [
     icon: <Share2 size={22} />,
     label: "Social Media Marketing",
     headline: "A social strategy built for your experience, not generalists.",
-    desc: "Restaurants, stays, and events live and die by social. We design a platform-specific marketing plan tailored to your identity  -  what to post, when to post it, and how to speak to the women most likely to book, attend, or share. This is not a generic content calendar. It is an experience-native social strategy grounded in what actually drives traffic through your doors.",
+    desc: "Restaurants, stays, and events live and die by social. We design a platform-specific marketing plan tailored to your identity  -  what to post, when to post it, and how to speak to the people most likely to book, attend, or share. This is not a generic content calendar. It is an experience-native social strategy grounded in what actually drives traffic through your doors.",
     bullets: [
       "Tailored monthly content calendar for TikTok, Instagram, and Pinterest",
       "Platform-specific strategy: short-form video direction, grid aesthetics, story formats",
-      "Hashtag and trend strategy mapped to Johannesburg's women's lifestyle community",
+      "Hashtag and trend strategy mapped to Johannesburg's lifestyle community",
       "Influencer and creator collaboration recommendations",
       "Caption and brand voice guidelines so your team can post consistently",
     ],
@@ -83,7 +83,7 @@ const services = [
 const pillars = [
   {
     term: "Visibility",
-    detail: "Marketing presence + SEO so your restaurant, stay, or event is seen, found, and remembered by the right women.",
+    detail: "Marketing presence + SEO so your restaurant, stay, or event is seen, found, and remembered by the right people.",
     bg: "hsl(225,50%,22%)",
     icon: "◈",
   },
@@ -103,7 +103,7 @@ const pillars = [
 
 const steps = [
   { step: "01", title: "Apply for Partnership", desc: "Submit an expression of interest through our contact form. Tell us about your restaurant, stay, or event  -  your vision and what you hope your guests feel when they are with you." },
-  { step: "02", title: "Discovery Conversation", desc: "We arrange a call to understand your venue's identity, the experience you want women to have, and what is currently holding your traffic or bookings back." },
+  { step: "02", title: "Discovery Conversation", desc: "We arrange a call to understand your venue's identity, the experience you want guests to have, and what is currently holding your traffic or bookings back." },
   { step: "03", title: "Data-Led Strategy", desc: "We audit your current digital presence, SEO position, and social performance. From there, we design a partnership plan backed by numbers, not assumptions." },
   { step: "04", title: "Partnership Launch", desc: "We activate your marketing presence, SEO strategy, social plan, and analytics dashboard  -  then meet monthly to review the data, refine the approach, and grow." },
 ];
@@ -120,9 +120,9 @@ export default function Partnerships() {
     <Layout title="Curated Experience Partnerships">
       <Helmet>
         <title>Curated Experience Partnerships | Woman of Taste</title>
-        <meta name="description" content="Partner with Woman of Taste to market your restaurant, stay or event to women who spend intentionally. SEO, social strategy & customer analytics." />
+        <meta name="description" content="Partner with Woman of Taste to market your restaurant, stay or event to people who spend intentionally. SEO, social strategy & customer analytics." />
         <meta property="og:title" content="Curated Experience Partnerships | Woman of Taste" />
-        <meta property="og:description" content="We curate the guest experience and drive traffic to restaurants, stays, and events  -  creating a safe, pleasurable space for women and a profitable outcome for partners." />
+        <meta property="og:description" content="We curate the guest experience and drive traffic to restaurants, stays, and events  -  creating a safe, pleasurable space for guests and a profitable outcome for partners." />
         <meta property="og:url" content="https://www.womanoftaste.co.za/partnerships" />
         <link rel="canonical" href="https://www.womanoftaste.co.za/partnerships" />
       </Helmet>
@@ -141,7 +141,7 @@ export default function Partnerships() {
                 <em className="text-[hsl(38,45%,65%)] not-italic">We drive the traffic.</em>
               </h1>
               <p className="font-sans text-lg font-light text-[hsl(40,25%,75%)] leading-relaxed max-w-xl mb-10">
-                Woman of Taste partners with restaurants, places to stay, and events to curate extraordinary experiences for women  -  and to make sure the right women find you. Pleasurable for your guests. Profitable for your business. Backed by data every step of the way.
+                Woman of Taste partners with restaurants, places to stay, and events to curate extraordinary experiences for people  -  and to make sure the right people find you. Pleasurable for your guests. Profitable for your business. Backed by data every step of the way.
               </p>
               <div className="flex flex-wrap gap-4">
                 <Link href="/contact">
@@ -368,8 +368,7 @@ export default function Partnerships() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: i * 0.08, duration: 0.5 }}
-                className="bg-[hsl(40,30%,98%)] border border-[hsl(35,15%,88%)] rounded-2xl p-9 group"
-                whileHover={{ y: -5, boxShadow: "0 18px 36px rgba(28,20,12,0.12)" }}
+                className="wot-tile-static bg-[hsl(40,30%,98%)] border border-[hsl(35,15%,88%)] rounded-2xl p-9 group"
               >
                 <div className="text-2xl text-[hsl(38,45%,55%)] mb-4">{b.icon}</div>
                 <h3 className="font-serif text-xl font-medium text-[hsl(225,50%,22%)] mb-3 group-hover:text-[hsl(38,45%,45%)] transition-colors">{b.title}</h3>
@@ -388,16 +387,16 @@ export default function Partnerships() {
             <motion.div initial={{ opacity: 0, x: -24 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} transition={{ duration: 0.6 }}>
               <span className="font-sans text-[11px] font-semibold tracking-[0.3em] uppercase text-[hsl(38,45%,50%)] mb-4 block">The Market Reality</span>
               <h2 className="font-serif text-4xl sm:text-5xl font-light text-[hsl(225,50%,22%)] mb-6 leading-tight">
-                Women are the most powerful dining audience. Are you speaking to them?
+                Your next guests decide before they leave home. Are you showing up?
               </h2>
               <p className="font-sans text-base font-normal text-[hsl(28,18%,18%)] leading-relaxed mb-5">
-                Women are the primary decision-makers for where to dine, where to stay, and which events to attend. They research before they book, they share when they love something, and they return to the places that make them feel genuinely welcomed  -  not just served.
+                People research before they book, they share when they love something, and they return to the places that make them feel genuinely welcomed  -  not just served.
               </p>
               <p className="font-sans text-base font-normal text-[hsl(28,18%,18%)] leading-relaxed mb-5">
-                A woman deciding where to eat decides before she leaves home. She scrolls TikTok, checks Instagram, reads reviews. If you don't show up  -  or show up poorly  -  she goes somewhere else. Not because your offering is inferior. Because your digital presence didn't do the work.
+                Someone deciding where to eat decides before they leave home. They scroll TikTok, check Instagram, read reviews. If you don't show up  -  or show up poorly  -  they go somewhere else. Not because your offering is inferior. Because your digital presence didn't do the work.
               </p>
               <p className="font-sans text-base font-normal text-[hsl(28,18%,18%)] leading-relaxed">
-                That is the gap we close. We create a safe, pleasurable space for women to discover your venue  -  and an analytically driven strategy that makes it profitable for you.
+                That is the gap we close. We create a safe, pleasurable space for people to discover your venue  -  and an analytically driven strategy that makes it profitable for you.
               </p>
             </motion.div>
 
@@ -409,7 +408,7 @@ export default function Partnerships() {
               </p>
               <div className="border-t border-[hsl(35,15%,88%)] pt-6 space-y-4">
                 {[
-                  { label: "Safe space", value: "A curated environment where women feel welcomed and genuinely received" },
+                  { label: "Safe space", value: "A curated environment where guests feel welcomed and genuinely received" },
                   { label: "Social reach", value: "10K–191K views per TikTok venue feature" },
                   { label: "Analytics", value: "Monthly data reports on who your guests really are" },
                 ].map((item) => (

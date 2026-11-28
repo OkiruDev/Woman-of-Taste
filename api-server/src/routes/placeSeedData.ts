@@ -1736,3 +1736,19 @@ export const STUB_PLACES = [
     "featured": false
   }
 ];
+
+/**
+ * Seeded places whose stock cover photo plainly does not show the place (for example a Toronto skating rink for
+ * the Northriding ice rink). They fall back to the branded placeholder until a real photo is added.
+ */
+export const CLEAR_STOCK_COVERS = [
+  "farmhouse-58-muldersdrift",
+  "bounce-fourways",
+  "san-deck-sandton-city",
+  "egrek-cinema-parkhurst",
+  "northriding-ice-rink",
+  "nomad-fourways",
+  "lupa-osteria-fourways",
+  "artistry-sandton",
+  "saint-sandton",
+];

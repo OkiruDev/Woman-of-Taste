@@ -1,10 +1,10 @@
 import { Router } from "express";
-import { eq, desc, ilike, and, or, count } from "drizzle-orm";
+import { eq, desc, ilike, and, or, count, like } from "drizzle-orm";
 import { db } from "@workspace/db";
 import { placesTable, activityLogTable } from "@workspace/db/schema";
 import OpenAI from "openai";
 import { createTransporter } from "../utils/mailer";
-import { SEED_PLACES, STUB_PLACES } from "./placeSeedData";
+import { SEED_PLACES, STUB_PLACES, CLEAR_STOCK_COVERS } from "./placeSeedData";
 import { requireAdminAuth as authMiddleware } from "../middlewares/adminAuth.js";
 
 const placesPublicRouter = Router();
@@ -39,7 +39,6 @@ async function autoSeed() {
               address: (p as any).address,
               priceRange: (p as any).priceRange,
               tiktokViews: (p as any).tiktokViews,
-              coverImage: (p as any).coverImage,
               excerpt: (p as any).excerpt,
               description: (p as any).description,
               highlights: (p as any).highlights,
@@ -56,6 +55,16 @@ async function autoSeed() {
           });
       } catch (e) {
         console.error("Seed upsert error for", (p as any).slug, e);
+      }
+    }
+    // Stock cover photos that do not show the place. Cleared once, and only while the cover is still a
+    // stock (Unsplash) URL, so a real photo added later is never touched.
+    for (const slug of CLEAR_STOCK_COVERS) {
+      try {
+        await db.update(placesTable).set({ coverImage: "" })
+          .where(and(eq(placesTable.slug, slug), like(placesTable.coverImage, "https://images.unsplash.com/%")));
+      } catch (e) {
+        console.error("Cover clear error for", slug, e);
       }
     }
     // Stub places: insert only if the slug is missing, so later edits in the admin are kept.

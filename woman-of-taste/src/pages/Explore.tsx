@@ -100,7 +100,7 @@ export default function Explore() {
                     </div>
                     <div style={{ padding: "1.1rem 1.15rem" }}>
                       <p style={{ fontFamily: "Raleway, sans-serif", fontSize: "0.83rem", color: "#555", lineHeight: 1.65, margin: "0 0 0.85rem" }}>{place.excerpt?.length > 130 ? place.excerpt.slice(0, 130) + "…" : place.excerpt}</p>
-                      <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}><span style={{ fontFamily: "Raleway, sans-serif", fontSize: "0.72rem", fontWeight: 700, color: "hsl(225,52%,20%)" }}>{place.priceRange} · {PRICE_LABEL[place.priceRange] || ""}</span><span style={{ color: "hsl(225,52%,20%)", fontFamily: "Raleway, sans-serif", fontSize: "0.78rem", fontWeight: 700, display: "inline-flex", alignItems: "center", gap: 4 }}>Get insight <ArrowRight size={12} /></span></div>
+                      <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}><span style={{ fontFamily: "Raleway, sans-serif", fontSize: "0.72rem", fontWeight: 700, color: "hsl(225,52%,20%)" }}>{place.priceRange ? `${place.priceRange} · ${PRICE_LABEL[place.priceRange] || ""}` : ""}</span><span style={{ color: "hsl(225,52%,20%)", fontFamily: "Raleway, sans-serif", fontSize: "0.78rem", fontWeight: 700, display: "inline-flex", alignItems: "center", gap: 4 }}>Get insight <ArrowRight size={12} /></span></div>
                     </div>
                   </article>
                 </Link>

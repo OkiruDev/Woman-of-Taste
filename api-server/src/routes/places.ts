@@ -4,7 +4,7 @@ import { db } from "@workspace/db";
 import { placesTable, activityLogTable } from "@workspace/db/schema";
 import OpenAI from "openai";
 import { createTransporter } from "../utils/mailer";
-import { SEED_PLACES } from "./placeSeedData";
+import { SEED_PLACES, STUB_PLACES } from "./placeSeedData";
 import { requireAdminAuth as authMiddleware } from "../middlewares/adminAuth.js";
 
 const placesPublicRouter = Router();
@@ -58,7 +58,16 @@ async function autoSeed() {
         console.error("Seed upsert error for", (p as any).slug, e);
       }
     }
+    // Stub places: insert only if the slug is missing, so later edits in the admin are kept.
+    for (const p of STUB_PLACES) {
+      try {
+        await db.insert(placesTable).values(p as any).onConflictDoNothing({ target: placesTable.slug });
+      } catch (e) {
+        console.error("Stub insert error for", (p as any).slug, e);
+      }
+    }
     console.log("✓ Places seeded/updated:", SEED_PLACES.length, "entries");
+    console.log("✓ Stub places checked:", STUB_PLACES.length, "entries");
   } catch (e) {
     console.error("Auto-seed failed:", e);
   }

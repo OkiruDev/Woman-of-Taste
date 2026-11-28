@@ -1,4 +1,5 @@
 import { apiUrl } from "@/lib/api";
+import { placeLocation } from "@/lib/placeLocation";
 import { useState, useEffect } from "react";
 import { Helmet } from "react-helmet-async";
 import { motion } from "framer-motion";
@@ -154,7 +155,7 @@ export default function Restaurants() {
                 <p style={{ fontFamily: "Raleway, sans-serif", fontSize: "0.88rem", color: "#555", lineHeight: 1.75, marginBottom: "1.5rem" }}>{featured.excerpt}</p>
                 <div style={{ display: "flex", alignItems: "center", gap: 5 }}>
                   <MapPin size={13} color="hsl(225,52%,20%)" />
-                  <span style={{ fontFamily: "Raleway, sans-serif", fontSize: "0.78rem", color: "#888" }}>{featured.neighborhood}, {featured.city}</span>
+                  <span style={{ fontFamily: "Raleway, sans-serif", fontSize: "0.78rem", color: "#888" }}>{placeLocation(featured)}</span>
                 </div>
                 <div style={{ marginTop: "1.5rem", display: "inline-flex", alignItems: "center", gap: 6, color: NAVY, fontFamily: "Raleway, sans-serif", fontSize: "0.82rem", fontWeight: 700 }}>
                   See the insight <ArrowRight size={14} />
@@ -203,7 +204,7 @@ export default function Restaurants() {
                           <p style={{ fontFamily: "Cormorant Garamond, serif", fontSize: "1.4rem", color: "white", fontWeight: 700, margin: 0, lineHeight: 1.1 }}>{place.name}</p>
                           <div style={{ display: "flex", alignItems: "center", gap: 5, marginTop: 4 }}>
                             <MapPin size={10} color="rgba(255,255,255,0.7)" />
-                            <span style={{ fontFamily: "Raleway, sans-serif", fontSize: "0.7rem", color: "rgba(255,255,255,0.8)" }}>{place.neighborhood}, {place.city}</span>
+                            <span style={{ fontFamily: "Raleway, sans-serif", fontSize: "0.7rem", color: "rgba(255,255,255,0.8)" }}>{placeLocation(place)}</span>
                           </div>
                         </div>
                         <ViewBadge views={place.tiktokViews} />
@@ -214,7 +215,7 @@ export default function Restaurants() {
                         {place.excerpt?.length > 130 ? place.excerpt.slice(0, 130) + "…" : place.excerpt}
                       </p>
                       <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
-                        <span style={{ fontFamily: "Raleway, sans-serif", fontSize: "0.72rem", fontWeight: 700, color: GOLD }}>{place.priceRange} · {PRICE_LABEL[place.priceRange] || ""}</span>
+                        <span style={{ fontFamily: "Raleway, sans-serif", fontSize: "0.72rem", fontWeight: 700, color: GOLD }}>{place.priceRange ? `${place.priceRange} · ${PRICE_LABEL[place.priceRange] || ""}` : ""}</span>
                         <div style={{ display: "flex", alignItems: "center", gap: 4, color: NAVY, fontFamily: "Raleway, sans-serif", fontSize: "0.78rem", fontWeight: 700 }}>
                           Get insight <ArrowRight size={12} />
                         </div>

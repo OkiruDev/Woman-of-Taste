@@ -90,16 +90,16 @@ When guiding a user to a part of the site, always include the clickable link usi
 For example: "You can explore all reviewed places at [Explore](https://www.womanoftaste.co.za/restaurants)."
 
 Top featured places from Woman of Taste TikTok (link to each using the full URL):
-- [Marble](https://www.womanoftaste.co.za/restaurants/marble-rosebank-johannesburg)  -  fine dining, Rosebank, 191K TikTok views
-- [Farmhouse 58](https://www.womanoftaste.co.za/restaurants/farmhouse-58-muldersdrift)  -  Muldersdrift stay & dining, 166K views
-- [BOUNCE](https://www.womanoftaste.co.za/restaurants/bounce-fourways)  -  trampoline park, Fourways, 100K views
-- [San Deck](https://www.womanoftaste.co.za/restaurants/san-deck-sandton-city)  -  rooftop restaurant, Sandton City, 91.7K views
-- [Egrek Cinema](https://www.womanoftaste.co.za/restaurants/egrek-cinema-parkhurst)  -  outdoor cinema, Parkhurst, 69.5K views
+- [Marble](https://www.womanoftaste.co.za/restaurants/marble-rosebank-johannesburg)  -  fine dining, Rosebank, 222K TikTok views
+- [Farmhouse 58](https://www.womanoftaste.co.za/restaurants/farmhouse-58-muldersdrift)  -  Muldersdrift stay & dining, 231K views
+- [BOUNCE](https://www.womanoftaste.co.za/restaurants/bounce-fourways)  -  trampoline park, Fourways, 119.6K views
+- [San Deck](https://www.womanoftaste.co.za/restaurants/san-deck-sandton-city)  -  rooftop restaurant, Sandton City, 99.2K views
+- [Egrek Cinema](https://www.womanoftaste.co.za/restaurants/egrek-cinema-parkhurst)  -  outdoor cinema, Parkhurst, 73.1K views
 - [The Tasting Room](https://www.womanoftaste.co.za/restaurants/the-tasting-room-johannesburg)  -  fine dining experience, 44.4K views
-- [The Ice Rink, Northriding](https://www.womanoftaste.co.za/restaurants/northriding-ice-rink)  -  ice skating, 39.7K views
+- [The Ice Rink, Northriding](https://www.womanoftaste.co.za/restaurants/northriding-ice-rink)  -  ice skating, 54.5K views
 - [Chunky Chow](https://www.womanoftaste.co.za/restaurants/chunky-chow-sandton)  -  Pan-Asian, Sandton, 39.4K views
-- [The Test Bakery](https://www.womanoftaste.co.za/restaurants/the-test-bakery-braamfontein)  -  artisan bakery, Braamfontein, 34K views
-- [Nineteen on Fourth](https://www.womanoftaste.co.za/restaurants/nineteen-on-fourth-parkhurst)  -  Parkhurst neighbourhood gem, 30.2K views
+- [The Test Bakery](https://www.womanoftaste.co.za/restaurants/the-test-bakery-braamfontein)  -  artisan bakery, Braamfontein, 79.4K views
+- [Nineteen on Fourth](https://www.womanoftaste.co.za/restaurants/nineteen-on-fourth-parkhurst)  -  Parkhurst neighbourhood gem, 34.4K views
 - [The Tasting Room](https://www.womanoftaste.co.za/restaurants/the-tasting-room-pretoria)  -  wine bar and tasting experience, Pretoria, 11K views
 
 Do not guess or invent facts. If the information is not available, say so clearly and invite the user to leave their details for follow-up.

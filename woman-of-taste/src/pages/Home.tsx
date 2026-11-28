@@ -150,13 +150,8 @@ export default function Home() {
               </motion.p>
 
               <motion.div custom={2} variants={fadeUp} initial="hidden" animate="visible">
-                <Link href="/whats-on">
-                  <a className="group inline-flex items-center gap-4 text-[hsl(225,52%,20%)] hover:text-[hsl(38,58%,45%)] transition-colors duration-300 max-lg:min-h-[52px] max-lg:gap-3 max-lg:px-7 max-lg:rounded-full max-lg:bg-[hsl(225,52%,20%)] max-lg:text-white max-lg:hover:text-white max-lg:shadow-lg">
-                    <span className="relative flex items-center justify-center w-12 h-12 sm:w-14 sm:h-14 max-lg:w-5 max-lg:h-5 group-hover:border-[hsl(38,58%,50%)]/60 transition-all duration-300">
-                      <ArrowRight size={18} className="transition-transform duration-300 group-hover:translate-x-0.5" />
-                    </span>
-                    <span className="font-sans text-[11px] font-semibold tracking-[0.22em] uppercase">Explore What's On</span>
-                  </a>
+                <Link href="/whats-on" className="wot-cta wot-cta-navy">
+                  <ArrowRight size={16} /> Explore What's On
                 </Link>
               </motion.div>
             </div>

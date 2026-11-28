@@ -86,3 +86,8 @@ Then in `src/components/Navbar.tsx` and `src/components/Footer.tsx`, uncomment t
 - Framer Motion
 - Wouter (routing)
 - react-icons (TikTok, Instagram icons)
+## Static hosting
+
+Run `pnpm --filter @workspace/woman-of-taste run build:static` from the repository root. Set `VITE_API_BASE_URL` to the BizBrain API base ending in `/api`, `VITE_SITE_API_BASE_URL` to the registered Woman of Taste site endpoint, and `VITE_ADMIN_URL` to the admin site origin. Set `WOT_STATIC_NOINDEX=1` for public previews.
+
+Deploy `woman-of-taste/dist/public` and `woman-of-taste/dist/admin` as separate static sites. Both have an `index.html` entry and require SPA fallback for routes without a generated page. The static build prerenders published blog and place pages using BizBrain's public API and requires no database connection.

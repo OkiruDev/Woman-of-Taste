@@ -31,6 +31,7 @@ const DIST_DIR = path.resolve(__dirname, "../dist/public");
 const SHELL_PATH = path.join(DIST_DIR, "index.html");
 
 const BASE_URL = "https://womanoftaste.co.za";
+const standalone = process.argv.includes("--static");
 const DEFAULT_OG_IMAGE = `${BASE_URL}/opengraph.jpg`;
 
 // ---------------------------------------------------------------------------
@@ -362,6 +363,36 @@ async function fetchPlaces(pg) {
   }
 }
 
+function validateStaticApi(value, name) {
+  const url = new URL(value);
+  if (url.protocol !== "https:" || url.username || url.password || url.search || url.hash) {
+    throw new Error(`${name} must be an HTTPS API URL`);
+  }
+  return url.href.replace(/\/$/, "");
+}
+
+async function fetchPublishedContent() {
+  validateStaticApi(process.env.VITE_API_BASE_URL, "VITE_API_BASE_URL");
+  const siteApi = validateStaticApi(process.env.VITE_SITE_API_BASE_URL, "VITE_SITE_API_BASE_URL");
+  async function list(route, key) {
+    const response = await fetch(`${siteApi}/${route}?limit=200`, { signal: AbortSignal.timeout(15000) });
+    if (!response.ok) throw new Error(`BizBrain ${route} returned HTTP ${response.status}`);
+    const data = await response.json();
+    if (!Array.isArray(data[key]) || data[key].some(row => typeof row.slug !== "string" || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(row.slug))) {
+      throw new Error(`BizBrain ${route} returned invalid content`);
+    }
+    return data[key];
+  }
+  const [posts, places] = await Promise.all([list("blog", "posts"), list("places", "places")]);
+  return [
+    posts.map(post => ({
+      ...post,
+      date: post.publishedAt ? new Intl.DateTimeFormat("en-ZA", { dateStyle: "long", timeZone: "UTC" }).format(new Date(post.publishedAt)) : "",
+    })),
+    places.map(place => ({ ...place, cover_image: place.coverImage, price_range: place.priceRange })),
+  ];
+}
+
 // ---------------------------------------------------------------------------
 // HTML injection
 // ---------------------------------------------------------------------------
@@ -438,20 +469,23 @@ async function run() {
     total++;
   }
 
-  // Dynamic routes via DB, with static blog fallback
-  const pg = await loadPg();
   let posts = [...STATIC_BLOG_POSTS];
   let places = [];
-  if (pg) {
-    try {
-      const [dbPosts, dbPlaces] = await Promise.all([fetchBlogPosts(pg), fetchPlaces(pg)]);
-      if (dbPosts.length) posts = dbPosts;
-      places = dbPlaces;
-    } catch (err) {
-      console.warn("[prerender] DB fetch failed, using static blog fallback:", err.message);
-    }
+  if (standalone) {
+    [posts, places] = await fetchPublishedContent();
   } else {
-    console.warn("[prerender] pg not found  -  using static blog fallback, restaurant routes skipped.");
+    const pg = await loadPg();
+    if (pg) {
+      try {
+        const [dbPosts, dbPlaces] = await Promise.all([fetchBlogPosts(pg), fetchPlaces(pg)]);
+        if (dbPosts.length) posts = dbPosts;
+        places = dbPlaces;
+      } catch (err) {
+        console.warn("[prerender] DB fetch failed, using static blog fallback:", err.message);
+      }
+    } else {
+      console.warn("[prerender] pg not found  -  using static blog fallback, restaurant routes skipped.");
+    }
   }
 
   for (const post of posts) {

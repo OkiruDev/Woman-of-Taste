@@ -1,10 +1,13 @@
 import { apiUrl } from "@/lib/api";
 import { placeLocation } from "@/lib/placeLocation";
-import { useEffect, useState } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import { Helmet } from "react-helmet-async";
 import { motion } from "framer-motion";
 import { Link, useParams } from "wouter";
-import { MapPin, Clock, ExternalLink, ArrowLeft, ArrowRight, Play, CheckCircle } from "lucide-react";
+import { MapPin, Clock, ExternalLink, ArrowLeft, ArrowRight, Play, CheckCircle, Instagram, Facebook, Twitter, Globe } from "lucide-react";
+import CoverImage from "@/components/CoverImage";
+import { getPlaceLinks, resolveCover } from "@/lib/placeLinks";
+import { withUtm, trackOutbound, type OutboundKind } from "@/lib/outbound";
 import Layout from "@/components/Layout";
 
 const priceLabel: Record<string, string> = { R: "Budget", RR: "Mid-range", RRR: "Upscale", RRRR: "Fine Dining" };
@@ -129,6 +132,32 @@ export default function RestaurantPost() {
 
   const catColor = CATEGORY_COLOR[place.category];
 
+  // Verified links (data/placeLinks.json) win over what is stored in the database.
+  const pl = getPlaceLinks(place.slug);
+  const link = (kind: OutboundKind, raw: string, label: string, icon: ReactNode, trackedKey: string = kind) => {
+    const tracked = pl.tracked?.[trackedKey];
+    const href = tracked ?? (kind === "website" || kind === "dinexp" || kind === "other" ? withUtm(raw, place.slug, kind) : raw);
+    return { kind, raw, href, label, icon };
+  };
+  const websiteUrl = pl.website || place.website;
+  const igHandle = (pl.instagram || String(place.instagramHandle || "")).replace(/^@/, "");
+  const visitLinks = [
+    ...(websiteUrl ? [link("website", websiteUrl, "Visit Website", <ExternalLink size={12} />)] : []),
+    ...(igHandle ? [link("instagram", `https://www.instagram.com/${igHandle}/`, "Instagram", <Instagram size={13} />)] : []),
+    ...(pl.facebook ? [link("facebook", pl.facebook, "Facebook", <Facebook size={13} />)] : []),
+    ...(pl.tiktok ? [link("tiktok", `https://www.tiktok.com/@${pl.tiktok.replace(/^@/, "")}`, "TikTok page", <Globe size={13} />)] : []),
+    ...(pl.x ? [link("x", `https://x.com/${pl.x.replace(/^@/, "")}`, "X", <Twitter size={13} />)] : []),
+    ...(pl.dinexp ? [link("dinexp", pl.dinexp, "Menu and reviews", <ExternalLink size={12} />)] : []),
+    ...(pl.other || []).map((o, i) => link("other", o.url, o.label, <ExternalLink size={12} />, `other-${i}`)),
+  ];
+  const photoCredit = pl.image && pl.imageFrom
+    ? (() => {
+        let host = pl.imageFrom;
+        try { host = new URL(pl.imageFrom).hostname.replace(/^www\./, ""); } catch { /* keep raw */ }
+        return { host, raw: pl.imageFrom, href: pl.tracked?.photo ?? withUtm(pl.imageFrom, place.slug, "photo") };
+      })()
+    : null;
+
   return (
     <Layout title={place.name}>
       <Helmet>
@@ -137,7 +166,7 @@ export default function RestaurantPost() {
         <meta property="og:title" content={`${place.name}  -  ${place.city} ${place.category} | Woman of Taste`} />
         <meta property="og:description" content={place.excerpt} />
         <meta property="og:url" content={`https://womanoftaste.co.za/restaurants/${place.slug}`} />
-        <meta property="og:image" content={place.coverImage || "https://womanoftaste.co.za/opengraph.jpg"} />
+        <meta property="og:image" content={resolveCover(place) || "https://womanoftaste.co.za/opengraph.jpg"} />
         <meta property="og:type" content="article" />
         <meta name="twitter:card" content="summary_large_image" />
         <link rel="canonical" href={`https://womanoftaste.co.za/restaurants/${place.slug}`} />
@@ -188,13 +217,7 @@ export default function RestaurantPost() {
 
       {/* Hero */}
       <div style={{ position: "relative", height: "clamp(300px, 50vh, 500px)", overflow: "hidden" }}>
-        {place.coverImage ? (
-          <img src={place.coverImage} alt={place.name} style={{ width: "100%", height: "100%", objectFit: "cover" }} />
-        ) : (
-          <div aria-hidden="true" style={{ width: "100%", height: "100%", background: "linear-gradient(135deg, hsl(225,52%,16%), hsl(225,45%,28%))", display: "flex", alignItems: "center", justifyContent: "center" }}>
-            <img src="/wot-logo.png" alt="" style={{ width: 170, opacity: 0.22 }} />
-          </div>
-        )}
+        <CoverImage src={resolveCover(place)} alt={place.name} style={{ width: "100%", height: "100%", objectFit: "cover" }} />
         <div style={{ position: "absolute", inset: 0, background: "linear-gradient(to bottom, rgba(0,0,0,0.2) 0%, rgba(0,0,0,0.72) 100%)" }} />
         <div style={{ position: "absolute", inset: 0, display: "flex", flexDirection: "column", justifyContent: "flex-end", padding: "2.5rem 2rem" }}>
           <div style={{ maxWidth: 760, margin: "0 auto", width: "100%" }}>
@@ -364,17 +387,22 @@ export default function RestaurantPost() {
             </div>
           )}
           <div style={{ display: "flex", gap: "0.75rem", flexWrap: "wrap", marginTop: "1rem" }}>
-            {place.website && (
-              <a href={place.website} target="_blank" rel="noopener noreferrer"
-                style={{ display: "inline-flex", alignItems: "center", gap: 6, background: NAVY, color: "white", padding: "0.6rem 1.25rem", borderRadius: 99, fontFamily: "Raleway, sans-serif", fontWeight: 700, fontSize: "0.82rem", textDecoration: "none" }}>
-                Visit Website <ExternalLink size={12} />
+            {visitLinks.map((l) => (
+              <a key={l.kind + l.href} href={l.href} target="_blank" rel="noopener noreferrer" onClick={() => trackOutbound(place.slug, l.kind, l.raw)}
+                style={{ display: "inline-flex", alignItems: "center", gap: 6, background: l.kind === "website" ? NAVY : "transparent", color: l.kind === "website" ? "white" : NAVY, border: l.kind === "website" ? "none" : `1.5px solid ${NAVY}`, padding: "0.55rem 1.15rem", borderRadius: 99, fontFamily: "Raleway, sans-serif", fontWeight: 700, fontSize: "0.78rem", textDecoration: "none" }}>
+                {l.icon} {l.label}
               </a>
-            )}
-            <a href={place.tiktokUrl} target="_blank" rel="noopener noreferrer"
-              style={{ display: "inline-flex", alignItems: "center", gap: 6, background: GOLD, color: NAVY, padding: "0.6rem 1.25rem", borderRadius: 99, fontFamily: "Raleway, sans-serif", fontWeight: 700, fontSize: "0.82rem", textDecoration: "none" }}>
+            ))}
+            <a href={place.tiktokUrl} target="_blank" rel="noopener noreferrer" onClick={() => trackOutbound(place.slug, "tiktok", place.tiktokUrl)}
+              style={{ display: "inline-flex", alignItems: "center", gap: 6, background: GOLD, color: NAVY, padding: "0.6rem 1.25rem", borderRadius: 99, fontFamily: "Raleway, sans-serif", fontWeight: 700, fontSize: "0.78rem", textDecoration: "none" }}>
               <Play size={11} fill={NAVY} stroke="none" /> Watch TikTok Feature
             </a>
           </div>
+          {photoCredit && (
+            <p style={{ fontFamily: "Raleway, sans-serif", fontSize: "0.7rem", color: "#999", margin: "1rem 0 0" }}>
+              Cover photo from <a href={photoCredit.href} target="_blank" rel="noopener noreferrer" onClick={() => trackOutbound(place.slug, "photo", photoCredit.raw)} style={{ color: "#777", textDecoration: "underline" }}>{photoCredit.host}</a>, used with a link back to the venue.
+            </p>
+          )}
         </div>
       </div>
 
@@ -388,11 +416,7 @@ export default function RestaurantPost() {
                 <Link key={r.slug} href={`/restaurants/${r.slug}`} style={{ textDecoration: "none" }}>
                   <motion.div whileHover={{ y: -4 }} style={{ background: "white", borderRadius: 16, overflow: "hidden", boxShadow: "0 2px 12px rgba(0,0,0,0.07)", cursor: "pointer" }}>
                     <div style={{ position: "relative", height: 170 }}>
-                      {r.coverImage ? (
-                        <img src={r.coverImage} alt={r.name} style={{ width: "100%", height: "100%", objectFit: "cover" }} />
-                      ) : (
-                        <div aria-hidden="true" style={{ width: "100%", height: "100%", background: "linear-gradient(135deg, hsl(225,52%,16%), hsl(225,45%,28%))" }} />
-                      )}
+                      <CoverImage src={resolveCover(r)} alt={r.name} style={{ width: "100%", height: "100%", objectFit: "cover" }} />
                       <div style={{ position: "absolute", inset: 0, background: "linear-gradient(to bottom, transparent 40%, rgba(0,0,0,0.55))" }} />
                       <div style={{ position: "absolute", bottom: 12, left: 14, right: 14, display: "flex", justifyContent: "space-between", alignItems: "flex-end" }}>
                         <div>

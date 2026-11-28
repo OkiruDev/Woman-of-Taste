@@ -1,5 +1,6 @@
 import { apiUrl } from "@/lib/api";
-import PlacePlaceholder from "@/components/PlacePlaceholder";
+import CoverImage from "@/components/CoverImage";
+import { resolveCover } from "@/lib/placeLinks";
 import { useState, useEffect } from "react";
 import { Helmet } from "react-helmet-async";
 import { motion } from "framer-motion";
@@ -60,7 +61,7 @@ export default function Explore() {
           <Link href={`/explore/${featured.slug}`} style={{ textDecoration: "none" }}>
             <motion.div whileHover={{ y: -4 }} className="explore-featured" style={{ borderRadius: 20, overflow: "hidden", display: "grid", gridTemplateColumns: "1fr 1fr", background: "white", boxShadow: "0 4px 32px rgba(0,0,0,0.1)" }}>
               <div style={{ position: "relative", minHeight: 360 }}>
-                {featured.coverImage ? <img src={featured.coverImage} alt={featured.name} style={{ width: "100%", height: "100%", objectFit: "cover", position: "absolute", inset: 0 }} /> : <PlacePlaceholder />}
+                <CoverImage src={resolveCover(featured)} alt={featured.name} style={{ width: "100%", height: "100%", objectFit: "cover", position: "absolute", inset: 0 }} />
                 <div style={{ position: "absolute", top: 16, left: 16 }}><span style={{ background: `${CATEGORY_COLOR[featured.category] || NAVY}18`, color: CATEGORY_COLOR[featured.category] || NAVY, border: `1px solid ${CATEGORY_COLOR[featured.category] || NAVY}30`, padding: "3px 10px", borderRadius: 99, fontSize: "0.7rem", fontWeight: 700, fontFamily: "Raleway, sans-serif" }}>{featured.category}</span></div>
                 <div style={{ position: "absolute", bottom: 16, left: 16 }}><span style={{ display: "inline-flex", alignItems: "center", gap: 4, color: "white", fontSize: "0.7rem", fontWeight: 700, fontFamily: "Raleway, sans-serif" }}><Play size={11} color="white" />{fmtViews(featured.tiktokViews)} views</span></div>
               </div>
@@ -92,7 +93,7 @@ export default function Explore() {
                 <Link href={`/explore/${place.slug}`} style={{ textDecoration: "none" }}>
                   <article style={{ background: "white", borderRadius: 18, overflow: "hidden", boxShadow: "0 2px 14px rgba(0,0,0,0.07)", height: "100%" }}>
                     <div style={{ position: "relative", height: 220 }}>
-                      {place.coverImage ? <img src={place.coverImage} alt={place.name} style={{ width: "100%", height: "100%", objectFit: "cover" }} /> : <PlacePlaceholder />}
+                      <CoverImage src={resolveCover(place)} alt={place.name} style={{ width: "100%", height: "100%", objectFit: "cover" }} />
                       <div style={{ position: "absolute", top: 12, left: 14 }}><span style={{ color: "white", fontSize: "0.7rem", fontWeight: 700, fontFamily: "Raleway, sans-serif", letterSpacing: "0.04em" }}>{place.category}</span></div>
                       <div style={{ position: "absolute", bottom: 12, left: 14, right: 14, display: "flex", justifyContent: "space-between", alignItems: "flex-end" }}>
                         <div><p style={{ fontFamily: "Cormorant Garamond, serif", fontSize: "1.4rem", color: "white", fontWeight: 700, margin: 0 }}>{place.name}</p><div style={{ display: "flex", alignItems: "center", gap: 5, marginTop: 4 }}><MapPin size={10} color="rgba(255,255,255,0.85)" /><span style={{ fontFamily: "Raleway, sans-serif", fontSize: "0.7rem", color: "rgba(255,255,255,0.85)" }}>{place.neighborhood}, {place.city}</span></div></div>

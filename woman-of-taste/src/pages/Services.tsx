@@ -3,62 +3,87 @@ import { motion } from "framer-motion";
 import { Link } from "wouter";
 import { ArrowRight, Camera, Check, Megaphone, Sparkles } from "lucide-react";
 import Layout from "@/components/Layout";
-import AnimatedBackground from "@/components/AnimatedBackground";
+import HeroButterflyFlight from "@/components/HeroButterflyFlight";
 import FAQ from "@/components/FAQ";
 import { faqsByPage } from "@/data/faqData";
 
-const books = [
+type Item = { k: string; w: string };
+const pillars: {
+  icon: typeof Camera; no: string; title: string; subtitle: string; intro: string; items: Item[];
+  outcome: string; cta: string; href: string; note?: string;
+}[] = [
   {
     icon: Camera,
-    chapter: "Chapter one",
+    no: "01",
     title: "Brand management",
     subtitle: "Your brand, looked after",
-    intro: "We shape how your business looks and sounds, so the women who find you want to book.",
+    intro: "We shape how your business **looks and sounds**, so the right women want to book.",
     items: [
-      "Positioning and tone of voice, so every post and page sounds like you",
-      "Photography and short-form video direction, so you have content that is ready to use",
-      "Website design and SEO, so women find you when they search",
-      "A guest experience review, so what you promise matches what guests feel",
+      { k: "Positioning and tone of voice", w: "so every post and page sounds like you" },
+      { k: "Photography and video direction", w: "so you have content ready to use" },
+      { k: "Website design and SEO", w: "so women find you when they search" },
+      { k: "Coaching and camera preparedness", w: "for interviews, podcasts and TV, so you come across confident" },
+      { k: "Guest experience review", w: "so what you promise matches what guests feel" },
     ],
-    outcome: "A brand that looks as good as the experience feels.",
+    outcome: "A brand that **looks as good as the experience feels**.",
     cta: "Build your brand",
     href: "/contact",
   },
   {
     icon: Sparkles,
-    chapter: "Chapter two",
+    no: "02",
     title: "Event partnership",
-    subtitle: "Experiences women book out",
-    intro: "You bring the venue or the brand. We bring the concept, the guest list and the story.",
+    subtitle: "Partners who fill the room",
+    intro: "You bring the venue or the brand. We bring a **network** of service providers, content creators and attendees.",
     items: [
-      "Concept and programme, so you do not start from a blank page",
-      "Ticketing and guest list, so bookings and arrivals are handled",
-      "Hosting on the day, so you can focus on your guests",
-      "Photo and video of the event, so you keep content to use afterwards",
-      "An honest feature on our channels, marked clearly as a partnership, so our audience hears about you",
+      { k: "Concept and programme", w: "so you do not start from a blank page" },
+      { k: "Service providers", w: "from our network, so the day is covered" },
+      { k: "Content creators", w: "from our network, so your event is seen and shared" },
+      { k: "Ticketing and guest list", w: "from our attendee community, so the room fills with the right guests" },
+      { k: "Photo and video", w: "so you keep content to use afterwards" },
+      { k: "A labelled feature", w: "on our channels, marked clearly as a partnership" },
     ],
-    outcome: "A full room of the right guests.",
-    cta: "Host with us",
+    outcome: "A **full room** of the right guests.",
+    cta: "Partner with us",
     href: "/contact",
   },
   {
     icon: Megaphone,
-    chapter: "Chapter three",
+    no: "03",
     title: "Social media management",
     subtitle: "Your social, handled",
-    intro: "Our team manages your social media using Hey Teammate, an AI teammate for social media, reviews and admin.",
+    intro: "Our team manages your social media using **Hey Teammate**, an AI teammate for social media, reviews and admin.",
     items: [
-      "A content calendar for TikTok and Instagram, so you always know what goes out next",
-      "Posts drafted and published for you, so you stay consistent without the daily effort",
-      "Replies to comments, messages and reviews, so people hear back",
-      "Social strategy and campaign planning, so your posts work towards a goal",
+      { k: "Content calendar", w: "for TikTok and Instagram, so you always know what goes out next" },
+      { k: "Posts drafted and published", w: "so you stay consistent without the daily effort" },
+      { k: "Replies", w: "to comments, messages and reviews, so people hear back" },
+      { k: "Strategy and campaigns", w: "so your posts work towards a goal" },
     ],
-    outcome: "More bookings from women who spend with intention.",
+    outcome: "**More bookings** from women who spend with intention.",
     note: "Priced in the monthly plan below.",
     cta: "See pricing",
     href: "#monthly-plan",
   },
 ];
+
+/* Wrap **key words** in a highlight. "light" = highlighter on white, "dark" = gold on navy. */
+function Rich({ text, tone = "light" }: { text: string; tone?: "light" | "dark" }) {
+  return (
+    <>
+      {text.split("**").map((part, i) =>
+        i % 2 === 1 ? (
+          tone === "light" ? (
+            <mark key={i} className="text-[hsl(225,52%,20%)] font-semibold px-0.5 rounded-[2px]" style={{ background: "linear-gradient(transparent 58%, hsl(38 70% 70% / 0.65) 58%)" }}>{part}</mark>
+          ) : (
+            <span key={i} className="text-[hsl(38,58%,68%)] font-semibold not-italic">{part}</span>
+          )
+        ) : (
+          <span key={i}>{part}</span>
+        )
+      )}
+    </>
+  );
+}
 
 const planIncludes = [
   "Website design",
@@ -77,25 +102,45 @@ export default function Services() {
         <link rel="canonical" href="https://womanoftaste.co.za/services" />
       </Helmet>
 
-      <section className="relative min-h-[68vh] flex items-center bg-[hsl(225,52%,20%)] overflow-hidden pt-28 pb-16">
-        <AnimatedBackground variant="dark" />
-        <div className="relative z-10 max-w-7xl mx-auto px-6 lg:px-12 grid lg:grid-cols-2 gap-12 items-center">
-          <motion.div initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7 }}>
+      <section className="relative min-h-[80vh] flex items-center bg-[hsl(225,52%,20%)] overflow-hidden pt-28 pb-16">
+        {/* the room */}
+        <div className="absolute inset-y-0 right-0 w-full lg:w-[68%]">
+          <motion.img
+            src="/images/wot-services-hero.jpg"
+            alt="Women laughing together around a table with drinks and canapés"
+            initial={{ scale: 1.07 }}
+            animate={{ scale: 1 }}
+            transition={{ duration: 3.2, ease: "easeOut" }}
+            className="h-full w-full object-cover object-[55%_30%]"
+          />
+        </div>
+        {/* gradient fade so the heading on the left stays clear */}
+        <div aria-hidden="true" className="absolute inset-0 hidden lg:block" style={{ backgroundImage: "linear-gradient(to right, hsl(225 52% 20%) 0%, hsl(225 52% 20%) 30%, hsl(225 52% 20% / 0.82) 44%, hsl(225 52% 20% / 0.35) 62%, hsl(225 52% 20% / 0) 82%)" }} />
+        <div aria-hidden="true" className="absolute inset-0 lg:hidden" style={{ backgroundImage: "linear-gradient(to bottom, hsl(225 52% 20% / 0.62) 0%, hsl(225 52% 20% / 0.84) 55%, hsl(225 52% 20%) 100%)" }} />
+        <div aria-hidden="true" className="absolute inset-x-0 bottom-0 h-1/4" style={{ backgroundImage: "linear-gradient(to top, hsl(225 52% 20% / 0.85), transparent)" }} />
+        <div aria-hidden="true" className="absolute inset-x-0 top-0 h-1/5" style={{ backgroundImage: "linear-gradient(to bottom, hsl(225 52% 20% / 0.7), transparent)" }} />
+        {/* butterflies fly in front of the picture and fade into it */}
+        <HeroButterflyFlight />
+
+        <div className="relative z-30 max-w-7xl mx-auto px-6 lg:px-12 w-full">
+          <motion.div className="lg:max-w-[50%]" initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7 }}>
             <span className="font-sans text-[11px] font-semibold tracking-[0.3em] uppercase text-[hsl(38,58%,68%)] mb-4 block">Work With Us</span>
             <h1 className="font-serif text-5xl sm:text-6xl font-light text-[hsl(40,30%,97%)] leading-tight mb-6">
-              We host experiences.<br />We build brands.<br /><em className="text-[hsl(38,58%,66%)] not-italic">We get you seen.</em>
+              We partner with you.<br />We bring the network.<br /><em className="text-[hsl(38,58%,66%)] not-italic">We get you seen.</em>
             </h1>
-            <p className="font-sans text-base font-light text-[hsl(40,20%,82%)] leading-relaxed max-w-xl mb-8">
-              Woman of Taste is a community of women who choose where they go and what they back. We help restaurants, stays and brands earn their place in it.
+            <p className="font-sans text-base font-light text-[hsl(40,20%,86%)] leading-relaxed max-w-xl mb-6">
+              Woman of Taste brings together <strong className="font-semibold text-white">service providers</strong>, <strong className="font-semibold text-white">content creators</strong> and <strong className="font-semibold text-white">attendees</strong>. We partner with restaurants, stays and brands to put you in front of women who choose where they go. We also <strong className="font-semibold text-white">coach you for the camera</strong>, for interviews, podcasts and TV.
             </p>
+            <div className="flex flex-wrap gap-2 mb-8">
+              {["Service providers", "Content creators", "Attendees", "Camera coaching"].map((c) => (
+                <span key={c} className="font-sans text-[10px] font-semibold tracking-[0.18em] uppercase px-4 py-2 rounded-full border border-[hsl(38,58%,66%)]/50 text-[hsl(38,58%,78%)] bg-white/5 backdrop-blur-sm">{c}</span>
+              ))}
+            </div>
             <Link href="/contact">
               <button className="font-sans text-[11px] font-semibold tracking-widest uppercase px-8 py-4 bg-[hsl(38,58%,54%)] text-[hsl(225,52%,14%)] rounded-full hover:bg-[hsl(38,58%,60%)] transition-colors shadow-lg inline-flex items-center gap-2">
                 Start a conversation <ArrowRight size={14} />
               </button>
             </Link>
-          </motion.div>
-          <motion.div initial={{ opacity: 0, scale: 0.96 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 0.8, delay: 0.15 }} className="hidden lg:block">
-            <img src="/images/wot-moment-3.jpeg" alt="Behind the scenes at a Woman of Taste experience" className="rounded-3xl shadow-2xl w-full h-[460px] object-cover" />
           </motion.div>
         </div>
       </section>
@@ -107,58 +152,55 @@ export default function Services() {
             <h2 className="font-serif text-4xl sm:text-5xl font-light text-[hsl(225,52%,20%)] leading-tight mb-4 text-balance">Three services, each with a clear result</h2>
             <p className="font-sans text-base text-[hsl(28,16%,28%)] leading-relaxed">Each one takes work off your plate and adds something you can see.</p>
           </div>
-          <div className="grid lg:grid-cols-3 gap-12 lg:gap-10 pb-4">
-            {books.map((b, i) => {
-              const Icon = b.icon;
+
+          <div className="space-y-6 lg:space-y-8">
+            {pillars.map((pl, i) => {
+              const Icon = pl.icon;
+              const flip = i % 2 === 1; // 0 left, 1 right, 2 left
               return (
-                <motion.article key={b.title} initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: i * 0.08 }}
-                  className="relative flex flex-col h-full rounded-l-md rounded-r-2xl bg-[hsl(40,55%,98%)] border border-[hsl(36,22%,84%)] pl-14 pr-8 pt-10 pb-8 shadow-[5px_5px_0_-1px_hsl(38,30%,92%),9px_9px_0_-2px_hsl(38,24%,85%),0_22px_34px_-14px_rgba(26,37,71,0.30)]">
-                  {/* spine */}
-                  <div aria-hidden="true" className="absolute inset-y-0 left-0 w-9 rounded-l-md bg-[hsl(225,52%,20%)]">
-                    <span className="absolute inset-y-7 left-3 w-px bg-[hsl(38,58%,54%)] opacity-80" />
-                    <span className="absolute inset-y-7 left-[18px] w-px bg-[hsl(38,58%,54%)] opacity-40" />
-                    <span className="absolute top-1/2 -translate-y-1/2 left-0 w-9 text-center font-serif text-[hsl(38,58%,66%)] text-lg">✦</span>
+                <motion.div
+                  key={pl.title}
+                  initial={{ opacity: 0, x: flip ? 48 : -48 }}
+                  whileInView={{ opacity: 1, x: 0 }}
+                  viewport={{ once: true, margin: "-60px" }}
+                  transition={{ duration: 0.6 }}
+                  className={`grid gap-4 lg:gap-6 ${flip ? "lg:grid-cols-[1fr_1.55fr]" : "lg:grid-cols-[1.55fr_1fr]"}`}
+                >
+                  {/* detail tile */}
+                  <div className={`bg-white rounded-3xl border border-[hsl(36,16%,87%)] shadow-sm p-7 sm:p-9 order-2 ${flip ? "lg:order-2" : "lg:order-1"}`}>
+                    <p className="font-serif text-xl sm:text-[22px] text-[hsl(28,16%,22%)] leading-relaxed mb-6"><Rich text={pl.intro} /></p>
+                    <p className="font-sans text-[10px] font-semibold tracking-[0.25em] uppercase text-[hsl(38,58%,40%)] mb-4">What we take off your plate</p>
+                    <ul className="grid sm:grid-cols-2 gap-x-8 gap-y-4">
+                      {pl.items.map((it) => (
+                        <li key={it.k} className="font-sans text-sm leading-relaxed text-[hsl(28,16%,34%)]">
+                          <mark className="text-[hsl(225,52%,20%)] font-semibold px-0.5 rounded-[2px]" style={{ background: "linear-gradient(transparent 58%, hsl(38 70% 70% / 0.65) 58%)" }}>{it.k}</mark>{" "}
+                          <span>{it.w}</span>
+                        </li>
+                      ))}
+                    </ul>
                   </div>
-                  <div aria-hidden="true" className="absolute inset-y-0 left-9 w-6 bg-gradient-to-r from-[rgba(26,37,71,0.12)] to-transparent" />
-                  {/* bookmark */}
-                  <div aria-hidden="true" className="absolute -top-1.5 right-8 w-5 h-16 bg-[hsl(38,58%,54%)] [clip-path:polygon(0_0,100%_0,100%_100%,50%_82%,0_100%)] shadow" />
 
-                  <div className="flex items-center gap-3 text-[hsl(225,52%,20%)] mb-3">
-                    <Icon size={20} strokeWidth={1.5} />
-                    <p className="font-sans text-[10px] font-semibold tracking-[0.3em] uppercase text-[hsl(38,58%,40%)]">{b.chapter}</p>
+                  {/* result tile */}
+                  <div className={`relative overflow-hidden bg-[hsl(225,52%,20%)] text-[hsl(40,30%,97%)] rounded-3xl p-7 sm:p-9 flex flex-col order-1 ${flip ? "lg:order-1" : "lg:order-2"}`}>
+                    <span aria-hidden="true" className="lining-nums absolute -right-2 -top-4 font-serif font-light text-[9rem] leading-none text-white/[0.06] select-none">{pl.no}</span>
+                    <div className="relative flex items-center gap-3 text-[hsl(38,58%,68%)] mb-4">
+                      <Icon size={22} strokeWidth={1.5} />
+                      <p className="font-sans text-[10px] font-semibold tracking-[0.3em] uppercase">Service {pl.no}</p>
+                    </div>
+                    <h3 className="relative font-serif text-3xl sm:text-4xl font-light text-white leading-tight mb-1">{pl.title}</h3>
+                    <p className="relative font-serif italic text-lg text-[hsl(38,58%,72%)] mb-8">{pl.subtitle}</p>
+                    <div className="relative mt-auto">
+                      <p className="font-sans text-[10px] font-semibold tracking-[0.25em] uppercase text-[hsl(40,20%,75%)] mb-2">What you gain</p>
+                      <p className="font-serif italic text-2xl leading-snug text-[hsl(40,30%,95%)] mb-6"><Rich text={pl.outcome} tone="dark" /></p>
+                      {pl.note && <p className="font-sans text-xs text-[hsl(40,20%,78%)] mb-4">{pl.note}</p>}
+                      {pl.href.startsWith("#") ? (
+                        <a href={pl.href}><button className="font-sans text-[11px] font-semibold tracking-widest uppercase px-7 py-3.5 bg-[hsl(38,58%,54%)] text-[hsl(225,52%,14%)] rounded-full hover:bg-[hsl(38,58%,60%)] transition-colors inline-flex items-center gap-2">{pl.cta} <ArrowRight size={14} /></button></a>
+                      ) : (
+                        <Link href={pl.href}><button className="font-sans text-[11px] font-semibold tracking-widest uppercase px-7 py-3.5 bg-[hsl(38,58%,54%)] text-[hsl(225,52%,14%)] rounded-full hover:bg-[hsl(38,58%,60%)] transition-colors inline-flex items-center gap-2">{pl.cta} <ArrowRight size={14} /></button></Link>
+                      )}
+                    </div>
                   </div>
-                  <h3 className="font-serif text-3xl font-normal text-[hsl(225,52%,20%)] leading-tight mb-1">{b.title}</h3>
-                  <p className="font-serif italic text-lg text-[hsl(28,16%,34%)] mb-5">{b.subtitle}</p>
-                  <div aria-hidden="true" className="flex items-center gap-3 text-[hsl(38,58%,54%)] mb-5">
-                    <span className="h-px flex-1 bg-[hsl(36,22%,82%)]" /><span className="text-xs">✦</span><span className="h-px flex-1 bg-[hsl(36,22%,82%)]" />
-                  </div>
-
-                  <p className="font-serif text-[17px] text-[hsl(28,16%,22%)] leading-relaxed mb-6 first-letter:float-left first-letter:font-serif first-letter:text-[2.7rem] first-letter:leading-[0.8] first-letter:pr-0.5 first-letter:mt-1 first-letter:text-[hsl(38,58%,44%)]">{b.intro}</p>
-
-                  <p className="font-sans text-[10px] font-semibold tracking-[0.22em] uppercase text-[hsl(225,52%,20%)] mb-3">What we take off your plate</p>
-                  <ul className="space-y-3 mb-7">
-                    {b.items.map((it) => (
-                      <li key={it} className="font-sans text-sm text-[hsl(28,16%,24%)] leading-relaxed flex gap-3">
-                        <span className="text-[hsl(38,58%,50%)] shrink-0">✦</span><span>{it}</span>
-                      </li>
-                    ))}
-                  </ul>
-
-                  <blockquote className="border-l-2 border-[hsl(38,58%,54%)] pl-4 mb-6">
-                    <p className="font-sans text-[10px] font-semibold tracking-[0.22em] uppercase text-[hsl(38,58%,40%)] mb-1">What you gain</p>
-                    <p className="font-serif italic text-xl text-[hsl(225,52%,20%)] leading-snug">{b.outcome}</p>
-                  </blockquote>
-                  {b.note && <p className="font-sans text-xs text-[hsl(28,16%,38%)] mb-4">{b.note}</p>}
-
-                  <div className="mt-auto pt-2 flex flex-col items-center gap-4">
-                    {b.href.startsWith("#") ? (
-                      <a href={b.href}><button className="font-sans text-[11px] font-semibold tracking-widest uppercase px-6 py-3 border border-[hsl(225,52%,20%)] text-[hsl(225,52%,20%)] rounded-full hover:bg-[hsl(225,52%,20%)] hover:text-white transition-all">{b.cta}</button></a>
-                    ) : (
-                      <Link href={b.href}><button className="font-sans text-[11px] font-semibold tracking-widest uppercase px-6 py-3 border border-[hsl(225,52%,20%)] text-[hsl(225,52%,20%)] rounded-full hover:bg-[hsl(225,52%,20%)] hover:text-white transition-all">{b.cta}</button></Link>
-                    )}
-                    <p aria-hidden="true" className="lining-nums font-serif italic text-sm text-[hsl(28,16%,44%)]">{`– ${i + 1} –`}</p>
-                  </div>
-                </motion.article>
+                </motion.div>
               );
             })}
           </div>

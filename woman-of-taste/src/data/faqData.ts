@@ -177,6 +177,10 @@ export const faqsByPage: Record<string, FAQItem[]> = {
       a: "Our monthly plan is R999 per month and covers website design, SEO optimisation, access to BizBrain for your events, invoicing and accounts, domain registration and business email. Social media management is added separately and is done through Hey Teammate, from R699 per month. For features, event partnerships, content packages and curated experiences, pricing depends on the scope, so contact us with your goals and timeline.",
     },
     {
+      q: "Do you offer coaching for interviews, podcasts and TV?",
+      a: "Yes. We coach you and help you prepare to be confident on camera for interviews, podcasts and TV. It sits within our brand management service.",
+    },
+    {
       q: "What is included in the R999 monthly plan?",
       a: "Website design, SEO optimisation, access to BizBrain to manage your business events as projects along with your invoicing and accounts, domain registration and business email.",
     },

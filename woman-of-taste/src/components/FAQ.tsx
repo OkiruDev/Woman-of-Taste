@@ -2,6 +2,7 @@ import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { ChevronDown } from "lucide-react";
 import { FAQItem } from "@/data/faqData";
+import { linkifyHeyTeammate, slugPlacement } from "@/lib/heyTeammate";
 
 interface FAQProps {
   items: FAQItem[];
@@ -74,7 +75,7 @@ export default function FAQ({ items, title = "Frequently Asked Questions" }: FAQ
                       className="px-5 pb-5 font-sans text-sm leading-relaxed border-t border-[hsl(35,15%,90%)] pt-4"
                       style={{ color: "hsl(28,18%,28%)" }}
                     >
-                      {item.a}
+                      {linkifyHeyTeammate(item.a, slugPlacement("faq", item.q))}
                     </div>
                   </motion.div>
                 )}

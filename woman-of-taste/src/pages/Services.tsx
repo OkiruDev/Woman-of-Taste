@@ -6,6 +6,7 @@ import Layout from "@/components/Layout";
 import HeroButterflyFlight from "@/components/HeroButterflyFlight";
 import FAQ from "@/components/FAQ";
 import { faqsByPage } from "@/data/faqData";
+import { HeyTeammateLink, linkifyHeyTeammate } from "@/lib/heyTeammate";
 
 type Item = { k: string; w: string };
 const pillars: {
@@ -144,7 +145,9 @@ function Rich({ text, tone = "light" }: { text: string; tone?: "light" | "dark" 
       {text.split("**").map((part, i) =>
         i % 2 === 1 ? (
           tone === "light" ? (
-            <mark key={i} className="text-[hsl(225,52%,20%)] font-semibold px-0.5 rounded-[2px]" style={{ background: "linear-gradient(transparent 58%, hsl(38 70% 70% / 0.65) 58%)" }}>{part}</mark>
+            <mark key={i} className="text-[hsl(225,52%,20%)] font-semibold px-0.5 rounded-[2px]" style={{ background: "linear-gradient(transparent 58%, hsl(38 70% 70% / 0.65) 58%)" }}>
+              {part === "Hey Teammate" ? <HeyTeammateLink placement="services-pillar-intro" /> : part}
+            </mark>
           ) : (
             <span key={i} className="text-[hsl(38,58%,68%)] font-semibold not-italic">{part}</span>
           )
@@ -314,13 +317,14 @@ export default function Services() {
 
             <div className="bg-[hsl(38,35%,96%)] rounded-3xl p-8 sm:p-10 border border-[hsl(38,58%,54%)] flex flex-col">
               <p className="font-sans text-[10px] font-semibold tracking-[0.25em] uppercase text-[hsl(225,52%,20%)] mb-3">Add social media management</p>
-              <h3 className="font-serif text-3xl font-light text-[hsl(225,52%,20%)] mb-4">Done through Hey Teammate</h3>
+              <h3 className="font-serif text-3xl font-light text-[hsl(225,52%,20%)] mb-4">Done through <HeyTeammateLink placement="services-plan-heading" className="font-normal" /></h3>
               <p className="lining-nums font-serif font-light text-5xl text-[hsl(225,52%,20%)] leading-none mb-1">from R699</p>
               <p className="font-sans text-sm text-[hsl(28,16%,32%)] mb-6">per month</p>
               <p className="font-sans text-sm text-[hsl(28,16%,28%)] leading-relaxed mb-4">
-                Our team manages your social media using Hey Teammate, an AI teammate for social media, reviews and admin. When you take it, the cost of your Hey Teammate plan is added to your monthly fee. Plans start from R699 per month.
+                {linkifyHeyTeammate("Our team manages your social media using Hey Teammate, an AI teammate for social media, reviews and admin. When you take it, the cost of your Hey Teammate plan is added to your monthly fee. Plans start from R699 per month.", "services-plan-copy")}
               </p>
-              <p className="font-sans text-xs text-[hsl(28,16%,38%)] leading-relaxed mb-6">Hey Teammate sets its own plan prices.</p>
+              <p className="font-sans text-xs text-[hsl(28,16%,38%)] leading-relaxed mb-2">{linkifyHeyTeammate("Hey Teammate sets its own plan prices.", "services-plan-note")}</p>
+              <p className="font-sans text-xs text-[hsl(28,16%,38%)] leading-relaxed mb-6">We may earn a commission if you sign up through our link.</p>
               <div className="mt-auto border-t border-[hsl(36,16%,82%)] pt-5">
                 <p className="font-sans text-[10px] font-semibold tracking-[0.2em] uppercase text-[hsl(28,16%,38%)] mb-1">With social media management</p>
                 <p className="lining-nums font-serif text-3xl font-light text-[hsl(225,52%,20%)]">from R1&nbsp;698 <span className="font-sans text-sm text-[hsl(28,16%,32%)]">per month</span></p>

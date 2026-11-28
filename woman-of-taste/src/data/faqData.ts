@@ -1,3 +1,5 @@
+import servicePages from "./servicePages.json";
+
 export interface FAQItem {
   q: string;
   a: string;
@@ -14,24 +16,32 @@ export const faqsByPage: Record<string, FAQItem[]> = {
       a: "You can find upcoming events on the Woman of Taste What's On page. We list our own curated gatherings, plus selected experiences around Johannesburg and South Africa, including dining experiences and cultural moments worth planning for.",
     },
     {
+      q: "Where can I find restaurant recommendations in Johannesburg?",
+      a: "Our [Explore guide](/explore) lists restaurants and experiences that PashieB has personally visited, with honest notes on the vibe and who each place suits. Follow @pashieb_the_wot on TikTok and Instagram for new finds.",
+    },
+    {
       q: "What are the best things to do in Cape Town for food, culture and experiences?",
       a: "Cape Town is packed with standout experiences  -  from the V&A Waterfront, Camps Bay and Constantia wine farms to markets and fine dining. Woman of Taste features Cape Town picks on What's On and Experiences when they're worth planning for, and we're expanding our city guides to help you find the best things to do in Cape Town.",
     },
     {
-      q: "How do I book tickets for Woman of Taste events?",
+      q: "How do I book tickets for events in Johannesburg?",
       a: "Open the event on our Events or What's On page, choose your ticket option, and complete checkout on the event page. For external partner experiences we list as WOT Picks, we link you directly to the official ticket seller so you can book safely.",
     },
     {
-      q: "What kind of experiences does Woman of Taste curate?",
-      a: "Woman of Taste curates premium lifestyle experiences  -  intimate dining events, high tea, private screenings, girls' nights out, outdoor experiences, and hidden-gem restaurant discoveries. Everything is chosen for atmosphere, quality and a memorable night out.",
+      q: "What are good girls' night out and date night ideas in Johannesburg?",
+      a: "Try a curated dining experience, high tea, a private screening, a sip-and-connect evening or a hidden-gem restaurant booking. Our [Experiences](/experiences) pages group ideas by mood, so you can find something that suits the occasion and your budget.",
+    },
+    {
+      q: "How do I find hidden gem restaurants in Johannesburg?",
+      a: "Start with Woman of Taste Explore, where we share restaurants and experiences personally visited and featured by PashieB. We look beyond hype  -  focusing on places with great atmosphere, service, food and a reason to go. You can also follow @pashieb_the_wot on TikTok and Instagram for real-time finds.",
     },
     {
       q: "Are there fun things to do in Johannesburg, Cape Town or Durban for adults?",
       a: "Yes. Johannesburg offers fine dining, rooftop bars and curated events; Cape Town has wine farms, beaches, markets and live shows; Durban brings beachfront dining, cultural experiences and warm-weather getaways. Woman of Taste highlights experiences across major South African cities so you can book with confidence.",
     },
     {
-      q: "How do I find hidden gem restaurants in Johannesburg?",
-      a: "Start with Woman of Taste Explore, where we share restaurants and experiences personally visited and featured by PashieB. We look beyond hype  -  focusing on places with great atmosphere, service, food and a reason to go. You can also follow @pashieb_the_wot on TikTok and Instagram for real-time finds.",
+      q: "How do I promote my restaurant, event or brand to more people?",
+      a: "Be clear on what you offer and who it is for, make it easy to find and book, and show what it feels like with good photos and short videos. Working with creators and partners who already reach your audience helps. See how we can help with [brand management](/services/brand-management), [event partnership](/services/event-partnership) and [social media management](/services/social-media-management).",
     },
   ],
 
@@ -49,7 +59,7 @@ export const faqsByPage: Record<string, FAQItem[]> = {
       a: "Woman of Taste is created with women in mind, but many experiences are open to anyone who appreciates good food, culture and intentional living. Each event listing will note who it's for, so check the event details before booking.",
     },
     {
-      q: "What kind of events does Woman of Taste host?",
+      q: "What kind of events does Woman of Taste host and partner on?",
       a: "We host curated experiences like private screenings, high tea, sip-and-connect gatherings, dining events and seasonal celebrations. We also highlight selected experiences around South Africa that fit the Woman of Taste vibe.",
     },
     {
@@ -57,8 +67,8 @@ export const faqsByPage: Record<string, FAQItem[]> = {
       a: "Woman of Taste is based in Johannesburg, South Africa. Most of our hosted events are in Johannesburg and Gauteng, while our guides, picks and content also cover experiences across South Africa.",
     },
     {
-      q: "How can I collaborate with Woman of Taste?",
-      a: "Brands, restaurants, venues and creators can reach out through our Contact or Partnerships page. Share what you're offering, your audience, and what kind of collaboration you have in mind. We look for partnerships that align with quality, experience and audience fit.",
+      q: "How do I collaborate with a food and lifestyle brand or content creator in South Africa?",
+      a: "Brands, restaurants, venues and creators can reach out through our [Contact page](/contact) or read about [partnerships](/partnerships). Share what you are offering, your audience, and what kind of collaboration you have in mind. We look for partnerships that align with quality, experience and audience fit.",
     },
   ],
 
@@ -87,6 +97,10 @@ export const faqsByPage: Record<string, FAQItem[]> = {
       q: "How do I buy tickets safely for events in South Africa?",
       a: "Buy tickets from official event websites or trusted ticket sellers like Ticketmaster, Howler, Webtickets, Quicket or Computicket. Avoid social media DMs, screenshots of tickets, or deals that seem too cheap. Check the event date, venue, refund policy and ticket transfer rules before paying. Woman of Taste links to official ticket sources for external events we feature.",
     },
+    {
+      q: "How do I promote my event in South Africa?",
+      a: "Be clear on who the event is for, the date, the price and how to book, and give people one booking link. Announce early and work with creators and partners who already reach your audience. We partner with you and bring service providers, content creators and attendees. See our [event partnership](/services/event-partnership) process.",
+    },
   ],
 
   whatsOn: [
@@ -103,20 +117,20 @@ export const faqsByPage: Record<string, FAQItem[]> = {
       a: "Check our What's On page and Events calendar. We list verified December 2026 picks with the date, city, venue, price-from when available, why we like it, and a link to the official ticket page.",
     },
     {
-      q: "Where can I buy tickets for events listed on Woman of Taste?",
-      a: "Use the official ticket links on our What's On and Events pages. We only link to official sellers or trusted ticketing partners so you can avoid fake listings.",
+      q: "Where can I buy tickets for events in South Africa without getting scammed?",
+      a: "Use the official ticket links on our What's On and Events pages. We only link to official sellers or trusted ticketing partners so you can avoid fake listings. Check the date, venue and refund policy before you pay.",
     },
     {
-      q: "Are the events on What's On curated by Woman of Taste?",
-      a: "Some are Woman of Taste experiences, and others are WOT Picks  -  external events we've selected because they fit our community. We clearly label WOT Picks and link you to the official event or ticket page for booking.",
+      q: "What is a WOT Pick, and how is it different from an event Woman of Taste hosts?",
+      a: "Some events are Woman of Taste experiences, and others are WOT Picks: external events we have selected because they fit our community. We clearly label WOT Picks and link you to the official event or ticket page for booking.",
     },
     {
-      q: "How often is the What's On page updated?",
-      a: "We update What's On as new Woman of Taste events open and as we verify new experiences worth sharing. For fast-moving popular events, always confirm final details on the official ticket page before booking.",
+      q: "Where can I find an up-to-date list of events in South Africa?",
+      a: "We update What's On as new events open and as we verify new experiences worth sharing. For fast-moving popular events, always confirm final details on the official ticket page before booking.",
     },
     {
-      q: "Can I submit an event to be featured on Woman of Taste?",
-      a: "Yes. If you have an event, restaurant experience or pop-up that fits the Woman of Taste audience, send it through our Contact page. Include the event name, date, venue, ticket link, images and why it's a good fit.",
+      q: "How do I get my event listed or featured?",
+      a: "If you have an event, restaurant experience or pop-up that fits our audience, send it through our [Contact page](/contact) with the event name, date, venue, ticket link, images and why it is a good fit. For a full promotion plan, see [event partnership](/services/event-partnership).",
     },
   ],
 
@@ -149,34 +163,17 @@ export const faqsByPage: Record<string, FAQItem[]> = {
       q: "How do I know if an experience is worth booking?",
       a: "We look for experiences with strong atmosphere, good service, clear value and something memorable. Where it's a WOT Pick, we explain why we like it and link to the official source. For hosted WOT events, you'll see inclusions, dress code and booking details upfront.",
     },
+    {
+      q: "What are good networking events for women in Johannesburg?",
+      a: "Look for small, well-hosted evenings where conversation is easy and the guest list is thoughtful, rather than large mixers. Our [networking experiences](/experiences/networking) bring together women from across industries.",
+    },
+    {
+      q: "How do I plan a private dining experience for a group?",
+      a: "Agree the date, guest count, budget range and the kind of evening you want, then choose a venue that suits the group. Our [private dining experiences](/experiences/private-dining) are one option, and you can contact us for help planning a more personal or group celebration.",
+    },
   ],
 
-  services: [
-    {
-      q: "What services does Woman of Taste offer?",
-      a: "Woman of Taste offers brand partnerships, event curation, restaurant and experience features, content collaborations, and private or corporate experience planning. We help brands and venues connect with an audience that values quality, culture and great experiences.",
-    },
-    {
-      q: "How can my restaurant get featured by Woman of Taste?",
-      a: "Submit your restaurant through our Contact or Partnerships page with your location, concept, what makes the experience special, and any relevant links or images. We look for places with strong hospitality, atmosphere and a story worth sharing.",
-    },
-    {
-      q: "Does Woman of Taste do event planning or private experiences?",
-      a: "Yes. We can help curate private dining experiences, celebrations, brand activations and group outings. Share your date, guest count, city, budget range and desired vibe, and we'll recommend the right format.",
-    },
-    {
-      q: "How do brand partnerships with Woman of Taste work?",
-      a: "Partnerships are tailored to the brand's goal  -  whether that's awareness, event attendance, content, or positioning. We collaborate on experiences, storytelling, social content and curated placements that feel natural to the Woman of Taste audience.",
-    },
-    {
-      q: "Can Woman of Taste promote my event?",
-      a: "If your event fits our audience, we may feature it as a WOT Pick or explore a paid partnership. Send the event details, target audience, dates, venue, ticket link and campaign goals through our Contact page.",
-    },
-    {
-      q: "How much does it cost to work with Woman of Taste?",
-      a: "Pricing depends on the scope  -  a feature, event partnership, content package or curated experience all have different requirements. Contact us with your goals and timeline, and we'll recommend the most suitable option.",
-    },
-  ],
+  services: servicePages.servicesFaq,
 
   explore: [
     {
@@ -204,12 +201,12 @@ export const faqsByPage: Record<string, FAQItem[]> = {
       a: "Popular tourist spots include the V&A Waterfront and Table Mountain in Cape Town, the Kruger National Park area for getaway dining, Stellenbosch and Franschhoek Winelands, Durban's Golden Mile, and Sandton/Rosebank in Johannesburg. Woman of Taste pairs destination inspiration with food, events and experiences worth booking.",
     },
     {
-      q: "How does Woman of Taste choose places to feature?",
-      a: "We prioritise places that offer a strong experience  -  food, service, ambience, and something memorable. Many Explore features are based on PashieB's personal visits and community response, with honest insight rather than generic listings.",
+      q: "How do I know if a restaurant review is honest or sponsored?",
+      a: "Look for a clear label on paid partnerships and for reviews that describe the real experience, not just praise. Here, a paid partnership is always labelled, and the places in Explore are ones PashieB has visited herself.",
     },
     {
-      q: "Can I recommend a restaurant or experience to Woman of Taste?",
-      a: "Yes. Send your recommendation through the Contact page with the place name, location, social links and why it's worth a visit. We love discovering new spots, especially hidden gems and experience-led venues.",
+      q: "How do I get my restaurant reviewed or featured by a food creator?",
+      a: "Send the place name, location, social links and what makes the experience special through our [Contact page](/contact). We love discovering new spots, especially hidden gems and experience-led venues. To work with us on a full plan, see [brand management](/services/brand-management) and [social media management](/services/social-media-management).",
     },
   ],
 
@@ -235,35 +232,39 @@ export const faqsByPage: Record<string, FAQItem[]> = {
       a: "Follow @pashieb_the_wot for fresh finds and check Woman of Taste Explore for curated picks. We focus on places worth your time, not just what's trending, so you can discover new restaurants with confidence.",
     },
     {
-      q: "Does Woman of Taste review restaurants?",
+      q: "Where can I find restaurant reviews that go beyond star ratings?",
       a: "We share experience-led insight rather than traditional star ratings. Our features focus on what it felt like to be there  -  the atmosphere, service, food, crowd and whether it's right for a date night, celebration or casual outing.",
     },
   ],
 
   partnerships: [
     {
-      q: "How do I partner with Woman of Taste as a brand or restaurant?",
-      a: "Use the Partnerships or Contact page to send your brand name, offering, goals, timeline and budget range. We review fit based on audience alignment, experience quality and how naturally the partnership can serve our community.",
+      q: "How do I get more customers for my restaurant?",
+      a: "Make it easy to find and easy to book, with a good website, accurate listings, clear photos and a steady social presence. Features, creators and events that show what it feels like to be there help people decide. We help restaurants reach people actively looking for where to go next. The strongest results come from venues with a clear vibe, good service and a bookable experience.",
     },
     {
-      q: "What types of partnerships does Woman of Taste offer?",
-      a: "We offer content collaborations, event partnerships, restaurant features, sponsored WOT Picks, brand activations and curated experiences. The right format depends on whether you want awareness, bookings, foot traffic or community engagement.",
+      q: "How do I promote my guesthouse, stay or venue online?",
+      a: "Start with a website that shows the place well and answers the questions guests ask, then add search basics, reviews and a steady social presence. Creators who visit and share the experience can reach new guests. See our [brand management](/services/brand-management) and [social media management](/services/social-media-management).",
     },
     {
-      q: "How can a restaurant get more customers through Woman of Taste?",
-      a: "We help restaurants reach people actively looking for where to go next through curated features, social storytelling, event placement and experience-led recommendations. The strongest results come from venues with a clear vibe, good service and a bookable experience.",
+      q: "How do I get food influencers or content creators to feature my business?",
+      a: "Be specific about what you are offering and who it is for, and make it easy for a creator to say yes. Send a short brief with the place, what is special and what you would like them to share. We can match creators from our network to your goals.",
     },
     {
-      q: "Does Woman of Taste work with event organisers and promoters?",
-      a: "Yes. If your event fits our audience, we can feature it as a WOT Pick or discuss a partnership package. Share the date, venue, ticket link, audience, and what makes the event special.",
+      q: "How do I start working with brands and restaurants as a content creator or service provider?",
+      a: "Show your best work in one place, with your audience details and contact email, and reach out with a specific idea for how you would help. Our network includes content creators and service providers, so tell us about your work through our [Contact page](/contact).",
     },
     {
-      q: "How much does a Woman of Taste partnership cost?",
-      a: "Costs depend on scope, deliverables, timeline and usage. A social feature, event listing, content package or full campaign will be priced differently. Reach out with your objective and we'll propose the best-fit option.",
+      q: "How do I partner with a restaurant or brand on an event?",
+      a: "Agree the date, capacity, format, who sells tickets and who promotes what, and write it down. We partner with you and bring a network of service providers, content creators and attendees. See [event partnership](/services/event-partnership).",
     },
     {
-      q: "How do I get my venue featured on Explore or What's On?",
-      a: "Send your venue or event details through our Contact page. Include location, images, links, pricing/ticket info and why it fits Woman of Taste. We prioritise experiences that are genuinely useful and exciting for our audience.",
+      q: "How much does an influencer or brand partnership cost in South Africa?",
+      a: "Costs depend on scope, deliverables, timeline and usage. A social feature, event listing, content package or full campaign will be priced differently. Reach out with your objective and we will propose the best-fit option. Additional costs may apply beyond a meeting, and if things need to be actioned, they come at a separate charge.",
+    },
+    {
+      q: "How do I get my venue featured on a restaurant guide or events list?",
+      a: "Send your venue or event details through our [Contact page](/contact). Include location, images, links, pricing or ticket info and why it fits. We prioritise experiences that are genuinely useful and exciting for our audience.",
     },
   ],
 
@@ -273,24 +274,39 @@ export const faqsByPage: Record<string, FAQItem[]> = {
       a: "You can reach us through the contact form on this page or by emailing info@womanoftaste.co.za. For quick questions about events, experiences or partnerships, you can also use Aura, our site assistant.",
     },
     {
-      q: "How do I submit an event or restaurant to Woman of Taste?",
-      a: "Send the details through the contact form  -  include the name, location, date or opening hours, website/ticket link, social media, and why it fits the Woman of Taste audience. If it's time-sensitive, add the deadline in your message.",
+      q: "How do I get my event or restaurant featured?",
+      a: "Send the details through the contact form: the name, location, date or opening hours, website or ticket link, social media, and why it fits our audience. If it is time-sensitive, add the deadline in your message.",
     },
     {
       q: "How do I enquire about tickets or bookings?",
       a: "For Woman of Taste-hosted events, use the event page or contact form and include the event name and date. For external WOT Picks, the official ticket link on the listing is the best place to book, as those tickets are sold by the event organiser.",
     },
     {
-      q: "How long does Woman of Taste take to respond?",
-      a: "We aim to respond within 48–72 business hours. If your enquiry is urgent  -  like a same-week event, press deadline or partnership launch  -  mention the date in your message so we can prioritise it.",
+      q: "How long does it take to get a reply?",
+      a: "We aim to respond within 48 to 72 business hours. If your enquiry is urgent, like a same-week event, press deadline or partnership launch, mention the date in your message so we can prioritise it.",
     },
     {
-      q: "Can I book Woman of Taste for a private or corporate experience?",
+      q: "Can I book a private or corporate experience in Johannesburg?",
       a: "Yes. Share your event type, preferred date, city, number of guests, budget range and the vibe you're after. We'll advise on the best experience format, whether it's a private dining moment, group outing or brand event.",
     },
     {
       q: "Where can I follow Woman of Taste for updates?",
       a: "Follow @pashieb_the_wot on TikTok and Instagram for restaurant finds, events and experiences. You can also subscribe to our newsletter for early ticket drops, curated picks and What's On updates.",
+    },
+  ],
+
+  journal: [
+    {
+      q: "Where can I read about dining culture and restaurant stories in South Africa?",
+      a: "The Journal publishes essays, restaurant guides and lifestyle writing from Woman of Taste, with a focus on dining culture, intentional living and curated Johannesburg life.",
+    },
+    {
+      q: "Where can I find honest restaurant reviews in Johannesburg?",
+      a: "Our [Explore guide](/explore) lists places PashieB has personally visited, and the Journal adds longer stories behind them.",
+    },
+    {
+      q: "How do I get featured in an article or guide?",
+      a: "Share your venue or story through our [Contact page](/contact) with the name, location, images and what makes it worth writing about.",
     },
   ],
 };

@@ -24,6 +24,13 @@ The site publishes original editorial content about women's events in South Afri
 - [Restaurants](https://womanoftaste.co.za/restaurants): Curated restaurant, stay, and experience destination pages
 - [About](https://womanoftaste.co.za/about): Brand story and mission
 - [Partnerships](https://womanoftaste.co.za/partnerships): Brand partnership information
+
+## Services
+
+- [Services](https://womanoftaste.co.za/services): Brand management, event partnership and social media management
+- [Brand management](https://womanoftaste.co.za/services/brand-management): Brand kit, website design or rebuild, SEO, domain, business email and camera coaching, in stages
+- [Event partnership](https://womanoftaste.co.za/services/event-partnership): Promote an event with a network of service providers, content creators and attendees
+- [Social media management](https://womanoftaste.co.za/services/social-media-management): Content calendar, posting and replies for TikTok and Instagram, through Hey Teammate
 - [Contact](https://womanoftaste.co.za/contact): Get in touch with Woman of Taste
 
 ## Optional

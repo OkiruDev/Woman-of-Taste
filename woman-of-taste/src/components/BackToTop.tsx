@@ -24,7 +24,7 @@ export default function BackToTop() {
       aria-label="Back to top"
       title="Back to top"
       tabIndex={show ? 0 : -1}
-      className={`fixed z-40 left-4 sm:left-6 bottom-4 sm:bottom-6 h-11 w-11 rounded-full flex items-center justify-center
+      className={`fixed z-40 left-4 sm:left-6 bottom-[calc(var(--wot-bottom-ui)+16px)] lg:bottom-6 h-12 w-12 rounded-full flex items-center justify-center
         bg-[hsl(225,52%,18%)] text-[hsl(38,58%,70%)] border border-[hsl(38,58%,54%)]/50
         shadow-[0_6px_18px_-4px_rgba(15,23,60,0.45)] transition-all duration-300
         hover:-translate-y-0.5 hover:bg-[hsl(38,58%,54%)] hover:text-[hsl(225,52%,14%)]

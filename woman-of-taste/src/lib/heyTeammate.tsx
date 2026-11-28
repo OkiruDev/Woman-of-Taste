@@ -1,4 +1,5 @@
 import React from "react";
+import { ExternalLink } from "lucide-react";
 import trackedLinks from "@/data/trackedLinks.json";
 
 /**
@@ -45,10 +46,12 @@ export function HeyTeammateLink({
   placement,
   children = "Hey Teammate",
   className = "",
+  tone = "light",
 }: {
   placement: string;
   children?: React.ReactNode;
   className?: string;
+  tone?: "light" | "dark";
 }) {
   const href = heyTeammateUrl(placement);
   return (
@@ -57,20 +60,21 @@ export function HeyTeammateLink({
       target="_blank"
       rel="noopener noreferrer sponsored"
       onClick={() => track(placement, href)}
-      className={`font-semibold underline decoration-[#C08050] decoration-1 underline-offset-[3px] hover:decoration-2 ${className}`}
+      className={`${tone === "dark" ? "wot-link-dark" : "wot-link"} inline-flex items-baseline gap-1 ${className}`}
     >
       {children}
+      <ExternalLink size={12} className="self-center shrink-0" aria-hidden="true" />
     </a>
   );
 }
 
 /** Turns every "Hey Teammate" in a plain string into a tracked link. */
-export function linkifyHeyTeammate(text: string, placement: string): React.ReactNode {
+export function linkifyHeyTeammate(text: string, placement: string, tone: "light" | "dark" = "light"): React.ReactNode {
   const parts = text.split("Hey Teammate");
   if (parts.length === 1) return text;
   return parts.flatMap((part, i) =>
     i < parts.length - 1
-      ? [<React.Fragment key={`t${i}`}>{part}</React.Fragment>, <HeyTeammateLink key={`l${i}`} placement={placement} />]
+      ? [<React.Fragment key={`t${i}`}>{part}</React.Fragment>, <HeyTeammateLink key={`l${i}`} placement={placement} tone={tone} />]
       : [<React.Fragment key={`t${i}`}>{part}</React.Fragment>]
   );
 }

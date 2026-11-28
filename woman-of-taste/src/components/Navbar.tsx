@@ -1,23 +1,26 @@
 import { useState, useEffect } from "react";
 import { Link, useLocation } from "wouter";
 import { motion, AnimatePresence } from "framer-motion";
-import { Menu, X, Search } from "lucide-react";
+import { Menu, X, Search, Compass, CalendarDays, Sparkles, Briefcase, BookOpen, Info, Mail, type LucideIcon } from "lucide-react";
+import { useMobileMenu } from "@/lib/menuStore";
 import { FaTiktok, FaInstagram, FaPinterest } from "react-icons/fa";
 import { socialLinks } from "@/data/social";
 import SiteSearch from "@/components/SiteSearch";
 
-const navItems = [
-  { label: "Explore", href: "/explore" },
-  { label: "What's On", href: "/whats-on" },
-  { label: "Experiences", href: "/experiences" },
-  { label: "Services", href: "/services" },
-  { label: "Journal", href: "/journal" },
-  { label: "About", href: "/about" },
+const navItems: { label: string; href: string; Icon: LucideIcon }[] = [
+  { label: "Explore", href: "/explore", Icon: Compass },
+  { label: "What's On", href: "/whats-on", Icon: CalendarDays },
+  { label: "Experiences", href: "/experiences", Icon: Sparkles },
+  { label: "Services", href: "/services", Icon: Briefcase },
+  { label: "Journal", href: "/journal", Icon: BookOpen },
+  { label: "About", href: "/about", Icon: Info },
 ];
+// Only in the mobile menu: the desktop bar has no Contact link
+const mobileExtra: { label: string; href: string; Icon: LucideIcon }[] = [{ label: "Contact", href: "/contact", Icon: Mail }];
 
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
-  const [mobileOpen, setMobileOpen] = useState(false);
+  const [mobileOpen, setMobileOpen] = useMobileMenu();
   const [searchOpen, setSearchOpen] = useState(false);
   const [location] = useLocation();
 
@@ -55,14 +58,14 @@ export default function Navbar() {
         transition={{ duration: 0.6, ease: "easeOut" }}
       >
         <div className="max-w-7xl mx-auto px-6 lg:px-10">
-          <div className="flex items-center justify-between h-20">
+          <div className="flex items-center justify-between h-16 lg:h-20">
             {/* Logo */}
-            <Link href="/">
+            <Link href="/" onClick={() => setMobileOpen(false)}>
               <div className="flex items-center gap-3 cursor-pointer">
                 <motion.img
                   src="/wot-logo.png"
                   alt="Woman of Taste emblem"
-                  className="h-16 w-16 sm:h-14 sm:w-14 object-contain"
+                  className="h-12 w-12 lg:h-14 lg:w-14 object-contain"
                   initial={{ opacity: 0, scale: 0.78, rotate: -8 }}
                   animate={{ opacity: 1, scale: 1, rotate: 0 }}
                   transition={{ duration: 0.9, ease: [0.34, 1.26, 0.64, 1] }}
@@ -157,15 +160,15 @@ export default function Navbar() {
               </button>
               {/* Search icon  -  mobile */}
               <button
-                className="lg:hidden text-[hsl(28,18%,22%)] hover:text-[hsl(38,45%,45%)] transition-all duration-200 hover:scale-110 p-1"
+                className="lg:hidden flex h-11 w-11 items-center justify-center rounded-full text-[hsl(28,18%,22%)] hover:text-[hsl(38,45%,45%)] active:bg-[hsl(40,20%,90%)] transition-colors duration-200"
                 onClick={() => setSearchOpen(true)}
                 aria-label="Search"
               >
                 <Search size={20} />
               </button>
               <button
-                className="lg:hidden text-[hsl(28,18%,22%)] hover:text-[hsl(38,45%,45%)] transition-all duration-200 hover:scale-110 p-1"
-                onClick={() => setMobileOpen((v) => !v)}
+                className="hidden lg:hidden text-[hsl(28,18%,22%)] hover:text-[hsl(38,45%,45%)] transition-all duration-200 hover:scale-110 p-1"
+                onClick={() => setMobileOpen(!mobileOpen)}
                 aria-label="Toggle menu"
               >
                 {mobileOpen ? <X size={22} /> : <Menu size={22} />}
@@ -185,14 +188,16 @@ export default function Navbar() {
             exit={{ opacity: 0, y: -20 }}
             transition={{ duration: 0.3 }}
           >
-            <div className="flex flex-col items-center justify-center h-full gap-7 pt-16">
-              <img
-                src="/wot-logo.png"
-                alt="Woman of Taste"
-                className="h-28 w-28 object-contain mb-2"
-                style={{ mixBlendMode: "multiply" }}
-              />
-              {navItems.map((item, i) => {
+            <div className="flex flex-col items-center justify-center h-full gap-2 pt-16" style={{ paddingBottom: "var(--wot-nav-h)" }}>
+              <Link href="/" onClick={() => setMobileOpen(false)} aria-label="Woman of Taste home" className="mb-3 block">
+                <img
+                  src="/wot-logo.png"
+                  alt="Woman of Taste"
+                  className="h-20 w-20 object-contain"
+                  style={{ mixBlendMode: "multiply" }}
+                />
+              </Link>
+              {[...navItems, ...mobileExtra].map((item, i) => {
                 const active = location === item.href || (item.href !== "/" && location.startsWith(item.href));
                 return (
                   <motion.div
@@ -202,7 +207,8 @@ export default function Navbar() {
                     transition={{ delay: i * 0.06 }}
                   >
                     <Link href={item.href}>
-                      <span className={`font-serif text-2xl font-light tracking-wide cursor-pointer transition-colors duration-200 ${active ? "text-[hsl(38,45%,45%)]" : "text-[hsl(225,50%,22%)] hover:text-[hsl(38,45%,45%)]"}`}>
+                      <span className={`flex items-center justify-center gap-3 min-h-[52px] w-[260px] rounded-2xl font-serif text-2xl font-light tracking-wide cursor-pointer transition-colors duration-200 active:bg-[hsl(40,20%,92%)] ${active ? "text-[hsl(38,45%,45%)]" : "text-[hsl(225,50%,22%)] hover:text-[hsl(38,45%,45%)]"}`}>
+                        <item.Icon size={20} strokeWidth={1.6} className="shrink-0 opacity-80" />
                         {item.label}
                       </span>
                     </Link>

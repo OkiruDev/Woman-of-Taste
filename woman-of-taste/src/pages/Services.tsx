@@ -1,7 +1,8 @@
 import { Helmet } from "react-helmet-async";
 import { motion } from "framer-motion";
 import { Link } from "wouter";
-import { ArrowRight, Camera, Check, Megaphone, Sparkles } from "lucide-react";
+import { ArrowRight, Camera, Check, Globe, Megaphone, MessageCircle, Sparkles } from "lucide-react";
+import MobileCTA from "@/components/MobileCTA";
 import Layout from "@/components/Layout";
 import HeroButterflyFlight from "@/components/HeroButterflyFlight";
 import FAQ from "@/components/FAQ";
@@ -24,7 +25,7 @@ const pillars: {
     items: [
       { k: "Positioning and tone of voice", w: "so every post and page sounds like you" },
       { k: "Photography and video direction", w: "so you have content ready to use" },
-      { k: "Website design and SEO", w: "so people find you when they search" },
+      { k: "Website design and SEO", w: "so people find you when they search (website building is quoted separately)" },
       { k: "Coaching and camera preparedness", w: "for interviews, podcasts and TV, so you come across confident" },
       { k: "Guest experience review", w: "so what you promise matches what guests feel" },
     ],
@@ -161,7 +162,6 @@ function Rich({ text, tone = "light" }: { text: string; tone?: "light" | "dark" 
 }
 
 const planIncludes = [
-  "Website design",
   "SEO optimisation",
   "Access to BizBrain to manage your business events as projects, plus your invoicing and accounts",
   "Domain registration",
@@ -176,6 +176,7 @@ const pillBtnGhost = "bg-transparent border-[hsl(38,58%,54%)]/60 text-[hsl(38,58
 export default function Services() {
   return (
     <Layout title="Services">
+      <MobileCTA label="Start a conversation" href="/contact" icon={<MessageCircle size={18} />} />
       <Helmet>
         <title>Restaurant & Brand Marketing in Johannesburg | WOT</title>
         <meta name="description" content="Brand, imagery and exposure for restaurants, stays and brands that want to reach people who spend with intention." />
@@ -295,10 +296,10 @@ export default function Services() {
           <div className="text-center max-w-3xl mx-auto mb-14">
             <span className="font-sans text-[11px] font-semibold tracking-[0.3em] uppercase text-[hsl(38,58%,44%)] mb-4 block">Monthly plan</span>
             <h2 className="font-serif text-4xl sm:text-5xl font-light text-[hsl(225,52%,20%)] leading-tight mb-5">
-              Everything your business needs online, for one monthly price
+              Your online essentials, looked after for one monthly price
             </h2>
             <p className="font-sans text-base text-[hsl(28,16%,28%)] leading-relaxed">
-              Your website, your search presence, your domain and email, and the tools to run your events, invoicing and accounts, looked after in one plan.
+              Search optimisation, your domain and email, and the tools to run your events, invoicing and accounts, all in one plan. Building or rebuilding your website is a separate, quoted charge.
             </p>
           </div>
 
@@ -340,6 +341,16 @@ export default function Services() {
               </div>
             </div>
           </div>
+          <div className="wot-tile-static mt-8 bg-white rounded-3xl border border-[hsl(36,16%,87%)] p-7 sm:p-9 flex flex-col sm:flex-row sm:items-center gap-5 sm:gap-8">
+            <span className="shrink-0 flex h-12 w-12 items-center justify-center rounded-full bg-[hsl(38,58%,54%)]/15 text-[hsl(38,58%,40%)]"><Globe size={22} strokeWidth={1.6} /></span>
+            <div className="flex-1">
+              <p className="font-sans text-[10px] font-semibold tracking-[0.25em] uppercase text-[hsl(38,58%,40%)] mb-1">Separate charge</p>
+              <h3 className="font-serif text-2xl sm:text-3xl font-light text-[hsl(225,52%,20%)] mb-2">Website building <span className="font-sans text-sm font-semibold tracking-widest uppercase text-[hsl(28,16%,34%)] ml-2">Price on application</span></h3>
+              <p className="font-sans text-sm text-[hsl(28,16%,28%)] leading-relaxed">A new website, or a rebuild of the one you have, is quoted separately after your consultation, because the scope is different for every business.</p>
+            </div>
+            <Link href="/contact" className="shrink-0 inline-flex items-center justify-center gap-2 min-h-[44px] font-sans text-[11px] font-semibold tracking-widest uppercase px-7 py-3.5 rounded-full border border-[hsl(225,52%,20%)] bg-[hsl(225,52%,20%)] text-white hover:bg-[hsl(225,52%,26%)] hover:-translate-y-0.5 transition-all duration-300">Request a quote <ArrowRight size={14} /></Link>
+          </div>
+
           <p className="mt-8 max-w-3xl mx-auto text-center font-sans text-sm text-[hsl(28,16%,34%)] leading-relaxed">
             <span className="font-semibold text-[hsl(225,52%,20%)]">Good to know.</span> Planning and advice happen in our meetings. {servicePages.termsLine}
           </p>

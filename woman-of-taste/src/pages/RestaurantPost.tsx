@@ -4,7 +4,8 @@ import { useEffect, useState, type ReactNode } from "react";
 import { Helmet } from "react-helmet-async";
 import { motion } from "framer-motion";
 import { Link, useParams } from "wouter";
-import { MapPin, Clock, ExternalLink, ArrowLeft, ArrowRight, Play, CheckCircle, Instagram, Facebook, Twitter, Globe } from "lucide-react";
+import MobileCTA from "@/components/MobileCTA";
+import { UtensilsCrossed, Wallet, CalendarCheck, MapPin, Clock, ExternalLink, ArrowLeft, ArrowRight, Play, CheckCircle, Instagram, Facebook, Twitter, Globe } from "lucide-react";
 import CoverImage from "@/components/CoverImage";
 import { getPlaceLinks, resolvePhoto } from "@/lib/placeLinks";
 import { withUtm, trackOutbound, type OutboundKind } from "@/lib/outbound";
@@ -160,6 +161,7 @@ export default function RestaurantPost() {
 
   return (
     <Layout title={place.name}>
+      {place.tiktokUrl && <MobileCTA label="Watch on TikTok" href={place.tiktokUrl} external icon={<Play size={16} fill="currentColor" stroke="none" />} />}
       <Helmet>
         <title>{place.name}  -  {place.city} {place.category} | Woman of Taste</title>
         <meta name="description" content={place.excerpt} />
@@ -221,7 +223,7 @@ export default function RestaurantPost() {
         <div style={{ position: "absolute", inset: 0, background: "linear-gradient(to bottom, rgba(0,0,0,0.2) 0%, rgba(0,0,0,0.72) 100%)" }} />
         <div style={{ position: "absolute", inset: 0, display: "flex", flexDirection: "column", justifyContent: "flex-end", padding: "2.5rem 2rem" }}>
           <div style={{ maxWidth: 760, margin: "0 auto", width: "100%" }}>
-            <Link href="/explore" style={{ display: "inline-flex", alignItems: "center", gap: 6, color: "rgba(255,255,255,0.7)", fontFamily: "Raleway, sans-serif", fontSize: "0.78rem", textDecoration: "none", marginBottom: "1rem" }}>
+            <Link href="/explore" className="wot-hide-mobile" style={{ display: "inline-flex", alignItems: "center", gap: 6, color: "rgba(255,255,255,0.7)", fontFamily: "Raleway, sans-serif", fontSize: "0.78rem", textDecoration: "none", marginBottom: "1rem" }}>
               <ArrowLeft size={13} /> Explore
             </Link>
             <div style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: "0.65rem" }}>
@@ -274,7 +276,10 @@ export default function RestaurantPost() {
             ...(place.openingHours ? [{ label: "Hours", value: place.openingHours }] : []),
           ].map(f => (
             <div key={f.label} style={{ background: IVORY, borderRadius: 11, padding: "0.85rem 1rem" }}>
-              <div style={{ fontFamily: "Raleway, sans-serif", fontSize: "0.63rem", fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.1em", color: "#bbb", marginBottom: 4 }}>{f.label}</div>
+              <div style={{ fontFamily: "Raleway, sans-serif", fontSize: "0.66rem", fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.1em", color: "#8a8a8a", marginBottom: 4, display: "flex", alignItems: "center", gap: 6 }}>
+                {{ Location: <MapPin size={13} />, "Cuisine / Type": <UtensilsCrossed size={13} />, "Price Range": <Wallet size={13} />, Reservations: <CalendarCheck size={13} />, Hours: <Clock size={13} /> }[f.label]}
+                {f.label}
+              </div>
               <div style={{ fontFamily: "Raleway, sans-serif", fontSize: "0.82rem", color: NAVY, fontWeight: 600 }}>{f.value}</div>
             </div>
           ))}

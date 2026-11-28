@@ -293,7 +293,7 @@ export default function ChatBot() {
             exit={{ opacity: 0, y: 6, scale: 0.94 }}
             transition={{ type: "spring", stiffness: 380, damping: 26 }}
             style={{ transformOrigin: "90% 100%" }}
-            className="fixed z-50 right-4 sm:right-6 bottom-[92px] sm:bottom-[128px] max-w-[min(280px,calc(100vw-32px))]"
+            className="fixed z-50 right-4 sm:right-6 bottom-[calc(var(--wot-bottom-ui)+92px)] sm:bottom-[calc(var(--wot-bottom-ui)+128px)] lg:bottom-[128px] max-w-[min(280px,calc(100vw-32px))]"
           >
             <div
               className="relative rounded-2xl rounded-br-md px-4 py-3"
@@ -360,7 +360,7 @@ export default function ChatBot() {
       </AnimatePresence>
 
       {/* Aura: the logo emblem itself, floating with no button or background behind it */}
-      <div ref={charRef} className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-50 w-[72px] h-[72px] sm:w-24 sm:h-24">
+      <div ref={charRef} className="fixed bottom-[calc(var(--wot-bottom-ui)+16px)] right-4 sm:bottom-[calc(var(--wot-bottom-ui)+24px)] sm:right-6 lg:bottom-6 z-50 w-[72px] h-[72px] sm:w-24 sm:h-24">
         <motion.button
           onClick={() => {
             setTip(null);
@@ -422,7 +422,7 @@ export default function ChatBot() {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 24, scale: 0.96 }}
             transition={{ duration: 0.25, ease: "easeOut" }}
-            className="fixed bottom-[100px] sm:bottom-[136px] right-4 sm:right-6 z-50 w-[360px] max-w-[calc(100vw-32px)] sm:max-w-[calc(100vw-24px)] flex flex-col rounded-3xl overflow-hidden"
+            className="fixed bottom-[calc(var(--wot-bottom-ui)+100px)] sm:bottom-[calc(var(--wot-bottom-ui)+136px)] lg:bottom-[136px] right-4 sm:right-6 z-50 w-[360px] max-w-[calc(100vw-32px)] sm:max-w-[calc(100vw-24px)] flex flex-col rounded-3xl overflow-hidden"
             style={{
               height: "520px",
               boxShadow: "0 24px 64px rgba(28,20,12,0.28), 0 0 0 1px rgba(180,145,80,0.25)",

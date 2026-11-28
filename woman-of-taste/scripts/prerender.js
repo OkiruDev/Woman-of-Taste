@@ -133,7 +133,7 @@ function servicesIndexBody() {
     <p>We partner with restaurants, stays, venues and brands. Three services, each with a clear staged process that starts with a consultation.</p>
     <ul>${pages.map((pg) => `<li><a href="/services/${pg.slug}"><strong>${esc(pg.name)}</strong></a>: ${esc(pg.tagline)}. ${esc(pg.intro)}</li>`).join("")}</ul>
     <section aria-labelledby="plan-heading"><h2 id="plan-heading">Monthly plan</h2>
-      <p>R999 per month covers website design, SEO optimisation, access to BizBrain, domain registration and business email. Social media management is added separately and is done through Hey Teammate, from R699 per month. ${esc(SERVICE_DATA.termsLine)}</p>
+      <p>R999 per month covers SEO optimisation, access to BizBrain, domain registration and business email. Website building is a separate charge, price on application. Social media management is added separately and is done through Hey Teammate, from R699 per month. ${esc(SERVICE_DATA.termsLine)}</p>
     </section>
     ${faqHtml(SERVICE_DATA.servicesFaq)}`);
 }
@@ -236,6 +236,18 @@ const PAGE_BODIES = {
     <p>Premium women&rsquo;s networking events in South Africa &mdash; intimate gatherings, keynote speakers &amp; community evenings for women who lead, build &amp; inspire.</p>
     <p>Woman of Taste networking events are not your typical professional mixers. These are carefully curated evenings that bring together women from across industries &mdash; founders, executives, creatives, and community builders &mdash; in settings designed for genuine connection. <a href="/events">View upcoming networking events</a>.</p>`),
 
+  "/experiences/team-building": () => wrapBody(`
+    <nav aria-label="Breadcrumb"><a href="/">Home</a> &rsaquo; <a href="/experiences">Experiences</a> &rsaquo; Team Building</nav>
+    <h1>Team Building Ideas in Johannesburg | Woman of Taste</h1>
+    <p>Creative, relaxed team-building ideas in Johannesburg, suggested by Woman of Taste. We list studios and venues that host groups, and you book directly with them.</p>
+    <p><a href="/experiences/team-building/the-creatory">The Creatory</a>, a creative studio in Linden, Johannesburg, offers private paint and sip sessions and corporate team-building events.</p>
+  `),
+  "/experiences/sip-and-paint/the-creatory": () => wrapBody(`
+    <nav aria-label="Breadcrumb"><a href="/">Home</a> &rsaquo; <a href="/experiences">Experiences</a> &rsaquo; <a href="/experiences/sip-and-paint">Sip and Paint</a> &rsaquo; The Creatory</nav>
+    <h1>The Creatory: Sip and Paint and Team Building in Johannesburg</h1>
+    <p>The Creatory is a creative studio in Linden, Johannesburg. Pick a creative experience such as ceramic painting, acrylic canvas, watercolour or candle painting, and take home something you made yourself. It also hosts private paint and sip sessions and team-building events.</p>
+    <p>Woman of Taste does not run this experience. It is a suggestion from our team, and you book directly with The Creatory.</p>
+  `),
   "/experiences/lifestyle": () => wrapBody(`
     <nav aria-label="Breadcrumb"><a href="/">Home</a> &rsaquo; Experiences &rsaquo; Lifestyle</nav>
     <h1>Lifestyle Experiences South Africa | Woman of Taste</h1>
@@ -339,6 +351,8 @@ const STATIC_ROUTES = [
   { path: "/events/cape-town", title: "Women's Events in Cape Town | Woman of Taste", description: "Premium women's events in Cape Town  -  private screenings, intimate dining & seasonal celebrations curated by Woman of Taste.", ogImage: DEFAULT_OG_IMAGE },
   { path: "/events/pretoria", title: "Women's Events in Pretoria | Woman of Taste", description: "Premium women's events in Pretoria  -  private screenings, intimate dining & seasonal celebrations curated by Woman of Taste.", ogImage: DEFAULT_OG_IMAGE },
   { path: "/restaurants", title: "Restaurants, Experiences & Stays | Woman of Taste", description: "PashieB's curated guide to restaurants, experiences & stays in Johannesburg  -  only places featured on @pashieb_the_wot TikTok. Real places, real insight.", ogImage: DEFAULT_OG_IMAGE },
+  { path: "/experiences/team-building", title: "Team Building Ideas in Johannesburg | Woman of Taste", description: "Creative team-building ideas and studios in Johannesburg, suggested by Woman of Taste. Paint and sip, pottery and more for groups.", ogImage: DEFAULT_OG_IMAGE },
+  { path: "/experiences/sip-and-paint/the-creatory", title: "The Creatory: Sip and Paint and Team Building in Johannesburg | Woman of Taste", description: "The Creatory is a creative studio in Linden, Johannesburg for paint and sip, pottery and team-building days. What to expect, what it costs and how to book.", ogImage: DEFAULT_OG_IMAGE },
   { path: "/experiences/private-dining", title: "Private Dining Experiences South Africa | Woman of Taste", description: "Exclusive private dining experiences in South Africa  -  chef-led evenings & intimate dining journeys in Johannesburg, curated by Woman of Taste.", ogImage: DEFAULT_OG_IMAGE },
   { path: "/experiences/wine-tasting", title: "Wine Tasting Events South Africa | Woman of Taste", description: "Curated wine tasting events for women in South Africa  -  intimate evenings, expert-guided tastings & food pairings at premium Johannesburg venues.", ogImage: DEFAULT_OG_IMAGE },
   { path: "/experiences/networking", title: "Women's Networking Events South Africa | Woman of Taste", description: "Premium women's networking events in South Africa  -  intimate gatherings, keynote speakers & community evenings for women who lead, build & inspire.", ogImage: DEFAULT_OG_IMAGE },

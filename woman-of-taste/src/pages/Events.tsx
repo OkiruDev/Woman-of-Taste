@@ -10,6 +10,7 @@ import AnimatedBackground from "@/components/AnimatedBackground";
 import { getUpcomingEvents, getPastEvents, getPrivateEvents, Event } from "@/data/events";
 
 import { apiUrl } from "@/lib/api";
+import EventTypePill from "@/components/EventTypePill";
 
 interface SeatData {
   confirmedTickets: number;
@@ -184,9 +185,7 @@ export default function Events() {
                       >
                         {event.category}
                       </span>
-                      {event.externalUrl && (
-                        <span className="font-sans text-[10px] font-semibold tracking-[0.15em] uppercase px-3 py-1 rounded-full bg-white/15 text-white backdrop-blur-sm border border-white/15">WOT Pick</span>
-                      )}
+                      <EventTypePill hosted={!event.externalUrl} />
                     </div>
 
                     <div className="absolute bottom-0 left-0 right-0 p-6">

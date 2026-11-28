@@ -7,6 +7,7 @@ import Layout from "@/components/Layout";
 import AnimatedBackground from "@/components/AnimatedBackground";
 import { getUpcomingEvents, getPastEvents, Event } from "@/data/events";
 import { apiUrl } from "@/lib/api";
+import EventTypePill from "@/components/EventTypePill";
 import FAQ from "@/components/FAQ";
 import { faqsByPage } from "@/data/faqData";
 
@@ -93,7 +94,7 @@ export default function WhatsOn() {
                   )}
                   <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-black/10" />
                   <div className="absolute top-5 left-5 flex gap-2 z-10">
-                    <span className="font-sans text-[10px] font-semibold tracking-[0.15em] uppercase px-3 py-1 rounded-full bg-white/15 text-white border border-white/20 backdrop-blur-sm">WOT Pick</span>
+                    <EventTypePill hosted={!event.externalUrl} />
                     <span className="font-sans text-[10px] font-semibold tracking-[0.15em] uppercase px-3 py-1 rounded-full bg-white/15 text-white border border-white/20 backdrop-blur-sm">{event.category}</span>
                   </div>
                   <div className="absolute bottom-5 left-5 right-5 z-10"><p className="font-serif text-2xl text-white">{event.title}</p><p className="font-sans text-sm text-white/80">{event.subtitle}</p></div>
@@ -115,7 +116,7 @@ export default function WhatsOn() {
             {PICKS.map((p) => (
               <article key={p.title} className="bg-white rounded-3xl overflow-hidden border border-[hsl(36,16%,87%)]">
                 <div className="h-52 bg-cover bg-center relative" style={{ backgroundImage: `url(${p.image})` }}>
-                  <span className="absolute top-5 left-5 font-sans text-[10px] font-semibold tracking-[0.15em] uppercase px-3 py-1 rounded-full bg-[hsl(38,58%,54%)] text-[hsl(225,52%,14%)]">WOT Pick</span>
+                  <EventTypePill hosted={false} className="absolute top-5 left-5" />
                 </div>
                 <div className="p-6">
                   <p className="font-serif text-2xl text-[hsl(225,52%,20%)] mb-2">{p.title}</p>

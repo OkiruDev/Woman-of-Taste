@@ -4,6 +4,7 @@ import Footer from "./Footer";
 import NewsletterSignup from "./NewsletterSignup";
 import Breadcrumb from "./Breadcrumb";
 import BackToTop from "./BackToTop";
+import BottomNav from "./BottomNav";
 import { motion } from "framer-motion";
 
 const ChatBot = lazy(() => import("./ChatBot"));
@@ -37,6 +38,7 @@ export default function Layout({ children, title }: LayoutProps) {
       <NewsletterSignup />
       <Footer />
       <BackToTop />
+      <BottomNav />
       <Suspense fallback={null}>
         <ChatBot />
       </Suspense>

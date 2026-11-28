@@ -2,7 +2,8 @@ import { useState, useEffect } from "react";
 import { Helmet } from "react-helmet-async";
 import { useParams, Link, useLocation } from "wouter";
 import { motion, AnimatePresence } from "framer-motion";
-import { MapPin, CalendarDays, Clock, ChevronLeft, Loader2, CheckCircle, AlertCircle, Minus, Plus, Users, UtensilsCrossed, Martini, Wine, Sparkles, Camera, Droplets } from "lucide-react";
+import MobileCTA from "@/components/MobileCTA";
+import { Ticket, MapPin, CalendarDays, Clock, ChevronLeft, Loader2, CheckCircle, AlertCircle, Minus, Plus, Users, UtensilsCrossed, Martini, Wine, Sparkles, Camera, Droplets } from "lucide-react";
 import Layout from "@/components/Layout";
 import { getEventById, isEventPast } from "@/data/events";
 import { useUserAuth } from "@/hooks/useUserAuth";
@@ -229,6 +230,9 @@ export default function EventDetail() {
 
   return (
     <Layout title={event.title}>
+      {!isPast && !isPrivate && bookingOpenEffective && !isSoldOut && (
+        <MobileCTA label="Reserve your place" href="#booking" icon={<Ticket size={18} />} />
+      )}
       <Helmet>
         <title>{event.title}  -  {event.subtitle} | Woman of Taste</title>
         <meta name="description" content={event.description} />
@@ -254,7 +258,7 @@ export default function EventDetail() {
           <div className="absolute inset-0 sm:hidden" style={{ background: "#fdf2f6", opacity: 0.88 }} />
           <div className="absolute inset-0 hidden sm:block" style={{ background: "linear-gradient(90deg, #fdf2f6 0%, #fdf2f6 32%, rgba(253,242,246,0.85) 46%, rgba(253,242,246,0.35) 60%, transparent 74%)" }} />
 
-          <div className="absolute top-24 left-6 lg:left-12 z-20">
+          <div className="absolute top-24 left-6 lg:left-12 z-20 hidden lg:block">
             <Link href="/events">
               <motion.button
                 initial={{ opacity: 0, x: -12 }}

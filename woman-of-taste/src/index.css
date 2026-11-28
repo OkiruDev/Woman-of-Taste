@@ -425,3 +425,68 @@
   .wot-zoom img { transition: none; }
   .wot-tile:hover .wot-zoom img { transform: none; }
 }
+
+/* ------------------------------------------------------------------
+   Inline links
+   A link in running text is a different colour from the copy around it, underlined, and changes
+   colour on hover, so people can tell it leads somewhere. Contrast on white and cream is 6:1.
+   .wot-link / .prose-wot a   for light backgrounds
+   .wot-link-dark             for navy backgrounds
+------------------------------------------------------------------- */
+.wot-link,
+.prose-wot a {
+  color: hsl(27 72% 34%);
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: hsl(27 72% 34% / 0.4);
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 3px;
+  transition: color 0.2s ease, text-decoration-color 0.2s ease;
+}
+.wot-link:hover,
+.prose-wot a:hover {
+  color: hsl(225 52% 22%);
+  text-decoration-color: hsl(38 58% 54%);
+}
+.wot-link-dark {
+  color: hsl(38 70% 72%);
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: hsl(38 70% 72% / 0.45);
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 3px;
+  transition: color 0.2s ease, text-decoration-color 0.2s ease;
+}
+.wot-link-dark:hover { color: #fff; text-decoration-color: #fff; }
+.wot-link:focus-visible,
+.wot-link-dark:focus-visible,
+.prose-wot a:focus-visible { outline: 2px solid hsl(38 58% 54%); outline-offset: 3px; border-radius: 2px; }
+
+/* ------------------------------------------------------------------
+   Mobile: thumb zone
+   Below lg a bottom tab bar carries the main destinations. Everything that floats at the bottom
+   (Aura, back-to-top, page action bar) sits above it through --wot-bottom-ui.
+------------------------------------------------------------------- */
+:root {
+  --wot-nav-h: 0px;
+  --wot-cta-h: 0px;
+  --wot-bottom-ui: calc(var(--wot-nav-h) + var(--wot-cta-h));
+}
+@media (max-width: 1023px) {
+  :root { --wot-nav-h: calc(64px + env(safe-area-inset-bottom, 0px)); }
+  body { padding-bottom: var(--wot-bottom-ui); }
+  /* 16px stops iOS zooming into a field, 44px is the minimum comfortable touch target */
+  input:not([type="checkbox"]):not([type="radio"]), select, textarea { font-size: 16px !important; }
+  input:not([type="checkbox"]):not([type="radio"]):not([type="range"]), select { min-height: 44px; }
+}
+
+@media (max-width: 1023px) {
+  .wot-hide-mobile { display: none !important; }
+  .wot-chip { min-height: 44px; padding-left: 1.1rem !important; padding-right: 1.1rem !important; }
+}
+
+/* lists inside blog posts */
+.prose-wot ul { list-style: disc; padding-left: 1.4rem; margin-bottom: 1.25rem; }
+.prose-wot ol { list-style: decimal; padding-left: 1.4rem; margin-bottom: 1.25rem; }
+.prose-wot li { margin-bottom: 0.6rem; padding-left: 0.2rem; }
+.prose-wot li::marker { color: hsl(38 58% 48%); }

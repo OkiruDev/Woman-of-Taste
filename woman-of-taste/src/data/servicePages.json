@@ -19,7 +19,7 @@
       "includes": [
         { "t": "Brand foundation", "d": "Your positioning, tone of voice and the look and feel everything else follows." },
         { "t": "Brand kit supplied", "d": "Your logo files, colour palette, fonts and simple guidance on how to use them, so everything you publish looks like you." },
-        { "t": "Website", "d": "A new site, or an improvement or rebuild of the one you have, designed around your brand." },
+        { "t": "Website", "d": "A new site, or an improvement or rebuild of the one you have, designed around your brand. Website building is quoted separately, price on application." },
         { "t": "SEO optimisation", "d": "Pages and wording set up so people searching for what you offer can find you." },
         { "t": "Domain and business email", "d": "Your domain registered and professional email set up on it." },
         { "t": "Photography and video direction", "d": "Guidance on the images and short videos that show your brand at its best." },
@@ -45,10 +45,11 @@
         "label": "Monthly plan",
         "amount": "R999",
         "per": "per month",
-        "note": "The monthly plan covers website design, SEO optimisation, access to BizBrain, domain registration and business email. We agree your brand kit, camera coaching and photography direction with you in your consultation."
+        "note": "The monthly plan covers SEO optimisation, access to BizBrain, domain registration and business email. Building a new website, or rebuilding the one you have, is a separate charge, price on application. We agree your brand kit, camera coaching and photography direction with you in your consultation."
       },
       "terms": [
         "Strategy, advice and review happen in our meetings.",
+        "Website building is a separate charge, price on application, quoted after your consultation.",
         "Additional costs may apply beyond a meeting. If things need to be actioned, they come at a separate charge."
       ],
       "faqs": [
@@ -57,7 +58,7 @@
         { "q": "How do I get my business to show up on Google?", "a": "Use the words your customers use on your pages and headings, give each page one clear purpose, make sure your site works well on a phone, and keep your business details consistent everywhere. Reviews and a complete business listing help too. Our SEO optimisation sets this up as part of your website." },
         { "q": "How do I get a professional email address for my business?", "a": "You need your own domain, for example yourbusiness.co.za, and an email service set up on it. That gives you addresses like name@yourbusiness.co.za, which look more trustworthy than a free email account. We register your domain and set up business email for you." },
         { "q": "How do I prepare for a TV interview or podcast?", "a": "Decide your two or three key points, practise saying them in plain, short sentences, and rehearse on camera so you are used to your own voice and posture. Know who the audience is and what they want to learn. Our camera coaching covers interviews, podcasts and TV." },
-        { "q": "How much does brand management cost in South Africa?", "a": "It varies widely with how much you need. With us, the monthly plan is R999 per month and covers website design, SEO optimisation, BizBrain access, domain registration and business email. We agree your brand kit, camera coaching and photography direction in your consultation. Additional costs may apply beyond a meeting, and anything that needs to be actioned beyond your plan is a separate charge." }
+        { "q": "How much does brand management cost in South Africa?", "a": "It varies widely with how much you need. With us, the monthly plan is R999 per month and covers SEO optimisation, BizBrain access, domain registration and business email. Building or rebuilding a website is a separate charge, price on application, quoted after your consultation. We agree your brand kit, camera coaching and photography direction in your consultation. Additional costs may apply beyond a meeting, and anything that needs to be actioned beyond your plan is a separate charge." }
       ],
       "related": ["event-partnership", "social-media-management"]
     },
@@ -192,10 +193,10 @@
     { "q": "How do I start working with brands and restaurants as a content creator?", "a": "Pick a clear niche, keep your best content easy to find, and put your audience details and contact email in one place. Reach out with a short, specific idea for how you would help that brand, rather than a general request. Our network includes content creators, so tell us about your work through our [Contact page](/contact)." },
     { "q": "How do I find content creators and service providers for my event?", "a": "Look for creators whose audience matches your guests and suppliers with recent work you can check. We bring a network of service providers, content creators and attendees to every [event partnership](/services/event-partnership)." },
     { "q": "How much does social media management cost in South Africa?", "a": "It depends on how many networks you are on and how much is done for you. With us, Hey Teammate plans start from R699 per month, and with the R999 monthly plan the total starts from R1 698 per month." },
-    { "q": "How do I get a website for my small business?", "a": "Choose and register a domain, pick a design that suits your brand, write clear pages about what you offer, and set up search basics so people can find you. You can also improve or rebuild a site you already have. Website design is part of our monthly plan." },
+    { "q": "How do I get a website for my small business?", "a": "Choose and register a domain, pick a design that suits your brand, write clear pages about what you offer, and set up search basics so people can find you. You can also improve or rebuild a site you already have. Building a website is a separate charge, price on application, and we quote it after your consultation. Domain registration and business email are part of our monthly plan." },
     { "q": "How do I rank higher on Google for my local business?", "a": "Use the words customers use in your page titles and headings, keep your business details consistent everywhere, make sure your site works well on a phone, and collect reviews. Our SEO optimisation is part of the monthly plan." },
     { "q": "How do I register a domain name and set up a business email?", "a": "Choose a name, check it is available with a domain registrar, register it, then set up email on that domain. We register your domain and set up business email for you as part of the monthly plan." },
     { "q": "How do I prepare for a podcast or TV interview?", "a": "Decide your two or three key points, practise saying them in short sentences, and rehearse on camera so you are comfortable with your voice and posture. We coach you for interviews, podcasts and TV as part of [brand management](/services/brand-management)." },
-    { "q": "How much does it cost to work with Woman of Taste?", "a": "Our monthly plan is R999 per month and covers website design, SEO optimisation, access to BizBrain, domain registration and business email. Social media management is added separately and is done through Hey Teammate, from R699 per month. Event partnerships depend on scope. Additional costs may apply beyond a meeting, and if things need to be actioned, they come at a separate charge." }
+    { "q": "How much does it cost to work with Woman of Taste?", "a": "Our monthly plan is R999 per month and covers SEO optimisation, access to BizBrain, domain registration and business email. Building a website is a separate charge, price on application. Social media management is added separately and is done through Hey Teammate, from R699 per month. Event partnerships depend on scope. Additional costs may apply beyond a meeting, and if things need to be actioned, they come at a separate charge." }
   ]
 }

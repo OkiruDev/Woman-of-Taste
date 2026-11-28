@@ -1,5 +1,6 @@
 import { Link, useLocation } from "wouter";
 import { ChevronRight, Home, ArrowLeft } from "lucide-react";
+import { experienceCategories } from "@/data/experiences";
 
 // Labels for single-level pages and for the section a detail page belongs to.
 const routeLabels: Record<string, string> = {
@@ -52,6 +53,15 @@ export function buildCrumbs(location: string, currentLabel?: string): Crumb[] {
     return crumbs;
   }
 
+  // Provider page: Home > Experiences > Category > current page
+  if (first === "experiences" && segments.length === 3) {
+    const cat = experienceCategories.find((c) => c.slug === segments[1]);
+    crumbs.push({ label: "Experiences", href: "/experiences" });
+    crumbs.push({ label: cat?.title ?? titleCase(segments[1]), href: `/experiences/${segments[1]}` });
+    crumbs.push({ label: currentLabel || titleCase(segments[2]), href: location });
+    return crumbs;
+  }
+
   // Detail page: Home > Section > current page
   if (sectionHome[first]) {
     crumbs.push({ label: routeLabels[first], href: sectionHome[first] });
@@ -78,22 +88,21 @@ export default function Breadcrumb({ currentLabel }: { currentLabel?: string }) 
 
   return (
     <div
-      className="fixed left-0 right-0 z-40 border-b"
+      className="fixed left-0 right-0 z-40 border-b top-16 lg:top-20"
       style={{
-        top: "80px",
         background: "hsla(40,25%,97%,0.94)",
         backdropFilter: "blur(10px)",
         WebkitBackdropFilter: "blur(10px)",
         borderColor: "hsl(35,15%,88%)",
       }}
     >
-      <div className="max-w-7xl mx-auto px-6 lg:px-12 h-[34px] flex items-center justify-between gap-4 font-sans text-[11px]">
+      <div className="max-w-7xl mx-auto px-6 lg:px-12 h-[40px] sm:h-[34px] flex items-center justify-between gap-4 font-sans text-[12px] sm:text-[11px]">
         <Link href={parent.href}>
           <span
-            className="inline-flex items-center gap-1.5 font-semibold tracking-wide cursor-pointer whitespace-nowrap transition-colors text-[hsl(225,50%,28%)] hover:text-[hsl(38,58%,40%)]"
+            className="inline-flex items-center gap-1.5 min-h-[44px] -my-1 pr-3 font-semibold tracking-wide cursor-pointer whitespace-nowrap transition-colors text-[hsl(225,50%,28%)] hover:text-[hsl(38,58%,40%)]"
             aria-label={`Back to ${parent.label}`}
           >
-            <ArrowLeft size={12} /> Back to {parent.label}
+            <ArrowLeft size={14} /> Back to {parent.label}
           </span>
         </Link>
 

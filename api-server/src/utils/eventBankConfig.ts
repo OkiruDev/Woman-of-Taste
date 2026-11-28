@@ -23,9 +23,9 @@ export const WOMAN_OF_TASTE_DEFAULT: BankDetails = {
 };
 
 // Woman of Taste's own bank details are the one default for every event.
-// La Femme by Luna Lusa settles through its own FNB account instead  -  but
-// only once an admin explicitly sets that as a custom override for that one
-// event from the Events tab, never as an automatic per-event default.
+// A partner event can settle through its own account instead, but only once an
+// admin explicitly sets that as a custom override for that one event from the
+// Events tab, never as an automatic per-event default.
 export function getEventBaseDefault(_eventId: string): BankDetails {
   return WOMAN_OF_TASTE_DEFAULT;
 }

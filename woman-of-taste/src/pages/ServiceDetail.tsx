@@ -1,7 +1,8 @@
 import { Helmet } from "react-helmet-async";
 import { motion } from "framer-motion";
 import { Link } from "wouter";
-import { ArrowRight, Camera, Check, Megaphone, Sparkles } from "lucide-react";
+import { ArrowRight, CalendarCheck, Camera, Check, Megaphone, Sparkles } from "lucide-react";
+import MobileCTA from "@/components/MobileCTA";
 import Layout from "@/components/Layout";
 import FAQ from "@/components/FAQ";
 import NotFound from "@/pages/not-found";
@@ -57,6 +58,7 @@ export default function ServiceDetail({ params }: { params: { slug: string } }) 
 
   return (
     <Layout title={page.name}>
+      <MobileCTA label="Book a consultation" href="/contact" icon={<CalendarCheck size={18} />} />
       <Helmet>
         <title>{page.metaTitle}</title>
         <meta name="description" content={page.metaDescription} />
@@ -81,7 +83,7 @@ export default function ServiceDetail({ params }: { params: { slug: string } }) 
             <h1 className="font-serif text-5xl sm:text-6xl font-light text-[hsl(40,30%,97%)] leading-[1.05] mb-6">
               {page.h1Lead} <em className="text-[hsl(38,58%,66%)] not-italic">{page.h1Em}</em>
             </h1>
-            <p className="font-sans text-base sm:text-lg font-light text-[hsl(40,20%,86%)] leading-relaxed max-w-2xl mb-8">{renderRich(page.intro, place("intro"))}</p>
+            <p className="font-sans text-base sm:text-lg font-light text-[hsl(40,20%,86%)] leading-relaxed max-w-2xl mb-8">{renderRich(page.intro, place("intro"), "dark")}</p>
             <div className="flex flex-wrap gap-4">
               <Link href="/contact">
                 <button className="font-sans text-[11px] font-semibold tracking-widest uppercase px-8 py-4 bg-[hsl(38,58%,54%)] text-[hsl(225,52%,14%)] rounded-full hover:bg-[hsl(38,58%,60%)] transition-colors shadow-lg inline-flex items-center gap-2">

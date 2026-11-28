@@ -1,18 +1,20 @@
 import { Helmet } from "react-helmet-async";
 import { useRoute, Link } from "wouter";
 import { motion } from "framer-motion";
-import { ArrowLeft, CalendarDays, MapPin, ExternalLink } from "lucide-react";
+import { ArrowLeft, ArrowRight, CalendarDays, MapPin, ExternalLink } from "lucide-react";
 import Layout from "@/components/Layout";
 import AnimatedBackground from "@/components/AnimatedBackground";
 import { experienceCategories } from "@/data/experiences";
 import NotFound from "@/pages/not-found";
 import FAQ from "@/components/FAQ";
 import { faqsByPage } from "@/data/faqData";
+import { providersForCategory } from "@/data/experienceProviders";
 
 export default function ExperienceCategory() {
   const [, params] = useRoute("/experiences/:slug");
   const cat = experienceCategories.find((c) => c.slug === params?.slug);
   if (!cat) return <NotFound />;
+  const providers = providersForCategory(cat.slug);
 
   return (
     <Layout title={cat.title}>
@@ -37,15 +39,53 @@ export default function ExperienceCategory() {
             <ul className="space-y-3">{cat.includes.map((it) => <li key={it} className="font-sans text-sm text-[hsl(28,16%,24%)] flex gap-3"><span className="text-[hsl(225,52%,20%)]">✦</span>{it}</li>)}</ul>
           </div>
           <div className="bg-white rounded-3xl p-8 border border-[hsl(36,16%,87%)]">
-            <h2 className="font-serif text-3xl text-[hsl(225,52%,20%)] mb-4">Get notified</h2>
-            <p className="font-sans text-sm text-[hsl(28,16%,30%)] mb-6">Want first access to the next {cat.title.toLowerCase()} date? Join the community or check what's on.</p>
-            <div className="flex flex-wrap gap-3">
-              <Link href="/whats-on"><button className="font-sans text-[11px] font-semibold tracking-widest uppercase px-6 py-3 bg-[hsl(225,52%,20%)] text-white rounded-full">See what's on</button></Link>
-              <Link href="/contact"><button className="font-sans text-[11px] font-semibold tracking-widest uppercase px-6 py-3 border border-[hsl(225,52%,20%)] text-[hsl(225,52%,20%)] rounded-full">Enquire</button></Link>
-            </div>
+            {cat.slug === "team-building" ? (
+              <>
+                <h2 className="font-serif text-3xl text-[hsl(225,52%,20%)] mb-4">Planning a team day?</h2>
+                <p className="font-sans text-sm text-[hsl(28,16%,30%)] mb-6">Pick a studio below, then ask them for a quote for your date and group size. We list the options, and you book directly.</p>
+                <div className="flex flex-wrap gap-3">
+                  <a href="#providers" className="inline-flex items-center justify-center min-h-[44px] font-sans text-[11px] font-semibold tracking-widest uppercase px-6 py-3 bg-[hsl(225,52%,20%)] text-white rounded-full">See suggested studios</a>
+                  <Link href="/contact" className="inline-flex items-center justify-center min-h-[44px] font-sans text-[11px] font-semibold tracking-widest uppercase px-6 py-3 border border-[hsl(225,52%,20%)] text-[hsl(225,52%,20%)] rounded-full">Ask us</Link>
+                </div>
+              </>
+            ) : (
+              <>
+                <h2 className="font-serif text-3xl text-[hsl(225,52%,20%)] mb-4">Get notified</h2>
+                <p className="font-sans text-sm text-[hsl(28,16%,30%)] mb-6">Want first access to the next {cat.title.toLowerCase()} date? Join the community or check what's on.</p>
+                <div className="flex flex-wrap gap-3">
+                  <Link href="/whats-on" className="inline-flex items-center justify-center min-h-[44px] font-sans text-[11px] font-semibold tracking-widest uppercase px-6 py-3 bg-[hsl(225,52%,20%)] text-white rounded-full">See what's on</Link>
+                  <Link href="/contact" className="inline-flex items-center justify-center min-h-[44px] font-sans text-[11px] font-semibold tracking-widest uppercase px-6 py-3 border border-[hsl(225,52%,20%)] text-[hsl(225,52%,20%)] rounded-full">Enquire</Link>
+                </div>
+              </>
+            )}
           </div>
         </div>
       </section>
+
+      {providers.length > 0 && (
+        <section id="providers" className="pb-20 bg-[hsl(38,35%,96%)] scroll-mt-32">
+          <div className="max-w-5xl mx-auto px-6 lg:px-12">
+            <span className="font-sans text-[11px] font-semibold tracking-[0.3em] uppercase text-[hsl(225,52%,20%)] mb-2 block">Suggested by Woman of Taste</span>
+            <h2 className="font-serif text-3xl sm:text-4xl text-[hsl(225,52%,20%)] mb-3">Where to book {cat.title.toLowerCase()}</h2>
+            <p className="font-sans text-sm text-[hsl(28,16%,30%)] mb-8 max-w-2xl">Studios and venues we like. We do not run these experiences, so you book directly with the provider.</p>
+            <div className="grid sm:grid-cols-2 gap-6">
+              {providers.map((p) => (
+                <Link key={p.slug} href={`/experiences/${cat.slug}/${p.slug}`} className="block">
+                  <article className="group wot-tile bg-white rounded-3xl overflow-hidden border border-[hsl(36,16%,87%)] cursor-pointer h-full">
+                    <div className="wot-zoom h-52 overflow-hidden"><img src={p.image} alt={p.imageAlt} className="w-full h-full object-cover object-[50%_60%]" loading="lazy" /></div>
+                    <div className="p-6">
+                      <p className="inline-flex items-center gap-1.5 font-sans text-xs text-[hsl(28,16%,34%)] mb-2"><MapPin size={13} /> {p.area}, {p.city}</p>
+                      <h3 className="font-serif text-2xl text-[hsl(225,52%,20%)] mb-2">{p.name}</h3>
+                      <p className="font-sans text-sm text-[hsl(28,16%,28%)] leading-relaxed mb-4">{p.tagline}</p>
+                      <span className="font-sans text-[11px] font-semibold tracking-widest uppercase text-[hsl(225,52%,20%)] inline-flex items-center gap-2 min-h-[44px]">See details <ArrowRight size={13} /></span>
+                    </div>
+                  </article>
+                </Link>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
 
       <FAQ items={faqsByPage.experiences || []} title={`Questions About ${cat.title} in South Africa`} />
     </Layout>

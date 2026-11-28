@@ -34,6 +34,17 @@ export const experienceCategories: ExperienceCategory[] = [
     seoDescription: "Paint, sip and meet new people at a Woman of Taste sip and paint in Johannesburg. No skill needed. See dates and book.",
   },
   {
+    slug: "team-building",
+    title: "Team Building",
+    cardLine: "Creative, relaxed ways to bring a team together.",
+    searchPhrase: "team building activities Johannesburg",
+    intro: "Team days that are about connection, not trust falls. We suggest creative studios and venues in Johannesburg that host groups, so your team leaves with something made together.",
+    includes: ["A hands-on activity that works whatever the skill level", "A venue that can host your group size (ask each provider for numbers)", "Food and drink options", "Something to take away or remember the day by"],
+    image: "/images/exp-12.jpeg",
+    seoTitle: "Team Building Ideas in Johannesburg | Woman of Taste",
+    seoDescription: "Creative team-building ideas and studios in Johannesburg, suggested by Woman of Taste. Paint and sip, pottery and more for groups.",
+  },
+  {
     slug: "picnics",
     title: "Picnics",
     cardLine: "Styled picnics in a beautiful setting, set up for you.",

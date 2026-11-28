@@ -30,6 +30,7 @@ import Services from "@/pages/Services";
 import ServiceDetail from "@/pages/ServiceDetail";
 import ExperiencesIndex from "@/pages/ExperiencesIndex";
 import ExperienceCategory from "@/pages/ExperienceCategory";
+import ExperienceProvider from "@/pages/ExperienceProvider";
 import WhatsOn from "@/pages/WhatsOn";
 import Explore from "@/pages/Explore";
 import Redirect from "@/pages/Redirect";
@@ -73,6 +74,7 @@ function Router() {
       <Route path="/experiences/networking" component={ExperienceNetworking} />
       <Route path="/experiences/lifestyle" component={ExperienceLifestyle} />
       <Route path="/experiences/:slug" component={ExperienceCategory} />
+      <Route path="/experiences/:category/:provider" component={ExperienceProvider} />
       <Route path="/services" component={Services} />
       <Route path="/services/:slug" component={ServiceDetail} />
       <Route path="/partnerships" component={Partnerships} />

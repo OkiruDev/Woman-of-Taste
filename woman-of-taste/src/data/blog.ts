@@ -12,6 +12,71 @@ export interface BlogPost {
 
 export const blogPosts: BlogPost[] = [
   {
+    slug: "december-in-south-africa-food-festivals-budget-friendly-ideas",
+    title: "December in South Africa: Food, Festivals and Budget-Friendly Ways to Slow Down",
+    category: "Lifestyle",
+    date: "28 November 2026",
+    readTime: "5 min read",
+    featured: false,
+    excerpt:
+      "Money is tight, the fuel price is expected to drop, and you deserve a proper break. Food festivals to know about, budget-friendly things to do and ideas for a December that lets you breathe.",
+    coverImageUrl: "/images/moment-whatsfordinner.jpeg",
+    content: `
+<p>Money is tight for a lot of us this year, and December has a way of making it feel tighter. The festive calendar fills up, the group chats start planning, and somewhere in the middle of it all you are quietly working out what you can actually afford. If that is you, this guide is for you. Good food, a proper break and a December you enjoy do not have to cost a fortune.</p>
+
+<h2>Some good news at the pumps</h2>
+
+<p>Early estimates based on Central Energy Fund data point to a petrol price cut in December, while diesel is expected to go up. Reports from <a href="https://www.ewn.co.za/2026/11/10/petrol-prices-could-drop-by-more-than-r150-a-litre-in-december" target="_blank" rel="noopener noreferrer">EWN</a> and <a href="https://businesstech.co.za/news/?p=884143" target="_blank" rel="noopener noreferrer">BusinessTech</a> in mid-November put the petrol cut at roughly R1.50 to R2.75 a litre, depending on the grade and the source. These are estimates, not the final numbers. The official prices are set by government and are expected to take effect on Wednesday 2 December, so check the announcement before you plan a long drive around it.</p>
+
+<p>Even so, a cheaper tank makes day trips and a weekend away feel a little more possible. It is worth building a few of those into your month.</p>
+
+<h2>Eat well without the big bill</h2>
+
+<p>You do not need a fine dining reservation to have a memorable meal. A few ways to keep it kind to your wallet:</p>
+
+<ul>
+<li><strong>Book lunch instead of dinner.</strong> Many restaurants keep the same food and the same setting at a gentler price earlier in the day.</li>
+<li><strong>Share.</strong> Order a few plates for the table instead of a full course each.</li>
+<li><strong>Go on a weekday.</strong> It is quieter, easier to book and often cheaper than a December Saturday night.</li>
+<li><strong>Pick one treat.</strong> Choose the place you have been saving, and keep the other outings simple.</li>
+<li><strong>Look at the price range.</strong> Every listing in our <a href="/explore">Explore guide</a> shows the price range, so you can find the mid-range spots and plan around your budget.</li>
+</ul>
+
+<h2>Food festivals worth knowing about</h2>
+
+<p>Festivals are a good way to taste a lot in one outing, and some of the best ones are easy to plan ahead for. Taste of Cape Town runs this weekend, 28 and 29 November, at Green Point Cricket Club. If you want something to look forward to in the new year, these are on our radar, with dates as listed at the time of writing:</p>
+
+<ul>
+<li><a href="/events/padkos-festival-2027">PADKOS Festival</a>, 26 March 2027, a self-drive food journey across the Overstrand and Greater Overberg.</li>
+<li><a href="/events/gastrobeats-cape-town-2027">GastroBeats Cape Town</a>, 9 April 2027, food and music at Green Point Cricket Club.</li>
+<li><a href="/events/absa-delicious-festival-2027">Absa Delicious Festival</a>, 10 April 2027, at the Kyalami Grand Prix Circuit in Johannesburg.</li>
+<li><a href="/events/knysna-oyster-festival-2027">Knysna Oyster Festival</a>, 2 July 2027, a coastal feast in Knysna.</li>
+<li><a href="/events/standard-bank-winex-jhb-2027">Standard Bank WineX</a>, 27 October 2027, in Sandton.</li>
+</ul>
+
+<p>These are festivals we recommend, not events we host. Always confirm dates and tickets on each festival's official site before you book.</p>
+
+<p>Closer to home, our own December gathering is <a href="/events/december-braai-farmhouse58-dec-2026">The December Braai at Farmhouse 58</a> on 6 December, a long afternoon around the fire. See the event page for the latest on tickets.</p>
+
+<h2>Budget-friendly ways to spend a day</h2>
+
+<ul>
+<li><strong>Pack a picnic.</strong> Emmarentia Dam and Zoo Lake are classic Johannesburg picnic spots, and the Johannesburg Botanical Garden next to Emmarentia Dam is a lovely place to walk.</li>
+<li><strong>Wander a market.</strong> Rosebank Sunday Market is good for street food, crafts and browsing without needing to buy much.</li>
+<li><strong>Take a walk with a view.</strong> Kloofendal Nature Reserve and Northcliff Ridge have trails and sunset views.</li>
+<li><strong>Make something.</strong> A creative afternoon is a good way to switch off. <a href="/experiences/sip-and-paint/the-creatory">The Creatory</a> in Linden runs a two-hour Art Cafe where you pick a craft such as ceramic painting or watercolour. Their website lists an R85 per person studio fee on every booking, so ask what your full total will be before you book.</li>
+</ul>
+
+<p>Opening hours and entry fees change over the festive season, so check each place before you go.</p>
+
+<h2>Give yourself permission to rest</h2>
+
+<p>This part costs nothing. The year has been long, and a break does not have to be a trip. Switch off your notifications for an afternoon. Cook something slow. Sit outside with a book and a cold drink. Say no to the one invitation that would leave you drained. You will go into January better for it.</p>
+
+<p>If you would like ideas for a quieter December, browse our <a href="/experiences">experiences</a>, see <a href="/whats-on">what is on</a>, or tell us what you are looking for through the <a href="/contact">contact page</a>. However you spend it, we hope your December is good to you.</p>
+`,
+  },
+  {
     slug: "devil-wears-prada-ii-private-screening-johannesburg",
     title: "The Devil Wears Prada II Is Coming  -  And We're Hosting a Private Screening in Johannesburg",
     category: "Events",

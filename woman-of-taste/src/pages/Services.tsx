@@ -9,11 +9,12 @@ import { faqsByPage } from "@/data/faqData";
 
 type Item = { k: string; w: string };
 const pillars: {
-  icon: typeof Camera; no: string; title: string; subtitle: string; intro: string; items: Item[];
+  icon: typeof Camera; id: string; no: string; title: string; subtitle: string; intro: string; items: Item[];
   outcome: string; cta: string; href: string; note?: string;
 }[] = [
   {
     icon: Camera,
+    id: "brand-management",
     no: "01",
     title: "Brand management",
     subtitle: "Your brand, looked after",
@@ -31,6 +32,7 @@ const pillars: {
   },
   {
     icon: Sparkles,
+    id: "event-partnership",
     no: "02",
     title: "Event partnership",
     subtitle: "Partners who fill the room",
@@ -49,6 +51,7 @@ const pillars: {
   },
   {
     icon: Megaphone,
+    id: "social-media-management",
     no: "03",
     title: "Social media management",
     subtitle: "Your social, handled",
@@ -65,6 +68,74 @@ const pillars: {
     href: "#monthly-plan",
   },
 ];
+
+/* Hand-written, highlighted links in the hero. "#id" scrolls to a tile on this page, anything else is a page. */
+const heroLinks: { label: string; to: string; tilt: number }[] = [
+  { label: "Service providers", to: "#event-partnership", tilt: -1.5 },
+  { label: "Content creators", to: "/partnerships", tilt: 1 },
+  { label: "Attendees", to: "/whats-on", tilt: -0.8 },
+  { label: "Camera coaching", to: "#brand-management", tilt: 1.4 },
+];
+
+const HAND_FONT = "'Caveat', 'Segoe Script', 'Bradley Hand', cursive";
+
+function HandLink({ label, to, tilt }: { label: string; to: string; tilt: number }) {
+  const cls =
+    "group relative inline-block text-[1.7rem] sm:text-[1.9rem] leading-none text-[hsl(40,30%,98%)] px-1.5 py-1 rounded-[3px] cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[hsl(38,58%,66%)]";
+  const style = {
+    fontFamily: HAND_FONT,
+    fontWeight: 600,
+    transform: `rotate(${tilt}deg)`,
+    backgroundImage: "linear-gradient(hsl(38 75% 62% / 0.62), hsl(38 75% 62% / 0.62))",
+    backgroundRepeat: "no-repeat",
+    backgroundPosition: "0 78%",
+    backgroundSize: "100% 46%",
+    transition: "background-size 220ms ease, transform 220ms ease",
+    WebkitBoxDecorationBreak: "clone" as const,
+    boxDecorationBreak: "clone" as const,
+  };
+  const grow = (el: HTMLElement | null, on: boolean) => {
+    if (!el) return;
+    el.style.backgroundSize = on ? "100% 92%" : "100% 46%";
+    el.style.transform = `rotate(${on ? 0 : tilt}deg)`;
+  };
+  const inner = <>{label} <span aria-hidden="true" className="inline-block transition-transform duration-200 group-hover:translate-x-1">→</span></>;
+
+  if (to.startsWith("#")) {
+    const id = to.slice(1);
+    return (
+      <a
+        href={to}
+        className={cls}
+        style={style}
+        onMouseEnter={(e) => grow(e.currentTarget, true)}
+        onMouseLeave={(e) => grow(e.currentTarget, false)}
+        onFocus={(e) => grow(e.currentTarget, true)}
+        onBlur={(e) => grow(e.currentTarget, false)}
+        onClick={(e) => {
+          e.preventDefault();
+          document.getElementById(id)?.scrollIntoView({ behavior: "smooth", block: "start" });
+          try { window.history.replaceState(null, "", to); } catch { /* ignore */ }
+        }}
+      >
+        {inner}
+      </a>
+    );
+  }
+  return (
+    <Link
+      href={to}
+      className={cls}
+      style={style}
+      onMouseEnter={(e) => grow(e.currentTarget, true)}
+      onMouseLeave={(e) => grow(e.currentTarget, false)}
+      onFocus={(e) => grow(e.currentTarget, true)}
+      onBlur={(e) => grow(e.currentTarget, false)}
+    >
+      {inner}
+    </Link>
+  );
+}
 
 /* Wrap **key words** in a highlight. "light" = highlighter on white, "dark" = gold on navy. */
 function Rich({ text, tone = "light" }: { text: string; tone?: "light" | "dark" }) {
@@ -100,6 +171,7 @@ export default function Services() {
         <title>Restaurant & Brand Marketing in Johannesburg | WOT</title>
         <meta name="description" content="Brand, imagery and exposure for restaurants, stays and brands that want to reach women who spend with intention." />
         <link rel="canonical" href="https://womanoftaste.co.za/services" />
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&display=swap" />
       </Helmet>
 
       <section className="relative min-h-[80vh] flex items-center bg-[hsl(225,52%,20%)] overflow-hidden pt-28 pb-16">
@@ -131,11 +203,9 @@ export default function Services() {
             <p className="font-sans text-base font-light text-[hsl(40,20%,86%)] leading-relaxed max-w-xl mb-6">
               Woman of Taste brings together <strong className="font-semibold text-white">service providers</strong>, <strong className="font-semibold text-white">content creators</strong> and <strong className="font-semibold text-white">attendees</strong>. We partner with restaurants, stays and brands to put you in front of women who choose where they go. We also <strong className="font-semibold text-white">coach you for the camera</strong>, for interviews, podcasts and TV.
             </p>
-            <div className="flex flex-wrap gap-2 mb-8">
-              {["Service providers", "Content creators", "Attendees", "Camera coaching"].map((c) => (
-                <span key={c} className="font-sans text-[10px] font-semibold tracking-[0.18em] uppercase px-4 py-2 rounded-full border border-[hsl(38,58%,66%)]/50 text-[hsl(38,58%,78%)] bg-white/5 backdrop-blur-sm">{c}</span>
-              ))}
-            </div>
+            <nav aria-label="Explore the network" className="flex flex-wrap items-center gap-x-6 gap-y-4 mb-9">
+              {heroLinks.map((l) => <HandLink key={l.label} {...l} />)}
+            </nav>
             <Link href="/contact">
               <button className="font-sans text-[11px] font-semibold tracking-widest uppercase px-8 py-4 bg-[hsl(38,58%,54%)] text-[hsl(225,52%,14%)] rounded-full hover:bg-[hsl(38,58%,60%)] transition-colors shadow-lg inline-flex items-center gap-2">
                 Start a conversation <ArrowRight size={14} />
@@ -160,11 +230,12 @@ export default function Services() {
               return (
                 <motion.div
                   key={pl.title}
+                  id={pl.id}
                   initial={{ opacity: 0, x: flip ? 48 : -48 }}
                   whileInView={{ opacity: 1, x: 0 }}
                   viewport={{ once: true, margin: "-60px" }}
                   transition={{ duration: 0.6 }}
-                  className={`grid gap-4 lg:gap-6 ${flip ? "lg:grid-cols-[1fr_1.55fr]" : "lg:grid-cols-[1.55fr_1fr]"}`}
+                  className={`scroll-mt-28 grid gap-4 lg:gap-6 ${flip ? "lg:grid-cols-[1fr_1.55fr]" : "lg:grid-cols-[1.55fr_1fr]"}`}
                 >
                   {/* detail tile */}
                   <div className={`bg-white rounded-3xl border border-[hsl(36,16%,87%)] shadow-sm p-7 sm:p-9 order-2 ${flip ? "lg:order-2" : "lg:order-1"}`}>

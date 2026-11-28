@@ -59,7 +59,7 @@ export default function WhatsOn() {
       <Helmet>
         <title>Events This Weekend in Johannesburg for Women | WOT</title>
         <meta name="description" content="Sip and paint, screenings, picnics, food festivals and more. Upcoming events for women in Johannesburg, Cape Town and Pretoria, picked by PashieB." />
-        <link rel="canonical" href="https://womanoftaste.co.za/whats-on" />
+        <link rel="canonical" href="https://www.womanoftaste.co.za/whats-on" />
       </Helmet>
 
       <section className="relative bg-[hsl(225,52%,20%)] overflow-hidden pt-28 pb-20">

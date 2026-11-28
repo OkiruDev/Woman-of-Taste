@@ -30,7 +30,7 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const DIST_DIR = path.resolve(__dirname, "../dist/public");
 const SHELL_PATH = path.join(DIST_DIR, "index.html");
 
-const BASE_URL = "https://womanoftaste.co.za";
+const BASE_URL = "https://www.womanoftaste.co.za";
 const DEFAULT_OG_IMAGE = `${BASE_URL}/opengraph.jpg`;
 
 // ---------------------------------------------------------------------------

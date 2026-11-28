@@ -22,8 +22,8 @@ export default function EventsPretoria() {
         <meta name="description" content="Woman of Taste is expanding to Pretoria with curated women's events  -  dining experiences, seasonal celebrations & community gatherings. Join the waitlist." />
         <meta property="og:title" content="Women's Events in Pretoria | Woman of Taste" />
         <meta property="og:description" content="Curated premium women's events coming to Pretoria. Join the waitlist for early access." />
-        <meta property="og:url" content="https://womanoftaste.co.za/events/pretoria" />
-        <link rel="canonical" href="https://womanoftaste.co.za/events/pretoria" />
+        <meta property="og:url" content="https://www.womanoftaste.co.za/events/pretoria" />
+        <link rel="canonical" href="https://www.womanoftaste.co.za/events/pretoria" />
       </Helmet>
 
       {/* Hero */}

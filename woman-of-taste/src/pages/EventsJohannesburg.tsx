@@ -25,8 +25,8 @@ export default function EventsJohannesburg() {
         <meta name="description" content="Women's events in Johannesburg  -  private screenings, high tea, curated dining & Women's Month dinners. Book your seat at a Woman of Taste event." />
         <meta property="og:title" content="Women's Events in Johannesburg 2026 | Woman of Taste" />
         <meta property="og:description" content="Discover Johannesburg's most curated women's events  -  from private screenings to intimate dining experiences." />
-        <meta property="og:url" content="https://womanoftaste.co.za/events/johannesburg" />
-        <link rel="canonical" href="https://womanoftaste.co.za/events/johannesburg" />
+        <meta property="og:url" content="https://www.womanoftaste.co.za/events/johannesburg" />
+        <link rel="canonical" href="https://www.womanoftaste.co.za/events/johannesburg" />
       </Helmet>
 
       {/* Hero */}

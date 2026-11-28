@@ -174,7 +174,7 @@ export default function Services() {
       <Helmet>
         <title>Restaurant & Brand Marketing in Johannesburg | WOT</title>
         <meta name="description" content="Brand, imagery and exposure for restaurants, stays and brands that want to reach women who spend with intention." />
-        <link rel="canonical" href="https://womanoftaste.co.za/services" />
+        <link rel="canonical" href="https://www.womanoftaste.co.za/services" />
         <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&display=swap" />
       </Helmet>
 

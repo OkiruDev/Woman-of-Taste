@@ -61,8 +61,8 @@ export default function About() {
         <meta name="description" content="Meet Patience Bwanya (PashieB), founder of Woman of Taste  -  Johannesburg's lifestyle brand for savory dining, feminine elegance & the art of presence." />
         <meta property="og:title" content="About Patience Bwanya | Woman of Taste" />
         <meta property="og:description" content="The story behind Woman of Taste  -  founded by Patience Bwanya (PashieB)." />
-        <meta property="og:url" content="https://womanoftaste.co.za/about" />
-        <link rel="canonical" href="https://womanoftaste.co.za/about" />
+        <meta property="og:url" content="https://www.womanoftaste.co.za/about" />
+        <link rel="canonical" href="https://www.womanoftaste.co.za/about" />
       </Helmet>
       {/* ── Hero ── */}
       <section className="relative min-h-[65vh] flex items-center bg-[hsl(225,50%,22%)] overflow-hidden">

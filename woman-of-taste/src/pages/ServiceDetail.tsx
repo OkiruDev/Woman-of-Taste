@@ -17,7 +17,7 @@ const ICONS: Record<string, typeof Camera> = {
   "social-media-management": Megaphone,
 };
 
-const BASE = "https://womanoftaste.co.za";
+const BASE = "https://www.womanoftaste.co.za";
 const NAVY = "hsl(225,52%,20%)";
 const mark = { background: "linear-gradient(transparent 58%, hsl(38 70% 70% / 0.65) 58%)" };
 

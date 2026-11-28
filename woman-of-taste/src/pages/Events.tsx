@@ -115,8 +115,8 @@ export default function Events() {
         <meta name="description" content="Curated events in Johannesburg  -  private screenings, high tea, elegant soirées, spring celebrations & more. Book your seat at a Woman of Taste experience." />
         <meta property="og:title" content="Events | Woman of Taste" />
         <meta property="og:description" content="Exclusive curated events in Johannesburg. Private screenings, high teas, and more." />
-        <meta property="og:url" content="https://womanoftaste.co.za/events" />
-        <link rel="canonical" href="https://womanoftaste.co.za/events" />
+        <meta property="og:url" content="https://www.womanoftaste.co.za/events" />
+        <link rel="canonical" href="https://www.womanoftaste.co.za/events" />
       </Helmet>
 
       {/* ── Hero ── */}

@@ -43,7 +43,7 @@ export default function Explore() {
       <Helmet>
         <title>Best Restaurants & Hidden Gems in Johannesburg | WOT</title>
         <meta name="description" content="Restaurants, stays and hidden gems in Johannesburg visited by PashieB. Never sponsored. Find your next date night or girls' lunch." />
-        <link rel="canonical" href="https://womanoftaste.co.za/explore" />
+        <link rel="canonical" href="https://www.womanoftaste.co.za/explore" />
       </Helmet>
 
       <section style={{ position: "relative", overflow: "hidden", minHeight: 620, display: "flex", alignItems: "center", paddingTop: "6.5rem", paddingBottom: "4.5rem", background: NAVY, textAlign: "center" }}>

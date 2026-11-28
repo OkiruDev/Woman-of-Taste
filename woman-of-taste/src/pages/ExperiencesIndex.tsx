@@ -14,7 +14,7 @@ export default function ExperiencesIndex() {
       <Helmet>
         <title>Women's Experiences in Johannesburg | Woman of Taste</title>
         <meta name="description" content="Private screenings, sip and paint, picnics, high tea and getaways for women, curated by Woman of Taste. Book your seat." />
-        <link rel="canonical" href="https://womanoftaste.co.za/experiences" />
+        <link rel="canonical" href="https://www.womanoftaste.co.za/experiences" />
       </Helmet>
       <section className="relative min-h-[60vh] flex items-center bg-[hsl(225,52%,20%)] overflow-hidden pt-28 pb-16">
         <AnimatedBackground variant="dark" />

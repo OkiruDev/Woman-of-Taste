@@ -92,7 +92,7 @@ export default function Restaurants() {
     "@type": "CollectionPage",
     "name": "Restaurants, Experiences & Stays | Woman of Taste",
     "description": "PashieB's (Patience Bwanya) curated guide to South African restaurants, experiences and stays  -  only featuring content with 10K+ TikTok views from @pashieb_the_wot.",
-    "url": "https://womanoftaste.co.za/restaurants",
+    "url": "https://www.womanoftaste.co.za/restaurants",
     "creator": { "@type": "Person", "name": "Patience Bwanya", "alternateName": "PashieB", "sameAs": ["https://www.tiktok.com/@pashieb_the_wot"] },
   };
 
@@ -103,9 +103,9 @@ export default function Restaurants() {
         <meta name="description" content="PashieB's curated guide to restaurants, experiences & stays in Johannesburg  -  only places featured on @pashieb_the_wot TikTok. Real places, real insight." />
         <meta property="og:title" content="Restaurants, Experiences & Stays | Woman of Taste" />
         <meta property="og:description" content="South African dining, experiences and stays as featured by PashieB of Woman of Taste on TikTok  -  only the places that resonated most." />
-        <meta property="og:url" content="https://womanoftaste.co.za/restaurants" />
+        <meta property="og:url" content="https://www.womanoftaste.co.za/restaurants" />
         {featured && <meta property="og:image" content={featured.coverImage} />}
-        <link rel="canonical" href="https://womanoftaste.co.za/restaurants" />
+        <link rel="canonical" href="https://www.womanoftaste.co.za/restaurants" />
         <meta name="keywords" content="restaurants near me Johannesburg, restaurants near me Pretoria, cute date spots Johannesburg, cute date spots Pretoria, cute date spots Cape Town, date night restaurants Johannesburg, date night restaurants South Africa, best restaurants Johannesburg 2025, best restaurants Joburg, best restaurants Pretoria, best places to eat Joburg, where to eat in Johannesburg, where to eat in Pretoria, romantic restaurants Johannesburg, romantic restaurants South Africa, Woman of Taste restaurant guide, PashieB TikTok restaurants, restaurants South Africa, best restaurants South Africa, date night ideas Johannesburg, date spots near me Joburg, Sandton restaurants, Rosebank restaurants, Parkhurst restaurants, Pretoria restaurants, weekend getaway Johannesburg, things to do Johannesburg, places to eat near me South Africa, Marble Rosebank, La Madeleine Pretoria, The Saxon Hotel Sandton, SAINT Sandton, Farmhouse 58 Muldersdrift" />
         <script type="application/ld+json">{JSON.stringify(schemaOrg)}</script>
       </Helmet>

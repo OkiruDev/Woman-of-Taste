@@ -81,10 +81,10 @@ export default function Home() {
         <title>Women's Events & Experiences in South Africa | Woman of Taste</title>
         <meta name="description" content="South Africa's premium women's events  -  private screenings, high tea, dining & Women's Month celebrations in Johannesburg. Curated by Woman of Taste." />
         <meta property="og:type" content="website" />
-        <meta property="og:url" content="https://womanoftaste.co.za/" />
+        <meta property="og:url" content="https://www.womanoftaste.co.za/" />
         <meta property="og:title" content="Women's Events & Experiences in South Africa | Woman of Taste" />
         <meta property="og:description" content="South Africa's premium curated events and lifestyle experiences for women. Book your seat in Johannesburg." />
-        <meta property="og:image" content="https://womanoftaste.co.za/opengraph.jpg" />
+        <meta property="og:image" content="https://www.womanoftaste.co.za/opengraph.jpg" />
         <meta property="og:image:alt" content="Woman of Taste  -  curated experiences for women in South Africa" />
         <meta property="og:site_name" content="Woman of Taste" />
         <meta property="og:locale" content="en_ZA" />
@@ -92,8 +92,8 @@ export default function Home() {
         <meta name="twitter:site" content="@pashieb_the_wot" />
         <meta name="twitter:title" content="Women's Events & Experiences in South Africa | Woman of Taste" />
         <meta name="twitter:description" content="South Africa's premium curated events and lifestyle experiences for women. Book your seat in Johannesburg." />
-        <meta name="twitter:image" content="https://womanoftaste.co.za/opengraph.jpg" />
-        <link rel="canonical" href="https://womanoftaste.co.za/" />
+        <meta name="twitter:image" content="https://www.womanoftaste.co.za/opengraph.jpg" />
+        <link rel="canonical" href="https://www.womanoftaste.co.za/" />
       </Helmet>
       {/* ── Hero ── */}
       <section className="relative min-h-[100svh] lg:min-h-[100svh] flex items-start lg:items-center overflow-hidden bg-[#F5ECD8]">

@@ -19,7 +19,7 @@ export default function ExperienceCategory() {
       <Helmet>
         <title>{cat.seoTitle}</title>
         <meta name="description" content={cat.seoDescription} />
-        <link rel="canonical" href={`https://womanoftaste.co.za/experiences/${cat.slug}`} />
+        <link rel="canonical" href={`https://www.womanoftaste.co.za/experiences/${cat.slug}`} />
       </Helmet>
       <section className="relative min-h-[55vh] flex items-center bg-[hsl(225,52%,20%)] overflow-hidden pt-28 pb-16">
         <div className="absolute inset-0"><img src={cat.image} alt="" className="w-full h-full object-cover opacity-20" /><div className="absolute inset-0 bg-[hsl(225,52%,18%)/0.7]" /></div>

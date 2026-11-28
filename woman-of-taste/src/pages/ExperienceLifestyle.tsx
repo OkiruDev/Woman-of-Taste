@@ -25,8 +25,8 @@ export default function ExperienceLifestyle() {
         <meta name="description" content="Curated lifestyle experiences for women in South Africa  -  private dining, wine evenings, seasonal celebrations & community gatherings in Johannesburg." />
         <meta property="og:title" content="Lifestyle Experiences South Africa | Woman of Taste" />
         <meta property="og:description" content="Premium curated lifestyle experiences for women across South Africa. Discover WOT events." />
-        <meta property="og:url" content="https://womanoftaste.co.za/experiences/lifestyle" />
-        <link rel="canonical" href="https://womanoftaste.co.za/experiences/lifestyle" />
+        <meta property="og:url" content="https://www.womanoftaste.co.za/experiences/lifestyle" />
+        <link rel="canonical" href="https://www.womanoftaste.co.za/experiences/lifestyle" />
       </Helmet>
 
       {/* Hero */}

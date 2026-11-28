@@ -73,9 +73,9 @@ export default function RestaurantPost() {
       "@context": "https://schema.org",
       "@type": "BreadcrumbList",
       "itemListElement": [
-        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://womanoftaste.co.za" },
-        { "@type": "ListItem", "position": 2, "name": "Explore", "item": "https://womanoftaste.co.za/explore" },
-        { "@type": "ListItem", "position": 3, "name": place.name, "item": `https://womanoftaste.co.za/explore/${place.slug}` },
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.womanoftaste.co.za" },
+        { "@type": "ListItem", "position": 2, "name": "Explore", "item": "https://www.womanoftaste.co.za/explore" },
+        { "@type": "ListItem", "position": 3, "name": place.name, "item": `https://www.womanoftaste.co.za/explore/${place.slug}` },
       ]
     };
 
@@ -85,8 +85,8 @@ export default function RestaurantPost() {
       "headline": `${place.name}  -  ${place.city} ${place.category} Insight | Woman of Taste`,
       "description": place.excerpt,
       "author": { "@type": "Person", "name": "Patience Bwanya", "alternateName": "PashieB", "sameAs": ["https://www.tiktok.com/@pashieb_the_wot"] },
-      "publisher": { "@type": "Organization", "name": "Woman of Taste", "url": "https://womanoftaste.co.za" },
-      "url": `https://womanoftaste.co.za/restaurants/${place.slug}`,
+      "publisher": { "@type": "Organization", "name": "Woman of Taste", "url": "https://www.womanoftaste.co.za" },
+      "url": `https://www.womanoftaste.co.za/restaurants/${place.slug}`,
       "datePublished": place.datePosted,
       ...(!resolvePhoto(place).standIn ? { "image": resolvePhoto(place).src } : {}),
     };
@@ -165,11 +165,11 @@ export default function RestaurantPost() {
         <meta name="description" content={place.excerpt} />
         <meta property="og:title" content={`${place.name}  -  ${place.city} ${place.category} | Woman of Taste`} />
         <meta property="og:description" content={place.excerpt} />
-        <meta property="og:url" content={`https://womanoftaste.co.za/restaurants/${place.slug}`} />
-        <meta property="og:image" content={(!resolvePhoto(place).standIn && resolvePhoto(place).src) || "https://womanoftaste.co.za/opengraph.jpg"} />
+        <meta property="og:url" content={`https://www.womanoftaste.co.za/restaurants/${place.slug}`} />
+        <meta property="og:image" content={(!resolvePhoto(place).standIn && resolvePhoto(place).src) || "https://www.womanoftaste.co.za/opengraph.jpg"} />
         <meta property="og:type" content="article" />
         <meta name="twitter:card" content="summary_large_image" />
-        <link rel="canonical" href={`https://womanoftaste.co.za/restaurants/${place.slug}`} />
+        <link rel="canonical" href={`https://www.womanoftaste.co.za/restaurants/${place.slug}`} />
         <meta name="keywords" content={[
           ...place.seoKeywords,
           `${place.name} ${place.city}`,

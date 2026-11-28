@@ -1,4 +1,5 @@
 import React from "react";
+import trackedLinks from "@/data/trackedLinks.json";
 
 /**
  * Every mention of Hey Teammate on the site links here, with UTM parameters so traffic and
@@ -15,6 +16,10 @@ const UTM = {
 
 /** `placement` says which mention was clicked, e.g. "services-plan-heading", so each can be compared. */
 export function heyTeammateUrl(placement: string): string {
+  // A tracked link generated in BizBrain, keyed by placement, is used exactly as written. Until BizBrain supplies
+  // one, the default parameters below keep the traffic attributable.
+  const fromBizBrain = (trackedLinks as Record<string, string>)[placement];
+  if (fromBizBrain) return fromBizBrain;
   const url = new URL(HEY_TEAMMATE_BASE);
   Object.entries(UTM).forEach(([k, v]) => url.searchParams.set(k, v));
   url.searchParams.set("utm_content", placement);

@@ -174,7 +174,15 @@ export const faqsByPage: Record<string, FAQItem[]> = {
     },
     {
       q: "How much does it cost to work with Woman of Taste?",
-      a: "Pricing depends on the scope  -  a feature, event partnership, content package or curated experience all have different requirements. Contact us with your goals and timeline, and we'll recommend the most suitable option.",
+      a: "Our monthly plan is R999 per month and covers website design, SEO optimisation, access to BizBrain for your events, invoicing and accounts, domain registration and business email. Social media management is added separately and is done through Hey Teammate, from R699 per month. For features, event partnerships, content packages and curated experiences, pricing depends on the scope, so contact us with your goals and timeline.",
+    },
+    {
+      q: "What is included in the R999 monthly plan?",
+      a: "Website design, SEO optimisation, access to BizBrain to manage your business events as projects along with your invoicing and accounts, domain registration and business email.",
+    },
+    {
+      q: "How does social media management work, and what does it cost?",
+      a: "Our team manages your social media using Hey Teammate, an AI teammate for social media, reviews and admin. When you take it, the cost of your Hey Teammate plan is added to your monthly fee. Hey Teammate plans start from R699 per month, so the total with the R999 plan starts from R1 698 per month.",
     },
   ],
 

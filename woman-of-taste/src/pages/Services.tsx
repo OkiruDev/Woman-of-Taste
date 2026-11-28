@@ -1,7 +1,7 @@
 import { Helmet } from "react-helmet-async";
 import { motion } from "framer-motion";
 import { Link } from "wouter";
-import { ArrowRight, Camera, Megaphone, Sparkles } from "lucide-react";
+import { ArrowRight, Camera, Check, Megaphone, Sparkles } from "lucide-react";
 import Layout from "@/components/Layout";
 import AnimatedBackground from "@/components/AnimatedBackground";
 import FAQ from "@/components/FAQ";
@@ -35,6 +35,14 @@ const offers = [
     outcome: "More bookings from women who spend with intention.",
     cta: "Get seen",
   },
+];
+
+const planIncludes = [
+  "Website design",
+  "SEO optimisation",
+  "Access to BizBrain to manage your business events as projects, plus your invoicing and accounts",
+  "Domain registration",
+  "Business email",
 ];
 
 export default function Services() {
@@ -93,7 +101,59 @@ export default function Services() {
         </div>
       </section>
 
-      <section className="py-20 bg-white">
+      <section className="py-24 bg-white" id="monthly-plan">
+        <div className="max-w-6xl mx-auto px-6 lg:px-12">
+          <div className="text-center max-w-3xl mx-auto mb-14">
+            <span className="font-sans text-[11px] font-semibold tracking-[0.3em] uppercase text-[hsl(38,58%,44%)] mb-4 block">Monthly plan</span>
+            <h2 className="font-serif text-4xl sm:text-5xl font-light text-[hsl(225,52%,20%)] leading-tight mb-5">
+              Everything your business needs online, for one monthly price
+            </h2>
+            <p className="font-sans text-base text-[hsl(28,16%,28%)] leading-relaxed">
+              Your website, your search presence, your domain and email, and the tools to run your events, invoicing and accounts, looked after in one plan.
+            </p>
+          </div>
+
+          <div className="grid lg:grid-cols-[1.15fr_1fr] gap-8 items-stretch">
+            <div className="bg-[hsl(225,52%,20%)] rounded-3xl p-8 sm:p-10 text-[hsl(40,30%,97%)] flex flex-col">
+              <p className="font-sans text-[10px] font-semibold tracking-[0.25em] uppercase text-[hsl(38,58%,68%)] mb-3">Woman of Taste services</p>
+              <p className="lining-nums font-serif font-light text-6xl text-[hsl(38,58%,66%)] leading-none mb-1">R999</p>
+              <p className="font-sans text-sm text-[hsl(40,20%,82%)] mb-8">per month</p>
+              <ul className="space-y-3 mb-8">
+                {planIncludes.map((it) => (
+                  <li key={it} className="font-sans text-sm text-[hsl(40,20%,90%)] flex gap-3 leading-relaxed">
+                    <Check size={18} strokeWidth={2} className="shrink-0 mt-0.5 text-[hsl(38,58%,66%)]" />
+                    <span>{it}</span>
+                  </li>
+                ))}
+              </ul>
+              <div className="mt-auto">
+                <Link href="/contact">
+                  <button className="font-sans text-[11px] font-semibold tracking-widest uppercase px-8 py-4 bg-[hsl(38,58%,54%)] text-[hsl(225,52%,14%)] rounded-full hover:bg-[hsl(38,58%,60%)] transition-colors shadow-lg inline-flex items-center gap-2">
+                    Get started <ArrowRight size={14} />
+                  </button>
+                </Link>
+              </div>
+            </div>
+
+            <div className="bg-[hsl(38,35%,96%)] rounded-3xl p-8 sm:p-10 border border-[hsl(38,58%,54%)] flex flex-col">
+              <p className="font-sans text-[10px] font-semibold tracking-[0.25em] uppercase text-[hsl(225,52%,20%)] mb-3">Add social media management</p>
+              <h3 className="font-serif text-3xl font-light text-[hsl(225,52%,20%)] mb-4">Done through Hey Teammate</h3>
+              <p className="lining-nums font-serif font-light text-5xl text-[hsl(225,52%,20%)] leading-none mb-1">from R699</p>
+              <p className="font-sans text-sm text-[hsl(28,16%,32%)] mb-6">per month</p>
+              <p className="font-sans text-sm text-[hsl(28,16%,28%)] leading-relaxed mb-4">
+                Our team manages your social media using Hey Teammate, an AI teammate for social media, reviews and admin. When you take it, the cost of your Hey Teammate plan is added to your monthly fee. Plans start from R699 per month.
+              </p>
+              <p className="font-sans text-xs text-[hsl(28,16%,38%)] leading-relaxed mb-6">Hey Teammate sets its own plan prices.</p>
+              <div className="mt-auto border-t border-[hsl(36,16%,82%)] pt-5">
+                <p className="font-sans text-[10px] font-semibold tracking-[0.2em] uppercase text-[hsl(28,16%,38%)] mb-1">With social media management</p>
+                <p className="lining-nums font-serif text-3xl font-light text-[hsl(225,52%,20%)]">from R1&nbsp;698 <span className="font-sans text-sm text-[hsl(28,16%,32%)]">per month</span></p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="py-20 bg-[hsl(38,35%,96%)]">
         <div className="max-w-5xl mx-auto px-6 lg:px-12 text-center">
           <h2 className="font-serif text-4xl font-light text-[hsl(225,52%,20%)] mb-4">Our promise</h2>
           <p className="font-sans text-base text-[hsl(28,16%,28%)] leading-relaxed max-w-3xl mx-auto">

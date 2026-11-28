@@ -3,7 +3,8 @@ import CoverImage from "@/components/CoverImage";
 import { resolveCover } from "@/lib/placeLinks";
 import { useState, useEffect } from "react";
 import { Helmet } from "react-helmet-async";
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
+import RoomScene from "@/components/RoomScene";
 import { Link } from "wouter";
 import { MapPin, ArrowRight, Filter, Play, ShieldCheck } from "lucide-react";
 import Layout from "@/components/Layout";
@@ -24,6 +25,7 @@ const PRICE_LABEL: Record<string, string> = { R: "Budget", RR: "Mid-range", RRR:
 function fmtViews(n: number) { if (n >= 1000000) return `${(n / 1000000).toFixed(1)}M`; if (n >= 1000) return `${(n / 1000).toFixed(n >= 10000 ? 0 : 1)}K`; return String(n); }
 
 export default function Explore() {
+  const reduce = useReducedMotion();
   const [places, setPlaces] = useState<any[]>([]);
   const [loading, setLoading] = useState(true);
   const [activeCategory, setActiveCategory] = useState("All");
@@ -45,12 +47,18 @@ export default function Explore() {
         <link rel="canonical" href="https://womanoftaste.co.za/explore" />
       </Helmet>
 
-      <section style={{ paddingTop: "6rem", paddingBottom: "3.5rem", background: NAVY, textAlign: "center" }}>
-        <motion.div initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} style={{ maxWidth: 760, margin: "0 auto", padding: "0 1.5rem" }}>
-          <p style={{ fontFamily: "Raleway, sans-serif", fontSize: "0.7rem", fontWeight: 700, letterSpacing: "0.2em", textTransform: "uppercase", color: GOLD, marginBottom: "1rem" }}>The Plug · Explore</p>
-          <h1 style={{ fontFamily: "Cormorant Garamond, serif", fontSize: "clamp(2.6rem, 6vw, 4rem)", fontWeight: 500, color: "white", lineHeight: 1.1, marginBottom: "1.25rem" }}>The places worth your time.</h1>
-          <p style={{ fontFamily: "Raleway, sans-serif", fontSize: "0.95rem", color: "rgba(255,255,255,0.74)", lineHeight: 1.8, maxWidth: 560, margin: "0 auto 1.5rem" }}>Every restaurant, stay and hidden gem here was visited by PashieB first. No paid listings. Just honest insight from the Woman of Taste community.</p>
-          <div style={{ display: "inline-flex", alignItems: "center", gap: 8, color: "rgba(255,255,255,0.72)", fontFamily: "Raleway, sans-serif", fontSize: "0.75rem", letterSpacing: "0.08em", textTransform: "uppercase" }}><ShieldCheck size={14} color="hsl(225,52%,20%)" /> Personally visited · Never sponsored</div>
+      <section style={{ position: "relative", overflow: "hidden", minHeight: 580, display: "flex", alignItems: "center", paddingTop: "6.5rem", paddingBottom: "4.5rem", background: NAVY, textAlign: "center" }}>
+        <RoomScene />
+        <motion.div initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} style={{ position: "relative", zIndex: 2, width: "100%", maxWidth: 760, margin: "0 auto", padding: "0 1.5rem" }}>
+          {/* the title block floats; its shadow on the floor shrinks as it rises */}
+          <motion.div animate={reduce ? undefined : { y: [0, -12, 0] }} transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}>
+            <p style={{ fontFamily: "Raleway, sans-serif", fontSize: "0.7rem", fontWeight: 700, letterSpacing: "0.2em", textTransform: "uppercase", color: GOLD, marginBottom: "1rem", textShadow: "0 6px 14px rgba(0,0,0,0.5)" }}>The Plug · Explore</p>
+            <h1 style={{ fontFamily: "Cormorant Garamond, serif", fontSize: "clamp(2.6rem, 6vw, 4rem)", fontWeight: 500, color: "white", lineHeight: 1.1, marginBottom: "1.25rem", textShadow: "0 2px 0 rgba(255,255,255,0.10), 0 16px 28px rgba(0,0,0,0.55), 0 36px 64px rgba(0,0,0,0.45)" }}>The places worth your time.</h1>
+            <p style={{ fontFamily: "Raleway, sans-serif", fontSize: "0.95rem", color: "rgba(255,255,255,0.8)", lineHeight: 1.8, maxWidth: 560, margin: "0 auto", textShadow: "0 8px 18px rgba(0,0,0,0.55)" }}>Every restaurant, stay and hidden gem here was visited by PashieB first. No paid listings. Just honest insight from the Woman of Taste community.</p>
+          </motion.div>
+          <motion.div aria-hidden="true" animate={reduce ? undefined : { scaleX: [1, 0.78, 1], opacity: [0.75, 0.38, 0.75] }} transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
+            style={{ width: 340, maxWidth: "70%", height: 26, margin: "1.6rem auto 1.1rem", borderRadius: "50%", background: "radial-gradient(ellipse at center, rgba(0,0,0,0.6) 0%, rgba(0,0,0,0) 70%)", filter: "blur(5px)" }} />
+          <div style={{ display: "inline-flex", alignItems: "center", gap: 8, color: "rgba(255,255,255,0.8)", fontFamily: "Raleway, sans-serif", fontSize: "0.75rem", letterSpacing: "0.08em", textTransform: "uppercase" }}><ShieldCheck size={14} color={GOLD} /> Personally visited · Never sponsored</div>
         </motion.div>
       </section>
 

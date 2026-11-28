@@ -1,6 +1,5 @@
 import { apiUrl } from "@/lib/api";
 import CoverImage from "@/components/CoverImage";
-import { resolveCover } from "@/lib/placeLinks";
 import { placeLocation } from "@/lib/placeLocation";
 import { useState, useEffect } from "react";
 import { Helmet } from "react-helmet-async";
@@ -142,7 +141,7 @@ export default function Restaurants() {
             <motion.div whileHover={{ y: -4 }} className="explore-featured"
               style={{ borderRadius: 20, overflow: "hidden", display: "grid", gridTemplateColumns: "1fr 1fr", background: "white", boxShadow: "0 4px 32px rgba(0,0,0,0.1)", cursor: "pointer" }}>
               <div style={{ position: "relative", minHeight: 360 }}>
-                <CoverImage src={resolveCover(featured)} alt={featured.name} style={{ width: "100%", height: "100%", objectFit: "cover", position: "absolute", inset: 0, display: "block" }} />
+                <CoverImage place={featured} alt={featured.name} style={{ width: "100%", height: "100%", objectFit: "cover", position: "absolute", inset: 0, display: "block" }} />
                 <div style={{ position: "absolute", inset: 0, background: "linear-gradient(135deg, rgba(25,35,80,0.25) 0%, transparent 60%)" }} />
                 <div style={{ position: "absolute", top: 16, left: 16 }}><CategoryBadge category={featured.category} /></div>
                 <div style={{ position: "absolute", bottom: 16, left: 16 }}><ViewBadge views={featured.tiktokViews} /></div>
@@ -198,7 +197,7 @@ export default function Restaurants() {
                   <motion.article whileHover={{ y: -5, boxShadow: "0 12px 40px rgba(0,0,0,0.12)" }}
                     style={{ background: "white", borderRadius: 18, overflow: "hidden", boxShadow: "0 2px 14px rgba(0,0,0,0.07)", cursor: "pointer", height: "100%", display: "flex", flexDirection: "column" }}>
                     <div style={{ position: "relative", height: 220 }}>
-                      <CoverImage src={resolveCover(place)} alt={place.name} style={{ width: "100%", height: "100%", objectFit: "cover" }} />
+                      <CoverImage place={place} alt={place.name} style={{ width: "100%", height: "100%", objectFit: "cover" }} />
                       <div style={{ position: "absolute", inset: 0, background: "linear-gradient(to bottom, transparent 35%, rgba(0,0,0,0.6))" }} />
                       <div style={{ position: "absolute", top: 12, left: 14 }}><CategoryBadge category={place.category} /></div>
                       <div style={{ position: "absolute", bottom: 12, left: 14, right: 14, display: "flex", justifyContent: "space-between", alignItems: "flex-end" }}>

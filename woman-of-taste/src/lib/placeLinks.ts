@@ -1,4 +1,5 @@
 import links from "@/data/placeLinks.json";
+import { standInFor } from "@/lib/standIn";
 
 export type PlaceLinks = {
   website?: string;
@@ -22,7 +23,17 @@ export function getPlaceLinks(slug: string): PlaceLinks {
   return (links as Record<string, PlaceLinks>)[slug] ?? {};
 }
 
-/** Verified links win over whatever is stored in the database. */
-export function resolveCover(place: { slug: string; coverImage?: string | null }): string {
-  return getPlaceLinks(place.slug).image || place.coverImage || "";
+export type PlacePhoto = { src: string; standIn: boolean };
+
+/**
+ * The photo to show for a place. A real photo is one from the venue's own website (placeLinks) or a non-stock
+ * cover set in the admin. Anything else, including a stock photo stored in the database, is replaced by a
+ * stand-in picked by type, and flagged so it is shown with a "Stand-in photo" tag.
+ */
+export function resolvePhoto(place: { slug: string; name?: string | null; category?: string | null; cuisine?: string | null; coverImage?: string | null }): PlacePhoto {
+  const real = getPlaceLinks(place.slug).image;
+  if (real) return { src: real, standIn: false };
+  const stored = place.coverImage || "";
+  if (stored && !/images\.unsplash\.com/.test(stored)) return { src: stored, standIn: false };
+  return { src: standInFor(place), standIn: true };
 }

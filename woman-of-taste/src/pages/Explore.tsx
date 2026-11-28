@@ -1,10 +1,8 @@
 import { apiUrl } from "@/lib/api";
 import CoverImage from "@/components/CoverImage";
-import { resolveCover } from "@/lib/placeLinks";
 import { useState, useEffect } from "react";
 import { Helmet } from "react-helmet-async";
 import { motion, useReducedMotion } from "framer-motion";
-import RoomScene from "@/components/RoomScene";
 import { Link } from "wouter";
 import { MapPin, ArrowRight, Filter, Play, ShieldCheck } from "lucide-react";
 import Layout from "@/components/Layout";
@@ -23,6 +21,9 @@ const CATEGORY_TABS = [
 const CATEGORY_COLOR: Record<string, string> = { Restaurant: NAVY, Experience: "#7c3aed", Stay: "#065f46" };
 const PRICE_LABEL: Record<string, string> = { R: "Budget", RR: "Mid-range", RRR: "Upscale", RRRR: "Fine Dining" };
 function fmtViews(n: number) { if (n >= 1000000) return `${(n / 1000000).toFixed(1)}M`; if (n >= 1000) return `${(n / 1000).toFixed(n >= 10000 ? 0 : 1)}K`; return String(n); }
+
+// The hero picture: a still image of a room with depth, in the brand colours. Change this path to swap it.
+const HERO_ROOM = "/images/explore-room.jpg";
 
 export default function Explore() {
   const reduce = useReducedMotion();
@@ -47,18 +48,26 @@ export default function Explore() {
         <link rel="canonical" href="https://womanoftaste.co.za/explore" />
       </Helmet>
 
-      <section style={{ position: "relative", overflow: "hidden", minHeight: 580, display: "flex", alignItems: "center", paddingTop: "6.5rem", paddingBottom: "4.5rem", background: NAVY, textAlign: "center" }}>
-        <RoomScene />
-        <motion.div initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} style={{ position: "relative", zIndex: 2, width: "100%", maxWidth: 760, margin: "0 auto", padding: "0 1.5rem" }}>
-          {/* the title block floats; its shadow on the floor shrinks as it rises */}
-          <motion.div animate={reduce ? undefined : { y: [0, -12, 0] }} transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}>
-            <p style={{ fontFamily: "Raleway, sans-serif", fontSize: "0.7rem", fontWeight: 700, letterSpacing: "0.2em", textTransform: "uppercase", color: GOLD, marginBottom: "1rem", textShadow: "0 6px 14px rgba(0,0,0,0.5)" }}>The Plug · Explore</p>
-            <h1 style={{ fontFamily: "Cormorant Garamond, serif", fontSize: "clamp(2.6rem, 6vw, 4rem)", fontWeight: 500, color: "white", lineHeight: 1.1, marginBottom: "1.25rem", textShadow: "0 2px 0 rgba(255,255,255,0.10), 0 16px 28px rgba(0,0,0,0.55), 0 36px 64px rgba(0,0,0,0.45)" }}>The places worth your time.</h1>
-            <p style={{ fontFamily: "Raleway, sans-serif", fontSize: "0.95rem", color: "rgba(255,255,255,0.8)", lineHeight: 1.8, maxWidth: 560, margin: "0 auto", textShadow: "0 8px 18px rgba(0,0,0,0.55)" }}>Every restaurant, stay and hidden gem here was visited by PashieB first. No paid listings. Just honest insight from the Woman of Taste community.</p>
-          </motion.div>
-          <motion.div aria-hidden="true" animate={reduce ? undefined : { scaleX: [1, 0.78, 1], opacity: [0.75, 0.38, 0.75] }} transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
-            style={{ width: 340, maxWidth: "70%", height: 26, margin: "1.6rem auto 1.1rem", borderRadius: "50%", background: "radial-gradient(ellipse at center, rgba(0,0,0,0.6) 0%, rgba(0,0,0,0) 70%)", filter: "blur(5px)" }} />
-          <div style={{ display: "inline-flex", alignItems: "center", gap: 8, color: "rgba(255,255,255,0.8)", fontFamily: "Raleway, sans-serif", fontSize: "0.75rem", letterSpacing: "0.08em", textTransform: "uppercase" }}><ShieldCheck size={14} color={GOLD} /> Personally visited · Never sponsored</div>
+      <section style={{ position: "relative", overflow: "hidden", minHeight: 620, display: "flex", alignItems: "center", paddingTop: "6.5rem", paddingBottom: "4.5rem", background: NAVY, textAlign: "center" }}>
+        {/* a still photograph of a room with depth */}
+        <img src={HERO_ROOM} alt="" aria-hidden="true" style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover", objectPosition: "50% 28%" }} />
+        <div aria-hidden="true" style={{ position: "absolute", inset: 0, background: "linear-gradient(180deg, rgba(12,20,50,0.26) 0%, rgba(12,20,50,0.14) 45%, rgba(12,20,50,0.48) 100%)" }} />
+        <div aria-hidden="true" style={{ position: "absolute", inset: 0, background: "radial-gradient(ellipse 42% 46% at 50% 50%, rgba(10,16,42,0.52) 0%, rgba(10,16,42,0) 100%), radial-gradient(ellipse at 50% 50%, rgba(8,12,30,0) 45%, rgba(8,12,30,0.4) 100%)" }} />
+        <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} style={{ position: "relative", zIndex: 2, width: "100%", maxWidth: 760, margin: "0 auto", padding: "0 1.5rem" }}>
+          <p style={{ fontFamily: "Raleway, sans-serif", fontSize: "0.7rem", fontWeight: 700, letterSpacing: "0.2em", textTransform: "uppercase", color: GOLD, marginBottom: "1rem", textShadow: "3px 6px 12px rgba(0,0,0,0.6)" }}>The Plug · Explore</p>
+          {/* the title floats just above the room, and casts a shadow on it */}
+          <div style={{ position: "relative", marginBottom: "1.25rem" }}>
+            <motion.h1 aria-hidden="true"
+              animate={reduce ? undefined : { x: [10, 12, 10], y: [24, 27, 24], opacity: [0.7, 0.6, 0.7], filter: ["blur(9px)", "blur(11px)", "blur(9px)"] }}
+              transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }}
+              style={{ ...{ fontFamily: "Cormorant Garamond, serif", fontSize: "clamp(2.6rem, 6vw, 4rem)", fontWeight: 500, lineHeight: 1.1, margin: 0 }, position: "absolute", inset: 0, color: "rgba(4,8,22,1)", x: 10, y: 24, opacity: 0.7, filter: "blur(9px)", userSelect: "none", pointerEvents: "none" }}>The places worth your time.</motion.h1>
+            <motion.h1
+              animate={reduce ? undefined : { y: [0, -4, 0] }}
+              transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }}
+              style={{ ...{ fontFamily: "Cormorant Garamond, serif", fontSize: "clamp(2.6rem, 6vw, 4rem)", fontWeight: 500, lineHeight: 1.1, margin: 0 }, position: "relative", color: "white", textShadow: "0 2px 3px rgba(0,0,0,0.35)" }}>The places worth your time.</motion.h1>
+          </div>
+          <p style={{ fontFamily: "Raleway, sans-serif", fontSize: "0.95rem", color: "rgba(255,255,255,0.88)", lineHeight: 1.8, maxWidth: 560, margin: "0 auto 1.5rem", textShadow: "3px 6px 14px rgba(0,0,0,0.65)" }}>Every restaurant, stay and hidden gem here was visited by PashieB first. No paid listings. Just honest insight from the Woman of Taste community.</p>
+          <div style={{ display: "inline-flex", alignItems: "center", gap: 8, color: "rgba(255,255,255,0.88)", fontFamily: "Raleway, sans-serif", fontSize: "0.75rem", letterSpacing: "0.08em", textTransform: "uppercase", textShadow: "2px 4px 10px rgba(0,0,0,0.6)" }}><ShieldCheck size={14} color={GOLD} /> Personally visited · Never sponsored</div>
         </motion.div>
       </section>
 
@@ -69,7 +78,7 @@ export default function Explore() {
           <Link href={`/explore/${featured.slug}`} style={{ textDecoration: "none" }}>
             <motion.div whileHover={{ y: -4 }} className="explore-featured" style={{ borderRadius: 20, overflow: "hidden", display: "grid", gridTemplateColumns: "1fr 1fr", background: "white", boxShadow: "0 4px 32px rgba(0,0,0,0.1)" }}>
               <div style={{ position: "relative", minHeight: 360 }}>
-                <CoverImage src={resolveCover(featured)} alt={featured.name} style={{ width: "100%", height: "100%", objectFit: "cover", position: "absolute", inset: 0 }} />
+                <CoverImage place={featured} alt={featured.name} style={{ width: "100%", height: "100%", objectFit: "cover", position: "absolute", inset: 0 }} />
                 <div style={{ position: "absolute", top: 16, left: 16 }}><span style={{ background: `${CATEGORY_COLOR[featured.category] || NAVY}18`, color: CATEGORY_COLOR[featured.category] || NAVY, border: `1px solid ${CATEGORY_COLOR[featured.category] || NAVY}30`, padding: "3px 10px", borderRadius: 99, fontSize: "0.7rem", fontWeight: 700, fontFamily: "Raleway, sans-serif" }}>{featured.category}</span></div>
                 <div style={{ position: "absolute", bottom: 16, left: 16 }}><span style={{ display: "inline-flex", alignItems: "center", gap: 4, color: "white", fontSize: "0.7rem", fontWeight: 700, fontFamily: "Raleway, sans-serif" }}><Play size={11} color="white" />{fmtViews(featured.tiktokViews)} views</span></div>
               </div>
@@ -101,7 +110,7 @@ export default function Explore() {
                 <Link href={`/explore/${place.slug}`} style={{ textDecoration: "none" }}>
                   <article style={{ background: "white", borderRadius: 18, overflow: "hidden", boxShadow: "0 2px 14px rgba(0,0,0,0.07)", height: "100%" }}>
                     <div style={{ position: "relative", height: 220 }}>
-                      <CoverImage src={resolveCover(place)} alt={place.name} style={{ width: "100%", height: "100%", objectFit: "cover" }} />
+                      <CoverImage place={place} alt={place.name} style={{ width: "100%", height: "100%", objectFit: "cover" }} />
                       <div style={{ position: "absolute", top: 12, left: 14 }}><span style={{ color: "white", fontSize: "0.7rem", fontWeight: 700, fontFamily: "Raleway, sans-serif", letterSpacing: "0.04em" }}>{place.category}</span></div>
                       <div style={{ position: "absolute", bottom: 12, left: 14, right: 14, display: "flex", justifyContent: "space-between", alignItems: "flex-end" }}>
                         <div><p style={{ fontFamily: "Cormorant Garamond, serif", fontSize: "1.4rem", color: "white", fontWeight: 700, margin: 0 }}>{place.name}</p><div style={{ display: "flex", alignItems: "center", gap: 5, marginTop: 4 }}><MapPin size={10} color="rgba(255,255,255,0.85)" /><span style={{ fontFamily: "Raleway, sans-serif", fontSize: "0.7rem", color: "rgba(255,255,255,0.85)" }}>{place.neighborhood}, {place.city}</span></div></div>

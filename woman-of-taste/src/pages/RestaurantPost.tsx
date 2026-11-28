@@ -6,7 +6,7 @@ import { motion } from "framer-motion";
 import { Link, useParams } from "wouter";
 import { MapPin, Clock, ExternalLink, ArrowLeft, ArrowRight, Play, CheckCircle, Instagram, Facebook, Twitter, Globe } from "lucide-react";
 import CoverImage from "@/components/CoverImage";
-import { getPlaceLinks, resolveCover } from "@/lib/placeLinks";
+import { getPlaceLinks, resolvePhoto } from "@/lib/placeLinks";
 import { withUtm, trackOutbound, type OutboundKind } from "@/lib/outbound";
 import Layout from "@/components/Layout";
 
@@ -88,7 +88,7 @@ export default function RestaurantPost() {
       "publisher": { "@type": "Organization", "name": "Woman of Taste", "url": "https://womanoftaste.co.za" },
       "url": `https://womanoftaste.co.za/restaurants/${place.slug}`,
       "datePublished": place.datePosted,
-      ...(place.coverImage ? { "image": place.coverImage } : {}),
+      ...(!resolvePhoto(place).standIn ? { "image": resolvePhoto(place).src } : {}),
     };
 
     const scripts = [
@@ -166,7 +166,7 @@ export default function RestaurantPost() {
         <meta property="og:title" content={`${place.name}  -  ${place.city} ${place.category} | Woman of Taste`} />
         <meta property="og:description" content={place.excerpt} />
         <meta property="og:url" content={`https://womanoftaste.co.za/restaurants/${place.slug}`} />
-        <meta property="og:image" content={resolveCover(place) || "https://womanoftaste.co.za/opengraph.jpg"} />
+        <meta property="og:image" content={(!resolvePhoto(place).standIn && resolvePhoto(place).src) || "https://womanoftaste.co.za/opengraph.jpg"} />
         <meta property="og:type" content="article" />
         <meta name="twitter:card" content="summary_large_image" />
         <link rel="canonical" href={`https://womanoftaste.co.za/restaurants/${place.slug}`} />
@@ -217,7 +217,7 @@ export default function RestaurantPost() {
 
       {/* Hero */}
       <div style={{ position: "relative", height: "clamp(300px, 50vh, 500px)", overflow: "hidden" }}>
-        <CoverImage src={resolveCover(place)} alt={place.name} style={{ width: "100%", height: "100%", objectFit: "cover" }} />
+        <CoverImage place={place} tag="bottom-right" alt={place.name} style={{ width: "100%", height: "100%", objectFit: "cover" }} />
         <div style={{ position: "absolute", inset: 0, background: "linear-gradient(to bottom, rgba(0,0,0,0.2) 0%, rgba(0,0,0,0.72) 100%)" }} />
         <div style={{ position: "absolute", inset: 0, display: "flex", flexDirection: "column", justifyContent: "flex-end", padding: "2.5rem 2rem" }}>
           <div style={{ maxWidth: 760, margin: "0 auto", width: "100%" }}>
@@ -416,7 +416,7 @@ export default function RestaurantPost() {
                 <Link key={r.slug} href={`/restaurants/${r.slug}`} style={{ textDecoration: "none" }}>
                   <motion.div whileHover={{ y: -4 }} style={{ background: "white", borderRadius: 16, overflow: "hidden", boxShadow: "0 2px 12px rgba(0,0,0,0.07)", cursor: "pointer" }}>
                     <div style={{ position: "relative", height: 170 }}>
-                      <CoverImage src={resolveCover(r)} alt={r.name} style={{ width: "100%", height: "100%", objectFit: "cover" }} />
+                      <CoverImage place={r} alt={r.name} style={{ width: "100%", height: "100%", objectFit: "cover" }} />
                       <div style={{ position: "absolute", inset: 0, background: "linear-gradient(to bottom, transparent 40%, rgba(0,0,0,0.55))" }} />
                       <div style={{ position: "absolute", bottom: 12, left: 14, right: 14, display: "flex", justifyContent: "space-between", alignItems: "flex-end" }}>
                         <div>

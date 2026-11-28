@@ -12,68 +12,93 @@ export interface BlogPost {
 
 export const blogPosts: BlogPost[] = [
   {
-    slug: "december-in-south-africa-food-festivals-budget-friendly-ideas",
-    title: "December in South Africa: Food, Festivals and Budget-Friendly Ways to Slow Down",
+    slug: "things-to-do-in-johannesburg-december-2026",
+    title: "Things to Do in Johannesburg This December 2026: Events, Restaurants and Budget-Friendly Ideas",
     category: "Lifestyle",
     date: "28 November 2026",
-    readTime: "5 min read",
-    featured: false,
+    readTime: "7 min read",
+    featured: true,
     excerpt:
-      "Money is tight, the fuel price is expected to drop, and you deserve a proper break. Food festivals to know about, budget-friendly things to do and ideas for a December that lets you breathe.",
+      "What is on in December 2026, including The December Braai and the Padkos Food Truck Festival, plus our latest video from the dinner club at La Trinita in Kyalami, date night, girls' night out and brunch spots from our Explore guide, budget-friendly ideas and ways to rest.",
     coverImageUrl: "/images/moment-whatsfordinner.jpeg",
     content: `
-<p>Money is tight for a lot of us this year, and December has a way of making it feel tighter. The festive calendar fills up, the group chats start planning, and somewhere in the middle of it all you are quietly working out what you can actually afford. If that is you, this guide is for you. Good food, a proper break and a December you enjoy do not have to cost a fortune.</p>
+<p>Looking for things to do in Johannesburg this December? Money is tight for a lot of us this year, and December has a way of making it feel tighter. The festive calendar fills up, the group chats start planning, and somewhere in the middle of it all you are quietly working out what you can actually afford. This guide pulls together what is on in December, where we recommend eating and spending time, and how to do it without overspending. It is also meant to help you rest, because you have earned that too.</p>
 
-<h2>Some good news at the pumps</h2>
+<div class="wot-featured-post" style="border:1px solid hsl(38,58%,54%);border-radius:24px;background:linear-gradient(180deg,#fff,hsl(40,40%,98%));padding:1.6rem 1.6rem 1.4rem;margin:0 0 2rem;box-shadow:0 18px 36px -22px rgba(28,20,12,0.4)">
+<p style="margin:0 0 .35rem;font-size:.7rem;font-weight:700;letter-spacing:.25em;text-transform:uppercase;color:hsl(38,58%,40%)">Latest from Woman of Taste</p>
+<h3 style="margin:0 0 .6rem;font-family:'Cormorant Garamond',serif;font-size:1.7rem;font-weight:500;color:hsl(225,52%,20%)">The dinner club at La Trinita, Kyalami</h3>
+<p style="margin:0 0 1rem">PashieB's newest video takes you to the dinner club at Ristorante La Trinita, an Italian restaurant in Kyalami Downs Shopping Centre. Watch it for a first look, and see why Kyalami deserves a spot on your December list.</p>
+<p style="margin:0"><a class="wot-cta wot-cta-gold" href="https://www.tiktok.com/@pashieb_the_wot/video/7709949915832667400" target="_blank" rel="noopener noreferrer">Watch the video on TikTok</a></p>
+</div>
 
-<p>Early estimates based on Central Energy Fund data point to a petrol price cut in December, while diesel is expected to go up. Reports from <a href="https://www.ewn.co.za/2026/11/10/petrol-prices-could-drop-by-more-than-r150-a-litre-in-december" target="_blank" rel="noopener noreferrer">EWN</a> and <a href="https://businesstech.co.za/news/?p=884143" target="_blank" rel="noopener noreferrer">BusinessTech</a> in mid-November put the petrol cut at roughly R1.50 to R2.75 a litre, depending on the grade and the source. These are estimates, not the final numbers. The official prices are set by government and are expected to take effect on Wednesday 2 December, so check the announcement before you plan a long drive around it.</p>
+<p>Want more Johannesburg food ideas from other creators? Follow <a href="https://www.tiktok.com/@thegr8nash" target="_blank" rel="noopener noreferrer">Thegr8nash</a>, a Johannesburg food reviewer who also rated La Trinita in March and called it a must-try hidden gem in Kyalami.</p>
 
-<p>Even so, a cheaper tank makes day trips and a weekend away feel a little more possible. It is worth building a few of those into your month.</p>
+<h2>What is on in December 2026</h2>
 
-<h2>Eat well without the big bill</h2>
-
-<p>You do not need a fine dining reservation to have a memorable meal. A few ways to keep it kind to your wallet:</p>
+<p>These are the December dates currently on our <a href="/whats-on">What's On</a> page. Dates and tickets can change, so check each listing before you book.</p>
 
 <ul>
-<li><strong>Book lunch instead of dinner.</strong> Many restaurants keep the same food and the same setting at a gentler price earlier in the day.</li>
-<li><strong>Share.</strong> Order a few plates for the table instead of a full course each.</li>
-<li><strong>Go on a weekday.</strong> It is quieter, easier to book and often cheaper than a December Saturday night.</li>
-<li><strong>Pick one treat.</strong> Choose the place you have been saving, and keep the other outings simple.</li>
-<li><strong>Look at the price range.</strong> Every listing in our <a href="/explore">Explore guide</a> shows the price range, so you can find the mid-range spots and plan around your budget.</li>
+<li><strong><a href="/events/december-braai-farmhouse58-dec-2026">The December Braai at Farmhouse 58</a>, 6 December.</strong> A Woman of Taste gathering: a long afternoon around the fire in Johannesburg, with food, music and an end-of-year toast.</li>
+<li><strong>Padkos Food Truck Festival, 12 to 14 December.</strong> A food-truck weekend at Redberry Farm, Geelhoutboom, near George. It is a Garden Route road trip with a reason to go, and it is a pick we recommend rather than an event we host. Check the <a href="https://allevents.in/george/padkos-food-truck-festival-12-to-14-december-2026/80003483701159" target="_blank" rel="noopener noreferrer">official listing</a> for tickets.</li>
 </ul>
 
-<h2>Food festivals worth knowing about</h2>
+<p>Taste of Cape Town runs on 28 and 29 November at Green Point Cricket Club, just before December starts. If you are planning ahead, these food festivals are already on our radar for 2027, with dates as listed at the time of writing: <a href="/events/padkos-festival-2027">PADKOS Festival</a> (26 March), <a href="/events/gastrobeats-cape-town-2027">GastroBeats Cape Town</a> (9 April), <a href="/events/absa-delicious-festival-2027">Absa Delicious Festival</a> at Kyalami (10 April), <a href="/events/knysna-oyster-festival-2027">Knysna Oyster Festival</a> (2 July) and <a href="/events/standard-bank-winex-jhb-2027">Standard Bank WineX</a> in Sandton (27 October).</p>
 
-<p>Festivals are a good way to taste a lot in one outing, and some of the best ones are easy to plan ahead for. Taste of Cape Town runs this weekend, 28 and 29 November, at Green Point Cricket Club. If you want something to look forward to in the new year, these are on our radar, with dates as listed at the time of writing:</p>
+<h2>Where we recommend eating in Johannesburg this December</h2>
 
+<p>Every place below is in our <a href="/explore">Explore guide</a>, where it was visited and featured by PashieB. Price ranges follow the guide: R is budget, RR is mid-range, RRR is upscale and RRRR is fine dining.</p>
+
+<h3>Date night ideas in Johannesburg</h3>
 <ul>
-<li><a href="/events/padkos-festival-2027">PADKOS Festival</a>, 26 March 2027, a self-drive food journey across the Overstrand and Greater Overberg.</li>
-<li><a href="/events/gastrobeats-cape-town-2027">GastroBeats Cape Town</a>, 9 April 2027, food and music at Green Point Cricket Club.</li>
-<li><a href="/events/absa-delicious-festival-2027">Absa Delicious Festival</a>, 10 April 2027, at the Kyalami Grand Prix Circuit in Johannesburg.</li>
-<li><a href="/events/knysna-oyster-festival-2027">Knysna Oyster Festival</a>, 2 July 2027, a coastal feast in Knysna.</li>
-<li><a href="/events/standard-bank-winex-jhb-2027">Standard Bank WineX</a>, 27 October 2027, in Sandton.</li>
+<li><a href="/restaurants/marble-rosebank-johannesburg">Marble, Rosebank</a> (RRRR). Wood-fired contemporary South African food, for a date that needs to land.</li>
+<li><a href="/restaurants/club-como-morningside">Club Como, Morningside</a> (RRR). A contemporary dining and cocktail bar for a date night that needs momentum.</li>
 </ul>
 
-<p>These are festivals we recommend, not events we host. Always confirm dates and tickets on each festival's official site before you book.</p>
+<h3>Girls' night out and celebration dinners</h3>
+<ul>
+<li><a href="/restaurants/saint-sandton">SAINT, Sandton</a> (RRR). A contemporary dining bar for after-work drinks that turn into dinner.</li>
+<li><a href="/restaurants/artistry-sandton">Artistry, Sandton</a> (RRR). Contemporary South African food for a special evening where presentation matters.</li>
+</ul>
 
-<p>Closer to home, our own December gathering is <a href="/events/december-braai-farmhouse58-dec-2026">The December Braai at Farmhouse 58</a> on 6 December, a long afternoon around the fire. See the event page for the latest on tickets.</p>
+<h3>Brunch and coffee spots</h3>
+<ul>
+<li><a href="/restaurants/the-test-bakery-braamfontein">The Test Bakery, Braamfontein</a> (R). An artisan bakery and café for a Saturday morning start.</li>
+<li><a href="/restaurants/nineteen-on-fourth-parkhurst">Nineteen on Fourth, Parkhurst</a> (RR). Contemporary café dining for weekend brunches and casual lunch dates.</li>
+<li><a href="/restaurants/ethos-rosebank">Ethos, Rosebank</a> (RR). A modern café for a slow catch-up.</li>
+</ul>
 
-<h2>Budget-friendly ways to spend a day</h2>
+<h3>Family friendly lunches and group meals</h3>
+<ul>
+<li><a href="/restaurants/the-potato-shed-waterfall">The Potato Shed, Waterfall</a> (RR). Contemporary South African comfort food, good for group lunches and family meals.</li>
+<li><a href="/restaurants/lupa-osteria-fourways">Lupa Osteria, Fourways</a> (RR). Italian at Design Quarter, for a comforting dinner.</li>
+</ul>
+
+<h2>Budget-friendly things to do in Johannesburg</h2>
+
+<p>Early estimates based on Central Energy Fund data point to a petrol price cut in December, while diesel is expected to go up. Reports from <a href="https://www.ewn.co.za/2026/11/10/petrol-prices-could-drop-by-more-than-r150-a-litre-in-december" target="_blank" rel="noopener noreferrer">EWN</a> and <a href="https://businesstech.co.za/news/?p=884143" target="_blank" rel="noopener noreferrer">BusinessTech</a> in mid-November put the petrol cut at roughly R1.50 to R2.75 a litre, depending on the grade and the source. These are estimates, not final numbers. Official prices are set by government and are expected to take effect on Wednesday 2 December, so check the announcement. A cheaper tank makes day trips feel a little more possible, and these ideas keep the rest of the bill small:</p>
 
 <ul>
+<li><strong>Eat well for less.</strong> <a href="/restaurants/the-test-bakery-braamfontein">The Test Bakery</a> (R) and <a href="/restaurants/sakhumzi-soweto">Sakhumzi on Vilakazi Street in Soweto</a> (R, traditional Zulu food) are both budget-friendly picks in Explore. Book lunch instead of dinner, share plates, and go on a weekday.</li>
+<li><strong>Do something active.</strong> <a href="/restaurants/northriding-ice-rink">Northriding Ice Rink</a> (R) and <a href="/restaurants/bounce-fourways">BOUNCE in Fourways</a> (RR) are good for groups and for birthdays.</li>
+<li><strong>Go to the cinema.</strong> <a href="/restaurants/egrek-cinema-parkhurst">Egrek Cinema in Parkhurst</a> (RR) is a boutique cinema that works for date nights and girls' evenings.</li>
 <li><strong>Pack a picnic.</strong> Emmarentia Dam and Zoo Lake are classic Johannesburg picnic spots, and the Johannesburg Botanical Garden next to Emmarentia Dam is a lovely place to walk.</li>
 <li><strong>Wander a market.</strong> Rosebank Sunday Market is good for street food, crafts and browsing without needing to buy much.</li>
-<li><strong>Take a walk with a view.</strong> Kloofendal Nature Reserve and Northcliff Ridge have trails and sunset views.</li>
-<li><strong>Make something.</strong> A creative afternoon is a good way to switch off. <a href="/experiences/sip-and-paint/the-creatory">The Creatory</a> in Linden runs a two-hour Art Cafe where you pick a craft such as ceramic painting or watercolour. Their website lists an R85 per person studio fee on every booking, so ask what your full total will be before you book.</li>
+<li><strong>Make something.</strong> <a href="/experiences/sip-and-paint/the-creatory">The Creatory</a> in Linden runs a two-hour Art Cafe where you pick a craft such as ceramic painting or watercolour. Their website lists an R85 per person studio fee on every booking, so ask what your full total will be before you book.</li>
 </ul>
 
-<p>Opening hours and entry fees change over the festive season, so check each place before you go.</p>
+<p>Opening hours and entry fees change over the festive season, so check each place before you go. You can also browse all our <a href="/experiences">experiences</a>, from sip and paint to team building.</p>
+
+<h2>Quick answers</h2>
+
+<p><strong>What is on in Johannesburg this December?</strong> The December Braai at Farmhouse 58 on 6 December is our own gathering, and the Padkos Food Truck Festival (12 to 14 December, near George) is a food-festival pick for a road trip. See <a href="/whats-on">What's On</a> for the latest.</p>
+
+<p><strong>Where can I go for a date night in Johannesburg?</strong> Marble in Rosebank and Club Como in Morningside are our date-night picks in Explore. For something cheaper, try a boutique cinema evening at Egrek in Parkhurst.</p>
+
+<p><strong>What are the best budget-friendly things to do in Johannesburg?</strong> A picnic at Emmarentia Dam or Zoo Lake, a market morning, a lunch at The Test Bakery or Sakhumzi, and a creative afternoon at The Creatory all keep the bill small.</p>
 
 <h2>Give yourself permission to rest</h2>
 
-<p>This part costs nothing. The year has been long, and a break does not have to be a trip. Switch off your notifications for an afternoon. Cook something slow. Sit outside with a book and a cold drink. Say no to the one invitation that would leave you drained. You will go into January better for it.</p>
-
-<p>If you would like ideas for a quieter December, browse our <a href="/experiences">experiences</a>, see <a href="/whats-on">what is on</a>, or tell us what you are looking for through the <a href="/contact">contact page</a>. However you spend it, we hope your December is good to you.</p>
+<p>This part costs nothing. The year has been long, and a break does not have to be a trip. Switch off your notifications for an afternoon. Cook something slow. Sit outside with a book and a cold drink. Say no to the one invitation that would leave you drained. You will go into January better for it. However you spend it, we hope your December is good to you.</p>
 `,
   },
   {

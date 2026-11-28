@@ -3,6 +3,7 @@ import { motion } from "framer-motion";
 import { Link } from "wouter";
 import { ArrowRight, CalendarCheck, Camera, Check, Megaphone, Sparkles } from "lucide-react";
 import MobileCTA from "@/components/MobileCTA";
+import ProcessFlow from "@/components/ProcessFlow";
 import Layout from "@/components/Layout";
 import FAQ from "@/components/FAQ";
 import NotFound from "@/pages/not-found";
@@ -144,34 +145,7 @@ export default function ServiceDetail({ params }: { params: { slug: string } }) 
             <p className="font-sans text-base text-[hsl(28,16%,28%)] leading-relaxed">We start with a consultation and move one stage at a time, so you always know what is happening and what comes next.</p>
           </div>
 
-          <ol className="relative">
-            <span aria-hidden="true" className="absolute left-5 lg:left-1/2 top-2 bottom-2 w-px bg-[hsl(36,22%,82%)] -translate-x-1/2" />
-            {(page.stages as Stage[]).map((st, i) => {
-              const right = i % 2 === 1;
-              return (
-                <motion.li key={st.t}
-                  initial={{ opacity: 0, x: right ? 40 : -40 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true, margin: "-40px" }} transition={{ duration: 0.55 }}
-                  className="relative grid lg:grid-cols-2 gap-6 lg:gap-16 pl-14 lg:pl-0 mb-8 lg:mb-10">
-                  <span className="lining-nums absolute left-5 lg:left-1/2 top-5 -translate-x-1/2 w-10 h-10 rounded-full flex items-center justify-center font-serif text-lg text-[hsl(38,58%,68%)] ring-4 ring-white" style={{ background: NAVY }}>{i + 1}</span>
-                  <div className={`bg-[hsl(40,40%,99%)] wot-tile-static rounded-3xl border border-[hsl(36,16%,87%)] p-6 sm:p-7 ${right ? "lg:col-start-2" : "lg:col-start-1"}`}>
-                    <p className="font-sans text-[10px] font-semibold tracking-[0.25em] uppercase text-[hsl(38,58%,40%)] mb-1">Stage {i + 1}</p>
-                    <h3 className="font-serif text-2xl sm:text-3xl font-normal mb-3" style={{ color: NAVY }}>{st.t}</h3>
-                    <p className="font-sans text-sm text-[hsl(28,16%,28%)] leading-relaxed mb-4">{renderRich(st.what, place("stage"))}</p>
-                    <div className="grid sm:grid-cols-2 gap-4 pt-4 border-t border-[hsl(36,16%,90%)]">
-                      <div>
-                        <p className="font-sans text-[10px] font-semibold tracking-[0.2em] uppercase text-[hsl(28,16%,40%)] mb-1">What we need from you</p>
-                        <p className="font-sans text-sm text-[hsl(28,16%,30%)] leading-relaxed">{st.you}</p>
-                      </div>
-                      <div>
-                        <p className="font-sans text-[10px] font-semibold tracking-[0.2em] uppercase text-[hsl(28,16%,40%)] mb-1">What you get</p>
-                        <p className="font-sans text-sm leading-relaxed"><mark className="font-medium px-0.5 rounded-[2px]" style={{ ...mark, color: NAVY }}>{st.get}</mark></p>
-                      </div>
-                    </div>
-                  </div>
-                </motion.li>
-              );
-            })}
-          </ol>
+          <ProcessFlow stages={page.stages as Stage[]} render={(t) => renderRich(t, place("stage"), "dark")} />
         </div>
       </section>
 

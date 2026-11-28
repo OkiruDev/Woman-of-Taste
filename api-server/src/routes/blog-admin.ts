@@ -1,11 +1,15 @@
 import { Router } from "express";
-import { eq, desc, ilike, and, or } from "drizzle-orm";
+import { eq, desc, ilike, and, or, notInArray } from "drizzle-orm";
 import { db } from "@workspace/db";
 import { blogPostsTable, blogCategoriesTable, activityLogTable } from "@workspace/db/schema";
 import multer from "multer";
 import path from "path";
 import { requireAdminAuth as authMiddleware } from "../middlewares/adminAuth.js";
 import { uploadPublicFile } from "../utils/objectStorage.js";
+
+// Posts taken off the public site. The row stays in the database until an admin deletes it, but it is not served.
+// (The La Femme by Luna Lusa event never took place.) Keep this list in step with scripts/prerender.js.
+const RETIRED_POST_SLUGS = ["la-femme-by-luna-lusa-womens-soiree-johannesburg"];
 
 const blogPublicRouter = Router();
 const blogAdminRouter = Router();
@@ -146,7 +150,7 @@ blogPublicRouter.get("/blog", async (_req, res) => {
     excerpt: blogPostsTable.excerpt, coverImageUrl: blogPostsTable.coverImageUrl,
     readTime: blogPostsTable.readTime, featured: blogPostsTable.featured,
     publishedAt: blogPostsTable.publishedAt, createdAt: blogPostsTable.createdAt,
-  }).from(blogPostsTable).where(eq(blogPostsTable.status, "published")).orderBy(desc(blogPostsTable.publishedAt));
+  }).from(blogPostsTable).where(and(eq(blogPostsTable.status, "published"), notInArray(blogPostsTable.slug, RETIRED_POST_SLUGS))).orderBy(desc(blogPostsTable.publishedAt));
   return res.json({ ok: true, posts });
 });
 
@@ -160,7 +164,7 @@ blogPublicRouter.get("/blog/categories", async (_req, res) => {
 blogPublicRouter.get("/blog/:slug", async (req, res) => {
   const [post] = await db.select().from(blogPostsTable)
     .where(and(eq(blogPostsTable.slug, req.params.slug), eq(blogPostsTable.status, "published"))).limit(1);
-  if (!post) return res.status(404).json({ ok: false, error: "Post not found." });
+  if (!post || RETIRED_POST_SLUGS.includes(String(post.slug))) return res.status(404).json({ ok: false, error: "Post not found." });
   return res.json({ ok: true, post });
 });
 

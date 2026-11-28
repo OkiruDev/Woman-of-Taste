@@ -426,6 +426,9 @@ async function loadPg() {
   }
 }
 
+// Posts taken off the public site (keep in step with api-server/src/routes/blog-admin.ts)
+const RETIRED_POST_SLUGS = ["la-femme-by-luna-lusa-womens-soiree-johannesburg"];
+
 async function fetchBlogPosts(pg) {
   const dbUrl = process.env.DATABASE_URL;
   if (!dbUrl) { console.warn("[prerender] DATABASE_URL not set  -  skipping blog routes"); return []; }
@@ -436,7 +439,9 @@ async function fetchBlogPosts(pg) {
               to_char(published_at, 'DD Month YYYY') AS date
          FROM blog_posts
         WHERE status = 'published' AND slug IS NOT NULL
-        ORDER BY published_at DESC`
+          AND slug <> ALL($1::text[])
+        ORDER BY published_at DESC`,
+      [RETIRED_POST_SLUGS]
     );
     return rows;
   } catch (err) {

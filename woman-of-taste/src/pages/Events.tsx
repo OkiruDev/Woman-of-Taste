@@ -386,7 +386,7 @@ export default function Events() {
                     {event.description}
                   </p>
 
-                  <span className="inline-block font-sans text-xs font-semibold tracking-widest uppercase px-6 py-3 border border-[hsl(225,50%,22%)] text-[hsl(225,50%,22%)] rounded-full group-hover:bg-[hsl(225,50%,22%)] group-hover:text-white transition-all duration-300">
+                  <span className="wot-cta wot-cta-navy">
                     {event.ctaLabel ?? "Express Your Interest"}
                   </span>
                 </Link>
@@ -407,7 +407,7 @@ export default function Events() {
               We collaborate with venues, brands, and individuals who share our commitment to quality, elegance, and meaningful experiences.
             </p>
             <Link href="/contact">
-              <button className="font-sans text-sm font-medium tracking-widest uppercase px-10 py-4 bg-[hsl(225,50%,22%)] text-white rounded-full hover:bg-[hsl(225,50%,18%)] transition-colors shadow-lg">
+              <button className="wot-cta wot-cta-navy">
                 Get in Touch
               </button>
             </Link>

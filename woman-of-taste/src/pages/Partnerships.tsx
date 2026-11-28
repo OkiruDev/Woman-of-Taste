@@ -145,7 +145,7 @@ export default function Partnerships() {
               </p>
               <div className="flex flex-wrap gap-4">
                 <Link href="/contact">
-                  <button className="font-sans text-[11px] font-semibold tracking-widest uppercase px-8 py-4 bg-[hsl(38,45%,58%)] text-white rounded-full hover:bg-[hsl(38,45%,50%)] transition-colors shadow-lg">
+                  <button className="wot-cta wot-cta-gold">
                     Apply for Partnership
                   </button>
                 </Link>
@@ -153,7 +153,7 @@ export default function Partnerships() {
                   href={partnerLinks.dinexpWebsite}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center gap-2 font-sans text-[11px] font-semibold tracking-widest uppercase px-8 py-4 border border-[hsl(40,25%,75%)] text-[hsl(40,25%,80%)] rounded-full hover:border-white hover:text-white transition-all"
+                  className="wot-cta wot-cta-ghost"
                 >
                   <img src="/dinexp-logo-new.png" alt="DineXP" className="h-5 object-contain" style={{ filter: "brightness(0) invert(1) opacity(0.8)" }} />
                   <ExternalLink size={12} />
@@ -264,7 +264,7 @@ export default function Partnerships() {
             transition={{ delay: 0.3 }}
           >
             <Link href="/contact">
-              <button className="font-sans text-[11px] font-semibold tracking-widest uppercase px-10 py-4 bg-[hsl(225,50%,22%)] text-white rounded-full hover:bg-[hsl(225,50%,18%)] transition-colors shadow-lg">
+              <button className="wot-cta wot-cta-navy">
                 Apply for Partnership
               </button>
             </Link>
@@ -527,19 +527,19 @@ export default function Partnerships() {
           >
             <div className="flex flex-wrap justify-center gap-4">
               <a href={partnerLinks.dinexpPlatform} target="_blank" rel="noopener noreferrer"
-                className="flex items-center gap-2 font-sans text-[11px] font-semibold tracking-widest uppercase px-8 py-4 bg-[hsl(225,50%,22%)] text-white rounded-full hover:bg-[hsl(225,50%,18%)] transition-colors shadow-lg">
+                className="wot-cta wot-cta-navy">
                 <img src="/dinexp-logo-new.png" alt="DineXP Platform" className="h-5 object-contain" style={{ filter: "brightness(0) invert(1)" }} />
                 <span>Platform</span>
                 <ExternalLink size={13} />
               </a>
               <a href={partnerLinks.dinexpWebsite} target="_blank" rel="noopener noreferrer"
-                className="group flex items-center gap-2 font-sans text-[11px] font-semibold tracking-widest uppercase px-8 py-4 border border-[hsl(225,50%,22%)] text-[hsl(225,50%,22%)] rounded-full hover:bg-[hsl(225,50%,22%)] hover:text-white transition-all">
+                className="wot-cta wot-cta-navy">
                 <img src="/dinexp-logo-new.png" alt="DineXP" className="h-5 object-contain group-hover:[filter:brightness(0)_invert(1)] transition-all" style={{ filter: "brightness(0) sepia(1) hue-rotate(200deg) saturate(5)" }} />
                 <span>Website</span>
                 <ExternalLink size={13} />
               </a>
               <a href={partnerLinks.okiruWebsite} target="_blank" rel="noopener noreferrer"
-                className="group flex items-center gap-2 font-sans text-[11px] font-semibold tracking-widest uppercase px-8 py-4 border border-[hsl(225,50%,22%)] text-[hsl(225,50%,22%)] rounded-full hover:bg-[hsl(225,50%,22%)] hover:text-white transition-all">
+                className="wot-cta wot-cta-navy">
                 <img src="/okiru-logo.png" alt="Okiru" className="h-4 object-contain group-hover:[filter:brightness(0)_invert(1)] transition-all" style={{ filter: "brightness(0)" }} />
                 Okiru AI <ExternalLink size={13} />
               </a>
@@ -636,7 +636,7 @@ export default function Partnerships() {
               We work with a curated selection of restaurants ready to take their marketing, online presence, and guest intelligence seriously. If that sounds like you, let's talk.
             </p>
             <Link href="/contact">
-              <button className="font-sans text-[11px] font-semibold tracking-widest uppercase px-12 py-5 bg-[hsl(225,50%,22%)] text-white rounded-full hover:bg-[hsl(225,50%,18%)] transition-colors shadow-xl">
+              <button className="wot-cta wot-cta-navy">
                 Get in Touch
               </button>
             </Link>

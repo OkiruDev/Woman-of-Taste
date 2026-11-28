@@ -265,7 +265,7 @@ export default function Home() {
             {/* Right: CTA */}
             <div className="flex-shrink-0 flex flex-col sm:flex-row lg:flex-col gap-3 items-center">
               <Link href="/partnerships">
-                <button className="font-sans text-[10px] font-semibold tracking-widest uppercase px-6 py-3 bg-[hsl(225,50%,22%)] text-white rounded-full hover:bg-[hsl(225,50%,18%)] transition-colors shadow-md whitespace-nowrap">
+                <button className="wot-cta wot-cta-navy">
                   Partner with Us
                 </button>
               </Link>
@@ -494,7 +494,7 @@ export default function Home() {
                         Essays, restaurant stories, and conversations about the intentionally lived life.
                       </p>
                       <Link href="/journal" onClick={(e) => e.stopPropagation()}>
-                        <button className="font-sans text-[10px] font-semibold tracking-widest uppercase px-6 py-2.5 border border-[hsl(225,50%,22%)] text-[hsl(225,50%,22%)] rounded-full hover:bg-[hsl(225,50%,22%)] hover:text-white transition-all">
+                        <button className="wot-cta wot-cta-navy">
                           View All Stories →
                         </button>
                       </Link>
@@ -595,7 +595,7 @@ export default function Home() {
                         </p>
                         <div className="w-10 h-px bg-[hsl(38,45%,58%)] mb-4" />
                         <Link href="/journal" onClick={(e) => e.stopPropagation()}>
-                          <button className="font-sans text-[10px] font-semibold tracking-widest uppercase px-6 py-2.5 bg-[hsl(38,45%,58%)] text-white rounded-full hover:bg-[hsl(38,45%,50%)] transition-colors shadow-lg">
+                          <button className="wot-cta wot-cta-gold">
                             Read the Journal
                           </button>
                         </Link>
@@ -736,7 +736,7 @@ export default function Home() {
 
             <div className="flex justify-center">
               <Link href="/journal">
-                <button className="font-sans text-[11px] font-semibold tracking-widest uppercase px-8 py-3.5 bg-[hsl(225,50%,22%)] text-white rounded-full hover:bg-[hsl(225,50%,18%)] transition-colors shadow-md">
+                <button className="wot-cta wot-cta-navy">
                   Visit the Journal
                 </button>
               </Link>
@@ -819,10 +819,10 @@ export default function Home() {
               Join the Woman of Taste community on TikTok and Instagram for daily elegance, dining storytelling, and a glimpse into the art of refined living.
             </p>
             <div className="flex flex-wrap items-center justify-center gap-4">
-              <a href={socialLinks.tiktok} target="_blank" rel="noopener noreferrer" className="flex items-center gap-3 font-sans text-[11px] font-semibold tracking-widest uppercase px-8 py-4 bg-[hsl(38,58%,54%)] text-[hsl(225,52%,14%)] rounded-full hover:bg-[hsl(38,58%,60%)] transition-colors shadow-lg">
+              <a href={socialLinks.tiktok} target="_blank" rel="noopener noreferrer" className="wot-cta wot-cta-gold">
                 <FaTiktok size={16} /> TikTok
               </a>
-              <a href={socialLinks.instagram} target="_blank" rel="noopener noreferrer" className="flex items-center gap-3 font-sans text-[11px] font-semibold tracking-widest uppercase px-8 py-4 border border-[hsl(38,58%,60%)/0.7] text-[hsl(38,58%,68%)] rounded-full hover:bg-[hsl(38,58%,54%)] hover:text-[hsl(225,52%,14%)] transition-all">
+              <a href={socialLinks.instagram} target="_blank" rel="noopener noreferrer" className="wot-cta wot-cta-gold">
                 <FaInstagram size={16} /> Instagram
               </a>
             </div>
@@ -861,12 +861,12 @@ export default function Home() {
             </p>
             <div className="flex flex-wrap items-center justify-center gap-4">
               <Link href="/contact">
-                <button className="font-sans text-[11px] font-semibold tracking-widest uppercase px-10 py-4 bg-[hsl(225,50%,22%)] text-white rounded-full hover:bg-[hsl(225,50%,18%)] transition-colors shadow-lg">
+                <button className="wot-cta wot-cta-navy">
                   Get in Touch
                 </button>
               </Link>
               <Link href="/partnerships">
-                <button className="font-sans text-[11px] font-semibold tracking-widest uppercase px-10 py-4 text-[hsl(225,50%,22%)] border border-[hsl(225,50%,22%)] rounded-full hover:bg-[hsl(225,50%,22%)] hover:text-white transition-all">
+                <button className="wot-cta wot-cta-navy">
                   Restaurant Partnerships →
                 </button>
               </Link>

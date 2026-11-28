@@ -296,9 +296,9 @@ export default function RestaurantPost() {
           <a
             href={place.tiktokUrl}
             target="_blank" rel="noopener noreferrer"
-            style={{ display: "inline-flex", alignItems: "center", gap: 7, background: GOLD, color: NAVY, padding: "0.55rem 1.1rem", borderRadius: 99, fontFamily: "Raleway, sans-serif", fontWeight: 700, fontSize: "0.78rem", textDecoration: "none" }}
+            className="wot-cta wot-cta-gold"
           >
-            <Play size={11} fill={NAVY} stroke="none" />
+            <Play fill="currentColor" stroke="none" />
             Watch on TikTok
           </a>
         </div>
@@ -394,13 +394,13 @@ export default function RestaurantPost() {
           <div style={{ display: "flex", gap: "0.75rem", flexWrap: "wrap", marginTop: "1rem" }}>
             {visitLinks.map((l) => (
               <a key={l.kind + l.href} href={l.href} target="_blank" rel="noopener noreferrer" onClick={() => trackOutbound(place.slug, l.kind, l.raw)}
-                style={{ display: "inline-flex", alignItems: "center", gap: 6, background: l.kind === "website" ? NAVY : "transparent", color: l.kind === "website" ? "white" : NAVY, border: l.kind === "website" ? "none" : `1.5px solid ${NAVY}`, padding: "0.55rem 1.15rem", borderRadius: 99, fontFamily: "Raleway, sans-serif", fontWeight: 700, fontSize: "0.78rem", textDecoration: "none" }}>
+                className={`wot-cta ${l.kind === "website" ? "wot-cta-navy" : "wot-cta-light"}`}>
                 {l.icon} {l.label}
               </a>
             ))}
             <a href={place.tiktokUrl} target="_blank" rel="noopener noreferrer" onClick={() => trackOutbound(place.slug, "tiktok", place.tiktokUrl)}
-              style={{ display: "inline-flex", alignItems: "center", gap: 6, background: GOLD, color: NAVY, padding: "0.6rem 1.25rem", borderRadius: 99, fontFamily: "Raleway, sans-serif", fontWeight: 700, fontSize: "0.78rem", textDecoration: "none" }}>
-              <Play size={11} fill={NAVY} stroke="none" /> Watch TikTok Feature
+              className="wot-cta wot-cta-gold">
+              <Play fill="currentColor" stroke="none" /> Watch TikTok Feature
             </a>
           </div>
           {photoCredit && (
@@ -442,7 +442,7 @@ export default function RestaurantPost() {
               ))}
             </div>
             <div style={{ textAlign: "center", marginTop: "2rem" }}>
-              <Link href="/explore" style={{ display: "inline-flex", alignItems: "center", gap: 8, background: NAVY, color: "white", padding: "0.75rem 1.75rem", borderRadius: 99, fontFamily: "Raleway, sans-serif", fontWeight: 700, fontSize: "0.85rem", textDecoration: "none" }}>
+              <Link href="/explore" className="wot-cta wot-cta-navy">
                 View All <ArrowRight size={14} />
               </Link>
             </div>

@@ -41,7 +41,7 @@ export default function ExperiencePrivateDining() {
               Woman of Taste curates exclusive private dining experiences for women in Johannesburg and across South Africa  -  behind-the-scenes restaurant immersions, chef-led evenings, and intimate dining journeys that go far beyond the menu.
             </p>
             <Link href="/events">
-              <button className="font-sans text-[11px] font-semibold tracking-widest uppercase px-8 py-4 bg-[hsl(38,45%,65%)] text-[hsl(225,50%,16%)] rounded-full hover:bg-[hsl(38,45%,72%)] transition-colors duration-300 shadow-md">
+              <button className="wot-cta wot-cta-gold">
                 See Upcoming Dining Events
               </button>
             </Link>
@@ -108,7 +108,7 @@ export default function ExperiencePrivateDining() {
               Private dining experiences are by invitation and strictly limited in numbers. Register your interest to be considered for the next available experience.
             </p>
             <Link href="/contact">
-              <button className="font-sans text-[11px] font-semibold tracking-widest uppercase px-10 py-4 bg-[hsl(38,45%,65%)] text-[hsl(225,50%,16%)] rounded-full hover:bg-[hsl(38,45%,72%)] transition-colors shadow-md">
+              <button className="wot-cta wot-cta-gold">
                 Register Your Interest
               </button>
             </Link>

@@ -236,6 +236,22 @@ const PAGE_BODIES = {
     <p>Premium women&rsquo;s networking events in South Africa &mdash; intimate gatherings, keynote speakers &amp; community evenings for women who lead, build &amp; inspire.</p>
     <p>Woman of Taste networking events are not your typical professional mixers. These are carefully curated evenings that bring together women from across industries &mdash; founders, executives, creatives, and community builders &mdash; in settings designed for genuine connection. <a href="/events">View upcoming networking events</a>.</p>`),
 
+  "/experiences": () => wrapBody(`
+    <nav aria-label="Breadcrumb"><a href="/">Home</a> &rsaquo; Experiences</nav>
+    <h1>Things to Do in Johannesburg: Date Nights, Girls&rsquo; Nights and Team Building | Woman of Taste</h1>
+    <p>Date night ideas, girls&rsquo; night out, birthday ideas, sip and paint, team building activities, corporate events, creative workshops, bridal and baby showers, weekend getaways and more in Johannesburg and across South Africa, picked by Woman of Taste.</p>
+    <ul>
+      <li><a href="/experiences/movie-screenings">Movie Screenings</a></li>
+      <li><a href="/experiences/sip-and-paint">Sip and Paint</a></li>
+      <li><a href="/experiences/team-building">Team Building</a></li>
+      <li><a href="/experiences/picnics">Picnics</a></li>
+      <li><a href="/experiences/high-tea-dining">High Tea &amp; Dining</a></li>
+      <li><a href="/experiences/hotel-stays">Hotel Stays</a></li>
+      <li><a href="/experiences/getaways">Getaways</a></li>
+      <li><a href="/experiences/seasonal">Women&rsquo;s Month &amp; Seasonal</a></li>
+    </ul>
+    <p>Suggested place to book: <a href="/experiences/sip-and-paint/the-creatory">The Creatory</a>, a creative studio in Linden, Johannesburg.</p>
+  `),
   "/experiences/team-building": () => wrapBody(`
     <nav aria-label="Breadcrumb"><a href="/">Home</a> &rsaquo; <a href="/experiences">Experiences</a> &rsaquo; Team Building</nav>
     <h1>Team Building Ideas in Johannesburg | Woman of Taste</h1>
@@ -351,6 +367,7 @@ const STATIC_ROUTES = [
   { path: "/events/cape-town", title: "Women's Events in Cape Town | Woman of Taste", description: "Premium women's events in Cape Town  -  private screenings, intimate dining & seasonal celebrations curated by Woman of Taste.", ogImage: DEFAULT_OG_IMAGE },
   { path: "/events/pretoria", title: "Women's Events in Pretoria | Woman of Taste", description: "Premium women's events in Pretoria  -  private screenings, intimate dining & seasonal celebrations curated by Woman of Taste.", ogImage: DEFAULT_OG_IMAGE },
   { path: "/restaurants", title: "Restaurants, Experiences & Stays | Woman of Taste", description: "PashieB's curated guide to restaurants, experiences & stays in Johannesburg  -  only places featured on @pashieb_the_wot TikTok. Real places, real insight.", ogImage: DEFAULT_OG_IMAGE },
+  { path: "/experiences", title: "Things to Do in Johannesburg: Date Nights, Girls' Nights and Team Building | Woman of Taste", description: "Date night ideas, girls' night out, birthday ideas, sip and paint, team building, picnics, high tea and weekend getaways in Johannesburg and South Africa, picked by Woman of Taste.", ogImage: DEFAULT_OG_IMAGE },
   { path: "/experiences/team-building", title: "Team Building Ideas in Johannesburg | Woman of Taste", description: "Creative team-building ideas and studios in Johannesburg, suggested by Woman of Taste. Paint and sip, pottery and more for groups.", ogImage: DEFAULT_OG_IMAGE },
   { path: "/experiences/sip-and-paint/the-creatory", title: "The Creatory: Sip and Paint and Team Building in Johannesburg | Woman of Taste", description: "The Creatory is a creative studio in Linden, Johannesburg for paint and sip, pottery and team-building days. What to expect, what it costs and how to book.", ogImage: DEFAULT_OG_IMAGE },
   { path: "/experiences/private-dining", title: "Private Dining Experiences South Africa | Woman of Taste", description: "Exclusive private dining experiences in South Africa  -  chef-led evenings & intimate dining journeys in Johannesburg, curated by Woman of Taste.", ogImage: DEFAULT_OG_IMAGE },

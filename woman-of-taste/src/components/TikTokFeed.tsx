@@ -57,7 +57,7 @@ export default function TikTokFeed({
             href="https://www.tiktok.com/@pashieb_the_wot"
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center justify-center font-sans text-[11px] font-semibold tracking-widest uppercase px-7 py-3 bg-[hsl(225,52%,20%)] text-white rounded-full hover:bg-[hsl(38,45%,45%)] transition-colors duration-200"
+            className="wot-cta wot-cta-gold"
           >
             Follow on TikTok
           </a>

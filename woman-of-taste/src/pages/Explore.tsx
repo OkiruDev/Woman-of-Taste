@@ -5,7 +5,9 @@ import { Helmet } from "react-helmet-async";
 import { motion, useReducedMotion } from "framer-motion";
 import ButterflyHall from "@/components/ButterflyHall";
 import { Link } from "wouter";
-import { MapPin, ArrowRight, Filter, Play, ShieldCheck } from "lucide-react";
+import { MapPin, ArrowRight, Filter, Play, ShieldCheck, SearchX } from "lucide-react";
+import SearchFilterBar from "@/components/SearchFilterBar";
+import { placeIntents, placeHaystack, placeMatchesIntent, matchesQuery } from "@/lib/searchIntents";
 import Layout from "@/components/Layout";
 import FAQ from "@/components/FAQ";
 import { faqsByPage } from "@/data/faqData";
@@ -29,20 +31,24 @@ export default function Explore() {
   const [loading, setLoading] = useState(true);
   const [activeCategory, setActiveCategory] = useState("All");
   const [activeCity, setActiveCity] = useState("All");
+  const [query, setQuery] = useState("");
+  const [intent, setIntent] = useState("all");
 
   useEffect(() => {
     fetch(apiUrl("/api/places")).then(r => r.json()).then(d => setPlaces(d.places || [])).catch(() => {}).finally(() => setLoading(false));
   }, []);
 
-  const filtered = places.filter(p => (activeCategory === "All" || p.category === activeCategory) && (activeCity === "All" || p.city === activeCity));
+  const filtered = places.filter(p => (activeCategory === "All" || p.category === activeCategory) && (activeCity === "All" || p.city === activeCity) && placeMatchesIntent(p, intent) && (!query || matchesQuery(placeHaystack(p), query)));
   const featured = places[0];
+  const showFeatured = !!featured && !query && intent === "all";
+  const gridPlaces = filtered.filter(p => !showFeatured || p.slug !== featured?.slug);
   const cities = ["All", ...Array.from(new Set(places.map(p => p.city)))];
 
   return (
     <Layout title="Explore">
       <Helmet>
-        <title>Best Restaurants & Hidden Gems in Johannesburg | WOT</title>
-        <meta name="description" content="Restaurants, stays and hidden gems in Johannesburg visited by PashieB. Never sponsored. Find your next date night or girls' lunch." />
+        <title>Best Restaurants, Date Night and Weekend Getaway Ideas in Johannesburg | WOT</title>
+        <meta name="description" content="Restaurants, stays and hidden gems in Johannesburg visited by PashieB. Never sponsored. Find date night ideas, girls' night out spots, birthday dinners, brunch, budget-friendly places and weekend getaways." />
         <link rel="canonical" href="https://www.womanoftaste.co.za/explore" />
       </Helmet>
 
@@ -71,7 +77,7 @@ export default function Explore() {
 
       <TikTokFeed title="Discover Restaurants on TikTok" subtitle="Watch PashieB's restaurant and hidden-gem finds before you go  -  real visits, real insight, no paid listings." />
 
-      {!loading && featured && (
+      {!loading && showFeatured && (
         <section style={{ maxWidth: 1200, margin: "0 auto", padding: "2rem 1.5rem 0" }}>
           <Link href={`/explore/${featured.slug}`} style={{ textDecoration: "none" }}>
             <motion.div className="explore-featured wot-tile" style={{ borderRadius: 20, overflow: "hidden", display: "grid", gridTemplateColumns: "1fr 1fr", background: "white", border: "1px solid hsl(36,16%,88%)" }}>
@@ -92,6 +98,17 @@ export default function Explore() {
         </section>
       )}
 
+      <SearchFilterBar
+        query={query}
+        onQuery={setQuery}
+        chips={placeIntents}
+        active={intent}
+        onActive={setIntent}
+        placeholder="Search restaurants, stays and things to do, e.g. date night Sandton"
+        resultCount={filtered.length}
+        resultNoun="place"
+      />
+
       <section style={{ maxWidth: 1200, margin: "0 auto", padding: "1.5rem 1.5rem 0" }}>
         <div style={{ display: "flex", alignItems: "center", justifyContent: "flex-start", flexWrap: "wrap", gap: "0.5rem 0.75rem" }}>
           <Filter size={14} color="#aaa" />
@@ -101,9 +118,17 @@ export default function Explore() {
       </section>
 
       <section style={{ maxWidth: 1200, margin: "0 auto", padding: "3rem 1.5rem 4rem" }}>
+        {!loading && filtered.length === 0 && (
+          <div style={{ textAlign: "center", padding: "3rem 1rem" }}>
+            <SearchX size={36} color={GOLD} style={{ margin: "0 auto 1rem" }} />
+            <h2 style={{ fontFamily: "Cormorant Garamond, serif", fontSize: "1.9rem", color: NAVY, margin: "0 0 0.5rem" }}>No places match that yet</h2>
+            <p style={{ fontFamily: "Raleway, sans-serif", fontSize: "0.9rem", color: "#555", margin: "0 0 1.25rem" }}>Try a broader search or clear the filters. We add new places every week.</p>
+            <button type="button" className="wot-cta wot-cta-navy" onClick={() => { setQuery(""); setIntent("all"); setActiveCategory("All"); setActiveCity("All"); }}><ArrowRight size={14} />Clear filters</button>
+          </div>
+        )}
         {loading ? <div style={{ textAlign: "center", padding: "4rem", fontFamily: "Raleway, sans-serif", color: "#aaa" }}>Loading places…</div> : (
           <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(330px, 1fr))", gap: "1.5rem" }}>
-            {filtered.filter(p => p.slug !== featured?.slug).map((place, i) => (
+            {gridPlaces.map((place, i) => (
               <motion.div key={place.slug} initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: i * 0.05 }}>
                 <Link href={`/explore/${place.slug}`} style={{ textDecoration: "none" }}>
                   <article className="wot-tile" style={{ background: "white", borderRadius: 18, overflow: "hidden", border: "1px solid hsl(36,16%,88%)", height: "100%" }}>

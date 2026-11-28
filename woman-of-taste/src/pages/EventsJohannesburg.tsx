@@ -47,12 +47,12 @@ export default function EventsJohannesburg() {
             </p>
             <div className="flex flex-wrap gap-4">
               <Link href="/events">
-                <button className="font-sans text-[11px] font-semibold tracking-widest uppercase px-8 py-4 bg-[hsl(38,45%,65%)] text-[hsl(225,50%,16%)] rounded-full hover:bg-[hsl(38,45%,72%)] transition-colors duration-300 shadow-md">
+                <button className="wot-cta wot-cta-gold">
                   Book Your Seat
                 </button>
               </Link>
               <Link href="/contact">
-                <button className="font-sans text-[11px] font-semibold tracking-widest uppercase px-8 py-4 border border-[hsl(40,25%,75%)]/40 text-[hsl(40,25%,85%)] rounded-full hover:border-[hsl(38,45%,65%)] hover:text-[hsl(38,45%,65%)] transition-all duration-300">
+                <button className="wot-cta wot-cta-ghost">
                   Get Event Updates
                 </button>
               </Link>
@@ -130,7 +130,7 @@ export default function EventsJohannesburg() {
           </div>
           <motion.div initial={{ opacity: 0 }} whileInView={{ opacity: 1 }} viewport={{ once: true }} transition={{ duration: 0.5, delay: 0.4 }} className="mt-8 text-center">
             <Link href="/events">
-              <button className="font-sans text-[11px] font-semibold tracking-widest uppercase px-10 py-4 bg-[hsl(225,50%,22%)] text-[hsl(40,25%,96%)] rounded-full hover:bg-[hsl(225,50%,18%)] transition-colors shadow-md">
+              <button className="wot-cta wot-cta-navy">
                 View All Events & Book
               </button>
             </Link>
@@ -148,7 +148,7 @@ export default function EventsJohannesburg() {
               Events sell out fast. Join the Woman of Taste community to receive early access to upcoming Johannesburg events, exclusive invitations, and updates before they go public.
             </p>
             <Link href="/contact">
-              <button className="font-sans text-[11px] font-semibold tracking-widest uppercase px-10 py-4 bg-[hsl(38,45%,65%)] text-[hsl(225,50%,16%)] rounded-full hover:bg-[hsl(38,45%,72%)] transition-colors shadow-md">
+              <button className="wot-cta wot-cta-gold">
                 Join the Community
               </button>
             </Link>

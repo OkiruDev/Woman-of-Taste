@@ -23,13 +23,21 @@ export default function ExperienceCategory() {
         <meta name="description" content={cat.seoDescription} />
         <link rel="canonical" href={`https://www.womanoftaste.co.za/experiences/${cat.slug}`} />
       </Helmet>
-      <section className="relative min-h-[55vh] flex items-center bg-[hsl(225,52%,20%)] overflow-hidden pt-28 pb-16">
-        <div className="absolute inset-0"><img src={cat.image} alt="" className="w-full h-full object-cover opacity-20" /><div className="absolute inset-0 bg-[hsl(225,52%,18%)/0.7]" /></div>
-        <AnimatedBackground variant="dark" />
-        <div className="relative z-10 max-w-5xl mx-auto px-6 lg:px-12">
-          <Link href="/experiences"><span className="inline-flex items-center gap-2 font-sans text-[11px] tracking-widest uppercase text-[hsl(225,52%,20%)] mb-6 cursor-pointer"><ArrowLeft size={14} /> All experiences</span></Link>
-          <motion.h1 initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="font-serif text-5xl sm:text-6xl font-light text-[hsl(40,30%,97%)] mb-5">{cat.searchPhrase.charAt(0).toUpperCase() + cat.searchPhrase.slice(1)}</motion.h1>
-          <p className="font-sans text-lg font-light text-[hsl(40,20%,82%)] max-w-2xl leading-relaxed">{cat.intro}</p>
+      <section className="relative flex items-end min-h-[70vh] sm:min-h-[75vh] bg-[hsl(225,52%,16%)] overflow-hidden pt-28 pb-14 sm:pb-20">
+        <img src={cat.image} alt={cat.title} className="absolute inset-0 w-full h-full object-cover" fetchPriority="high" />
+        <div className="absolute inset-0 bg-gradient-to-t from-[hsl(225,52%,12%)] via-[hsl(225,52%,14%)]/30 to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-r from-[hsl(225,52%,14%)]/75 via-[hsl(225,52%,14%)]/20 to-transparent" />
+        <div className="relative z-10 w-full max-w-5xl mx-auto px-6 lg:px-12">
+          <motion.h1 initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="font-serif text-5xl sm:text-7xl font-light text-[hsl(40,30%,97%)] mb-5 leading-[1.05] [text-shadow:0_4px_24px_rgba(0,0,0,0.45)]">{cat.searchPhrase.charAt(0).toUpperCase() + cat.searchPhrase.slice(1)}</motion.h1>
+          <p className="font-sans text-lg font-light text-[hsl(40,20%,90%)] max-w-2xl leading-relaxed mb-8 [text-shadow:0_2px_12px_rgba(0,0,0,0.5)]">{cat.intro}</p>
+          <div className="flex flex-wrap gap-3">
+            {providers.length > 0 ? (
+              <a href="#providers" className="wot-cta wot-cta-gold"><ArrowRight size={14} />See where to book</a>
+            ) : (
+              <Link href="/whats-on" className="wot-cta wot-cta-gold"><CalendarDays size={14} />See what's on</Link>
+            )}
+            <Link href="/experiences" className="wot-cta wot-cta-ghost"><ArrowLeft size={14} />All experiences</Link>
+          </div>
         </div>
       </section>
       <section className="py-20 bg-[hsl(38,35%,96%)]">
@@ -44,8 +52,8 @@ export default function ExperienceCategory() {
                 <h2 className="font-serif text-3xl text-[hsl(225,52%,20%)] mb-4">Planning a team day?</h2>
                 <p className="font-sans text-sm text-[hsl(28,16%,30%)] mb-6">Pick a studio below, then ask them for a quote for your date and group size. We list the options, and you book directly.</p>
                 <div className="flex flex-wrap gap-3">
-                  <a href="#providers" className="inline-flex items-center justify-center min-h-[44px] font-sans text-[11px] font-semibold tracking-widest uppercase px-6 py-3 bg-[hsl(225,52%,20%)] text-white rounded-full">See suggested studios</a>
-                  <Link href="/contact" className="inline-flex items-center justify-center min-h-[44px] font-sans text-[11px] font-semibold tracking-widest uppercase px-6 py-3 border border-[hsl(225,52%,20%)] text-[hsl(225,52%,20%)] rounded-full">Ask us</Link>
+                  <a href="#providers" className="wot-cta wot-cta-navy">See suggested studios</a>
+                  <Link href="/contact" className="wot-cta wot-cta-light">Ask us</Link>
                 </div>
               </>
             ) : (
@@ -53,8 +61,8 @@ export default function ExperienceCategory() {
                 <h2 className="font-serif text-3xl text-[hsl(225,52%,20%)] mb-4">Get notified</h2>
                 <p className="font-sans text-sm text-[hsl(28,16%,30%)] mb-6">Want first access to the next {cat.title.toLowerCase()} date? Join the community or check what's on.</p>
                 <div className="flex flex-wrap gap-3">
-                  <Link href="/whats-on" className="inline-flex items-center justify-center min-h-[44px] font-sans text-[11px] font-semibold tracking-widest uppercase px-6 py-3 bg-[hsl(225,52%,20%)] text-white rounded-full">See what's on</Link>
-                  <Link href="/contact" className="inline-flex items-center justify-center min-h-[44px] font-sans text-[11px] font-semibold tracking-widest uppercase px-6 py-3 border border-[hsl(225,52%,20%)] text-[hsl(225,52%,20%)] rounded-full">Enquire</Link>
+                  <Link href="/whats-on" className="wot-cta wot-cta-navy">See what's on</Link>
+                  <Link href="/contact" className="wot-cta wot-cta-light">Enquire</Link>
                 </div>
               </>
             )}

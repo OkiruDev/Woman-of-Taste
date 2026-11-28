@@ -23,7 +23,7 @@ export default function MobileCTA({ label, icon, href, external }: Props) {
   }, []);
 
   const cls =
-    "flex w-full items-center justify-center gap-2.5 min-h-[52px] rounded-full bg-[hsl(38,58%,54%)] text-[hsl(225,52%,14%)] font-sans text-[12px] font-semibold tracking-widest uppercase shadow-[0_10px_28px_-8px_rgba(15,23,60,0.5)] active:scale-[0.98] transition-transform";
+    "wot-cta wot-cta-gold w-full";
 
   const onAnchor = (e: React.MouseEvent) => {
     if (!href.startsWith("#")) return;

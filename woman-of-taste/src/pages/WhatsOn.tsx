@@ -107,7 +107,7 @@ export default function WhatsOn() {
                   <p className="font-sans text-sm text-[hsl(28,16%,26%)] leading-relaxed mb-4"><span className="font-semibold text-[hsl(225,52%,20%)]">Why we like it: </span>{event.why}</p>
                   <div className="flex items-center justify-between gap-4">
                     <div className="font-sans text-sm text-[hsl(28,16%,30%)]">{event.price ? `From R${event.price}` : "Details on booking"}{seatMap[event.id] !== undefined ? ` · ${seatMap[event.id]} left` : ""}</div>
-                    <Link href={event.ticketHref}><button className="font-sans text-[11px] font-semibold tracking-widest uppercase px-5 py-3 bg-[hsl(225,52%,20%)] text-white rounded-full inline-flex items-center gap-2">Get tickets <ArrowRight size={13} /></button></Link>
+                    <Link href={event.ticketHref}><button className="wot-cta wot-cta-navy">Get tickets <ArrowRight size={13} /></button></Link>
                   </div>
                 </div>
               </motion.article>
@@ -122,7 +122,7 @@ export default function WhatsOn() {
                   <p className="font-serif text-2xl text-[hsl(225,52%,20%)] mb-2">{p.title}</p>
                   <div className="flex flex-wrap gap-4 text-sm text-[hsl(28,16%,30%)] mb-4 font-sans"><span>{p.date}</span><span>{p.venue}, {p.city}</span></div>
                   <p className="font-sans text-sm text-[hsl(28,16%,26%)] mb-4"><span className="font-semibold text-[hsl(225,52%,20%)]">Why we like it: </span>{p.why}</p>
-                  <a href={p.href} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 font-sans text-[11px] font-semibold tracking-widest uppercase px-5 py-3 border border-[hsl(225,52%,20%)] text-[hsl(225,52%,20%)] rounded-full">Get tickets <ExternalLink size={13} /></a>
+                  <a href={p.href} target="_blank" rel="noopener noreferrer" className="wot-cta wot-cta-light">Get tickets <ExternalLink size={13} /></a>
                 </div>
               </article>
             ))}
@@ -134,7 +134,7 @@ export default function WhatsOn() {
         <div className="max-w-5xl mx-auto px-6 lg:px-12">
           <h2 className="font-serif text-4xl font-light text-[hsl(225,52%,20%)] mb-4">Hosting something women will love?</h2>
           <p className="font-sans text-sm text-[hsl(28,16%,28%)] mb-6">Tell us about it. We review every submission. Free listings are chosen by fit, not by payment. Paid features are always labelled.</p>
-          <Link href="/contact"><button className="font-sans text-[11px] font-semibold tracking-widest uppercase px-6 py-3 bg-[hsl(225,52%,20%)] text-white rounded-full">Submit an event</button></Link>
+          <Link href="/contact"><button className="wot-cta wot-cta-navy">Submit an event</button></Link>
         </div>
       </section>
 

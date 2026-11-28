@@ -280,7 +280,7 @@ export default function AttendeeDirectory() {
           <Lock size={48} className="text-[hsl(225,50%,35%)] mx-auto mb-6 opacity-60" />
           <h1 className="font-serif text-3xl text-[hsl(225,50%,22%)] mb-3">Members Only</h1>
           <p className="font-sans text-sm text-[hsl(28,18%,35%)] mb-6">Sign in to access the attendee room.</p>
-          <button onClick={() => setShowSignIn(true)} className="font-sans text-[11px] font-bold tracking-[0.2em] uppercase bg-[hsl(225,50%,22%)] text-white px-8 py-3.5 rounded-full hover:bg-[hsl(225,50%,18%)] transition-colors">
+          <button onClick={() => setShowSignIn(true)} className="wot-cta wot-cta-navy">
             Sign In
           </button>
         </div>
@@ -301,7 +301,7 @@ export default function AttendeeDirectory() {
               : "Complete and submit your profile to access the attendee room."}
           </p>
           {(!profile?.profileStatus || profile.profileStatus === "draft") && (
-            <button onClick={() => navigate("/profile/setup")} className="mt-6 font-sans text-[11px] font-bold tracking-[0.2em] uppercase bg-[hsl(225,50%,22%)] text-white px-8 py-3.5 rounded-full hover:bg-[hsl(225,50%,18%)] transition-colors">
+            <button onClick={() => navigate("/profile/setup")} className="wot-cta wot-cta-navy mt-6">
               Complete Profile
             </button>
           )}

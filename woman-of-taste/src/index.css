@@ -490,3 +490,111 @@
 .prose-wot ol { list-style: decimal; padding-left: 1.4rem; margin-bottom: 1.25rem; }
 .prose-wot li { margin-bottom: 0.6rem; padding-left: 0.2rem; }
 .prose-wot li::marker { color: hsl(38 58% 48%); }
+
+/* ------------------------------------------------------------------
+   CTA buttons
+   A pill with a raised circular icon chip on the left, soft layered shadow and a gentle lift.
+   Any <svg> that is a direct child becomes the chip, whatever order it is written in.
+   .wot-cta-gold   primary on any background
+   .wot-cta-navy   primary on light backgrounds
+   .wot-cta-light  secondary on light backgrounds
+   .wot-cta-ghost  secondary on navy backgrounds
+   .wot-cta-theme  keeps a background set by the page (event themes)
+------------------------------------------------------------------- */
+.wot-cta {
+  --cta-chip-bg: hsl(225 52% 18%);
+  --cta-chip-fg: hsl(38 70% 74%);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.8rem;
+  min-height: 52px;
+  padding: 7px 26px 7px 7px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  font-family: var(--app-font-sans, inherit);
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  text-align: center;
+  cursor: pointer;
+  text-decoration: none;
+  position: relative;
+  transition: translate 0.35s var(--wot-ease), box-shadow 0.35s var(--wot-ease), background 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+}
+.wot-cta:not(:has(> svg)) { padding: 0 30px; }
+.wot-cta > svg {
+  order: -1;
+  flex-shrink: 0;
+  width: 38px;
+  height: 38px;
+  padding: 11px;
+  box-sizing: border-box;
+  border-radius: 999px;
+  background: var(--cta-chip-bg);
+  color: var(--cta-chip-fg);
+  box-shadow: 0 4px 10px -3px rgba(15, 23, 60, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+  transition: transform 0.35s var(--wot-ease);
+}
+.wot-cta:hover { translate: 0 -2px; }
+.wot-cta:hover > svg { transform: scale(1.08) rotate(-4deg); }
+.wot-cta:active { translate: 0 0; filter: brightness(0.96); }
+.wot-cta:focus-visible { outline: 2px solid hsl(38 58% 54%); outline-offset: 3px; }
+.wot-cta:disabled, .wot-cta[aria-disabled="true"] { opacity: 0.6; cursor: not-allowed; translate: none; }
+.wot-cta > svg.animate-spin { background: transparent; box-shadow: none; }
+
+.wot-cta-gold {
+  background: linear-gradient(180deg, hsl(38 62% 62%), hsl(38 58% 52%));
+  color: hsl(225 52% 14%);
+  border-color: hsl(38 58% 48% / 0.6);
+  box-shadow: 0 14px 26px -14px hsl(38 70% 34% / 0.8), 0 2px 6px rgba(28, 20, 12, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.5);
+}
+.wot-cta-gold:hover { box-shadow: 0 20px 32px -14px hsl(38 70% 34% / 0.85), 0 3px 8px rgba(28, 20, 12, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.55); }
+
+.wot-cta-navy {
+  --cta-chip-bg: hsl(38 58% 54%);
+  --cta-chip-fg: hsl(225 52% 14%);
+  background: linear-gradient(180deg, hsl(225 50% 27%), hsl(225 52% 19%));
+  color: #fff;
+  border-color: hsl(225 50% 14% / 0.6);
+  box-shadow: 0 14px 26px -14px rgba(15, 23, 60, 0.75), 0 2px 6px rgba(15, 23, 60, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+}
+.wot-cta-navy:hover { box-shadow: 0 20px 32px -14px rgba(15, 23, 60, 0.8), 0 3px 8px rgba(15, 23, 60, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.18); }
+
+.wot-cta-light {
+  --cta-chip-bg: hsl(38 58% 54%);
+  --cta-chip-fg: hsl(225 52% 14%);
+  background: linear-gradient(180deg, #fff, hsl(40 30% 97%));
+  color: hsl(225 52% 20%);
+  border-color: hsl(36 16% 86%);
+  box-shadow: 0 12px 24px -14px rgba(28, 20, 12, 0.35), 0 2px 5px rgba(28, 20, 12, 0.08), inset 0 1px 0 #fff;
+}
+.wot-cta-light:hover { border-color: hsl(38 50% 62%); box-shadow: 0 18px 30px -14px rgba(28, 20, 12, 0.4), 0 3px 7px rgba(28, 20, 12, 0.1), inset 0 1px 0 #fff; }
+
+.wot-cta-ghost {
+  --cta-chip-bg: hsl(38 58% 54% / 0.22);
+  --cta-chip-fg: hsl(38 70% 74%);
+  background: rgba(255, 255, 255, 0.06);
+  color: hsl(38 70% 76%);
+  border-color: hsl(38 58% 60% / 0.55);
+  box-shadow: 0 12px 24px -16px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(6px);
+}
+.wot-cta-ghost:hover { background: hsl(38 58% 54% / 0.16); color: #fff; border-color: hsl(38 58% 66%); }
+
+.wot-cta-theme {
+  --cta-chip-bg: rgba(255, 255, 255, 0.22);
+  --cta-chip-fg: #fff;
+  color: #fff;
+  box-shadow: 0 14px 26px -14px rgba(0, 0, 0, 0.55), 0 2px 6px rgba(0, 0, 0, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+}
+
+@media (max-width: 639px) {
+  .wot-cta { min-height: 52px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .wot-cta, .wot-cta > svg { transition: none; }
+  .wot-cta:hover, .wot-cta:hover > svg { translate: none; transform: none; }
+}

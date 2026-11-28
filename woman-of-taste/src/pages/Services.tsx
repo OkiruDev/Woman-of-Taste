@@ -169,9 +169,9 @@ const planIncludes = [
 ];
 
 // One pill-button style for both actions in a service tile: same height, padding, type and gap.
-const pillBtn = "inline-flex items-center justify-center gap-2 font-sans text-[11px] font-semibold tracking-widest uppercase px-7 py-3.5 rounded-full border transition-all duration-300 cursor-pointer";
-const pillBtnPrimary = "bg-[hsl(38,58%,54%)] border-[hsl(38,58%,54%)] text-[hsl(225,52%,14%)] hover:bg-[hsl(38,58%,62%)] hover:border-[hsl(38,58%,62%)] hover:-translate-y-0.5";
-const pillBtnGhost = "bg-transparent border-[hsl(38,58%,54%)]/60 text-[hsl(38,58%,72%)] hover:bg-[hsl(38,58%,54%)]/12 hover:border-[hsl(38,58%,62%)] hover:text-white hover:-translate-y-0.5";
+const pillBtn = "wot-cta";
+const pillBtnPrimary = "wot-cta-gold";
+const pillBtnGhost = "wot-cta-ghost";
 
 export default function Services() {
   return (
@@ -217,7 +217,7 @@ export default function Services() {
               {heroLinks.map((l) => <HandLink key={l.label} {...l} />)}
             </nav>
             <Link href="/contact">
-              <button className="font-sans text-[11px] font-semibold tracking-widest uppercase px-8 py-4 bg-[hsl(38,58%,54%)] text-[hsl(225,52%,14%)] rounded-full hover:bg-[hsl(38,58%,60%)] transition-colors shadow-lg inline-flex items-center gap-2">
+              <button className="wot-cta wot-cta-gold">
                 Start a conversation <ArrowRight size={14} />
               </button>
             </Link>
@@ -318,7 +318,7 @@ export default function Services() {
               </ul>
               <div className="mt-auto">
                 <Link href="/contact">
-                  <button className="font-sans text-[11px] font-semibold tracking-widest uppercase px-8 py-4 bg-[hsl(38,58%,54%)] text-[hsl(225,52%,14%)] rounded-full hover:bg-[hsl(38,58%,60%)] transition-colors shadow-lg inline-flex items-center gap-2">
+                  <button className="wot-cta wot-cta-gold">
                     Get started <ArrowRight size={14} />
                   </button>
                 </Link>
@@ -348,7 +348,7 @@ export default function Services() {
               <h3 className="font-serif text-2xl sm:text-3xl font-light text-[hsl(225,52%,20%)] mb-2">Website building <span className="font-sans text-sm font-semibold tracking-widest uppercase text-[hsl(28,16%,34%)] ml-2">Price on application</span></h3>
               <p className="font-sans text-sm text-[hsl(28,16%,28%)] leading-relaxed">A new website, or a rebuild of the one you have, is quoted separately after your consultation, because the scope is different for every business.</p>
             </div>
-            <Link href="/contact" className="shrink-0 inline-flex items-center justify-center gap-2 min-h-[44px] font-sans text-[11px] font-semibold tracking-widest uppercase px-7 py-3.5 rounded-full border border-[hsl(225,52%,20%)] bg-[hsl(225,52%,20%)] text-white hover:bg-[hsl(225,52%,26%)] hover:-translate-y-0.5 transition-all duration-300">Request a quote <ArrowRight size={14} /></Link>
+            <Link href="/contact" className="wot-cta wot-cta-navy shrink-0">Request a quote <ArrowRight size={14} /></Link>
           </div>
 
           <p className="mt-8 max-w-3xl mx-auto text-center font-sans text-sm text-[hsl(28,16%,34%)] leading-relaxed">

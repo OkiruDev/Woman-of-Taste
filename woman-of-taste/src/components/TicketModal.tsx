@@ -363,7 +363,7 @@ export default function TicketModal({ event, onClose }: Props) {
 
                       <button
                         onClick={onClose}
-                        className="mt-2 font-sans text-xs font-semibold tracking-widest uppercase px-8 py-3 rounded-full border border-[hsl(225,50%,22%)] text-[hsl(225,50%,22%)] hover:bg-[hsl(225,50%,22%)] hover:text-white transition-all"
+                        className="wot-cta wot-cta-navy mt-2"
                       >
                         Close
                       </button>
@@ -390,13 +390,13 @@ export default function TicketModal({ event, onClose }: Props) {
                       <div className="flex gap-3 mt-2">
                         <button
                           onClick={() => setStep("form")}
-                          className="font-sans text-xs font-semibold tracking-widest uppercase px-6 py-3 rounded-full bg-[hsl(225,50%,22%)] text-white hover:bg-[hsl(225,50%,18%)] transition-all"
+                          className="wot-cta wot-cta-navy"
                         >
                           Try Again
                         </button>
                         <button
                           onClick={onClose}
-                          className="font-sans text-xs font-semibold tracking-widest uppercase px-6 py-3 rounded-full border border-[hsl(35,15%,82%)] text-[hsl(28,18%,32%)] hover:bg-[hsl(35,15%,90%)] transition-all"
+                          className="wot-cta wot-cta-light"
                         >
                           Cancel
                         </button>

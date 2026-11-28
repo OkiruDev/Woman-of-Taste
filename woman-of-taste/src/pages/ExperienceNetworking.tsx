@@ -48,12 +48,12 @@ export default function ExperienceNetworking() {
             </p>
             <div className="flex flex-wrap gap-4">
               <Link href="/events">
-                <button className="font-sans text-[11px] font-semibold tracking-widest uppercase px-8 py-4 bg-[hsl(38,45%,65%)] text-[hsl(225,50%,16%)] rounded-full hover:bg-[hsl(38,45%,72%)] transition-colors duration-300 shadow-md">
+                <button className="wot-cta wot-cta-gold">
                   See Upcoming Events
                 </button>
               </Link>
               <Link href="/contact">
-                <button className="font-sans text-[11px] font-semibold tracking-widest uppercase px-8 py-4 border border-[hsl(40,25%,75%)]/40 text-[hsl(40,25%,85%)] rounded-full hover:border-[hsl(38,45%,65%)] hover:text-[hsl(38,45%,65%)] transition-all duration-300">
+                <button className="wot-cta wot-cta-ghost">
                   Get Invitations
                 </button>
               </Link>
@@ -145,7 +145,7 @@ export default function ExperienceNetworking() {
               Our community events sell out. Get on the list for early invitations, priority access, and updates on upcoming gatherings.
             </p>
             <Link href="/contact">
-              <button className="font-sans text-[11px] font-semibold tracking-widest uppercase px-10 py-4 bg-[hsl(38,45%,65%)] text-[hsl(225,50%,16%)] rounded-full hover:bg-[hsl(38,45%,72%)] transition-colors shadow-md">
+              <button className="wot-cta wot-cta-gold">
                 Get Early Access
               </button>
             </Link>

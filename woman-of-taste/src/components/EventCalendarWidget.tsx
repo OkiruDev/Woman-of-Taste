@@ -176,7 +176,7 @@ export default function EventCalendarWidget() {
         {/* Mobile "All Events" */}
         <div className="mt-10 flex sm:hidden justify-center">
           <Link href="/events">
-            <button className="font-sans text-xs font-semibold tracking-widest uppercase px-8 py-3.5 border border-[hsl(38,45%,65%)] text-[hsl(38,45%,65%)] rounded-full hover:bg-[hsl(38,45%,65%)] hover:text-[hsl(225,50%,22%)] transition-all">
+            <button className="wot-cta wot-cta-gold">
               View All Events
             </button>
           </Link>

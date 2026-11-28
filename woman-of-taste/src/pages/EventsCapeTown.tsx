@@ -45,12 +45,12 @@ export default function EventsCapeTown() {
             </p>
             <div className="flex flex-wrap gap-4">
               <Link href="/contact">
-                <button className="font-sans text-[11px] font-semibold tracking-widest uppercase px-8 py-4 bg-[hsl(38,45%,65%)] text-[hsl(225,50%,16%)] rounded-full hover:bg-[hsl(38,45%,72%)] transition-colors duration-300 shadow-md">
+                <button className="wot-cta wot-cta-gold">
                   Join the Cape Town Waitlist
                 </button>
               </Link>
               <Link href="/events">
-                <button className="font-sans text-[11px] font-semibold tracking-widest uppercase px-8 py-4 border border-[hsl(40,25%,75%)]/40 text-[hsl(40,25%,85%)] rounded-full hover:border-[hsl(38,45%,65%)] hover:text-[hsl(38,45%,65%)] transition-all duration-300">
+                <button className="wot-cta wot-cta-ghost">
                   View Johannesburg Events
                 </button>
               </Link>
@@ -106,12 +106,12 @@ export default function EventsCapeTown() {
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <Link href="/contact">
-                <button className="font-sans text-[11px] font-semibold tracking-widest uppercase px-10 py-4 bg-[hsl(38,45%,65%)] text-[hsl(225,50%,16%)] rounded-full hover:bg-[hsl(38,45%,72%)] transition-colors shadow-md">
+                <button className="wot-cta wot-cta-gold">
                   Join Waitlist
                 </button>
               </Link>
               <Link href="/events">
-                <button className="font-sans text-[11px] font-semibold tracking-widest uppercase px-10 py-4 border border-[hsl(40,25%,75%)]/40 text-[hsl(40,25%,85%)] rounded-full hover:border-[hsl(38,45%,65%)] hover:text-[hsl(38,45%,65%)] transition-all duration-300">
+                <button className="wot-cta wot-cta-ghost">
                   Johannesburg Events
                 </button>
               </Link>

@@ -218,7 +218,7 @@ function AuraImport({ onApply }: { onApply: (fields: Record<string, string>) => 
                       <X size={11} /> Cancel
                     </button>
                     <button type="button" onClick={run} disabled={loading || !text.trim()}
-                      className="flex items-center gap-2 font-sans text-[11px] font-bold tracking-[0.15em] uppercase bg-[hsl(225,50%,22%)] text-white px-6 py-2.5 rounded-full hover:bg-[hsl(225,50%,18%)] transition-colors disabled:opacity-50">
+                      className="wot-cta wot-cta-navy">
                       {loading ? <Loader size={12} className="animate-spin" /> : <Sparkles size={12} />}
                       {loading ? "Aura is writing…" : "Generate My Profile"}
                     </button>
@@ -393,7 +393,7 @@ export default function ProfileSetup() {
           </p>
           {(profile as any)?.profileStatus === "approved" && (
             <button onClick={() => navigate("/events/high-tea-buitengeluk-jun-2026/attendees")}
-              className="font-sans text-[11px] font-bold tracking-[0.2em] uppercase bg-[hsl(225,50%,22%)] text-white px-8 py-3.5 rounded-full hover:bg-[hsl(225,50%,18%)] transition-colors">
+              className="wot-cta wot-cta-navy">
               View the Room →
             </button>
           )}
@@ -707,13 +707,13 @@ export default function ProfileSetup() {
 
             {!isLastStep ? (
               <button onClick={nextStep} disabled={saving}
-                className="flex items-center gap-2 font-sans text-[11px] font-bold tracking-[0.18em] uppercase bg-[hsl(225,50%,22%)] text-white px-7 py-3.5 rounded-full hover:bg-[hsl(225,50%,18%)] transition-colors disabled:opacity-60">
+                className="wot-cta wot-cta-navy">
                 {saving && <Loader size={12} className="animate-spin" />}
                 Save & Continue <ChevronRight size={13} />
               </button>
             ) : (
               <button onClick={submitProfile} disabled={saving}
-                className="flex items-center gap-2 font-sans text-[11px] font-bold tracking-[0.18em] uppercase bg-[hsl(38,45%,42%)] text-white px-8 py-3.5 rounded-full hover:bg-[hsl(38,45%,36%)] transition-colors disabled:opacity-60">
+                className="wot-cta wot-cta-gold">
                 {saving ? <Loader size={12} className="animate-spin" /> : <CheckCircle size={12} />}
                 Submit Application
               </button>

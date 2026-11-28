@@ -253,14 +253,14 @@ export default function About() {
               Follow the journey on social media, explore restaurant partnerships, or reach out for collaborations and media enquiries.
             </p>
             <div className="flex flex-wrap justify-center gap-4">
-              <a href={socialLinks.tiktok} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 font-sans text-[11px] font-semibold tracking-widest uppercase px-8 py-4 bg-[hsl(225,50%,22%)] text-white rounded-full hover:bg-[hsl(225,50%,18%)] transition-colors">
+              <a href={socialLinks.tiktok} target="_blank" rel="noopener noreferrer" className="wot-cta wot-cta-navy">
                 <FaTiktok /> TikTok
               </a>
-              <a href={socialLinks.instagram} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 font-sans text-[11px] font-semibold tracking-widest uppercase px-8 py-4 border border-[hsl(225,50%,22%)] text-[hsl(225,50%,22%)] rounded-full hover:bg-[hsl(225,50%,22%)] hover:text-white transition-all">
+              <a href={socialLinks.instagram} target="_blank" rel="noopener noreferrer" className="wot-cta wot-cta-navy">
                 <FaInstagram /> Instagram
               </a>
               <Link href="/contact">
-                <button className="font-sans text-[11px] font-semibold tracking-widest uppercase px-8 py-4 bg-[hsl(35,15%,88%)] text-[hsl(28,18%,20%)] rounded-full hover:bg-[hsl(35,15%,82%)] transition-all">
+                <button className="wot-cta wot-cta-light">
                   Work with Us
                 </button>
               </Link>

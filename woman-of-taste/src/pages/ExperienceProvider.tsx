@@ -64,20 +64,22 @@ export default function ExperienceProvider() {
       </Helmet>
 
       {/* Hero */}
-      <section className="relative bg-[hsl(225,52%,20%)] overflow-hidden pt-28 pb-16 lg:pb-20">
-        <AnimatedBackground variant="dark" />
-        <div className="relative z-10 max-w-7xl mx-auto px-6 lg:px-12 grid lg:grid-cols-2 gap-10 lg:gap-14 items-center">
-          <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}>
-            <span className="inline-flex items-center whitespace-nowrap font-sans text-[10px] font-semibold tracking-[0.15em] uppercase px-3 py-1 rounded-full bg-white/15 text-white border border-white/30 mb-5">
+      <section className="relative flex items-end min-h-[78vh] bg-[hsl(225,52%,16%)] overflow-hidden pt-28 pb-12 sm:pb-16">
+        <img src={provider.image} alt={provider.imageAlt} className="absolute inset-0 w-full h-full object-cover object-[50%_55%]" loading="eager" fetchPriority="high" />
+        <div className="absolute inset-0 bg-gradient-to-t from-[hsl(225,52%,12%)] via-[hsl(225,52%,14%)]/35 to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-r from-[hsl(225,52%,14%)]/80 via-[hsl(225,52%,14%)]/25 to-transparent" />
+        <div className="relative z-10 w-full max-w-7xl mx-auto px-6 lg:px-12">
+          <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="max-w-2xl">
+            <span className="inline-flex items-center whitespace-nowrap font-sans text-[10px] font-semibold tracking-[0.15em] uppercase px-3 py-1 rounded-full bg-white/15 text-white border border-white/30 backdrop-blur-sm mb-5">
               Suggested experience
             </span>
-            <h1 className="font-serif text-5xl sm:text-6xl font-light text-[hsl(40,30%,97%)] leading-[1.05] mb-4">
+            <h1 className="font-serif text-5xl sm:text-7xl font-light text-[hsl(40,30%,97%)] leading-[1.02] mb-4 [text-shadow:0_4px_24px_rgba(0,0,0,0.45)]">
               {provider.name}
             </h1>
-            <p className="font-serif italic text-2xl text-[hsl(38,58%,70%)] mb-6">{provider.tagline}</p>
-            <p className="font-sans text-base sm:text-lg font-light text-[hsl(40,20%,86%)] leading-relaxed max-w-xl mb-6">{provider.summary}</p>
-            <p className="flex items-start gap-2 font-sans text-sm text-[hsl(40,20%,80%)] mb-8">
-              <MapPin size={16} className="mt-0.5 shrink-0 text-[hsl(38,58%,66%)]" /> {provider.address}
+            <p className="font-serif italic text-2xl text-[hsl(38,58%,72%)] mb-5 [text-shadow:0_2px_12px_rgba(0,0,0,0.5)]">{provider.tagline}</p>
+            <p className="font-sans text-base sm:text-lg font-light text-[hsl(40,20%,92%)] leading-relaxed mb-5 [text-shadow:0_2px_12px_rgba(0,0,0,0.5)]">{provider.summary}</p>
+            <p className="flex items-start gap-2 font-sans text-sm text-[hsl(40,20%,88%)] mb-8">
+              <MapPin size={16} className="mt-0.5 shrink-0 text-[hsl(38,58%,70%)]" /> {provider.address}
             </p>
             <div className="flex flex-wrap items-center gap-3">
               <a
@@ -85,28 +87,24 @@ export default function ExperienceProvider() {
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={() => trackOutbound(provider.slug, "website", book)}
-                className="inline-flex items-center justify-center gap-2 font-sans text-[11px] font-semibold tracking-widest uppercase px-7 py-3.5 rounded-full border border-[hsl(38,58%,54%)] bg-[hsl(38,58%,54%)] text-[hsl(225,52%,14%)] hover:bg-[hsl(38,58%,62%)] hover:-translate-y-0.5 transition-all duration-300"
+                className="wot-cta wot-cta-gold"
               >
-                {provider.bookLabel} <ExternalLink size={14} />
+                <ExternalLink size={14} /> {provider.bookLabel}
               </a>
-              <a
-                href="#plan-a-group"
-                className="inline-flex items-center justify-center gap-2 font-sans text-[11px] font-semibold tracking-widest uppercase px-7 py-3.5 rounded-full border border-[hsl(38,58%,54%)]/60 text-[hsl(38,58%,72%)] hover:bg-[hsl(38,58%,54%)]/12 hover:text-white hover:-translate-y-0.5 transition-all duration-300"
-              >
-                Plan a group event <Users size={14} />
+              <a href="#plan-a-group" className="wot-cta wot-cta-ghost">
+                <Users size={14} /> Plan a group event
               </a>
             </div>
           </motion.div>
-
-          <motion.figure initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1 }} className="m-0">
-            <div className="wot-tile-static wot-tile-dark border rounded-3xl overflow-hidden">
-              <img src={provider.image} alt={provider.imageAlt} className="w-full h-[320px] sm:h-[420px] object-cover object-[50%_60%]" loading="eager" fetchPriority="high" />
-            </div>
-            <figcaption className="mt-2 font-sans text-[11px] text-[hsl(40,20%,75%)]">
-              <a href={provider.imageCredit.url} target="_blank" rel="noopener noreferrer" className="wot-link-dark">{provider.imageCredit.label}</a>
-            </figcaption>
-          </motion.figure>
         </div>
+        <a
+          href={provider.imageCredit.url}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="absolute right-4 bottom-3 z-10 font-sans text-[11px] text-white/80 hover:text-white underline underline-offset-2"
+        >
+          {provider.imageCredit.label}
+        </a>
       </section>
 
       {/* What you can do */}
@@ -156,7 +154,7 @@ export default function ExperienceProvider() {
               {provider.privateEventsEmail && (
                 <a
                   href={`mailto:${provider.privateEventsEmail}?subject=${encodeURIComponent("Private event or team building enquiry (via Woman of Taste)")}`}
-                  className="inline-flex items-center justify-center gap-2 font-sans text-[11px] font-semibold tracking-widest uppercase px-7 py-3.5 rounded-full border border-[hsl(225,52%,20%)] bg-[hsl(225,52%,20%)] text-white hover:bg-[hsl(225,52%,26%)] hover:-translate-y-0.5 transition-all duration-300"
+                  className="wot-cta wot-cta-navy"
                 >
                   <Mail size={15} /> Email the studio
                 </a>
@@ -166,7 +164,7 @@ export default function ExperienceProvider() {
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={() => trackOutbound(provider.slug, "website", provider.website)}
-                className="inline-flex items-center justify-center gap-2 font-sans text-[11px] font-semibold tracking-widest uppercase px-7 py-3.5 rounded-full border border-[hsl(225,52%,20%)]/50 text-[hsl(225,52%,20%)] hover:bg-[hsl(225,52%,20%)]/8 hover:-translate-y-0.5 transition-all duration-300"
+                className="wot-cta wot-cta-navy"
               >
                 <Globe size={15} /> Visit website
               </a>

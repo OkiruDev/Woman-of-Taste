@@ -200,7 +200,7 @@ export default function EventDetail() {
         <div className="min-h-screen flex flex-col items-center justify-center gap-6 bg-[hsl(40,25%,96%)]">
           <p className="font-serif text-3xl text-[hsl(225,50%,22%)]">Event not found</p>
           <Link href="/events">
-            <button className="font-sans text-xs tracking-widest uppercase px-8 py-3 rounded-full bg-[hsl(225,50%,22%)] text-white">
+            <button className="wot-cta wot-cta-navy">
               Back to Events
             </button>
           </Link>
@@ -356,7 +356,7 @@ export default function EventDetail() {
                 </motion.div>
               )}
 
-              <a href="#booking" className="inline-block font-sans text-xs font-semibold tracking-widest uppercase px-10 py-4 rounded-full text-white transition-all"
+              <a href="#booking" className="wot-cta wot-cta-theme"
                 style={{ background: "linear-gradient(135deg, #9c1f52, #c23b74)" }}>
                 {event.heroCtaLabel ?? event.ctaLabel ?? "Reserve Your Seat"} →
               </a>
@@ -703,7 +703,7 @@ export default function EventDetail() {
                         </div>
                       )}
                       <Link href="/events">
-                        <button className="w-full font-sans text-xs font-semibold tracking-widest uppercase py-4 rounded-full text-white transition-all"
+                        <button className="wot-cta wot-cta-theme w-full"
                           style={{ background: `linear-gradient(135deg, ${theme.accentDark}, ${theme.accent})`, color: "#1a1008" }}>
                           See Upcoming Events →
                         </button>
@@ -782,7 +782,7 @@ export default function EventDetail() {
                           This event is listed by its official organisers. Book directly on their site for the latest tickets, pricing, and updates.
                         </p>
                         <a href={event.externalUrl} target="_blank" rel="noopener noreferrer"
-                          className="font-sans text-xs font-semibold tracking-widest uppercase px-8 py-4 rounded-full inline-block transition-all"
+                          className="wot-cta wot-cta-theme"
                           style={{ background: `linear-gradient(135deg, ${theme.accentDark}, ${theme.accent})`, color: "#1a0808" }}>
                           {event.externalLabel || "Visit Official Site"} →
                         </a>
@@ -825,7 +825,7 @@ export default function EventDetail() {
 
                       {/* CTA to newsletter */}
                       <div className="mt-6 text-center">
-                        <a href="/contact" className="font-sans text-xs font-semibold tracking-widest uppercase px-8 py-3 rounded-full inline-block transition-all"
+                        <a href="/contact" className="wot-cta wot-cta-theme"
                           style={{ background: `linear-gradient(135deg, ${theme.accentDark}, ${theme.accent})`, color: "#1a0808" }}>
                           Notify Me When Tickets Open →
                         </a>
@@ -952,7 +952,7 @@ export default function EventDetail() {
 
                       <button
                         type="submit"
-                        className="w-full font-sans text-xs font-semibold tracking-widest uppercase py-4 rounded-full text-white transition-all"
+                        className="wot-cta wot-cta-theme w-full"
                         style={{ background: `linear-gradient(135deg, ${theme.accentDark}, ${theme.accent})`, color: "#1a1008" }}
                       >
                         {isSoldOut ? "Join the Waitlist →" : (event.ctaLabel ?? "Reserve My Seat") + " →"}
@@ -971,7 +971,7 @@ export default function EventDetail() {
                         This is a private experience. Reach out to our team and someone from Woman of Taste will be in touch.
                       </p>
                       <Link href="/contact">
-                        <button className="w-full font-sans text-xs font-semibold tracking-widest uppercase py-4 rounded-full text-white transition-all"
+                        <button className="wot-cta wot-cta-theme w-full"
                           style={{ background: `linear-gradient(135deg, ${theme.accentDark}, ${theme.accent})`, color: "#1a1008" }}>
                           Get in Touch →
                         </button>
@@ -1040,7 +1040,7 @@ export default function EventDetail() {
                       <p className="font-sans text-sm leading-relaxed" style={{ color: theme.textLight }}>{errorMsg}</p>
                       <div className="flex gap-3">
                         <button onClick={() => setStep("form")}
-                          className="font-sans text-xs font-semibold tracking-widest uppercase px-6 py-3 rounded-full text-white border border-white/20 hover:bg-white/10 transition-all">
+                          className="wot-cta wot-cta-ghost">
                           Try Again
                         </button>
                       </div>

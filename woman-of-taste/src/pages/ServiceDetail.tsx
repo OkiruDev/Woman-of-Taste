@@ -86,12 +86,12 @@ export default function ServiceDetail({ params }: { params: { slug: string } }) 
             <p className="font-sans text-base sm:text-lg font-light text-[hsl(40,20%,86%)] leading-relaxed max-w-2xl mb-8">{renderRich(page.intro, place("intro"), "dark")}</p>
             <div className="flex flex-wrap gap-4">
               <Link href="/contact">
-                <button className="font-sans text-[11px] font-semibold tracking-widest uppercase px-8 py-4 bg-[hsl(38,58%,54%)] text-[hsl(225,52%,14%)] rounded-full hover:bg-[hsl(38,58%,60%)] transition-colors shadow-lg inline-flex items-center gap-2">
+                <button className="wot-cta wot-cta-gold">
                   Book a consultation <ArrowRight size={14} />
                 </button>
               </Link>
               <a href="#process" onClick={(e) => { e.preventDefault(); jumpTo("process"); }}>
-                <button className="font-sans text-[11px] font-semibold tracking-widest uppercase px-8 py-4 border border-[hsl(38,58%,66%)]/60 text-[hsl(38,58%,78%)] rounded-full hover:bg-white/10 transition-colors">
+                <button className="wot-cta wot-cta-ghost">
                   See the process
                 </button>
               </a>
@@ -201,7 +201,7 @@ export default function ServiceDetail({ params }: { params: { slug: string } }) 
               <p className="font-sans text-xs text-[hsl(28,16%,38%)] mb-5">We may earn a commission if you sign up through our link.</p>
             )}
             <Link href="/contact">
-              <button className="font-sans text-[11px] font-semibold tracking-widest uppercase px-7 py-3.5 bg-[hsl(38,58%,54%)] text-[hsl(225,52%,14%)] rounded-full hover:bg-[hsl(38,58%,60%)] transition-colors inline-flex items-center gap-2">
+              <button className="wot-cta wot-cta-gold">
                 Book a consultation <ArrowRight size={14} />
               </button>
             </Link>
@@ -229,7 +229,7 @@ export default function ServiceDetail({ params }: { params: { slug: string } }) 
             <h2 className="font-serif text-4xl font-light mb-4" style={{ color: NAVY }}>Start with a consultation</h2>
             <p className="font-sans text-base text-[hsl(28,16%,28%)] leading-relaxed mb-6">Tell us what you are working on and we will agree the stages together.</p>
             <Link href="/contact">
-              <button className="font-sans text-[11px] font-semibold tracking-widest uppercase px-8 py-4 bg-[hsl(38,58%,54%)] text-[hsl(225,52%,14%)] rounded-full hover:bg-[hsl(38,58%,60%)] transition-colors shadow-lg inline-flex items-center gap-2">
+              <button className="wot-cta wot-cta-gold">
                 Book a consultation <ArrowRight size={14} />
               </button>
             </Link>

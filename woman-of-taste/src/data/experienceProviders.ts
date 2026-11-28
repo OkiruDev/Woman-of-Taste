@@ -7,6 +7,8 @@ export interface ExperienceProvider {
   name: string;
   /** slugs from experienceCategories */
   categories: string[];
+  /** search phrases this provider answers, used by the filter chips */
+  tags: string[];
   city: string;
   area: string;
   address: string;
@@ -34,6 +36,7 @@ export const experienceProviders: ExperienceProvider[] = [
     slug: "the-creatory",
     name: "The Creatory",
     categories: ["sip-and-paint", "team-building"],
+    tags: ["date night", "girls' night out", "birthday ideas", "bridal and baby showers", "creative workshops", "team building", "corporate events", "things to do in johannesburg", "paint and sip", "pottery"],
     city: "Johannesburg",
     area: "Linden",
     address: "First Place Shopping Centre, 1st Avenue, Linden, Johannesburg, 2194",
@@ -72,7 +75,7 @@ export const experienceProviders: ExperienceProvider[] = [
     privateEventsEmail: "info@thecreatory.co.za",
     instagram: "https://www.instagram.com/thecreatoryjhb/",
     facebook: "https://www.facebook.com/thecreatoryjhb/",
-    image: "https://static.wixstatic.com/media/125c64_19490cf34974493b8b441c8f68f4a706~mv2.jpg/v1/fill/w_1100,h_1000,al_c,q_80,enc_auto/the-creatory-studio.jpg",
+    image: "https://static.wixstatic.com/media/125c64_19490cf34974493b8b441c8f68f4a706~mv2.jpg/v1/fill/w_1600,h_1000,al_c,q_80,enc_auto/the-creatory-studio.jpg",
     imageAlt: "A room of guests painting at long tables inside The Creatory studio in Linden",
     imageCredit: { label: "Photo: The Creatory", url: "https://www.thecreatory.co.za/" },
     checkedOn: "28 November 2026",

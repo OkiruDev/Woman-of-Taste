@@ -3,6 +3,7 @@ import CoverImage from "@/components/CoverImage";
 import { useState, useEffect } from "react";
 import { Helmet } from "react-helmet-async";
 import { motion, useReducedMotion } from "framer-motion";
+import ButterflyHall from "@/components/ButterflyHall";
 import { Link } from "wouter";
 import { MapPin, ArrowRight, Filter, Play, ShieldCheck } from "lucide-react";
 import Layout from "@/components/Layout";
@@ -21,9 +22,6 @@ const CATEGORY_TABS = [
 const CATEGORY_COLOR: Record<string, string> = { Restaurant: NAVY, Experience: "#7c3aed", Stay: "#065f46" };
 const PRICE_LABEL: Record<string, string> = { R: "Budget", RR: "Mid-range", RRR: "Upscale", RRRR: "Fine Dining" };
 function fmtViews(n: number) { if (n >= 1000000) return `${(n / 1000000).toFixed(1)}M`; if (n >= 1000) return `${(n / 1000).toFixed(n >= 10000 ? 0 : 1)}K`; return String(n); }
-
-// The hero picture: a still image of a room with depth, in the brand colours. Change this path to swap it.
-const HERO_ROOM = "/images/explore-room.jpg";
 
 export default function Explore() {
   const reduce = useReducedMotion();
@@ -49,10 +47,10 @@ export default function Explore() {
       </Helmet>
 
       <section style={{ position: "relative", overflow: "hidden", minHeight: 620, display: "flex", alignItems: "center", paddingTop: "6.5rem", paddingBottom: "4.5rem", background: NAVY, textAlign: "center" }}>
-        {/* a still photograph of a room with depth */}
-        <img src={HERO_ROOM} alt="" aria-hidden="true" style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover", objectPosition: "50% 28%" }} />
-        <div aria-hidden="true" style={{ position: "absolute", inset: 0, background: "linear-gradient(180deg, rgba(12,20,50,0.26) 0%, rgba(12,20,50,0.14) 45%, rgba(12,20,50,0.48) 100%)" }} />
-        <div aria-hidden="true" style={{ position: "absolute", inset: 0, background: "radial-gradient(ellipse 42% 46% at 50% 50%, rgba(10,16,42,0.52) 0%, rgba(10,16,42,0) 100%), radial-gradient(ellipse at 50% 50%, rgba(8,12,30,0) 45%, rgba(8,12,30,0.4) 100%)" }} />
+        {/* a still picture of a room with depth; its butterflies flap very slightly */}
+        <ButterflyHall />
+        <div aria-hidden="true" style={{ position: "absolute", inset: 0, background: "linear-gradient(180deg, rgba(12,20,50,0.54) 0%, rgba(12,20,50,0.46) 45%, rgba(12,20,50,0.74) 100%)" }} />
+        <div aria-hidden="true" style={{ position: "absolute", inset: 0, background: "radial-gradient(ellipse 46% 52% at 50% 50%, rgba(8,13,36,0.7) 0%, rgba(8,13,36,0) 100%), radial-gradient(ellipse at 50% 50%, rgba(8,12,30,0) 45%, rgba(8,12,30,0.45) 100%)" }} />
         <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} style={{ position: "relative", zIndex: 2, width: "100%", maxWidth: 760, margin: "0 auto", padding: "0 1.5rem" }}>
           <p style={{ fontFamily: "Raleway, sans-serif", fontSize: "0.7rem", fontWeight: 700, letterSpacing: "0.2em", textTransform: "uppercase", color: GOLD, marginBottom: "1rem", textShadow: "3px 6px 12px rgba(0,0,0,0.6)" }}>The Plug · Explore</p>
           {/* the title floats just above the room, and casts a shadow on it */}

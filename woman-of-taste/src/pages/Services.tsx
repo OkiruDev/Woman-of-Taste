@@ -7,6 +7,7 @@ import HeroButterflyFlight from "@/components/HeroButterflyFlight";
 import FAQ from "@/components/FAQ";
 import { faqsByPage } from "@/data/faqData";
 import { HeyTeammateLink, linkifyHeyTeammate } from "@/lib/heyTeammate";
+import servicePages from "@/data/servicePages.json";
 
 type Item = { k: string; w: string };
 const pillars: {
@@ -272,6 +273,9 @@ export default function Services() {
                       ) : (
                         <Link href={pl.href}><button className="font-sans text-[11px] font-semibold tracking-widest uppercase px-7 py-3.5 bg-[hsl(38,58%,54%)] text-[hsl(225,52%,14%)] rounded-full hover:bg-[hsl(38,58%,60%)] transition-colors inline-flex items-center gap-2">{pl.cta} <ArrowRight size={14} /></button></Link>
                       )}
+                      <Link href={`/services/${pl.id}`}>
+                        <span className="mt-5 inline-flex items-center gap-2 font-sans text-[11px] font-semibold tracking-widest uppercase text-[hsl(38,58%,72%)] hover:text-white cursor-pointer transition-colors">See the full process <ArrowRight size={13} /></span>
+                      </Link>
                     </div>
                   </div>
                 </motion.div>
@@ -331,6 +335,10 @@ export default function Services() {
               </div>
             </div>
           </div>
+          <p className="mt-8 max-w-3xl mx-auto text-center font-sans text-sm text-[hsl(28,16%,34%)] leading-relaxed">
+            <span className="font-semibold text-[hsl(225,52%,20%)]">Good to know.</span> Planning and advice happen in our meetings. {servicePages.termsLine}
+          </p>
+
         </div>
       </section>
 

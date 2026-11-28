@@ -2,7 +2,9 @@ import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { ChevronDown } from "lucide-react";
 import { FAQItem } from "@/data/faqData";
-import { linkifyHeyTeammate, slugPlacement } from "@/lib/heyTeammate";
+import { Helmet } from "react-helmet-async";
+import { slugPlacement } from "@/lib/heyTeammate";
+import { renderRich, stripRich } from "@/lib/richText";
 
 interface FAQProps {
   items: FAQItem[];
@@ -15,6 +17,19 @@ export default function FAQ({ items, title = "Frequently Asked Questions" }: FAQ
 
   return (
     <section className="py-20 px-6 lg:px-10" style={{ background: "hsl(40,25%,97%)" }}>
+      <Helmet>
+        <script type="application/ld+json">
+          {JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "FAQPage",
+            mainEntity: items.map((it) => ({
+              "@type": "Question",
+              name: it.q,
+              acceptedAnswer: { "@type": "Answer", text: stripRich(it.a) },
+            })),
+          })}
+        </script>
+      </Helmet>
       <div className="max-w-6xl mx-auto">
         <div className="text-center mb-12">
           <p className="font-sans text-[10px] tracking-[0.25em] uppercase text-[hsl(225,52%,20%)] mb-3">
@@ -75,7 +90,7 @@ export default function FAQ({ items, title = "Frequently Asked Questions" }: FAQ
                       className="px-5 pb-5 font-sans text-sm leading-relaxed border-t border-[hsl(35,15%,90%)] pt-4"
                       style={{ color: "hsl(28,18%,28%)" }}
                     >
-                      {linkifyHeyTeammate(item.a, slugPlacement("faq", item.q))}
+                      {renderRich(item.a, slugPlacement("faq", item.q))}
                     </div>
                   </motion.div>
                 )}

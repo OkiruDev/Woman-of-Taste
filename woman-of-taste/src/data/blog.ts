@@ -19,7 +19,7 @@ export const blogPosts: BlogPost[] = [
     readTime: "7 min read",
     featured: true,
     excerpt:
-      "What is on in December 2026, including The December Braai and the Padkos Food Truck Festival, plus our latest video from the dinner club at La Trinita in Kyalami, date night, girls' night out and brunch spots from our Explore guide, budget-friendly ideas and ways to rest.",
+      "What is on in December 2026, including The December Braai and food markets across South Africa, plus our latest video from the dinner club at La Trinita in Kyalami, date night, girls' night out and brunch spots from our Explore guide, budget-friendly ideas and ways to rest.",
     coverImageUrl: "/images/moment-whatsfordinner.jpeg",
     content: `
 <p>Looking for things to do in Johannesburg this December? Money is tight for a lot of us this year, and December has a way of making it feel tighter. The festive calendar fills up, the group chats start planning, and somewhere in the middle of it all you are quietly working out what you can actually afford. This guide pulls together what is on in December, where we recommend eating and spending time, and how to do it without overspending. It is also meant to help you rest, because you have earned that too.</p>
@@ -39,7 +39,7 @@ export const blogPosts: BlogPost[] = [
 
 <ul>
 <li><strong><a href="/events/december-braai-farmhouse58-dec-2026">The December Braai at Farmhouse 58</a>, 6 December.</strong> A Woman of Taste gathering: a long afternoon around the fire in Johannesburg, with food, music and an end-of-year toast.</li>
-<li><strong>Padkos Food Truck Festival, 12 to 14 December.</strong> A food-truck weekend at Redberry Farm, Geelhoutboom, near George. It is a Garden Route road trip with a reason to go, and it is a pick we recommend rather than an event we host. Check the <a href="https://allevents.in/george/padkos-food-truck-festival-12-to-14-december-2026/80003483701159" target="_blank" rel="noopener noreferrer">official listing</a> for tickets.</li>
+<li><strong>Food markets across South Africa, every week.</strong> No ticket needed. Neighbourgoods Market and the Oranjezicht City Farm Market in Cape Town, Rosebank Sunday Market in Johannesburg and the Pretoria Boeremark all run on a regular schedule. See the full list with addresses and hours in our <a href="/whats-on#food-markets">food markets guide</a>, and check each market for festive hours.</li>
 </ul>
 
 <p>Taste of Cape Town runs on 28 and 29 November at Green Point Cricket Club, just before December starts. If you are planning ahead, these food festivals are already on our radar for 2027, with dates as listed at the time of writing: <a href="/events/padkos-festival-2027">PADKOS Festival</a> (26 March), <a href="/events/gastrobeats-cape-town-2027">GastroBeats Cape Town</a> (9 April), <a href="/events/absa-delicious-festival-2027">Absa Delicious Festival</a> at Kyalami (10 April), <a href="/events/knysna-oyster-festival-2027">Knysna Oyster Festival</a> (2 July) and <a href="/events/standard-bank-winex-jhb-2027">Standard Bank WineX</a> in Sandton (27 October).</p>
@@ -90,7 +90,7 @@ export const blogPosts: BlogPost[] = [
 
 <h2>Quick answers</h2>
 
-<p><strong>What is on in Johannesburg this December?</strong> The December Braai at Farmhouse 58 on 6 December is our own gathering, and the Padkos Food Truck Festival (12 to 14 December, near George) is a food-festival pick for a road trip. See <a href="/whats-on">What's On</a> for the latest.</p>
+<p><strong>What is on in Johannesburg this December?</strong> The December Braai at Farmhouse 58 on 6 December is our own gathering, and our <a href="/whats-on#food-markets">food markets guide</a> lists weekly markets in Cape Town, Johannesburg, Pretoria and Durban. See <a href="/whats-on">What's On</a> for the latest.</p>
 
 <p><strong>Where can I go for a date night in Johannesburg?</strong> Marble in Rosebank and Club Como in Morningside are our date-night picks in Explore. For something cheaper, try a boutique cinema evening at Egrek in Parkhurst.</p>
 

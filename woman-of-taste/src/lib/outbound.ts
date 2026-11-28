@@ -7,11 +7,12 @@ const UTM = { utm_source: "womanoftaste", utm_medium: "referral", utm_campaign: 
 
 export type OutboundKind = "website" | "instagram" | "facebook" | "tiktok" | "x" | "dinexp" | "other" | "photo";
 
-export function withUtm(url: string, slug: string, kind: OutboundKind): string {
+export function withUtm(url: string, slug: string, kind: OutboundKind, campaign?: string): string {
   try {
     const u = new URL(url);
     if (!u.searchParams.has("utm_source")) {
       Object.entries(UTM).forEach(([k, v]) => u.searchParams.set(k, v));
+      if (campaign) u.searchParams.set("utm_campaign", campaign);
       u.searchParams.set("utm_content", `${slug}-${kind}`);
     }
     return u.toString();

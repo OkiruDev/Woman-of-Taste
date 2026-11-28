@@ -1,3 +1,4 @@
+import { coverFor } from "@/data/blogCovers";
 import { apiUrl } from "@/lib/api";
 import { useState, useCallback, useEffect } from "react";
 import { Helmet } from "react-helmet-async";
@@ -32,7 +33,7 @@ function mapHomePost(p: any) {
     date: p.publishedAt ? new Date(p.publishedAt).toLocaleDateString("en-ZA", { day: "numeric", month: "long", year: "numeric" }) : "",
     excerpt: p.excerpt ?? "",
     featured: p.featured ?? false,
-    coverImageUrl: p.coverImageUrl ?? null,
+    coverImageUrl: coverFor(p.slug, p.coverImageUrl),
   };
 }
 

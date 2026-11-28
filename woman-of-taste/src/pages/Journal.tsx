@@ -1,3 +1,4 @@
+import { coverFor } from "@/data/blogCovers";
 import { apiUrl } from "@/lib/api";
 import { useState, useEffect } from "react";
 import { Helmet } from "react-helmet-async";
@@ -22,7 +23,7 @@ function mapPost(p: any): Post {
     slug: p.slug, title: p.title, excerpt: p.excerpt ?? "",
     category: p.category, readTime: p.readTime ?? "5 min read",
     date: p.publishedAt ? new Date(p.publishedAt).toLocaleDateString("en-ZA", { day: "numeric", month: "long", year: "numeric" }) : "",
-    featured: p.featured ?? false, content: p.content ?? "", coverImageUrl: p.coverImageUrl ?? null,
+    featured: p.featured ?? false, content: p.content ?? "", coverImageUrl: coverFor(p.slug, p.coverImageUrl),
   };
 }
 
@@ -37,7 +38,7 @@ export default function Journal() {
   useEffect(() => {
     const fallback: Post[] = localPosts.map(p => ({
       slug: p.slug, title: p.title, excerpt: p.excerpt, category: p.category,
-      readTime: p.readTime, date: p.date, featured: !!p.featured, content: p.content, coverImageUrl: p.coverImageUrl ?? null,
+      readTime: p.readTime, date: p.date, featured: !!p.featured, content: p.content, coverImageUrl: coverFor(p.slug, p.coverImageUrl),
     }));
     fetch(apiUrl("/api/blog")).then(r => r.json()).then(d => {
       const apiPosts: Post[] = (d.ok && d.posts) ? d.posts.map(mapPost) : [];

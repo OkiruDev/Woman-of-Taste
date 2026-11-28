@@ -1,3 +1,4 @@
+import { coverFor } from "@/data/blogCovers";
 import { apiUrl } from "@/lib/api";
 import { useEffect, useState } from "react";
 import { Helmet } from "react-helmet-async";
@@ -9,6 +10,8 @@ import BlogCard from "@/components/BlogCard";
 import { brandInfo } from "@/data/social";
 import { blogPosts as localPosts } from "@/data/blog";
 
+
+const absUrl = (u: string | null) => (u && u.startsWith("/") ? `https://www.womanoftaste.co.za${u}` : u);
 interface Post {
   slug: string; title: string; excerpt: string; category: string;
   readTime: string; date: string; dateIso: string; content: string; author: string;
@@ -22,7 +25,7 @@ function mapPost(p: any): Post {
     date: p.publishedAt ? new Date(p.publishedAt).toLocaleDateString("en-ZA", { day: "numeric", month: "long", year: "numeric" }) : "",
     dateIso: p.publishedAt ? new Date(p.publishedAt).toISOString() : "",
     content: p.content ?? "", author: p.author ?? "Woman of Taste Editorial",
-    featured: p.featured ?? false, coverImageUrl: p.coverImageUrl ?? null,
+    featured: p.featured ?? false, coverImageUrl: coverFor(p.slug, p.coverImageUrl),
   };
 }
 
@@ -40,7 +43,7 @@ export default function JournalPost() {
     const localMapped: Post | null = local ? {
       slug: local.slug, title: local.title, excerpt: local.excerpt, category: local.category,
       readTime: local.readTime, date: local.date, dateIso: local.date ? new Date(local.date).toISOString() : "",
-      content: local.content, author: "Woman of Taste Editorial", featured: !!local.featured, coverImageUrl: local.coverImageUrl ?? null,
+      content: local.content, author: "Woman of Taste Editorial", featured: !!local.featured, coverImageUrl: coverFor(local.slug, local.coverImageUrl),
     } : null;
     fetch(apiUrl(`/api/blog/${params.slug}`)).then(r => r.json()).then(d => {
       const p = (d.ok && d.post) ? mapPost(d.post) : localMapped;
@@ -49,19 +52,19 @@ export default function JournalPost() {
         fetch(apiUrl("/api/blog")).then(r2 => r2.json()).then(d2 => {
           const apiPosts = (d2.ok && d2.posts) ? d2.posts.map(mapPost) : [];
           const bySlug = new Map<string, Post>();
-          for (const lp of localPosts.map(lp => ({ slug: lp.slug, title: lp.title, excerpt: lp.excerpt, category: lp.category, readTime: lp.readTime, date: lp.date, dateIso: lp.date ? new Date(lp.date).toISOString() : "", content: lp.content, author: "Woman of Taste Editorial", featured: !!lp.featured, coverImageUrl: lp.coverImageUrl ?? null } as Post))) bySlug.set(lp.slug, lp);
+          for (const lp of localPosts.map(lp => ({ slug: lp.slug, title: lp.title, excerpt: lp.excerpt, category: lp.category, readTime: lp.readTime, date: lp.date, dateIso: lp.date ? new Date(lp.date).toISOString() : "", content: lp.content, author: "Woman of Taste Editorial", featured: !!lp.featured, coverImageUrl: coverFor(lp.slug, lp.coverImageUrl) } as Post))) bySlug.set(lp.slug, lp);
           for (const ap of apiPosts) bySlug.set(ap.slug, ap);
           const rel = Array.from(bySlug.values()).filter(r => r.slug !== p.slug && r.category === p.category).slice(0, 3);
           setRelated(rel);
         }).catch(() => {
-          const rel = localPosts.filter(r => r.slug !== p.slug && r.category === p.category).slice(0, 3).map(lp => ({ slug: lp.slug, title: lp.title, excerpt: lp.excerpt, category: lp.category, readTime: lp.readTime, date: lp.date, dateIso: "", content: lp.content, author: "Woman of Taste Editorial", featured: !!lp.featured, coverImageUrl: lp.coverImageUrl ?? null } as Post));
+          const rel = localPosts.filter(r => r.slug !== p.slug && r.category === p.category).slice(0, 3).map(lp => ({ slug: lp.slug, title: lp.title, excerpt: lp.excerpt, category: lp.category, readTime: lp.readTime, date: lp.date, dateIso: "", content: lp.content, author: "Woman of Taste Editorial", featured: !!lp.featured, coverImageUrl: coverFor(lp.slug, lp.coverImageUrl) } as Post));
           setRelated(rel);
         });
       } else { setNotFound(true); }
     }).catch(() => {
       if (localMapped) setPost(localMapped); else setNotFound(true);
       if (localMapped) {
-        const rel = localPosts.filter(r => r.slug !== localMapped.slug && r.category === localMapped.category).slice(0, 3).map(lp => ({ slug: lp.slug, title: lp.title, excerpt: lp.excerpt, category: lp.category, readTime: lp.readTime, date: lp.date, dateIso: "", content: lp.content, author: "Woman of Taste Editorial", featured: !!lp.featured, coverImageUrl: lp.coverImageUrl ?? null } as Post));
+        const rel = localPosts.filter(r => r.slug !== localMapped.slug && r.category === localMapped.category).slice(0, 3).map(lp => ({ slug: lp.slug, title: lp.title, excerpt: lp.excerpt, category: lp.category, readTime: lp.readTime, date: lp.date, dateIso: "", content: lp.content, author: "Woman of Taste Editorial", featured: !!lp.featured, coverImageUrl: coverFor(lp.slug, lp.coverImageUrl) } as Post));
         setRelated(rel);
       }
     }).finally(() => setLoading(false));
@@ -81,7 +84,7 @@ export default function JournalPost() {
       "url": `https://www.womanoftaste.co.za/journal/${post.slug}`,
       "mainEntityOfPage": { "@type": "WebPage", "@id": `https://www.womanoftaste.co.za/journal/${post.slug}` },
       "articleSection": post.category,
-      "image": post.coverImageUrl ?? "https://www.womanoftaste.co.za/opengraph.jpg",
+      "image": absUrl(post.coverImageUrl) ?? "https://www.womanoftaste.co.za/opengraph.jpg",
       "inLanguage": "en-ZA",
     };
     const script = document.createElement("script");
@@ -127,7 +130,7 @@ export default function JournalPost() {
         <meta property="og:description" content={post.excerpt} />
         <meta property="og:type" content="article" />
         <meta property="og:url" content={`https://www.womanoftaste.co.za/journal/${post.slug}`} />
-        {post.coverImageUrl && <meta property="og:image" content={post.coverImageUrl} />}
+        {post.coverImageUrl && <meta property="og:image" content={absUrl(post.coverImageUrl) ?? ""} />}
         <link rel="canonical" href={`https://www.womanoftaste.co.za/journal/${post.slug}`} />
       </Helmet>
 

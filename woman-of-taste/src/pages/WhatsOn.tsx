@@ -8,6 +8,7 @@ import AnimatedBackground from "@/components/AnimatedBackground";
 import { getUpcomingEvents, getPastEvents, Event } from "@/data/events";
 import { apiUrl } from "@/lib/api";
 import EventTypePill from "@/components/EventTypePill";
+import FoodMarkets from "@/components/FoodMarkets";
 import FAQ from "@/components/FAQ";
 import { faqsByPage } from "@/data/faqData";
 
@@ -24,17 +25,6 @@ const PICKS: Array<{ title: string; date: string; venue: string; city: string; p
     why: "Cape Town's most exciting restaurants and chefs in one walkable weekend  -  come hungry, leave with a new favourite.",
     href: "https://tasteofcapetown.co/",
     image: "/images/events/taste-cape-town.jpg",
-  },
-  {
-    title: "Padkos Food Truck Festival",
-    date: "12  -  14 December 2026",
-    venue: "Redberry Farm, Geelhoutboom, George",
-    city: "George",
-    price: "Check tickets",
-    type: "Food Festival",
-    why: "A Garden Route food-truck weekend  -  the perfect excuse for a December road trip with your favourite people.",
-    href: "https://allevents.in/george/padkos-food-truck-festival-12-to-14-december-2026/80003483701159",
-    image: "/images/events/padkos-festival.jpg",
   },
 ];
 
@@ -129,6 +119,8 @@ export default function WhatsOn() {
           </div>
         </div>
       </section>
+
+      <FoodMarkets />
 
       <section className="py-16 bg-white">
         <div className="max-w-5xl mx-auto px-6 lg:px-12">

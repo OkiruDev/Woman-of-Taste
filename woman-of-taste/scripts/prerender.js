@@ -426,6 +426,8 @@ async function loadPg() {
   }
 }
 
+// Cover picture for journal posts that have none of their own (shared with the site via src/data/blogCovers.json)
+const BLOG_COVERS = JSON.parse(fs.readFileSync(path.join(__dirname, "../src/data/blogCovers.json"), "utf8"));
 // Posts taken off the public site (keep in step with api-server/src/routes/blog-admin.ts)
 const RETIRED_POST_SLUGS = ["la-femme-by-luna-lusa-womens-soiree-johannesburg"];
 
@@ -567,7 +569,8 @@ async function run() {
   for (const post of posts) {
     const title = `${post.title} | Woman of Taste`;
     const description = post.excerpt || `Read "${post.title}" on the Woman of Taste Journal.`;
-    const ogImage = post.cover_image_url || post.coverImageUrl || DEFAULT_OG_IMAGE;
+    const own = post.cover_image_url || post.coverImageUrl || BLOG_COVERS[post.slug];
+    const ogImage = own ? (own.startsWith("/") ? `https://www.womanoftaste.co.za${own}` : own) : DEFAULT_OG_IMAGE;
     writeRoute(shell, `/journal/${post.slug}`, title, description, ogImage, journalBody(post));
     writeRoute(shell, `/blog/${post.slug}`, title, description, ogImage, journalBody(post));
     total += 2;

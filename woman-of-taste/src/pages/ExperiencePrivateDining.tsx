@@ -22,8 +22,8 @@ export default function ExperiencePrivateDining() {
         <meta name="description" content="Exclusive private dining experiences in South Africa  -  chef-led evenings & intimate dining journeys in Johannesburg, curated by Woman of Taste." />
         <meta property="og:title" content="Private Dining Experiences South Africa | Woman of Taste" />
         <meta property="og:description" content="Exclusive chef-led private dining experiences in Johannesburg. Curated by Woman of Taste." />
-        <meta property="og:url" content="https://womanoftaste.co.za/experiences/private-dining" />
-        <link rel="canonical" href="https://womanoftaste.co.za/experiences/private-dining" />
+        <meta property="og:url" content="https://www.womanoftaste.co.za/experiences/private-dining" />
+        <link rel="canonical" href="https://www.womanoftaste.co.za/experiences/private-dining" />
       </Helmet>
 
       {/* Hero */}

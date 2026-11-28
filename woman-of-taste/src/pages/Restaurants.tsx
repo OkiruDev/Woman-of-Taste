@@ -1,4 +1,6 @@
 import { apiUrl } from "@/lib/api";
+import CoverImage from "@/components/CoverImage";
+import { placeLocation } from "@/lib/placeLocation";
 import { useState, useEffect } from "react";
 import { Helmet } from "react-helmet-async";
 import { motion } from "framer-motion";
@@ -90,7 +92,7 @@ export default function Restaurants() {
     "@type": "CollectionPage",
     "name": "Restaurants, Experiences & Stays | Woman of Taste",
     "description": "PashieB's (Patience Bwanya) curated guide to South African restaurants, experiences and stays  -  only featuring content with 10K+ TikTok views from @pashieb_the_wot.",
-    "url": "https://womanoftaste.co.za/restaurants",
+    "url": "https://www.womanoftaste.co.za/restaurants",
     "creator": { "@type": "Person", "name": "Patience Bwanya", "alternateName": "PashieB", "sameAs": ["https://www.tiktok.com/@pashieb_the_wot"] },
   };
 
@@ -101,9 +103,9 @@ export default function Restaurants() {
         <meta name="description" content="PashieB's curated guide to restaurants, experiences & stays in Johannesburg  -  only places featured on @pashieb_the_wot TikTok. Real places, real insight." />
         <meta property="og:title" content="Restaurants, Experiences & Stays | Woman of Taste" />
         <meta property="og:description" content="South African dining, experiences and stays as featured by PashieB of Woman of Taste on TikTok  -  only the places that resonated most." />
-        <meta property="og:url" content="https://womanoftaste.co.za/restaurants" />
+        <meta property="og:url" content="https://www.womanoftaste.co.za/restaurants" />
         {featured && <meta property="og:image" content={featured.coverImage} />}
-        <link rel="canonical" href="https://womanoftaste.co.za/restaurants" />
+        <link rel="canonical" href="https://www.womanoftaste.co.za/restaurants" />
         <meta name="keywords" content="restaurants near me Johannesburg, restaurants near me Pretoria, cute date spots Johannesburg, cute date spots Pretoria, cute date spots Cape Town, date night restaurants Johannesburg, date night restaurants South Africa, best restaurants Johannesburg 2025, best restaurants Joburg, best restaurants Pretoria, best places to eat Joburg, where to eat in Johannesburg, where to eat in Pretoria, romantic restaurants Johannesburg, romantic restaurants South Africa, Woman of Taste restaurant guide, PashieB TikTok restaurants, restaurants South Africa, best restaurants South Africa, date night ideas Johannesburg, date spots near me Joburg, Sandton restaurants, Rosebank restaurants, Parkhurst restaurants, Pretoria restaurants, weekend getaway Johannesburg, things to do Johannesburg, places to eat near me South Africa, Marble Rosebank, La Madeleine Pretoria, The Saxon Hotel Sandton, SAINT Sandton, Farmhouse 58 Muldersdrift" />
         <script type="application/ld+json">{JSON.stringify(schemaOrg)}</script>
       </Helmet>
@@ -139,7 +141,7 @@ export default function Restaurants() {
             <motion.div whileHover={{ y: -4 }} className="explore-featured"
               style={{ borderRadius: 20, overflow: "hidden", display: "grid", gridTemplateColumns: "1fr 1fr", background: "white", boxShadow: "0 4px 32px rgba(0,0,0,0.1)", cursor: "pointer" }}>
               <div style={{ position: "relative", minHeight: 360 }}>
-                {featured.coverImage && <img src={featured.coverImage} alt={featured.name} style={{ width: "100%", height: "100%", objectFit: "cover", position: "absolute", inset: 0, display: "block" }} />}
+                <CoverImage place={featured} alt={featured.name} style={{ width: "100%", height: "100%", objectFit: "cover", position: "absolute", inset: 0, display: "block" }} />
                 <div style={{ position: "absolute", inset: 0, background: "linear-gradient(135deg, rgba(25,35,80,0.25) 0%, transparent 60%)" }} />
                 <div style={{ position: "absolute", top: 16, left: 16 }}><CategoryBadge category={featured.category} /></div>
                 <div style={{ position: "absolute", bottom: 16, left: 16 }}><ViewBadge views={featured.tiktokViews} /></div>
@@ -154,7 +156,7 @@ export default function Restaurants() {
                 <p style={{ fontFamily: "Raleway, sans-serif", fontSize: "0.88rem", color: "#555", lineHeight: 1.75, marginBottom: "1.5rem" }}>{featured.excerpt}</p>
                 <div style={{ display: "flex", alignItems: "center", gap: 5 }}>
                   <MapPin size={13} color="hsl(225,52%,20%)" />
-                  <span style={{ fontFamily: "Raleway, sans-serif", fontSize: "0.78rem", color: "#888" }}>{featured.neighborhood}, {featured.city}</span>
+                  <span style={{ fontFamily: "Raleway, sans-serif", fontSize: "0.78rem", color: "#888" }}>{placeLocation(featured)}</span>
                 </div>
                 <div style={{ marginTop: "1.5rem", display: "inline-flex", alignItems: "center", gap: 6, color: NAVY, fontFamily: "Raleway, sans-serif", fontSize: "0.82rem", fontWeight: 700 }}>
                   See the insight <ArrowRight size={14} />
@@ -195,7 +197,7 @@ export default function Restaurants() {
                   <motion.article whileHover={{ y: -5, boxShadow: "0 12px 40px rgba(0,0,0,0.12)" }}
                     style={{ background: "white", borderRadius: 18, overflow: "hidden", boxShadow: "0 2px 14px rgba(0,0,0,0.07)", cursor: "pointer", height: "100%", display: "flex", flexDirection: "column" }}>
                     <div style={{ position: "relative", height: 220 }}>
-                      {place.coverImage && <img src={place.coverImage} alt={place.name} style={{ width: "100%", height: "100%", objectFit: "cover" }} />}
+                      <CoverImage place={place} alt={place.name} style={{ width: "100%", height: "100%", objectFit: "cover" }} />
                       <div style={{ position: "absolute", inset: 0, background: "linear-gradient(to bottom, transparent 35%, rgba(0,0,0,0.6))" }} />
                       <div style={{ position: "absolute", top: 12, left: 14 }}><CategoryBadge category={place.category} /></div>
                       <div style={{ position: "absolute", bottom: 12, left: 14, right: 14, display: "flex", justifyContent: "space-between", alignItems: "flex-end" }}>
@@ -203,7 +205,7 @@ export default function Restaurants() {
                           <p style={{ fontFamily: "Cormorant Garamond, serif", fontSize: "1.4rem", color: "white", fontWeight: 700, margin: 0, lineHeight: 1.1 }}>{place.name}</p>
                           <div style={{ display: "flex", alignItems: "center", gap: 5, marginTop: 4 }}>
                             <MapPin size={10} color="rgba(255,255,255,0.7)" />
-                            <span style={{ fontFamily: "Raleway, sans-serif", fontSize: "0.7rem", color: "rgba(255,255,255,0.8)" }}>{place.neighborhood}, {place.city}</span>
+                            <span style={{ fontFamily: "Raleway, sans-serif", fontSize: "0.7rem", color: "rgba(255,255,255,0.8)" }}>{placeLocation(place)}</span>
                           </div>
                         </div>
                         <ViewBadge views={place.tiktokViews} />
@@ -214,7 +216,7 @@ export default function Restaurants() {
                         {place.excerpt?.length > 130 ? place.excerpt.slice(0, 130) + "…" : place.excerpt}
                       </p>
                       <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
-                        <span style={{ fontFamily: "Raleway, sans-serif", fontSize: "0.72rem", fontWeight: 700, color: GOLD }}>{place.priceRange} · {PRICE_LABEL[place.priceRange] || ""}</span>
+                        <span style={{ fontFamily: "Raleway, sans-serif", fontSize: "0.72rem", fontWeight: 700, color: GOLD }}>{place.priceRange ? `${place.priceRange} · ${PRICE_LABEL[place.priceRange] || ""}` : ""}</span>
                         <div style={{ display: "flex", alignItems: "center", gap: 4, color: NAVY, fontFamily: "Raleway, sans-serif", fontSize: "0.78rem", fontWeight: 700 }}>
                           Get insight <ArrowRight size={12} />
                         </div>

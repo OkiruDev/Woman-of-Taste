@@ -22,8 +22,8 @@ export default function EventsCapeTown() {
         <meta name="description" content="Woman of Taste is expanding to Cape Town with curated women's events  -  wine experiences, coastal gatherings & dining events. Join the waitlist." />
         <meta property="og:title" content="Women's Events in Cape Town | Woman of Taste" />
         <meta property="og:description" content="Premium curated events for women coming to Cape Town. Join the waitlist for early access." />
-        <meta property="og:url" content="https://womanoftaste.co.za/events/cape-town" />
-        <link rel="canonical" href="https://womanoftaste.co.za/events/cape-town" />
+        <meta property="og:url" content="https://www.womanoftaste.co.za/events/cape-town" />
+        <link rel="canonical" href="https://www.womanoftaste.co.za/events/cape-town" />
       </Helmet>
 
       {/* Hero */}

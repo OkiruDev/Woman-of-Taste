@@ -28,8 +28,8 @@ export default function ExperienceNetworking() {
         <meta name="description" content="Premium women's networking events in South Africa  -  intimate gatherings, keynote speakers & community evenings for women who lead, build & inspire." />
         <meta property="og:title" content="Women's Networking Events South Africa | Woman of Taste" />
         <meta property="og:description" content="Premium women's networking events curated by Woman of Taste  -  Johannesburg and beyond." />
-        <meta property="og:url" content="https://womanoftaste.co.za/experiences/networking" />
-        <link rel="canonical" href="https://womanoftaste.co.za/experiences/networking" />
+        <meta property="og:url" content="https://www.womanoftaste.co.za/experiences/networking" />
+        <link rel="canonical" href="https://www.womanoftaste.co.za/experiences/networking" />
       </Helmet>
 
       {/* Hero */}

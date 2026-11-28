@@ -123,8 +123,8 @@ export default function Partnerships() {
         <meta name="description" content="Partner with Woman of Taste to market your restaurant, stay or event to women who spend intentionally. SEO, social strategy & customer analytics." />
         <meta property="og:title" content="Curated Experience Partnerships | Woman of Taste" />
         <meta property="og:description" content="We curate the guest experience and drive traffic to restaurants, stays, and events  -  creating a safe, pleasurable space for women and a profitable outcome for partners." />
-        <meta property="og:url" content="https://womanoftaste.co.za/partnerships" />
-        <link rel="canonical" href="https://womanoftaste.co.za/partnerships" />
+        <meta property="og:url" content="https://www.womanoftaste.co.za/partnerships" />
+        <link rel="canonical" href="https://www.womanoftaste.co.za/partnerships" />
       </Helmet>
 
       {/* ── Hero ── */}

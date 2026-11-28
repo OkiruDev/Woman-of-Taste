@@ -1,9 +1,13 @@
 import { apiUrl } from "@/lib/api";
-import { useEffect, useState } from "react";
+import { placeLocation } from "@/lib/placeLocation";
+import { useEffect, useState, type ReactNode } from "react";
 import { Helmet } from "react-helmet-async";
 import { motion } from "framer-motion";
 import { Link, useParams } from "wouter";
-import { MapPin, Clock, ExternalLink, ArrowLeft, ArrowRight, Play, CheckCircle } from "lucide-react";
+import { MapPin, Clock, ExternalLink, ArrowLeft, ArrowRight, Play, CheckCircle, Instagram, Facebook, Twitter, Globe } from "lucide-react";
+import CoverImage from "@/components/CoverImage";
+import { getPlaceLinks, resolvePhoto } from "@/lib/placeLinks";
+import { withUtm, trackOutbound, type OutboundKind } from "@/lib/outbound";
 import Layout from "@/components/Layout";
 
 const priceLabel: Record<string, string> = { R: "Budget", RR: "Mid-range", RRR: "Upscale", RRRR: "Fine Dining" };
@@ -59,8 +63,8 @@ export default function RestaurantPost() {
       "@type": place.category === "Stay" ? "LodgingBusiness" : place.category === "Experience" ? "TouristAttraction" : "FoodEstablishment",
       "name": place.name,
       "description": place.excerpt,
-      "address": { "@type": "PostalAddress", "streetAddress": place.address, "addressLocality": place.city, "addressCountry": "ZA" },
-      "priceRange": place.priceRange,
+      "address": { "@type": "PostalAddress", ...(place.address ? { "streetAddress": place.address } : {}), "addressLocality": place.city, "addressCountry": "ZA" },
+      ...(place.priceRange ? { "priceRange": place.priceRange } : {}),
       ...(place.openingHours ? { "openingHours": place.openingHours } : {}),
       ...(place.website ? { "url": place.website } : {}),
     };
@@ -69,9 +73,9 @@ export default function RestaurantPost() {
       "@context": "https://schema.org",
       "@type": "BreadcrumbList",
       "itemListElement": [
-        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://womanoftaste.co.za" },
-        { "@type": "ListItem", "position": 2, "name": "Explore", "item": "https://womanoftaste.co.za/explore" },
-        { "@type": "ListItem", "position": 3, "name": place.name, "item": `https://womanoftaste.co.za/explore/${place.slug}` },
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.womanoftaste.co.za" },
+        { "@type": "ListItem", "position": 2, "name": "Explore", "item": "https://www.womanoftaste.co.za/explore" },
+        { "@type": "ListItem", "position": 3, "name": place.name, "item": `https://www.womanoftaste.co.za/explore/${place.slug}` },
       ]
     };
 
@@ -81,10 +85,10 @@ export default function RestaurantPost() {
       "headline": `${place.name}  -  ${place.city} ${place.category} Insight | Woman of Taste`,
       "description": place.excerpt,
       "author": { "@type": "Person", "name": "Patience Bwanya", "alternateName": "PashieB", "sameAs": ["https://www.tiktok.com/@pashieb_the_wot"] },
-      "publisher": { "@type": "Organization", "name": "Woman of Taste", "url": "https://womanoftaste.co.za" },
-      "url": `https://womanoftaste.co.za/restaurants/${place.slug}`,
+      "publisher": { "@type": "Organization", "name": "Woman of Taste", "url": "https://www.womanoftaste.co.za" },
+      "url": `https://www.womanoftaste.co.za/restaurants/${place.slug}`,
       "datePublished": place.datePosted,
-      "image": place.coverImage,
+      ...(!resolvePhoto(place).standIn ? { "image": resolvePhoto(place).src } : {}),
     };
 
     const scripts = [
@@ -128,6 +132,32 @@ export default function RestaurantPost() {
 
   const catColor = CATEGORY_COLOR[place.category];
 
+  // Verified links (data/placeLinks.json) win over what is stored in the database.
+  const pl = getPlaceLinks(place.slug);
+  const link = (kind: OutboundKind, raw: string, label: string, icon: ReactNode, trackedKey: string = kind) => {
+    const tracked = pl.tracked?.[trackedKey];
+    const href = tracked ?? (kind === "website" || kind === "dinexp" || kind === "other" ? withUtm(raw, place.slug, kind) : raw);
+    return { kind, raw, href, label, icon };
+  };
+  const websiteUrl = pl.website || place.website;
+  const igHandle = (pl.instagram || String(place.instagramHandle || "")).replace(/^@/, "");
+  const visitLinks = [
+    ...(websiteUrl ? [link("website", websiteUrl, "Visit Website", <ExternalLink size={12} />)] : []),
+    ...(igHandle ? [link("instagram", `https://www.instagram.com/${igHandle}/`, "Instagram", <Instagram size={13} />)] : []),
+    ...(pl.facebook ? [link("facebook", pl.facebook, "Facebook", <Facebook size={13} />)] : []),
+    ...(pl.tiktok ? [link("tiktok", `https://www.tiktok.com/@${pl.tiktok.replace(/^@/, "")}`, "TikTok page", <Globe size={13} />)] : []),
+    ...(pl.x ? [link("x", `https://x.com/${pl.x.replace(/^@/, "")}`, "X", <Twitter size={13} />)] : []),
+    ...(pl.dinexp ? [link("dinexp", pl.dinexp, "Menu and reviews", <ExternalLink size={12} />)] : []),
+    ...(pl.other || []).map((o, i) => link("other", o.url, o.label, <ExternalLink size={12} />, `other-${i}`)),
+  ];
+  const photoCredit = pl.image && pl.imageFrom
+    ? (() => {
+        let host = pl.imageFrom;
+        try { host = new URL(pl.imageFrom).hostname.replace(/^www\./, ""); } catch { /* keep raw */ }
+        return { host, raw: pl.imageFrom, href: pl.tracked?.photo ?? withUtm(pl.imageFrom, place.slug, "photo") };
+      })()
+    : null;
+
   return (
     <Layout title={place.name}>
       <Helmet>
@@ -135,11 +165,11 @@ export default function RestaurantPost() {
         <meta name="description" content={place.excerpt} />
         <meta property="og:title" content={`${place.name}  -  ${place.city} ${place.category} | Woman of Taste`} />
         <meta property="og:description" content={place.excerpt} />
-        <meta property="og:url" content={`https://womanoftaste.co.za/restaurants/${place.slug}`} />
-        <meta property="og:image" content={place.coverImage} />
+        <meta property="og:url" content={`https://www.womanoftaste.co.za/restaurants/${place.slug}`} />
+        <meta property="og:image" content={(!resolvePhoto(place).standIn && resolvePhoto(place).src) || "https://www.womanoftaste.co.za/opengraph.jpg"} />
         <meta property="og:type" content="article" />
         <meta name="twitter:card" content="summary_large_image" />
-        <link rel="canonical" href={`https://womanoftaste.co.za/restaurants/${place.slug}`} />
+        <link rel="canonical" href={`https://www.womanoftaste.co.za/restaurants/${place.slug}`} />
         <meta name="keywords" content={[
           ...place.seoKeywords,
           `${place.name} ${place.city}`,
@@ -187,7 +217,7 @@ export default function RestaurantPost() {
 
       {/* Hero */}
       <div style={{ position: "relative", height: "clamp(300px, 50vh, 500px)", overflow: "hidden" }}>
-        <img src={place.coverImage} alt={place.name} style={{ width: "100%", height: "100%", objectFit: "cover" }} />
+        <CoverImage place={place} tag="bottom-right" alt={place.name} style={{ width: "100%", height: "100%", objectFit: "cover" }} />
         <div style={{ position: "absolute", inset: 0, background: "linear-gradient(to bottom, rgba(0,0,0,0.2) 0%, rgba(0,0,0,0.72) 100%)" }} />
         <div style={{ position: "absolute", inset: 0, display: "flex", flexDirection: "column", justifyContent: "flex-end", padding: "2.5rem 2rem" }}>
           <div style={{ maxWidth: 760, margin: "0 auto", width: "100%" }}>
@@ -212,7 +242,7 @@ export default function RestaurantPost() {
             <div style={{ display: "flex", alignItems: "center", flexWrap: "wrap", gap: "0.65rem" }}>
               <div style={{ display: "flex", alignItems: "center", gap: 5 }}>
                 <MapPin size={12} color="rgba(255,255,255,0.6)" />
-                <span style={{ fontFamily: "Raleway, sans-serif", fontSize: "0.8rem", color: "rgba(255,255,255,0.75)" }}>{place.neighborhood}, {place.city}</span>
+                <span style={{ fontFamily: "Raleway, sans-serif", fontSize: "0.8rem", color: "rgba(255,255,255,0.75)" }}>{placeLocation(place)}</span>
               </div>
               {place.cuisine && (
                 <>
@@ -220,8 +250,12 @@ export default function RestaurantPost() {
                   <span style={{ fontFamily: "Raleway, sans-serif", fontSize: "0.8rem", color: "rgba(255,255,255,0.7)" }}>{place.cuisine}</span>
                 </>
               )}
-              <span style={{ color: "rgba(255,255,255,0.35)" }}>·</span>
-              <span style={{ fontFamily: "Raleway, sans-serif", fontSize: "0.8rem", fontWeight: 700, color: GOLD }}>{place.priceRange} · {priceLabel[place.priceRange]}</span>
+              {place.priceRange && (
+                <>
+                  <span style={{ color: "rgba(255,255,255,0.35)" }}>·</span>
+                  <span style={{ fontFamily: "Raleway, sans-serif", fontSize: "0.8rem", fontWeight: 700, color: GOLD }}>{place.priceRange} · {priceLabel[place.priceRange]}</span>
+                </>
+              )}
             </div>
           </div>
         </div>
@@ -233,10 +267,10 @@ export default function RestaurantPost() {
         {/* Quick facts */}
         <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(150px, 1fr))", gap: "0.85rem", marginBottom: "2.5rem" }}>
           {[
-            { label: "Location", value: `${place.neighborhood}, ${place.city}` },
+            { label: "Location", value: placeLocation(place) },
             ...(place.cuisine ? [{ label: "Cuisine / Type", value: place.cuisine }] : []),
-            { label: "Price Range", value: `${place.priceRange} · ${priceFull[place.priceRange]}` },
-            { label: "Reservations", value: place.reservations ? "Recommended" : "Walk-ins welcome" },
+            ...(place.priceRange ? [{ label: "Price Range", value: `${place.priceRange} · ${priceFull[place.priceRange]}` }] : []),
+            ...(place.priceRange ? [{ label: "Reservations", value: place.reservations ? "Recommended" : "Walk-ins welcome" }] : []),
             ...(place.openingHours ? [{ label: "Hours", value: place.openingHours }] : []),
           ].map(f => (
             <div key={f.label} style={{ background: IVORY, borderRadius: 11, padding: "0.85rem 1rem" }}>
@@ -304,11 +338,15 @@ export default function RestaurantPost() {
         )}
 
         {/* Vibe + Perfect for */}
-        <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "1.25rem", margin: "2.5rem 0" }}>
+        {(place.vibe || place.perfectFor.length > 0) && (
+        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(240px, 1fr))", gap: "1.25rem", margin: "2.5rem 0" }}>
+          {place.vibe && (
           <div style={{ background: NAVY, borderRadius: 16, padding: "1.4rem 1.5rem" }}>
             <h3 style={{ fontFamily: "Cormorant Garamond, serif", fontSize: "1.15rem", color: GOLD, marginBottom: "0.65rem" }}>The Vibe</h3>
             <p style={{ fontFamily: "Raleway, sans-serif", fontSize: "0.88rem", color: "rgba(255,255,255,0.8)", lineHeight: 1.65, margin: 0 }}>{place.vibe}</p>
           </div>
+          )}
+          {place.perfectFor.length > 0 && (
           <div style={{ background: IVORY, borderRadius: 16, padding: "1.4rem 1.5rem" }}>
             <h3 style={{ fontFamily: "Cormorant Garamond, serif", fontSize: "1.15rem", color: NAVY, marginBottom: "0.65rem" }}>Perfect For</h3>
             <ul style={{ margin: 0, padding: 0, listStyle: "none", display: "flex", flexDirection: "column", gap: "0.4rem" }}>
@@ -320,7 +358,9 @@ export default function RestaurantPost() {
               ))}
             </ul>
           </div>
+          )}
         </div>
+        )}
 
         {/* Tags */}
         <div style={{ display: "flex", flexWrap: "wrap", gap: "0.4rem", marginBottom: "2rem" }}>
@@ -334,10 +374,12 @@ export default function RestaurantPost() {
           <h3 style={{ fontFamily: "Cormorant Garamond, serif", fontSize: "1.3rem", color: NAVY, marginBottom: "0.85rem" }}>
             {place.category === "Stay" ? "Plan Your Stay" : place.category === "Experience" ? "Plan Your Visit" : "Plan Your Visit"}
           </h3>
+          {place.address && (
           <div style={{ display: "flex", alignItems: "flex-start", gap: 10, marginBottom: "0.75rem" }}>
             <MapPin size={14} color="hsl(225,52%,20%)" style={{ marginTop: 3, flexShrink: 0 }} />
             <span style={{ fontFamily: "Raleway, sans-serif", fontSize: "0.88rem", color: "#555" }}>{place.address}</span>
           </div>
+          )}
           {place.openingHours && (
             <div style={{ display: "flex", alignItems: "flex-start", gap: 10, marginBottom: "0.75rem" }}>
               <Clock size={14} color="hsl(225,52%,20%)" style={{ marginTop: 3, flexShrink: 0 }} />
@@ -345,17 +387,22 @@ export default function RestaurantPost() {
             </div>
           )}
           <div style={{ display: "flex", gap: "0.75rem", flexWrap: "wrap", marginTop: "1rem" }}>
-            {place.website && (
-              <a href={place.website} target="_blank" rel="noopener noreferrer"
-                style={{ display: "inline-flex", alignItems: "center", gap: 6, background: NAVY, color: "white", padding: "0.6rem 1.25rem", borderRadius: 99, fontFamily: "Raleway, sans-serif", fontWeight: 700, fontSize: "0.82rem", textDecoration: "none" }}>
-                Visit Website <ExternalLink size={12} />
+            {visitLinks.map((l) => (
+              <a key={l.kind + l.href} href={l.href} target="_blank" rel="noopener noreferrer" onClick={() => trackOutbound(place.slug, l.kind, l.raw)}
+                style={{ display: "inline-flex", alignItems: "center", gap: 6, background: l.kind === "website" ? NAVY : "transparent", color: l.kind === "website" ? "white" : NAVY, border: l.kind === "website" ? "none" : `1.5px solid ${NAVY}`, padding: "0.55rem 1.15rem", borderRadius: 99, fontFamily: "Raleway, sans-serif", fontWeight: 700, fontSize: "0.78rem", textDecoration: "none" }}>
+                {l.icon} {l.label}
               </a>
-            )}
-            <a href={place.tiktokUrl} target="_blank" rel="noopener noreferrer"
-              style={{ display: "inline-flex", alignItems: "center", gap: 6, background: GOLD, color: NAVY, padding: "0.6rem 1.25rem", borderRadius: 99, fontFamily: "Raleway, sans-serif", fontWeight: 700, fontSize: "0.82rem", textDecoration: "none" }}>
+            ))}
+            <a href={place.tiktokUrl} target="_blank" rel="noopener noreferrer" onClick={() => trackOutbound(place.slug, "tiktok", place.tiktokUrl)}
+              style={{ display: "inline-flex", alignItems: "center", gap: 6, background: GOLD, color: NAVY, padding: "0.6rem 1.25rem", borderRadius: 99, fontFamily: "Raleway, sans-serif", fontWeight: 700, fontSize: "0.78rem", textDecoration: "none" }}>
               <Play size={11} fill={NAVY} stroke="none" /> Watch TikTok Feature
             </a>
           </div>
+          {photoCredit && (
+            <p style={{ fontFamily: "Raleway, sans-serif", fontSize: "0.7rem", color: "#999", margin: "1rem 0 0" }}>
+              Cover photo from <a href={photoCredit.href} target="_blank" rel="noopener noreferrer" onClick={() => trackOutbound(place.slug, "photo", photoCredit.raw)} style={{ color: "#777", textDecoration: "underline" }}>{photoCredit.host}</a>, used with a link back to the venue.
+            </p>
+          )}
         </div>
       </div>
 
@@ -369,12 +416,12 @@ export default function RestaurantPost() {
                 <Link key={r.slug} href={`/restaurants/${r.slug}`} style={{ textDecoration: "none" }}>
                   <motion.div whileHover={{ y: -4 }} style={{ background: "white", borderRadius: 16, overflow: "hidden", boxShadow: "0 2px 12px rgba(0,0,0,0.07)", cursor: "pointer" }}>
                     <div style={{ position: "relative", height: 170 }}>
-                      <img src={r.coverImage} alt={r.name} style={{ width: "100%", height: "100%", objectFit: "cover" }} />
+                      <CoverImage place={r} alt={r.name} style={{ width: "100%", height: "100%", objectFit: "cover" }} />
                       <div style={{ position: "absolute", inset: 0, background: "linear-gradient(to bottom, transparent 40%, rgba(0,0,0,0.55))" }} />
                       <div style={{ position: "absolute", bottom: 12, left: 14, right: 14, display: "flex", justifyContent: "space-between", alignItems: "flex-end" }}>
                         <div>
                           <p style={{ fontFamily: "Cormorant Garamond, serif", fontSize: "1.25rem", color: "white", fontWeight: 700, margin: 0 }}>{r.name}</p>
-                          <p style={{ fontFamily: "Raleway, sans-serif", fontSize: "0.7rem", color: "rgba(255,255,255,0.75)", margin: "3px 0 0" }}>{r.neighborhood}, {r.city}</p>
+                          <p style={{ fontFamily: "Raleway, sans-serif", fontSize: "0.7rem", color: "rgba(255,255,255,0.75)", margin: "3px 0 0" }}>{placeLocation(r)}</p>
                         </div>
                         <ViewBadge views={r.tiktokViews} />
                       </div>

@@ -122,13 +122,13 @@ export default function EventDetail() {
           "addressCountry": "ZA"
         }
       },
-      "image": ["https://womanoftaste.co.za/opengraph.jpg"],
+      "image": ["https://www.womanoftaste.co.za/opengraph.jpg"],
       "organizer": {
         "@type": "Organization",
         "name": "Woman of Taste",
-        "url": "https://womanoftaste.co.za"
+        "url": "https://www.womanoftaste.co.za"
       },
-      "url": `https://womanoftaste.co.za/events/${event.id}`
+      "url": `https://www.womanoftaste.co.za/events/${event.id}`
     };
     if (event.price) {
       schema["offers"] = {
@@ -136,7 +136,7 @@ export default function EventDetail() {
         "price": String(event.price),
         "priceCurrency": "ZAR",
         "availability": "https://schema.org/InStock",
-        "url": `https://womanoftaste.co.za/events/${event.id}`
+        "url": `https://www.womanoftaste.co.za/events/${event.id}`
       };
     }
     const script = document.createElement("script");
@@ -235,8 +235,8 @@ export default function EventDetail() {
         <meta property="og:title" content={`${event.title}  -  ${event.subtitle}`} />
         <meta property="og:description" content={event.description} />
         <meta property="og:type" content="website" />
-        <meta property="og:url" content={`https://womanoftaste.co.za/events/${event.id}`} />
-        <link rel="canonical" href={`https://womanoftaste.co.za/events/${event.id}`} />
+        <meta property="og:url" content={`https://www.womanoftaste.co.za/events/${event.id}`} />
+        <link rel="canonical" href={`https://www.womanoftaste.co.za/events/${event.id}`} />
       </Helmet>
 
       {/* ── Immersive Hero ── */}

@@ -76,12 +76,12 @@ export default function JournalPost() {
       "description": post.excerpt,
       "datePublished": post.dateIso || post.date,
       "dateModified": post.dateIso || post.date,
-      "author": { "@type": "Person", "name": "Patience Bwanya", "alternateName": "PashieB", "url": "https://womanoftaste.co.za/about" },
-      "publisher": { "@type": "Organization", "name": "Woman of Taste", "logo": { "@type": "ImageObject", "url": "https://womanoftaste.co.za/wot-logo.png" } },
-      "url": `https://womanoftaste.co.za/journal/${post.slug}`,
-      "mainEntityOfPage": { "@type": "WebPage", "@id": `https://womanoftaste.co.za/journal/${post.slug}` },
+      "author": { "@type": "Person", "name": "Patience Bwanya", "alternateName": "PashieB", "url": "https://www.womanoftaste.co.za/about" },
+      "publisher": { "@type": "Organization", "name": "Woman of Taste", "logo": { "@type": "ImageObject", "url": "https://www.womanoftaste.co.za/wot-logo.png" } },
+      "url": `https://www.womanoftaste.co.za/journal/${post.slug}`,
+      "mainEntityOfPage": { "@type": "WebPage", "@id": `https://www.womanoftaste.co.za/journal/${post.slug}` },
       "articleSection": post.category,
-      "image": post.coverImageUrl ?? "https://womanoftaste.co.za/opengraph.jpg",
+      "image": post.coverImageUrl ?? "https://www.womanoftaste.co.za/opengraph.jpg",
       "inLanguage": "en-ZA",
     };
     const script = document.createElement("script");
@@ -126,9 +126,9 @@ export default function JournalPost() {
         <meta property="og:title" content={post.title} />
         <meta property="og:description" content={post.excerpt} />
         <meta property="og:type" content="article" />
-        <meta property="og:url" content={`https://womanoftaste.co.za/journal/${post.slug}`} />
+        <meta property="og:url" content={`https://www.womanoftaste.co.za/journal/${post.slug}`} />
         {post.coverImageUrl && <meta property="og:image" content={post.coverImageUrl} />}
-        <link rel="canonical" href={`https://womanoftaste.co.za/journal/${post.slug}`} />
+        <link rel="canonical" href={`https://www.womanoftaste.co.za/journal/${post.slug}`} />
       </Helmet>
 
       {/* ── Article Hero ── */}

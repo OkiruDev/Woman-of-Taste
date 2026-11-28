@@ -27,6 +27,7 @@ import TicketPage from "@/pages/TicketPage";
 import Restaurants from "@/pages/Restaurants";
 import RestaurantPost from "@/pages/RestaurantPost";
 import Services from "@/pages/Services";
+import ServiceDetail from "@/pages/ServiceDetail";
 import ExperiencesIndex from "@/pages/ExperiencesIndex";
 import ExperienceCategory from "@/pages/ExperienceCategory";
 import WhatsOn from "@/pages/WhatsOn";
@@ -73,6 +74,7 @@ function Router() {
       <Route path="/experiences/lifestyle" component={ExperienceLifestyle} />
       <Route path="/experiences/:slug" component={ExperienceCategory} />
       <Route path="/services" component={Services} />
+      <Route path="/services/:slug" component={ServiceDetail} />
       <Route path="/partnerships" component={Partnerships} />
       <Route path="/contact" component={Contact} />
       <Route path="/bookings/approve/:token" component={BookingApprove} />

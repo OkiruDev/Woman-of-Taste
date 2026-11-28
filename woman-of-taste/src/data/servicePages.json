@@ -1,0 +1,201 @@
+{
+  "termsLine": "Additional costs may apply beyond a meeting. If things need to be actioned, they come at a separate charge.",
+  "pages": {
+    "brand-management": {
+      "slug": "brand-management",
+      "no": "01",
+      "name": "Brand management",
+      "tagline": "Your brand, looked after",
+      "h1Lead": "Build your brand,",
+      "h1Em": "step by step.",
+      "metaTitle": "Brand Management & Website Design South Africa | WOT",
+      "metaDescription": "Build your brand, get a brand kit, launch or rebuild your website and get camera-ready. A staged process that starts with a consultation. Woman of Taste, Johannesburg.",
+      "intro": "Not sure how to build your brand, or whether to fix your website or start again? We work with you in clear stages, starting with a consultation, and hand you a brand kit and a site you can run with confidence.",
+      "audience": [
+        "Restaurants, stays and venues that want to look as good online as they do in person",
+        "Founders and small businesses starting out, or ready to rebuild what they have",
+        "Creators and professionals preparing for interviews, podcasts and TV"
+      ],
+      "includes": [
+        { "t": "Brand foundation", "d": "Your positioning, tone of voice and the look and feel everything else follows." },
+        { "t": "Brand kit supplied", "d": "Your logo files, colour palette, fonts and simple guidance on how to use them, so everything you publish looks like you." },
+        { "t": "Website", "d": "A new site, or an improvement or rebuild of the one you have, designed around your brand." },
+        { "t": "SEO optimisation", "d": "Pages and wording set up so people searching for what you offer can find you." },
+        { "t": "Domain and business email", "d": "Your domain registered and professional email set up on it." },
+        { "t": "Photography and video direction", "d": "Guidance on the images and short videos that show your brand at its best." },
+        { "t": "Camera coaching", "d": "Preparation for interviews, podcasts and TV, so you come across confident and clear." },
+        { "t": "BizBrain access", "d": "Access to BizBrain, an all-in-one tool for small businesses, to manage your events as projects, plus your invoicing and accounts." }
+      ],
+      "stages": [
+        { "t": "Consultation", "what": "We talk through your business, your audience and what you want your brand to do. We look at what you have today: your website, social accounts, photos and name.", "you": "Share your goals and your current links.", "get": "A clear starting point, and the stages ahead agreed." },
+        { "t": "Research", "what": "We look at who you want to reach, what they search for and how similar businesses show up. If you already have a website, we review it.", "you": "Answer our questions and share what is working and what is not.", "get": "A short summary of what we found, including the search terms worth targeting." },
+        { "t": "Brand foundation", "what": "We agree your positioning and tone of voice, and the look and feel your website and content will follow.", "you": "Review the direction and tell us what feels right.", "get": "A brand direction you have approved, and your brand kit: logo files, colours, fonts and guidance." },
+        { "t": "Build or rebuild", "what": "We design and build your new website, or improve or rebuild the one you have. We register your domain and set up your business email where needed.", "you": "Supply content, photos and access we ask for.", "get": "A website on your own domain, ready to review." },
+        { "t": "Search and content", "what": "We set up your pages, headings and wording so search engines understand what you offer, using the terms your customers actually search for.", "you": "Check that the wording is accurate.", "get": "A site structured to be found." },
+        { "t": "Iteration meetings", "what": "We meet to walk you through the work, collect your feedback and refine it together.", "you": "Come with your feedback and decisions.", "get": "Changes made from your feedback." },
+        { "t": "Launch and updates", "what": "We take your site live. If you need it, we coach you for interviews, podcasts and TV. After launch we send regular updates and review how things are going.", "you": "Approve the launch.", "get": "A live website, camera confidence, and updates you can follow." }
+      ],
+      "gains": [
+        "A brand that looks and sounds like you everywhere",
+        "A brand kit you can hand to anyone who works for you",
+        "A website on your own domain, with a professional email address",
+        "Confidence on camera when the interview or podcast comes"
+      ],
+      "pricing": {
+        "label": "Monthly plan",
+        "amount": "R999",
+        "per": "per month",
+        "note": "The monthly plan covers website design, SEO optimisation, access to BizBrain, domain registration and business email. We agree your brand kit, camera coaching and photography direction with you in your consultation."
+      },
+      "terms": [
+        "Strategy, advice and review happen in our meetings.",
+        "Additional costs may apply beyond a meeting. If things need to be actioned, they come at a separate charge."
+      ],
+      "faqs": [
+        { "q": "What is a brand kit and what should it include?", "a": "A brand kit is the set of files and rules that keep everything you publish looking consistent. At a minimum it should have your logo files, colour palette, fonts and a short guide to using them. It makes it easy for a designer, printer or social media manager to get it right first time. We supply a brand kit as part of brand management." },
+        { "q": "Should I rebuild my website or just improve it?", "a": "If your site is slow, hard to use on a phone, or does not reflect your business any more, a rebuild is usually cleaner. If the structure works and only the look or wording is tired, improving it can be enough. We review what you have in the consultation and tell you which route makes sense." },
+        { "q": "How do I get my business to show up on Google?", "a": "Use the words your customers use on your pages and headings, give each page one clear purpose, make sure your site works well on a phone, and keep your business details consistent everywhere. Reviews and a complete business listing help too. Our SEO optimisation sets this up as part of your website." },
+        { "q": "How do I get a professional email address for my business?", "a": "You need your own domain, for example yourbusiness.co.za, and an email service set up on it. That gives you addresses like name@yourbusiness.co.za, which look more trustworthy than a free email account. We register your domain and set up business email for you." },
+        { "q": "How do I prepare for a TV interview or podcast?", "a": "Decide your two or three key points, practise saying them in plain, short sentences, and rehearse on camera so you are used to your own voice and posture. Know who the audience is and what they want to learn. Our camera coaching covers interviews, podcasts and TV." },
+        { "q": "How much does brand management cost in South Africa?", "a": "It varies widely with how much you need. With us, the monthly plan is R999 per month and covers website design, SEO optimisation, BizBrain access, domain registration and business email. We agree your brand kit, camera coaching and photography direction in your consultation. Additional costs may apply beyond a meeting, and anything that needs to be actioned beyond your plan is a separate charge." }
+      ],
+      "related": ["event-partnership", "social-media-management"]
+    },
+
+    "event-partnership": {
+      "slug": "event-partnership",
+      "no": "02",
+      "name": "Event partnership",
+      "tagline": "Partners who fill the room",
+      "h1Lead": "Promote your event",
+      "h1Em": "with a network behind it.",
+      "metaTitle": "Event Promotion & Event Partnerships South Africa | WOT",
+      "metaDescription": "Promote your event with a network of service providers, content creators and attendees. A staged partnership that starts with a consultation. Woman of Taste, Johannesburg.",
+      "intro": "Planning an event and not sure how to fill it? We partner with you from the first conversation to the recap, and bring a network of service providers, content creators and attendees.",
+      "audience": [
+        "Restaurants, stays and venues running events",
+        "Brands planning a launch or activation",
+        "Organisers and promoters who want the right people in the room"
+      ],
+      "includes": [
+        { "t": "Concept and programme", "d": "A clear idea for the event and how the time will run, so you do not start from a blank page." },
+        { "t": "Service providers", "d": "Providers from our network matched to your event, so the day is covered." },
+        { "t": "Content creators", "d": "Creators from our network who can show your event to their audiences." },
+        { "t": "Attendees", "d": "Ticketing and a guest list built from our attendee community, so the room fills with the right guests." },
+        { "t": "Photo and video", "d": "Content captured at the event, so you keep material to use afterwards." },
+        { "t": "A labelled feature", "d": "An honest feature on our channels, marked clearly as a partnership, so our audience hears about you." },
+        { "t": "BizBrain for your event", "d": "If you are on our monthly plan, you can run the event as a project in BizBrain, an all-in-one tool for small businesses." }
+      ],
+      "stages": [
+        { "t": "Consultation", "what": "We talk through what the event is for, who it is for, the date, the venue and your budget range.", "you": "Tell us your goals and what is already decided.", "get": "A clear brief, and the stages ahead agreed." },
+        { "t": "Concept and research", "what": "We shape the concept and programme and check it against the audience you want in the room.", "you": "React to the concept and tell us what to change.", "get": "A concept and programme you have approved." },
+        { "t": "Network matching", "what": "We match service providers and content creators from our network to your event, and plan how we will reach attendees.", "you": "Approve the people and roles.", "get": "A line-up of providers and creators for your event." },
+        { "t": "Planning meetings", "what": "We meet to confirm details, roles and timelines, and set up ticketing and the guest list.", "you": "Confirm the details and make decisions in the meetings.", "get": "A plan everyone can follow." },
+        { "t": "Promotion and updates", "what": "Creators and our channels promote the event, with our feature marked clearly as a partnership. We send you updates as it comes together.", "you": "Share what you are seeing and approve anything that goes out in your name.", "get": "Regular updates on how the promotion is going." },
+        { "t": "Event day", "what": "Your providers and creators are in place, and photos and video are captured.", "you": "Focus on your guests.", "get": "Content from the event." },
+        { "t": "Recap and review", "what": "We share what happened, what worked and what to change next time.", "you": "Tell us what you noticed.", "get": "A recap you can use to plan the next one." }
+      ],
+      "gains": [
+        "A full room of the right guests",
+        "Service providers and creators you do not have to find yourself",
+        "Content to use after the event",
+        "A clear view of what worked, for next time"
+      ],
+      "pricing": {
+        "label": "Priced to your event",
+        "amount": "",
+        "per": "",
+        "note": "Event partnerships depend on scope: the date, the size of the event and how many providers and creators you need. Tell us about your event and we will propose the best-fit option."
+      },
+      "terms": [
+        "If you are planning an event, we can help with the planning in our meetings.",
+        "Additional costs may apply beyond a meeting. If things need to be actioned, they come at a separate charge."
+      ],
+      "faqs": [
+        { "q": "How do I promote my event?", "a": "Be clear on who it is for, the date, the price and how to book, and give people one booking link. Announce early, work with creators and local partners who already reach your audience, and keep reminding people as the date gets closer. We partner with you and bring service providers, content creators and attendees from our network." },
+        { "q": "How do I find content creators for my event?", "a": "Look for creators whose audience matches the guests you want, and brief them on what you need: what to post, when, and how to tag you. Check their past event content before you commit. Our network includes content creators we can match to your event." },
+        { "q": "How do I find caterers, decor and other suppliers for an event?", "a": "Ask for recommendations, check recent work and reviews, and confirm availability and what is included in writing. Matching suppliers to the style of the event matters as much as price. We match service providers from our network to your event." },
+        { "q": "How do I get more people to buy tickets for my event?", "a": "Make the offer specific, show what the evening feels like with photos or video, and make booking simple. Use early announcements, reminders and creators who can show their followers why it is worth attending. We help you reach attendees from our community." },
+        { "q": "How do I work with a restaurant or venue on an event?", "a": "Agree the date, capacity, menu or format, who sells the tickets and who promotes what. A short written plan avoids misunderstandings later. We partner with venues and brands in our planning meetings." },
+        { "q": "How much does it cost to work with you on an event?", "a": "It depends on scope: the date, the size of the event and how many providers and creators you need. If you are planning an event, we can help with the planning in our meetings. Additional costs may apply beyond a meeting, and if things need to be actioned, they come at a separate charge." }
+      ],
+      "related": ["brand-management", "social-media-management"]
+    },
+
+    "social-media-management": {
+      "slug": "social-media-management",
+      "no": "03",
+      "name": "Social media management",
+      "tagline": "Your social, handled",
+      "h1Lead": "Grow your followers",
+      "h1Em": "without the daily grind.",
+      "metaTitle": "Social Media Management South Africa for Small Business | WOT",
+      "metaDescription": "Grow your followers and stay consistent. We manage your social media using Hey Teammate, with a staged process that starts with a consultation. Woman of Taste, Johannesburg.",
+      "intro": "Want to grow your followers and stay consistent without spending every day on social? Our team manages your social media using Hey Teammate, an AI teammate for social media, reviews and admin, and we work with you in clear stages.",
+      "audience": [
+        "Restaurants, stays and venues that want to be seen and booked",
+        "Small businesses and founders who do not have time to post every day",
+        "Creators who want a steady rhythm and quicker replies"
+      ],
+      "includes": [
+        { "t": "Content calendar", "d": "A plan for TikTok and Instagram, so you always know what goes out next." },
+        { "t": "Posts drafted and published", "d": "Content written and published for you, so you stay consistent without the daily effort." },
+        { "t": "Replies", "d": "Comments, messages and reviews answered, so people hear back." },
+        { "t": "Strategy and campaigns", "d": "Planning for launches, events and seasons, so your posts work towards a goal." },
+        { "t": "Hey Teammate", "d": "The tool our team uses to do this work. You take a Hey Teammate plan, from R699 per month." },
+        { "t": "Accounts that stay yours", "d": "You connect your own accounts, and they remain yours." }
+      ],
+      "stages": [
+        { "t": "Consultation", "what": "We talk through your goals, your audience, which networks matter and what you post today.", "you": "Tell us what success looks like and share your accounts.", "get": "A clear starting point, and the stages ahead agreed." },
+        { "t": "Account and audience review", "what": "We look at what is working on your accounts, what is not, and who is engaging.", "you": "Connect your accounts.", "get": "A short summary of what we found." },
+        { "t": "Strategy and content calendar", "what": "We plan what to post, when, and in what voice, so your content follows your brand.", "you": "Review the plan and tell us what to change.", "get": "A content calendar you have approved." },
+        { "t": "Set up Hey Teammate", "what": "We set up Hey Teammate for your accounts and help you pick the plan that fits the number of networks you need. The cost of your plan is added to your monthly fee.", "you": "Choose your plan.", "get": "Your accounts ready to run." },
+        { "t": "Publish and engage", "what": "Posts are drafted and published, and comments, messages and reviews are answered.", "you": "Tell us about anything we should know, such as an offer or a closure.", "get": "A steady presence, without the daily effort." },
+        { "t": "Review meetings and updates", "what": "We meet regularly to look at what is working, share updates and adjust the plan.", "you": "Bring your questions and ideas.", "get": "Clear updates and a plan that keeps improving." },
+        { "t": "Grow", "what": "We plan campaigns around launches, events and seasons, and build on what the review meetings show is working.", "you": "Tell us what is coming up.", "get": "Campaigns that fit your calendar." }
+      ],
+      "gains": [
+        "A steady rhythm on TikTok and Instagram",
+        "Comments, messages and reviews answered",
+        "More bookings from women who spend with intention",
+        "Time back for running your business"
+      ],
+      "pricing": {
+        "label": "Hey Teammate plan",
+        "amount": "from R699",
+        "per": "per month",
+        "note": "When you take social media management, the cost of your Hey Teammate plan is added to your monthly fee. With the R999 monthly plan, the total starts from R1 698 per month. Hey Teammate sets its own plan prices."
+      },
+      "terms": [
+        "Strategy, advice and review happen in our meetings.",
+        "Additional costs may apply beyond a meeting. If things need to be actioned, they come at a separate charge.",
+        "Any advertising spend is paid from your own ad account."
+      ],
+      "faqs": [
+        { "q": "How do I grow my followers on Instagram and TikTok?", "a": "Post consistently, show the real thing such as your food, your people and the behind the scenes, and reply to comments and messages quickly. Short videos usually reach new people, and replies keep them. Use clear, search-friendly captions so people who do not know you can find you. Our social media management handles the calendar, posting and replies." },
+        { "q": "How often should a business post on social media?", "a": "Consistency matters more than volume. Pick a rhythm you can keep up for months, rather than a burst you cannot sustain. A content calendar makes that easier, and it is the first thing we build with you." },
+        { "q": "How do I reply to comments, messages and reviews without it taking over my day?", "a": "Set aside fixed times, keep replies short and warm, and have a standard answer for common questions such as opening hours and booking. Responding promptly shows people you are active. We handle replies for you as part of social media management." },
+        { "q": "Can AI manage my social media?", "a": "AI can draft and publish posts and help with replies, which saves a lot of time. A person still needs to decide the strategy and what goes out under your name. Our team manages your social media using Hey Teammate, an AI teammate for social media, reviews and admin." },
+        { "q": "Which social networks should my restaurant or small business be on?", "a": "Start where your customers already spend time. For food, hospitality and lifestyle businesses that is often TikTok and Instagram. It is better to do two networks well than five badly. We help you decide in the consultation." },
+        { "q": "How much does social media management cost in South Africa?", "a": "Prices vary with how many networks you are on and how much is done for you. With us, Hey Teammate plans start from R699 per month, and the cost of your plan is added to your monthly fee. With the R999 monthly plan, the total starts from R1 698 per month. Additional costs may apply beyond a meeting, and if things need to be actioned, they come at a separate charge." }
+      ],
+      "related": ["brand-management", "event-partnership"]
+    }
+  },
+
+  "servicesFaq": [
+    { "q": "How do I build my brand from scratch?", "a": "Start with who you serve and what makes you different. Turn that into a clear name, a few plain sentences about what you do, a consistent look and a tone of voice, then put it on one good website and a couple of social accounts. If you would rather not do it alone, our [brand management](/services/brand-management) starts with a consultation and works in stages." },
+    { "q": "How do I grow my followers on Instagram and TikTok?", "a": "Post consistently, show the real thing, and reply quickly to comments and messages. Short videos tend to reach new people, and replies keep them. Our [social media management](/services/social-media-management) handles the calendar, posting and replies, using Hey Teammate." },
+    { "q": "How do I promote my event?", "a": "Be clear on who it is for, the date, the price and how to book, then announce early and work with creators and partners who already reach your audience. We partner with you and bring service providers, content creators and attendees. See our [event partnership](/services/event-partnership) process." },
+    { "q": "How do I get more customers for my restaurant?", "a": "Make it easy to find and easy to book: a good website, accurate listings, clear photos and a steady social presence. Reviews and creators who show what it feels like to be there help people decide. We can help with the website, search and social side." },
+    { "q": "Where can I find restaurant recommendations in Johannesburg?", "a": "Our [Explore guide](/explore) lists restaurants and experiences that PashieB has personally visited, with honest notes on the vibe and who each place suits." },
+    { "q": "How do I start working with brands and restaurants as a content creator?", "a": "Pick a clear niche, keep your best content easy to find, and put your audience details and contact email in one place. Reach out with a short, specific idea for how you would help that brand, rather than a general request. Our network includes content creators, so tell us about your work through our [Contact page](/contact)." },
+    { "q": "How do I find content creators and service providers for my event?", "a": "Look for creators whose audience matches your guests and suppliers with recent work you can check. We bring a network of service providers, content creators and attendees to every [event partnership](/services/event-partnership)." },
+    { "q": "How much does social media management cost in South Africa?", "a": "It depends on how many networks you are on and how much is done for you. With us, Hey Teammate plans start from R699 per month, and with the R999 monthly plan the total starts from R1 698 per month." },
+    { "q": "How do I get a website for my small business?", "a": "Choose and register a domain, pick a design that suits your brand, write clear pages about what you offer, and set up search basics so people can find you. You can also improve or rebuild a site you already have. Website design is part of our monthly plan." },
+    { "q": "How do I rank higher on Google for my local business?", "a": "Use the words customers use in your page titles and headings, keep your business details consistent everywhere, make sure your site works well on a phone, and collect reviews. Our SEO optimisation is part of the monthly plan." },
+    { "q": "How do I register a domain name and set up a business email?", "a": "Choose a name, check it is available with a domain registrar, register it, then set up email on that domain. We register your domain and set up business email for you as part of the monthly plan." },
+    { "q": "How do I prepare for a podcast or TV interview?", "a": "Decide your two or three key points, practise saying them in short sentences, and rehearse on camera so you are comfortable with your voice and posture. We coach you for interviews, podcasts and TV as part of [brand management](/services/brand-management)." },
+    { "q": "How much does it cost to work with Woman of Taste?", "a": "Our monthly plan is R999 per month and covers website design, SEO optimisation, access to BizBrain, domain registration and business email. Social media management is added separately and is done through Hey Teammate, from R699 per month. Event partnerships depend on scope. Additional costs may apply beyond a meeting, and if things need to be actioned, they come at a separate charge." }
+  ]
+}

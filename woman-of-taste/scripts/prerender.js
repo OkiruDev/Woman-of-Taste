@@ -30,7 +30,7 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const DIST_DIR = path.resolve(__dirname, "../dist/public");
 const SHELL_PATH = path.join(DIST_DIR, "index.html");
 
-const BASE_URL = "https://womanoftaste.co.za";
+const BASE_URL = "https://www.womanoftaste.co.za";
 const DEFAULT_OG_IMAGE = `${BASE_URL}/opengraph.jpg`;
 
 // ---------------------------------------------------------------------------
@@ -78,6 +78,65 @@ function wrapBody(content) {
 // ---------------------------------------------------------------------------
 // Per-page body content generators
 // ---------------------------------------------------------------------------
+
+
+// ---------------------------------------------------------------------------
+// Services pages (content shared with the React app via src/data/servicePages.json)
+// ---------------------------------------------------------------------------
+
+const SERVICE_DATA = JSON.parse(
+  fs.readFileSync(path.resolve(__dirname, "../src/data/servicePages.json"), "utf-8")
+);
+
+/** [label](/path) -> <a>, everything else escaped */
+function richHtml(text) {
+  return esc(text).replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (_m, label, href) => `<a href="${href}">${label}</a>`);
+}
+function stripRichText(text) {
+  return text.replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, "$1");
+}
+function faqHtml(faqs) {
+  const ld = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: faqs.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: stripRichText(f.a) } })),
+  };
+  return `<section aria-labelledby="faq-heading">
+      <h2 id="faq-heading">Frequently asked questions</h2>
+      ${faqs.map((f) => `<h3>${esc(f.q)}</h3>\n      <p>${richHtml(f.a)}</p>`).join("\n      ")}
+      <script type="application/ld+json">${JSON.stringify(ld).replace(/</g, "\\u003c")}</script>
+    </section>`;
+}
+function serviceDetailBody(page) {
+  return wrapBody(`
+    <nav aria-label="Breadcrumb"><a href="/">Home</a> &rsaquo; <a href="/services">Services</a> &rsaquo; ${esc(page.name)}</nav>
+    <h1>${esc(page.h1Lead)} ${esc(page.h1Em)}</h1>
+    <p>${esc(page.intro)}</p>
+    <section aria-labelledby="for-heading"><h2 id="for-heading">Who it is for</h2><ul>${page.audience.map((a) => `<li>${esc(a)}</li>`).join("")}</ul></section>
+    <section aria-labelledby="includes-heading"><h2 id="includes-heading">What goes into it</h2><ul>${page.includes.map((i) => `<li><strong>${esc(i.t)}</strong>: ${richHtml(i.d)}</li>`).join("")}</ul></section>
+    <section aria-labelledby="process-heading"><h2 id="process-heading">Our staged approach</h2>
+      <ol>${page.stages.map((st) => `<li><h3>${esc(st.t)}</h3><p>${richHtml(st.what)}</p><p><strong>What we need from you:</strong> ${esc(st.you)}</p><p><strong>What you get:</strong> ${esc(st.get)}</p></li>`).join("")}</ol>
+    </section>
+    <section aria-labelledby="gain-heading"><h2 id="gain-heading">What you gain</h2><ul>${page.gains.map((g) => `<li>${esc(g)}</li>`).join("")}</ul></section>
+    <section aria-labelledby="price-heading"><h2 id="price-heading">${esc(page.pricing.label)}</h2>
+      <p>${page.pricing.amount ? `<strong>${esc(page.pricing.amount)}</strong> ${esc(page.pricing.per)}. ` : ""}${richHtml(page.pricing.note)}</p>
+      <h3>Scope and terms</h3><ul>${page.terms.map((t) => `<li>${esc(t)}</li>`).join("")}</ul>
+    </section>
+    ${faqHtml(page.faqs)}
+    <p><a href="/contact">Book a consultation</a> | <a href="/services">All services</a></p>`);
+}
+function servicesIndexBody() {
+  const pages = Object.values(SERVICE_DATA.pages);
+  return wrapBody(`
+    <nav aria-label="Breadcrumb"><a href="/">Home</a> &rsaquo; Services</nav>
+    <h1>Brand, Events and Social Media Services in South Africa | Woman of Taste</h1>
+    <p>We partner with restaurants, stays, venues and brands. Three services, each with a clear staged process that starts with a consultation.</p>
+    <ul>${pages.map((pg) => `<li><a href="/services/${pg.slug}"><strong>${esc(pg.name)}</strong></a>: ${esc(pg.tagline)}. ${esc(pg.intro)}</li>`).join("")}</ul>
+    <section aria-labelledby="plan-heading"><h2 id="plan-heading">Monthly plan</h2>
+      <p>R999 per month covers website design, SEO optimisation, access to BizBrain, domain registration and business email. Social media management is added separately and is done through Hey Teammate, from R699 per month. ${esc(SERVICE_DATA.termsLine)}</p>
+    </section>
+    ${faqHtml(SERVICE_DATA.servicesFaq)}`);
+}
 
 const PAGE_BODIES = {
   "/": () => wrapBody(`
@@ -211,6 +270,11 @@ const PAGE_BODIES = {
     </section>`),
 };
 
+PAGE_BODIES["/services"] = servicesIndexBody;
+for (const pg of Object.values(SERVICE_DATA.pages)) {
+  PAGE_BODIES[`/services/${pg.slug}`] = () => serviceDetailBody(pg);
+}
+
 function eventBody(ev) {
   return wrapBody(`
     <nav aria-label="Breadcrumb"><a href="/">Home</a> &rsaquo; <a href="/events">Events</a> &rsaquo; ${esc(ev.title)}</nav>
@@ -286,6 +350,16 @@ const STATIC_ROUTES = [
 // ---------------------------------------------------------------------------
 // Event data (mirrored from src/data/events.ts  -  keep in sync)
 // ---------------------------------------------------------------------------
+
+STATIC_ROUTES.push({
+  path: "/services",
+  title: "Brand, Events & Social Media Services South Africa | Woman of Taste",
+  description: "Brand management, event partnership and social media management for restaurants, stays, venues and small businesses. A staged process that starts with a consultation.",
+  ogImage: DEFAULT_OG_IMAGE,
+});
+for (const pg of Object.values(SERVICE_DATA.pages)) {
+  STATIC_ROUTES.push({ path: `/services/${pg.slug}`, title: pg.metaTitle, description: pg.metaDescription, ogImage: DEFAULT_OG_IMAGE });
+}
 
 const EVENTS = [
   { id: "taste-of-cape-town-2026", title: "Taste of Cape Town", subtitle: "A Food Festival Weekend", date: "28 November 2026", time: "Sat 11:00 - Sun 21:00", location: "Green Point Cricket Club, Cape Town", description: "Taste of Cape Town brings the city's most exciting restaurants, chefs and food lovers together for a two-day festival of flavour at Green Point Cricket Club.", story: "Cape Town knows how to set a table.\n\nTaste of Cape Town is a weekend for people who plan their days around good bites, beautiful settings and the pleasure of discovering something new." },

@@ -21,8 +21,8 @@ export default function ExperienceWineTasting() {
         <meta name="description" content="Curated wine tasting events for women in South Africa  -  intimate evenings, expert-guided tastings & food pairings at premium Johannesburg venues." />
         <meta property="og:title" content="Wine Tasting Events South Africa | Woman of Taste" />
         <meta property="og:description" content="Intimate curated wine tasting experiences for women in South Africa. Join the waitlist." />
-        <meta property="og:url" content="https://womanoftaste.co.za/experiences/wine-tasting" />
-        <link rel="canonical" href="https://womanoftaste.co.za/experiences/wine-tasting" />
+        <meta property="og:url" content="https://www.womanoftaste.co.za/experiences/wine-tasting" />
+        <link rel="canonical" href="https://www.womanoftaste.co.za/experiences/wine-tasting" />
       </Helmet>
 
       {/* Hero */}

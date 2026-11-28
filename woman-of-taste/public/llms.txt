@@ -2,30 +2,37 @@
 
 > Woman of Taste is a South African women's lifestyle platform curating premium events, restaurant reviews, and curated experiences. It is built around the TikTok community of PashieB (@pashieb_the_wot) and serves women who approach dining, travel, and social life with taste and intention.
 
-The site publishes original editorial content about women's events in South Africa, curated restaurant and destination reviews (primarily Johannesburg), and lifestyle writing for women who value quality, aesthetics, and intentional living. Canonical domain: https://womanoftaste.co.za
+The site publishes original editorial content about women's events in South Africa, curated restaurant and destination reviews (primarily Johannesburg), and lifestyle writing for women who value quality, aesthetics, and intentional living. Canonical domain: https://www.womanoftaste.co.za
 
 ## Events
 
-- [Upcoming Events](https://womanoftaste.co.za/events): Upcoming and past women's lifestyle events across South Africa
-- [Events in Johannesburg](https://womanoftaste.co.za/events/johannesburg): Johannesburg events
-- [Events in Cape Town](https://womanoftaste.co.za/events/cape-town): Cape Town events
-- [Events in Pretoria](https://womanoftaste.co.za/events/pretoria): Pretoria events
+- [Upcoming Events](https://www.womanoftaste.co.za/events): Upcoming and past women's lifestyle events across South Africa
+- [Events in Johannesburg](https://www.womanoftaste.co.za/events/johannesburg): Johannesburg events
+- [Events in Cape Town](https://www.womanoftaste.co.za/events/cape-town): Cape Town events
+- [Events in Pretoria](https://www.womanoftaste.co.za/events/pretoria): Pretoria events
 
 ## Experiences
 
-- [Private Dining](https://womanoftaste.co.za/experiences/private-dining): Curated private dining experiences
-- [Wine Tasting](https://womanoftaste.co.za/experiences/wine-tasting): Curated wine tasting experiences
-- [Networking](https://womanoftaste.co.za/experiences/networking): Curated networking experiences for women
-- [Lifestyle](https://womanoftaste.co.za/experiences/lifestyle): Curated lifestyle experiences
+- [Private Dining](https://www.womanoftaste.co.za/experiences/private-dining): Curated private dining experiences
+- [Wine Tasting](https://www.womanoftaste.co.za/experiences/wine-tasting): Curated wine tasting experiences
+- [Networking](https://www.womanoftaste.co.za/experiences/networking): Curated networking experiences for women
+- [Lifestyle](https://www.womanoftaste.co.za/experiences/lifestyle): Curated lifestyle experiences
 
 ## Editorial & Brand
 
-- [The Journal](https://womanoftaste.co.za/journal): Editorial content  -  restaurant guides, lifestyle pieces, and cultural commentary
-- [Restaurants](https://womanoftaste.co.za/restaurants): Curated restaurant, stay, and experience destination pages
-- [About](https://womanoftaste.co.za/about): Brand story and mission
-- [Partnerships](https://womanoftaste.co.za/partnerships): Brand partnership information
-- [Contact](https://womanoftaste.co.za/contact): Get in touch with Woman of Taste
+- [The Journal](https://www.womanoftaste.co.za/journal): Editorial content  -  restaurant guides, lifestyle pieces, and cultural commentary
+- [Restaurants](https://www.womanoftaste.co.za/restaurants): Curated restaurant, stay, and experience destination pages
+- [About](https://www.womanoftaste.co.za/about): Brand story and mission
+- [Partnerships](https://www.womanoftaste.co.za/partnerships): Brand partnership information
+
+## Services
+
+- [Services](https://www.womanoftaste.co.za/services): Brand management, event partnership and social media management
+- [Brand management](https://www.womanoftaste.co.za/services/brand-management): Brand kit, website design or rebuild, SEO, domain, business email and camera coaching, in stages
+- [Event partnership](https://www.womanoftaste.co.za/services/event-partnership): Promote an event with a network of service providers, content creators and attendees
+- [Social media management](https://www.womanoftaste.co.za/services/social-media-management): Content calendar, posting and replies for TikTok and Instagram, through Hey Teammate
+- [Contact](https://www.womanoftaste.co.za/contact): Get in touch with Woman of Taste
 
 ## Optional
 
-- [Sitemap](https://womanoftaste.co.za/sitemap.xml): Full XML sitemap of the site
+- [Sitemap](https://www.womanoftaste.co.za/sitemap.xml): Full XML sitemap of the site

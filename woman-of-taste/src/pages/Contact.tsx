@@ -95,8 +95,8 @@ export default function Contact() {
         <meta name="description" content="Get in touch with Woman of Taste  -  for event enquiries, restaurant partnership opportunities, press, or a simple hello. Based in Johannesburg, South Africa." />
         <meta property="og:title" content="Contact | Woman of Taste" />
         <meta property="og:description" content="Reach out to Woman of Taste for events, partnerships, and enquiries." />
-        <meta property="og:url" content="https://womanoftaste.co.za/contact" />
-        <link rel="canonical" href="https://womanoftaste.co.za/contact" />
+        <meta property="og:url" content="https://www.womanoftaste.co.za/contact" />
+        <link rel="canonical" href="https://www.womanoftaste.co.za/contact" />
       </Helmet>
       {/* ── Hero ── */}
       <section className="relative bg-[hsl(40,25%,96%)] overflow-hidden pt-28 pb-16">

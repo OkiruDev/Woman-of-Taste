@@ -69,8 +69,8 @@ export default function Journal() {
         <meta name="description" content="Essays, reflections & culture dispatches from Woman of Taste  -  dining culture, feminine elegance, the art of presence & curated Johannesburg lifestyle." />
         <meta property="og:title" content="The Journal | Woman of Taste" />
         <meta property="og:description" content="Essays on dining culture, elegance, and lifestyle from Woman of Taste." />
-        <meta property="og:url" content="https://womanoftaste.co.za/journal" />
-        <link rel="canonical" href="https://womanoftaste.co.za/journal" />
+        <meta property="og:url" content="https://www.womanoftaste.co.za/journal" />
+        <link rel="canonical" href="https://www.womanoftaste.co.za/journal" />
       </Helmet>
 
       {/* ── Hero ── */}

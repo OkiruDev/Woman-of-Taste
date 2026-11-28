@@ -604,3 +604,8 @@
 .prose-wot a.wot-cta-gold { color: hsl(225 52% 14%); }
 .prose-wot a.wot-cta-gold:hover { color: hsl(225 52% 14%); }
 .prose-wot h3 { font-family: var(--app-font-serif); font-size: 1.25rem; font-weight: 500; color: hsl(225 52% 22%); margin: 1.6rem 0 0.6rem; }
+
+/* butterfly on the process road: wings open and close */
+@keyframes wotFlap { 0%, 100% { transform: scaleX(1); } 50% { transform: scaleX(0.5); } }
+.wot-flap { animation: wotFlap 0.7s ease-in-out infinite; transform-origin: 50% 55%; }
+@media (prefers-reduced-motion: reduce) { .wot-flap { animation: none; } }

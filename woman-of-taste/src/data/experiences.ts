@@ -8,6 +8,8 @@ export interface ExperienceCategory {
   /** search phrases this category answers, used by the filter chips */
   tags: string[];
   image: string;
+  /** set when the picture is a stock photo from a named photographer */
+  imageCredit?: { label: string; url: string };
   seoTitle: string;
   seoDescription: string;
 }
@@ -45,7 +47,8 @@ export const experienceCategories: ExperienceCategory[] = [
     intro: "Team days that are about connection, not trust falls. We suggest creative studios and venues in Johannesburg that host groups, so your team leaves with something made together.",
     includes: ["A hands-on activity that works whatever the skill level", "A venue that can host your group size (ask each provider for numbers)", "Food and drink options", "Something to take away or remember the day by"],
     tags: ["team building", "corporate events", "creative workshops", "things to do in johannesburg"],
-    image: "/images/exp-12.jpeg",
+    image: "https://images.unsplash.com/photo-1544928147-79a2dbc1f389?w=1600&h=1000&fit=crop&crop=focalpoint&fp-y=0.5&q=80&fm=webp",
+    imageCredit: { label: "Photo: Hillary Ungson on Unsplash", url: "https://unsplash.com/photos/women-crafting-with-greenery-at-workshop-table-TdpSX7XAcKo" },
     seoTitle: "Team Building Ideas in Johannesburg | Woman of Taste",
     seoDescription: "Creative team-building ideas and studios in Johannesburg, suggested by Woman of Taste. Paint and sip, pottery and more for groups.",
   },

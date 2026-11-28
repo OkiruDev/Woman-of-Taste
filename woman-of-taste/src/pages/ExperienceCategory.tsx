@@ -39,6 +39,11 @@ export default function ExperienceCategory() {
             <Link href="/experiences" className="wot-cta wot-cta-ghost"><ArrowLeft size={14} />All experiences</Link>
           </div>
         </div>
+        {cat.imageCredit && (
+          <a href={cat.imageCredit.url} target="_blank" rel="noopener noreferrer" className="absolute right-4 bottom-3 z-10 font-sans text-[11px] text-white/80 hover:text-white underline underline-offset-2">
+            {cat.imageCredit.label}
+          </a>
+        )}
       </section>
       <section className="py-20 bg-[hsl(38,35%,96%)]">
         <div className="max-w-5xl mx-auto px-6 lg:px-12 grid lg:grid-cols-2 gap-12">

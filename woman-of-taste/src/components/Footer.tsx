@@ -138,6 +138,10 @@ export default function Footer() {
             </span>
           </Link>
         </div>
+
+        <p className="mt-6 text-center font-sans text-[9px] font-medium tracking-widest uppercase text-[hsl(40,25%,52%)]">
+          Service tile photography: <a href="https://stocksnap.io" target="_blank" rel="noopener noreferrer" className="hover:text-[hsl(38,45%,65%)]">StockSnap</a> and <a href="https://commons.wikimedia.org" target="_blank" rel="noopener noreferrer" className="hover:text-[hsl(38,45%,65%)]">Wikimedia Commons</a>, <a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener noreferrer" className="hover:text-[hsl(38,45%,65%)]">CC0</a>.
+        </p>
       </div>
     </footer>
   );

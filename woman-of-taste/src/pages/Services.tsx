@@ -11,12 +11,19 @@ import { HeyTeammateLink, linkifyHeyTeammate } from "@/lib/heyTeammate";
 import servicePages from "@/data/servicePages.json";
 
 type Item = { k: string; w: string };
+/* Decorative CC0 stand-ins for the service tiles:
+   camera: https://stocksnap.io/photo/camera-photography-KLYLIW8AZY
+   event: https://commons.wikimedia.org/w/index.php?curid=140282632
+   social: https://stocksnap.io/photo/instagram-socialmedia-3M1WKORDOL
+*/
 const pillars: {
   icon: typeof Camera; id: string; no: string; title: string; subtitle: string; intro: string; items: Item[];
   outcome: string; cta: string; href: string; note?: string;
+  photo: { src: string; position: string };
 }[] = [
   {
     icon: Camera,
+    photo: { src: "/images/service-brand-camera.jpg", position: "center 52%" },
     id: "brand-management",
     no: "01",
     title: "Brand management",
@@ -35,6 +42,7 @@ const pillars: {
   },
   {
     icon: Sparkles,
+    photo: { src: "/images/service-event-business-women.jpg", position: "center 36%" },
     id: "event-partnership",
     no: "02",
     title: "Event partnership",
@@ -54,6 +62,7 @@ const pillars: {
   },
   {
     icon: Megaphone,
+    photo: { src: "/images/service-social-phone.jpg", position: "center 58%" },
     id: "social-media-management",
     no: "03",
     title: "Social media management",
@@ -81,6 +90,32 @@ const heroLinks: { label: string; to: string; tilt: number }[] = [
 ];
 
 const HAND_FONT = "'Caveat', 'Segoe Script', 'Bradley Hand', cursive";
+
+function ServicePhoto({ photo, tone }: {
+  photo: { src: string; position: string };
+  tone: "dark" | "light";
+}) {
+  return (
+    <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden rounded-3xl">
+      <img
+        src={photo.src}
+        alt=""
+        loading="lazy"
+        decoding="async"
+        className={`h-full w-full object-cover transition-transform duration-[900ms] ease-out group-hover:scale-[1.03] ${tone === "dark" ? "opacity-[0.38]" : "opacity-[0.16]"}`}
+        style={{ objectPosition: photo.position }}
+      />
+      <div
+        className="absolute inset-0"
+        style={{
+          backgroundImage: tone === "dark"
+            ? "linear-gradient(to top, hsl(225 52% 20% / 0.94), hsl(225 52% 20% / 0.68) 58%, hsl(225 52% 20% / 0.52))"
+            : "linear-gradient(to right, rgba(255,255,255,1) 0%, rgba(255,255,255,0.95) 56%, rgba(255,255,255,0.8) 100%)",
+        }}
+      />
+    </div>
+  );
+}
 
 function HandLink({ label, to, tilt }: { label: string; to: string; tilt: number }) {
   const cls =
@@ -248,29 +283,33 @@ export default function Services() {
                   className={`scroll-mt-28 grid gap-4 lg:gap-6 ${flip ? "lg:grid-cols-[1fr_1.55fr]" : "lg:grid-cols-[1.55fr_1fr]"}`}
                 >
                   {/* detail tile */}
-                  <div className={`wot-tile-static bg-white rounded-3xl border border-[hsl(36,16%,87%)] p-7 sm:p-9 order-2 ${flip ? "lg:order-2" : "lg:order-1"}`}>
-                    <p className="font-serif text-xl sm:text-[22px] text-[hsl(28,16%,22%)] leading-relaxed mb-6"><Rich text={pl.intro} /></p>
-                    <p className="font-sans text-[10px] font-semibold tracking-[0.25em] uppercase text-[hsl(38,58%,40%)] mb-4">What we take off your plate</p>
-                    <ul className="grid sm:grid-cols-2 gap-x-8 gap-y-4">
-                      {pl.items.map((it) => (
-                        <li key={it.k} className="font-sans text-sm leading-relaxed text-[hsl(28,16%,34%)]">
-                          <mark className="text-[hsl(225,52%,20%)] font-semibold px-0.5 rounded-[2px]" style={{ background: "linear-gradient(transparent 58%, hsl(38 70% 70% / 0.65) 58%)" }}>{it.k}</mark>{" "}
-                          <span>{it.w}</span>
-                        </li>
-                      ))}
-                    </ul>
+                  <div className={`group wot-tile-static relative bg-white rounded-3xl border border-[hsl(36,16%,87%)] p-7 sm:p-9 order-2 overflow-hidden ${flip ? "lg:order-2" : "lg:order-1"}`}>
+                    <ServicePhoto photo={pl.photo} tone="light" />
+                    <div className="relative z-10">
+                      <p className="font-serif text-xl sm:text-[22px] text-[hsl(28,16%,22%)] leading-relaxed mb-6"><Rich text={pl.intro} /></p>
+                      <p className="font-sans text-[10px] font-semibold tracking-[0.25em] uppercase text-[hsl(38,58%,40%)] mb-4">What we take off your plate</p>
+                      <ul className="grid sm:grid-cols-2 gap-x-8 gap-y-4">
+                        {pl.items.map((it) => (
+                          <li key={it.k} className="font-sans text-sm leading-relaxed text-[hsl(28,16%,34%)]">
+                            <mark className="text-[hsl(225,52%,20%)] font-semibold px-0.5 rounded-[2px]" style={{ background: "linear-gradient(transparent 58%, hsl(38 70% 70% / 0.65) 58%)" }}>{it.k}</mark>{" "}
+                            <span>{it.w}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
                   </div>
 
                   {/* result tile */}
-                  <div className={`wot-tile-static wot-tile-dark border relative overflow-hidden bg-[hsl(225,52%,20%)] text-[hsl(40,30%,97%)] rounded-3xl p-7 sm:p-9 flex flex-col order-1 ${flip ? "lg:order-1" : "lg:order-2"}`}>
-                    <span aria-hidden="true" className="lining-nums absolute -right-2 -top-4 font-serif font-light text-[9rem] leading-none text-white/[0.06] select-none">{pl.no}</span>
-                    <div className="relative flex items-center gap-3 text-[hsl(38,58%,68%)] mb-4">
+                  <div className={`group wot-tile-static wot-tile-dark relative overflow-hidden bg-[hsl(225,52%,20%)] text-[hsl(40,30%,97%)] rounded-3xl p-7 sm:p-9 flex flex-col order-1 ${flip ? "lg:order-1" : "lg:order-2"}`}>
+                    <ServicePhoto photo={pl.photo} tone="dark" />
+                    <span aria-hidden="true" className="lining-nums absolute z-10 -right-2 -top-4 font-serif font-light text-[9rem] leading-none text-white/[0.06] select-none">{pl.no}</span>
+                    <div className="relative z-10 flex items-center gap-3 text-[hsl(38,58%,68%)] mb-4">
                       <Icon size={22} strokeWidth={1.5} />
                       <p className="font-sans text-[10px] font-semibold tracking-[0.3em] uppercase">Service {pl.no}</p>
                     </div>
-                    <h3 className="relative font-serif text-4xl sm:text-5xl font-medium tracking-tight text-white leading-tight mb-2 [text-shadow:0_3px_18px_rgba(0,0,0,0.35)]">{pl.title}</h3>
-                    <p className="relative font-serif italic text-lg text-[hsl(38,58%,72%)] mb-8">{pl.subtitle}</p>
-                    <div className="relative mt-auto">
+                    <h3 className="relative z-10 font-serif text-4xl sm:text-5xl font-medium tracking-tight text-white leading-tight mb-2 [text-shadow:0_3px_18px_rgba(0,0,0,0.45)]">{pl.title}</h3>
+                    <p className="relative z-10 font-serif italic text-lg text-[hsl(38,58%,72%)] mb-8">{pl.subtitle}</p>
+                    <div className="relative z-10 mt-auto">
                       <p className="font-sans text-[10px] font-semibold tracking-[0.25em] uppercase text-[hsl(40,20%,75%)] mb-2">What you gain</p>
                       <p className="font-serif italic text-2xl leading-snug text-[hsl(40,30%,95%)] mb-6"><Rich text={pl.outcome} tone="dark" /></p>
                       {pl.note && <p className="font-sans text-xs text-[hsl(40,20%,78%)] mb-4">{pl.note}</p>}

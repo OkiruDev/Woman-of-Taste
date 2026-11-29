@@ -92,7 +92,7 @@ function esc(str) {
 
 /** Minimal shared nav/footer wrapper for every prerendered page */
 function wrapBody(content) {
-  return `<div id="root">
+  return `<div id="root" data-prerender="true">
   <header role="banner" style="padding:1rem 1.5rem;background:#1c2a52;display:flex;align-items:center;justify-content:space-between">
     <a href="/" style="color:#f5efe0;font-family:serif;font-size:1.25rem;text-decoration:none">Woman of Taste</a>
     <nav aria-label="Primary" style="display:flex;gap:1.5rem;font-family:sans-serif;font-size:0.8rem">

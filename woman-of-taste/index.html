@@ -175,6 +175,11 @@
     }
     </script>
 
+    <style>
+      /* Crawler HTML stays in the DOM for bots, but must not flash before React mounts. */
+      #root[data-prerender="true"] { visibility: hidden; }
+    </style>
+    <noscript><style>#root[data-prerender="true"] { visibility: visible; }</style></noscript>
   </head>
   <body>
     <!-- Google Tag Manager (noscript) -->

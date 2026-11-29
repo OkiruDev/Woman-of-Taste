@@ -168,18 +168,6 @@
     "coverImage": "https://images.unsplash.com/photo-1544148103-0773bf10d330?w=1200&q=80"
   },
   {
-    "slug": "saint-sandton",
-    "name": "SAINT",
-    "city": "Johannesburg",
-    "category": "Restaurant",
-    "neighborhood": "Sandton",
-    "price_range": "RRR",
-    "excerpt": "SAINT opened in Sandton and the conversation started immediately. I went to find out what it was about and left with 27.5K people watching me try to explain a room that has to be felt.",
-    "description": "SAINT in Sandton hit 27.5K views on the Woman of Taste page and what I remember most is how hard it was to leave.\n\nThe room operates at the intersection of dining and bar  -  the drinks programme is as considered as the food menu and neither one feels secondary. I started at the bar. The cocktail that arrived was exactly right. Then we moved to the table.\n\nThe food is confident small plates and mains with a kitchen that knows the room it's cooking for. The service team understood the pace of the evening and let it breathe.\n\nMy honest take: SAINT has positioned itself as a Sandton destination for evenings that want momentum. You go there and the room carries you somewhere. I think about the atmosphere at SAINT quite a bit.",
-    "tagline": "SAINT arrived in Sandton and I went immediately  -  27.5K views",
-    "coverImage": "https://images.unsplash.com/photo-1551218808-94e220e084d2?w=1200&q=80"
-  },
-  {
     "slug": "club-como-morningside",
     "name": "Club Como",
     "city": "Johannesburg",
@@ -190,6 +178,18 @@
     "description": "Club Como in Morningside hit 27.5K views on the Woman of Taste page and it's one of those places that's difficult to leave at a reasonable hour.\n\nI went for dinner. The food was good  -  confident, well-executed, the kind of menu that knows what it's doing. But what kept the evening going was the energy of the room as the night progressed.\n\nMorningside has a particular Joburg sophistication to it and Club Como fits that perfectly. The crowd understands how to be in a room. The cocktails were strong. The music hit the right register.\n\nMy honest take: this is a dinner-that-becomes-a-night-out kind of place. I'd go for the food and stay for how the room feels at 10pm. If you're planning a celebration or just want an evening that has real momentum, Club Como delivers that.",
     "tagline": "Morningside at night  -  27.5K views and I stayed longer than I planned",
     "coverImage": "https://images.unsplash.com/photo-1519690889869-e705e59f72e1?w=1200&q=80"
+  },
+  {
+    "slug": "saint-sandton",
+    "name": "SAINT",
+    "city": "Johannesburg",
+    "category": "Restaurant",
+    "neighborhood": "Sandton",
+    "price_range": "RRR",
+    "excerpt": "SAINT opened in Sandton and the conversation started immediately. I went to find out what it was about and left with 27.5K people watching me try to explain a room that has to be felt.",
+    "description": "SAINT in Sandton hit 27.5K views on the Woman of Taste page and what I remember most is how hard it was to leave.\n\nThe room operates at the intersection of dining and bar  -  the drinks programme is as considered as the food menu and neither one feels secondary. I started at the bar. The cocktail that arrived was exactly right. Then we moved to the table.\n\nThe food is confident small plates and mains with a kitchen that knows the room it's cooking for. The service team understood the pace of the evening and let it breathe.\n\nMy honest take: SAINT has positioned itself as a Sandton destination for evenings that want momentum. You go there and the room carries you somewhere. I think about the atmosphere at SAINT quite a bit.",
+    "tagline": "SAINT arrived in Sandton and I went immediately  -  27.5K views",
+    "coverImage": "https://images.unsplash.com/photo-1551218808-94e220e084d2?w=1200&q=80"
   },
   {
     "slug": "artistry-sandton",

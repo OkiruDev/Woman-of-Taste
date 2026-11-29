@@ -250,6 +250,14 @@ async function sendDWP2MondayBlast() {
 }
 
 export function startScheduler() {
+  // All scheduled WOT email is now sent through BizBrain's branded, tracked
+  // renderer. These legacy jobs remain for rollback only and are opt-in so an
+  // old deployment cannot emit unbranded or untracked mail by default.
+  if (process.env["LEGACY_SCHEDULER_EMAILS_ENABLED"] !== "true") {
+    console.log("[scheduler] Legacy email jobs disabled; branded, tracked sends run in BizBrain.");
+    return;
+  }
+
   // Follow-up 1: run every hour to catch invoices sent 20–28h ago
   cron.schedule("0 * * * *", () => {
     console.log("[scheduler] Running follow-up 1 check (20–28h window)…");

@@ -3,7 +3,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { X, Loader2, CheckCircle, Ticket, AlertCircle } from "lucide-react";
 import type { Event } from "@/data/events";
 
-import { apiUrl } from "@/lib/api";
+import { bizbrainApiUrl } from "@/lib/api";
 
 interface Props {
   event: Event | null;
@@ -56,7 +56,7 @@ export default function TicketModal({ event, onClose }: Props) {
     setStep("loading");
 
     try {
-      const res = await fetch(apiUrl("/api/tickets"), {
+      const res = await fetch(bizbrainApiUrl("/api/tickets"), {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({

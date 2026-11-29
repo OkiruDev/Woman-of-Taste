@@ -1,4 +1,4 @@
-import { apiUrl } from "@/lib/api";
+import { bizbrainApiUrl } from "@/lib/api";
 import { useState, useEffect, useRef } from "react";
 import { useRoute } from "wouter";
 import { motion, AnimatePresence } from "framer-motion";
@@ -47,7 +47,7 @@ export default function TicketPage() {
 
   useEffect(() => {
     if (!qrToken) return;
-    fetch(apiUrl(`/api/ticket/${qrToken}`))
+    fetch(bizbrainApiUrl(`/api/ticket/${qrToken}`))
       .then(r => r.json())
       .then(d => {
         if (d.ok) setTicket(d.ticket);
@@ -97,7 +97,7 @@ export default function TicketPage() {
 
   if (!ticket) return null;
 
-  const qrImgSrc = apiUrl(`/api/ticket/${qrToken}/qr.png`);
+  const qrImgSrc = bizbrainApiUrl(`/api/ticket/${qrToken}/qr.png`);
 
   return (
     <div style={{ minHeight: "100vh", background: "radial-gradient(ellipse at center, #1a0a0a 0%, #0d0209 60%, #000 100%)", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", padding: "2rem 1rem", fontFamily: "Georgia, serif" }}>

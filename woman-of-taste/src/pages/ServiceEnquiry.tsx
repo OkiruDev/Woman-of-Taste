@@ -4,7 +4,7 @@ import { Link, useParams } from "wouter";
 import { ArrowLeft, ArrowRight, CheckCircle, ChevronDown } from "lucide-react";
 import Layout from "@/components/Layout";
 import AnimatedBackground from "@/components/AnimatedBackground";
-import { apiUrl } from "@/lib/api";
+import { bizbrainApiUrl } from "@/lib/api";
 import {
   questionnaireFor,
   type QuestionnaireQuestion,
@@ -129,7 +129,7 @@ export default function ServiceEnquiry() {
 
     setLoading(true);
     try {
-      const response = await fetch(apiUrl("/api/service-enquiries"), {
+      const response = await fetch(bizbrainApiUrl("/api/service-enquiries"), {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({

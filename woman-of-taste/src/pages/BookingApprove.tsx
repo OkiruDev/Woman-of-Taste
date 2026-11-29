@@ -1,4 +1,4 @@
-import { apiUrl } from "@/lib/api";
+import { bizbrainApiUrl } from "@/lib/api";
 import { useEffect, useState } from "react";
 import { useParams } from "wouter";
 import { ADMIN_URL } from "@/lib/adminUrl";
@@ -25,7 +25,7 @@ export default function BookingApprove() {
 
   useEffect(() => {
     if (!token) { setState("invalid"); return; }
-    fetch(apiUrl(`/api/bookings/approve/${token}`), { method: "GET" })
+    fetch(bizbrainApiUrl(`/api/bookings/approve/${token}`), { method: "GET" })
       .then(async res => {
         const text = await res.text();
         if (res.ok) {

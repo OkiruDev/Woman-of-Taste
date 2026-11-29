@@ -1,4 +1,4 @@
-import { apiUrl } from "@/lib/api";
+import { bizbrainApiUrl } from "@/lib/api";
 import { useEffect, useState } from "react";
 import { useParams, Link } from "wouter";
 
@@ -57,7 +57,7 @@ export default function RefundForm() {
 
   useEffect(() => {
     if (!token) { setStage("invalid"); return; }
-    fetch(apiUrl(`/api/refund/${token}`))
+    fetch(bizbrainApiUrl(`/api/refund/${token}`))
       .then(async r => {
         const data = await r.json();
         if (r.ok && data.ok) {
@@ -86,7 +86,7 @@ export default function RefundForm() {
     e.preventDefault();
     setStage("submitting");
     try {
-      const res = await fetch(apiUrl(`/api/refund/${token}`), {
+      const res = await fetch(bizbrainApiUrl(`/api/refund/${token}`), {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ accountHolder, bankName, accountNumber, branchCode, accountType }),

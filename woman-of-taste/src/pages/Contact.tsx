@@ -1,4 +1,4 @@
-import { apiUrl } from "@/lib/api";
+import { bizbrainApiUrl } from "@/lib/api";
 import { useState } from "react";
 import { Helmet } from "react-helmet-async";
 import { motion, AnimatePresence } from "framer-motion";
@@ -63,7 +63,7 @@ export default function Contact() {
     setLoading(true);
     setSendError(null);
     try {
-      const res = await fetch(apiUrl("/api/contact"), {
+      const res = await fetch(bizbrainApiUrl("/api/contact"), {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(form),

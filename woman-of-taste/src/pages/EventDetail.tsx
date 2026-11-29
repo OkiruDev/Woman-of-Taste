@@ -9,7 +9,7 @@ import { getEventById, isEventPast } from "@/data/events";
 import { useUserAuth } from "@/hooks/useUserAuth";
 import SignInModal from "@/components/SignInModal";
 
-import { apiUrl } from "@/lib/api";
+import { bizbrainApiUrl } from "@/lib/api";
 
 type BookingStep = "form" | "loading" | "success" | "error";
 
@@ -84,7 +84,7 @@ export default function EventDetail() {
 
   useEffect(() => {
     if (!event?.totalCapacity) return;
-    fetch(apiUrl(`/api/events/${event.id}/seats`))
+    fetch(bizbrainApiUrl(`/api/events/${event.id}/seats`))
       .then((r) => r.json())
       .then((d) => {
         if (d.ok) {
@@ -97,7 +97,7 @@ export default function EventDetail() {
 
   useEffect(() => {
     if (!event?.id) return;
-    fetch(apiUrl(`/api/events/${event.id}/booking-status`))
+    fetch(bizbrainApiUrl(`/api/events/${event.id}/booking-status`))
       .then((r) => r.json())
       .then((d) => { if (d.ok) setBookingOverride(d.override); })
       .catch(() => {});
@@ -162,7 +162,7 @@ export default function EventDetail() {
     const isSoldOut = _remaining === 0;
     setStep("loading");
     try {
-      const res = await fetch(apiUrl("/api/tickets"), {
+      const res = await fetch(bizbrainApiUrl("/api/tickets"), {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({

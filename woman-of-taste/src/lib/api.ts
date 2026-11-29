@@ -1,4 +1,6 @@
-const rawBase = (import.meta.env.VITE_API_BASE_URL ?? "/api").trim();
+// Production forms and public data live in BizBrain. The old WOT API is read-only
+// legacy infrastructure and must not receive new audience submissions.
+const rawBase = (import.meta.env.VITE_API_BASE_URL ?? "https://bizbrain.okiru.app/api").trim();
 export const API_BASE_URL = rawBase.replace(/\/$/, "");
 
 export function apiUrl(path: string): string {

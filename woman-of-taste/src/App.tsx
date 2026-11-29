@@ -28,6 +28,7 @@ import Restaurants from "@/pages/Restaurants";
 import RestaurantPost from "@/pages/RestaurantPost";
 import Services from "@/pages/Services";
 import ServiceDetail from "@/pages/ServiceDetail";
+import ServiceEnquiry from "@/pages/ServiceEnquiry";
 import ExperiencesIndex from "@/pages/ExperiencesIndex";
 import ExperienceCategory from "@/pages/ExperienceCategory";
 import ExperienceProvider from "@/pages/ExperienceProvider";
@@ -76,6 +77,7 @@ function Router() {
       <Route path="/experiences/:slug" component={ExperienceCategory} />
       <Route path="/experiences/:category/:provider" component={ExperienceProvider} />
       <Route path="/services" component={Services} />
+      <Route path="/services/:slug/enquire" component={ServiceEnquiry} />
       <Route path="/services/:slug" component={ServiceDetail} />
       <Route path="/partnerships" component={Partnerships} />
       <Route path="/contact" component={Contact} />

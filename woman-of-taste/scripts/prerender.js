@@ -123,7 +123,17 @@ function serviceDetailBody(page) {
       <h3>Scope and terms</h3><ul>${page.terms.map((t) => `<li>${esc(t)}</li>`).join("")}</ul>
     </section>
     ${faqHtml(page.faqs)}
-    <p><a href="/contact">Book a consultation</a> | <a href="/services">All services</a></p>`);
+    <p><a href="/services/${esc(page.slug)}/enquire">Book a consultation</a> | <a href="/services">All services</a></p>`);
+}
+function serviceEnquiryBody(page) {
+  return wrapBody(`
+    <nav aria-label="Breadcrumb"><a href="/">Home</a> &rsaquo; <a href="/services">Services</a> &rsaquo; <a href="/services/${esc(page.slug)}">${esc(page.name)}</a> &rsaquo; Enquire</nav>
+    <h1>${esc(page.name)} Enquiry | Woman of Taste</h1>
+    <p>Start with your name and email address. An optional questionnaire asks about your goals, budget, current activity and the look and feel you want. You can leave it blank and still set up a meeting.</p>
+    <section aria-labelledby="next-heading"><h2 id="next-heading">What happens next</h2>
+      <ol><li>Send the short form.</li><li>We reply to confirm a meeting time.</li><li>We agree scope, timing and a separate quote if work is needed.</li></ol>
+    </section>
+    <p>${esc(SERVICE_DATA.termsLine)}</p>`);
 }
 function servicesIndexBody() {
   const pages = Object.values(SERVICE_DATA.pages);
@@ -302,6 +312,7 @@ const PAGE_BODIES = {
 PAGE_BODIES["/services"] = servicesIndexBody;
 for (const pg of Object.values(SERVICE_DATA.pages)) {
   PAGE_BODIES[`/services/${pg.slug}`] = () => serviceDetailBody(pg);
+  PAGE_BODIES[`/services/${pg.slug}/enquire`] = () => serviceEnquiryBody(pg);
 }
 
 function eventBody(ev) {
@@ -391,6 +402,12 @@ STATIC_ROUTES.push({
 });
 for (const pg of Object.values(SERVICE_DATA.pages)) {
   STATIC_ROUTES.push({ path: `/services/${pg.slug}`, title: pg.metaTitle, description: pg.metaDescription, ogImage: DEFAULT_OG_IMAGE });
+  STATIC_ROUTES.push({
+    path: `/services/${pg.slug}/enquire`,
+    title: `${pg.name} Enquiry | Woman of Taste`,
+    description: `Enquire about ${pg.name.toLowerCase()} with Woman of Taste. Share as much or as little as you like; a short answer is enough to set up a meeting.`,
+    ogImage: DEFAULT_OG_IMAGE,
+  });
 }
 
 const EVENTS = [

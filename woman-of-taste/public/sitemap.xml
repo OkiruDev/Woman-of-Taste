@@ -378,6 +378,27 @@
     <priority>0.8</priority>
   </url>
 
+  <url>
+    <loc>https://www.womanoftaste.co.za/services/brand-management/enquire</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+
+  <url>
+    <loc>https://www.womanoftaste.co.za/services/event-partnership/enquire</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+
+  <url>
+    <loc>https://www.womanoftaste.co.za/services/social-media-management/enquire</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+
 
   <url>
     <loc>https://www.womanoftaste.co.za/explore</loc>

@@ -33,6 +33,7 @@ export default function ServiceDetail({ params }: { params: { slug: string } }) 
 
   const Icon = ICONS[page.slug] ?? Sparkles;
   const url = `${BASE}/services/${page.slug}`;
+  const enquiryUrl = `${url}/enquire`;
   const related = page.related.map((s) => (servicePages.pages as Record<string, Page>)[s]).filter(Boolean);
   const place = (section: string) => `service-${page.slug}-${section}`;
 
@@ -59,7 +60,7 @@ export default function ServiceDetail({ params }: { params: { slug: string } }) 
 
   return (
     <Layout title={page.name}>
-      <MobileCTA label="Book a consultation" href="/contact" icon={<CalendarCheck size={18} />} />
+      <MobileCTA label="Book a consultation" href={enquiryUrl} icon={<CalendarCheck size={18} />} />
       <Helmet>
         <title>{page.metaTitle}</title>
         <meta name="description" content={page.metaDescription} />
@@ -86,7 +87,7 @@ export default function ServiceDetail({ params }: { params: { slug: string } }) 
             </h1>
             <p className="font-sans text-base sm:text-lg font-light text-[hsl(40,20%,86%)] leading-relaxed max-w-2xl mb-8">{renderRich(page.intro, place("intro"), "dark")}</p>
             <div className="flex flex-wrap gap-4">
-              <Link href="/contact">
+              <Link href={enquiryUrl}>
                 <button className="wot-cta wot-cta-gold">
                   Book a consultation <ArrowRight size={14} />
                 </button>
@@ -174,7 +175,7 @@ export default function ServiceDetail({ params }: { params: { slug: string } }) 
             {page.slug === "social-media-management" && (
               <p className="font-sans text-xs text-[hsl(28,16%,38%)] mb-5">We may earn a commission if you sign up through our link.</p>
             )}
-            <Link href="/contact">
+            <Link href={enquiryUrl}>
               <button className="wot-cta wot-cta-gold">
                 Book a consultation <ArrowRight size={14} />
               </button>
@@ -202,7 +203,7 @@ export default function ServiceDetail({ params }: { params: { slug: string } }) 
           <div className="text-center max-w-2xl mx-auto mb-12">
             <h2 className="font-serif text-4xl font-light mb-4" style={{ color: NAVY }}>Start with a consultation</h2>
             <p className="font-sans text-base text-[hsl(28,16%,28%)] leading-relaxed mb-6">Tell us what you are working on and we will agree the stages together.</p>
-            <Link href="/contact">
+            <Link href={enquiryUrl}>
               <button className="wot-cta wot-cta-gold">
                 Book a consultation <ArrowRight size={14} />
               </button>

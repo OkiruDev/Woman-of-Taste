@@ -31,7 +31,7 @@ const pillars: {
     ],
     outcome: "A brand that **looks as good as the experience feels**.",
     cta: "Build your brand",
-    href: "/contact",
+    href: "/services/brand-management/enquire",
   },
   {
     icon: Sparkles,
@@ -50,7 +50,7 @@ const pillars: {
     ],
     outcome: "A **full room** of the right guests.",
     cta: "Partner with us",
-    href: "/contact",
+    href: "/services/event-partnership/enquire",
   },
   {
     icon: Megaphone,
@@ -68,7 +68,7 @@ const pillars: {
     outcome: "**More bookings** from people who spend with intention.",
     note: "Priced in the monthly plan below.",
     cta: "See pricing",
-    href: "#monthly-plan",
+    href: "/services/social-media-management/enquire",
   },
 ];
 
@@ -317,7 +317,7 @@ export default function Services() {
                 ))}
               </ul>
               <div className="mt-auto">
-                <Link href="/contact">
+                <Link href="/services/social-media-management/enquire">
                   <button className="wot-cta wot-cta-gold">
                     Get started <ArrowRight size={14} />
                   </button>
@@ -348,7 +348,7 @@ export default function Services() {
               <h3 className="font-serif text-2xl sm:text-3xl font-light text-[hsl(225,52%,20%)] mb-2">Website building <span className="font-sans text-sm font-semibold tracking-widest uppercase text-[hsl(28,16%,34%)] ml-2">Price on application</span></h3>
               <p className="font-sans text-sm text-[hsl(28,16%,28%)] leading-relaxed">A new website, or a rebuild of the one you have, is quoted separately after your consultation, because the scope is different for every business.</p>
             </div>
-            <Link href="/contact" className="wot-cta wot-cta-navy shrink-0">Request a quote <ArrowRight size={14} /></Link>
+            <Link href="/services/brand-management/enquire" className="wot-cta wot-cta-navy shrink-0">Request a quote <ArrowRight size={14} /></Link>
           </div>
 
           <p className="mt-8 max-w-3xl mx-auto text-center font-sans text-sm text-[hsl(28,16%,34%)] leading-relaxed">

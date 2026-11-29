@@ -3,6 +3,7 @@ import { useState } from "react";
 import { Helmet } from "react-helmet-async";
 import { motion, AnimatePresence } from "framer-motion";
 import { FaTiktok, FaInstagram } from "react-icons/fa";
+import { Link } from "wouter";
 import { CheckCircle } from "lucide-react";
 import Layout from "@/components/Layout";
 import FAQ from "@/components/FAQ";
@@ -164,6 +165,27 @@ export default function Contact() {
                     </div>
                   </div>
                 ))}
+              </div>
+
+              <div className="mb-10">
+                <p className="font-sans text-xs font-semibold tracking-[0.2em] uppercase text-[hsl(38,45%,55%)] mb-3">
+                  Service enquiries
+                </p>
+                <div className="flex flex-wrap gap-2">
+                  {[
+                    { label: "Brand management", href: "/services/brand-management/enquire" },
+                    { label: "Social media", href: "/services/social-media-management/enquire" },
+                    { label: "Event partnership", href: "/services/event-partnership/enquire" },
+                  ].map((item) => (
+                    <Link
+                      key={item.href}
+                      href={item.href}
+                      className="rounded-full bg-[hsl(35,15%,90%)] px-4 py-2 font-sans text-xs font-medium text-[hsl(225,50%,22%)] transition-colors hover:bg-[hsl(225,50%,22%)] hover:text-white"
+                    >
+                      {item.label}
+                    </Link>
+                  ))}
+                </div>
               </div>
 
               {/* Social */}

@@ -537,8 +537,8 @@ function buildHtml(shell, { title, description, canonical, ogImage, bodyHtml }) 
   return html;
 }
 
-function writeRoute(shell, routePath, title, description, ogImage, bodyHtml) {
-  const canonical = `${BASE_URL}${routePath}`;
+function writeRoute(shell, routePath, title, description, ogImage, bodyHtml, canonicalPath = routePath) {
+  const canonical = `${BASE_URL}${canonicalPath}`;
   const dir = path.join(DIST_DIR, routePath);
   fs.mkdirSync(dir, { recursive: true });
   const out = path.join(dir, "index.html");
@@ -597,8 +597,11 @@ async function run() {
     const description = post.excerpt || `Read "${post.title}" on the Woman of Taste Journal.`;
     const own = post.cover_image_url || post.coverImageUrl || BLOG_COVERS[post.slug];
     const ogImage = own ? (own.startsWith("/") ? `https://www.womanoftaste.co.za${own}` : own) : DEFAULT_OG_IMAGE;
-    writeRoute(shell, `/journal/${post.slug}`, title, description, ogImage, journalBody(post));
-    writeRoute(shell, `/blog/${post.slug}`, title, description, ogImage, journalBody(post));
+    const canonicalPath = `/journal/${post.slug}`;
+    writeRoute(shell, canonicalPath, title, description, ogImage, journalBody(post));
+    // /blog/* is a legacy alias. Keep it reachable, but point every canonical
+    // signal at /journal/* so GSC sees one clean URL per article.
+    writeRoute(shell, `/blog/${post.slug}`, title, description, ogImage, journalBody(post), canonicalPath);
     total += 2;
   }
 

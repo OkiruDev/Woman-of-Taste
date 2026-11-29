@@ -7,6 +7,7 @@ import { Link, useParams } from "wouter";
 import { Clock, ArrowLeft, Calendar } from "lucide-react";
 import Layout from "@/components/Layout";
 import BlogCard from "@/components/BlogCard";
+import BlogShare from "@/components/BlogShare";
 import { brandInfo } from "@/data/social";
 import { blogPosts as localPosts } from "@/data/blog";
 
@@ -172,6 +173,7 @@ export default function JournalPost() {
                 By <span className="text-[hsl(38,45%,65%)]">{post.author}</span>
               </div>
             </div>
+            <BlogShare slug={post.slug} title={post.title} excerpt={post.excerpt} variant="light" />
           </motion.div>
         </div>
       </section>
@@ -204,6 +206,7 @@ export default function JournalPost() {
                 <p className="font-sans text-xs text-[hsl(28,18%,26%)]">By {brandInfo.founder} · {brandInfo.founderAlias}</p>
               </div>
             </div>
+            <BlogShare slug={post.slug} title={post.title} excerpt={post.excerpt} />
           </div>
         </div>
       </section>

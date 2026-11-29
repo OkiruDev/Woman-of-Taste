@@ -5,7 +5,7 @@ import hall from "@/data/hallButterflies.json";
  * resting where flowers would be. Each butterfly flaps its wings a very little, out of step with the others.
  * The picture and the butterflies share one SVG, so they stay aligned at every screen size.
  */
-const IMAGE = "/images/explore-room.jpg";
+const IMAGE = "/images/explore-room.webp";
 
 // wing shapes, body at the origin; the right wing is the left one mirrored
 const FORE = "M0,-3 C-9,-34 -52,-54 -64,-26 C-68,-8 -42,6 0,5 Z";

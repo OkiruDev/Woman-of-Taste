@@ -2,12 +2,12 @@ import { motion } from "framer-motion";
 
 const galleryImages = [
   {
-    src: "/images/events/taste-cape-town.jpg",
+    src: "/images/events/taste-cape-town.webp",
     alt: "A past Woman of Taste event at Taste of Cape Town",
     caption: "Rooms worth showing up for",
   },
   {
-    src: "/images/events/food-lovers.jpg",
+    src: "/images/events/food-lovers.webp",
     alt: "Food lovers gathering at a past Woman of Taste event",
     caption: "The tables we gather around",
   },

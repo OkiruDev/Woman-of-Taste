@@ -112,7 +112,7 @@ export default function Journal() {
                   {featured.coverImageUrl
                     ? <img src={featured.coverImageUrl} alt={featured.title} className="w-full h-full object-cover" />
                     : <div className="absolute inset-0 flex items-center justify-center">
-                        <img src="/wot-logo.png" alt="" className="w-24 h-24 object-contain" style={{ mixBlendMode: "screen", opacity: 0.22 }} />
+                        <img src="/wot-logo.webp" alt="" className="w-24 h-24 object-contain" style={{ mixBlendMode: "screen", opacity: 0.22 }} />
                       </div>}
                 </div>
                 <div className="lg:col-span-3 p-10 lg:p-14 flex flex-col justify-center">

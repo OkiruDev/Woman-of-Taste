@@ -155,7 +155,7 @@ export default function Partnerships() {
                   rel="noopener noreferrer"
                   className="wot-cta wot-cta-ghost"
                 >
-                  <img src="/dinexp-logo-new.png" alt="DineXP" className="h-5 object-contain" style={{ filter: "brightness(0) invert(1) opacity(0.8)" }} />
+                  <img src="/dinexp-logo-new.webp" alt="DineXP" className="h-5 object-contain" style={{ filter: "brightness(0) invert(1) opacity(0.8)" }} />
                   <ExternalLink size={12} />
                 </a>
               </div>
@@ -449,7 +449,7 @@ export default function Partnerships() {
                 ],
                 gradient: "from-[hsl(225,50%,22%)] to-[hsl(225,40%,35%)]",
                 accent: "hsl(38,45%,65%)",
-                logo: "/wot-logo.png",
+                logo: "/wot-logo.webp",
                 logoBlend: "screen" as const,
               },
               {
@@ -477,7 +477,7 @@ export default function Partnerships() {
                 gradient: "from-[hsl(200,60%,20%)] to-[hsl(270,40%,28%)]",
                 accent: "hsl(180,80%,68%)",
                 link: partnerLinks.okiruWebsite,
-                logo: "/okiru-logo.png",
+                logo: "/okiru-logo.webp",
               },
             ].map((arm, i) => (
               <motion.div
@@ -528,19 +528,19 @@ export default function Partnerships() {
             <div className="flex flex-wrap justify-center gap-4">
               <a href={partnerLinks.dinexpPlatform} target="_blank" rel="noopener noreferrer"
                 className="wot-cta wot-cta-navy">
-                <img src="/dinexp-logo-new.png" alt="DineXP Platform" className="h-5 object-contain" style={{ filter: "brightness(0) invert(1)" }} />
+                <img src="/dinexp-logo-new.webp" alt="DineXP Platform" className="h-5 object-contain" style={{ filter: "brightness(0) invert(1)" }} />
                 <span>Platform</span>
                 <ExternalLink size={13} />
               </a>
               <a href={partnerLinks.dinexpWebsite} target="_blank" rel="noopener noreferrer"
                 className="wot-cta wot-cta-navy">
-                <img src="/dinexp-logo-new.png" alt="DineXP" className="h-5 object-contain group-hover:[filter:brightness(0)_invert(1)] transition-all" style={{ filter: "brightness(0) sepia(1) hue-rotate(200deg) saturate(5)" }} />
+                <img src="/dinexp-logo-new.webp" alt="DineXP" className="h-5 object-contain group-hover:[filter:brightness(0)_invert(1)] transition-all" style={{ filter: "brightness(0) sepia(1) hue-rotate(200deg) saturate(5)" }} />
                 <span>Website</span>
                 <ExternalLink size={13} />
               </a>
               <a href={partnerLinks.okiruWebsite} target="_blank" rel="noopener noreferrer"
                 className="wot-cta wot-cta-navy">
-                <img src="/okiru-logo.png" alt="Okiru" className="h-4 object-contain group-hover:[filter:brightness(0)_invert(1)] transition-all" style={{ filter: "brightness(0)" }} />
+                <img src="/okiru-logo.webp" alt="Okiru" className="h-4 object-contain group-hover:[filter:brightness(0)_invert(1)] transition-all" style={{ filter: "brightness(0)" }} />
                 Okiru AI <ExternalLink size={13} />
               </a>
             </div>
@@ -702,7 +702,7 @@ export default function Partnerships() {
       <section className="py-24 bg-[hsl(38,45%,94%)] relative overflow-hidden">
         <div className="relative z-10 max-w-3xl mx-auto px-6 text-center">
           <motion.div initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}>
-            <img src="/wot-logo.png" alt="Woman of Taste" className="object-contain mx-auto mb-8" style={{ width: 100, height: 100 }} />
+            <img src="/wot-logo.webp" alt="Woman of Taste" className="object-contain mx-auto mb-8" style={{ width: 100, height: 100 }} />
             <span className="font-sans text-[11px] font-semibold tracking-[0.3em] uppercase text-[hsl(38,45%,50%)] mb-4 block">
               Ready to grow?
             </span>

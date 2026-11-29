@@ -10,7 +10,7 @@ export default function Footer() {
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-10 mb-12">
           {/* Brand */}
           <div className="sm:col-span-2 lg:col-span-1">
-            <img src="/wot-logo.png" alt="Woman of Taste" className="h-28 w-28 object-contain mb-4" style={{ mixBlendMode: "screen", opacity: 0.92 }} />
+            <img src="/wot-logo.webp" alt="Woman of Taste" className="h-28 w-28 object-contain mb-4" style={{ mixBlendMode: "screen", opacity: 0.92 }} />
             <p className="font-sans text-xs font-medium leading-relaxed text-[hsl(40,25%,72%)] mb-3">
               South Africa's premium lifestyle events brand for women. Curated experiences, intimate gatherings, and curated moments of culture and taste.
             </p>
@@ -106,14 +106,14 @@ export default function Footer() {
             <div className="flex flex-col gap-3 mb-4">
               <a href={partnerLinks.dinexpWebsite} target="_blank" rel="noopener noreferrer"
                 className="group flex items-center gap-2 hover:opacity-90 transition-opacity">
-                <img src="/dinexp-logo-new.png" alt="DineXP" className="h-6 object-contain" style={{ filter: "brightness(0) invert(1) opacity(0.7)" }} />
+                <img src="/dinexp-logo-new.webp" alt="DineXP" className="h-6 object-contain" style={{ filter: "brightness(0) invert(1) opacity(0.7)" }} />
                 <span className="font-sans text-xs font-medium text-[hsl(40,25%,68%)] group-hover:text-[hsl(38,45%,65%)] transition-colors">Visit DineXP</span>
                 <ExternalLink size={10} className="text-[hsl(40,25%,55%)]" />
               </a>
             </div>
             <a href={partnerLinks.okiruWebsite} target="_blank" rel="noopener noreferrer"
               className="group inline-flex items-center gap-2 mb-5 hover:opacity-90 transition-opacity">
-              <img src="/okiru-logo.png" alt="Okiru" className="h-6 object-contain" style={{ filter: "brightness(0) invert(1) opacity(0.6)" }} />
+              <img src="/okiru-logo.webp" alt="Okiru" className="h-6 object-contain" style={{ filter: "brightness(0) invert(1) opacity(0.6)" }} />
               <span className="font-sans text-xs font-medium text-[hsl(40,25%,68%)] group-hover:text-[hsl(38,45%,65%)] transition-colors">Visit Okiru</span>
               <ExternalLink size={11} className="text-[hsl(40,25%,68%)]" />
             </a>

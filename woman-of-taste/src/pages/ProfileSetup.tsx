@@ -1,4 +1,5 @@
 import { useState, useRef, useCallback, useEffect } from "react";
+import { useNoIndex } from "@/lib/robots";
 import { motion, AnimatePresence } from "framer-motion";
 import { useLocation } from "wouter";
 import {
@@ -237,6 +238,7 @@ function AuraImport({ onApply }: { onApply: (fields: Record<string, string>) => 
 type PhotoMode = "upload" | "url";
 
 export default function ProfileSetup() {
+  useNoIndex();
   const { user, profile, loading, refresh } = useUserAuth();
   const [, navigate] = useLocation();
   const [step, setStep] = useState(0);

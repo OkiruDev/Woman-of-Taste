@@ -4,7 +4,7 @@ import { useState, useEffect } from "react";
 import { Helmet } from "react-helmet-async";
 import { motion, useReducedMotion } from "framer-motion";
 import ButterflyHall from "@/components/ButterflyHall";
-import { Link } from "wouter";
+import { Link, useLocation } from "wouter";
 import { MapPin, ArrowRight, Filter, Play, ShieldCheck, SearchX } from "lucide-react";
 import SearchFilterBar from "@/components/SearchFilterBar";
 import { placeIntents, placeHaystack, placeMatchesIntent, matchesQuery } from "@/lib/searchIntents";
@@ -27,6 +27,8 @@ function fmtViews(n: number) { if (n >= 1000000) return `${(n / 1000000).toFixed
 
 export default function Explore() {
   const reduce = useReducedMotion();
+  const [location] = useLocation();
+  const canonicalPath = location.startsWith("/restaurants") ? "/restaurants" : "/explore";
   const [places, setPlaces] = useState<any[]>([]);
   const [loading, setLoading] = useState(true);
   const [activeCategory, setActiveCategory] = useState("All");
@@ -49,7 +51,14 @@ export default function Explore() {
       <Helmet>
         <title>Best Restaurants, Date Night and Weekend Getaway Ideas in Johannesburg | WOT</title>
         <meta name="description" content="Restaurants, stays and hidden gems in Johannesburg visited by PashieB. Never sponsored. Find date night ideas, girls' night out spots, birthday dinners, brunch, budget-friendly places and weekend getaways." />
-        <link rel="canonical" href="https://www.womanoftaste.co.za/explore" />
+        <link rel="canonical" href={`https://www.womanoftaste.co.za${canonicalPath}`} />
+        <meta property="og:url" content={`https://www.womanoftaste.co.za${canonicalPath}`} />
+        <meta property="og:image" content="https://www.womanoftaste.co.za/images/explore-room.webp" />
+        <meta property="og:type" content="website" />
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content="Best Restaurants, Date Night and Weekend Getaway Ideas in Johannesburg | WOT" />
+        <meta name="twitter:description" content="Restaurants, stays and hidden gems in Johannesburg visited by PashieB. Never sponsored." />
+        <meta name="twitter:image" content="https://www.womanoftaste.co.za/images/explore-room.webp" />
       </Helmet>
 
       <section style={{ position: "relative", overflow: "hidden", minHeight: 620, display: "flex", alignItems: "center", paddingTop: "6.5rem", paddingBottom: "4.5rem", background: NAVY, textAlign: "center" }}>

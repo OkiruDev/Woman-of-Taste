@@ -45,7 +45,7 @@ export default function BlogCard({ post, index = 0, basePath = "/journal" }: Blo
             <img src={post.coverImageUrl} alt={post.title} className="w-full h-full object-cover" />
           ) : (
             <div className="absolute inset-0 flex items-center justify-center">
-              <img src="/wot-logo.png" alt="" className="w-20 h-20 object-contain" style={{ mixBlendMode: "screen", opacity: 0.22 }} />
+              <img src="/wot-logo.webp" alt="" className="w-20 h-20 object-contain" style={{ mixBlendMode: "screen", opacity: 0.22 }} />
             </div>
           )}
           <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent" />

@@ -67,7 +67,7 @@ export default function Blog() {
                 style={{ background: "linear-gradient(135deg, hsl(225,50%,22%) 0%, hsl(225,40%,35%) 100%)" }}
               >
                 <div className="absolute inset-0 flex items-center justify-center">
-                  <img src="/wot-logo.png" alt="" className="w-24 h-24 object-contain" style={{ mixBlendMode: "screen", opacity: 0.22 }} />
+                  <img src="/wot-logo.webp" alt="" className="w-24 h-24 object-contain" style={{ mixBlendMode: "screen", opacity: 0.22 }} />
                 </div>
                 <div className="absolute inset-0 bg-gradient-to-r from-transparent to-black/10" />
               </div>

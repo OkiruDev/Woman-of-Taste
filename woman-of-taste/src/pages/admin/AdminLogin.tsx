@@ -147,7 +147,7 @@ export default function LoginPage() {
       <div style={{ background: "white", borderRadius: 16, padding: "2.5rem", width: "100%", maxWidth: 420, boxShadow: "0 24px 64px rgba(0,0,0,0.35)" }}>
 
         <div style={{ textAlign: "center", marginBottom: "2rem" }}>
-          <img src="/wot-logo.png" alt="Woman of Taste" style={{ height: 52, objectFit: "contain", marginBottom: "0.75rem", mixBlendMode: "multiply" }} />
+          <img src="/wot-logo.webp" alt="Woman of Taste" style={{ height: 52, objectFit: "contain", marginBottom: "0.75rem", mixBlendMode: "multiply" }} />
           <h1 style={{ fontFamily: "Cormorant Garamond, serif", fontSize: "1.6rem", color: "hsl(225,50%,22%)", margin: 0 }}>
             {mode === "signin" ? "Sign In" : "Create Your Profile"}
           </h1>

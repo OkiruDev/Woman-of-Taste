@@ -1,4 +1,11 @@
 User-agent: *
 Allow: /
+Disallow: /admin
+Disallow: /bookings/approve/
+Disallow: /bookings/decline/
+Disallow: /refund/
+Disallow: /ticket/
+Disallow: /profile/setup
+Disallow: /events/*/attendees
 
 Sitemap: https://www.womanoftaste.co.za/sitemap.xml

@@ -70,7 +70,7 @@ export const events: Event[] = [
     ctaLabel: "Get Tickets",
     bookingOpen: false,
     cardTagline: "Taste the Cape's best in one weekend",
-    heroBackgroundImage: "/images/events/taste-cape-town.jpg",
+    heroBackgroundImage: "/images/events/taste-cape-town.webp",
     highlights: [
       { icon: "🍽️", title: "Top Restaurants", description: "Sample signature dishes from Cape Town's most sought-after restaurants and chefs." },
       { icon: "🌿", title: "Green Point Setting", description: "A relaxed outdoor festival atmosphere at Green Point Cricket Club." },
@@ -107,7 +107,7 @@ export const events: Event[] = [
     dressCode: "Summer ease  -  linen, colour, and comfortable shoes",
     bookingOpen: false,
     cardTagline: "Close the year around a fire with your people",
-    heroBackgroundImage: "/images/events/december-braai-sunset.jpeg",
+    heroBackgroundImage: "/images/events/december-braai-sunset.webp",
     highlights: [
       { icon: "🔥", title: "The Braai", description: "A fire-crafted spread  -  meats, salads, sides, and all the good things" },
       { icon: "🌿", title: "Farmhouse 58", description: "A gorgeous Johannesburg venue that feels like an escape from the city" },
@@ -144,7 +144,7 @@ export const events: Event[] = [
     ctaLabel: "Explore Festival",
     bookingOpen: false,
     cardTagline: "A road trip for food lovers",
-    heroBackgroundImage: "/images/events/food-market-gathering.jpg",
+    heroBackgroundImage: "/images/events/food-market-gathering.webp",
     highlights: [
       { icon: "🚗", title: "Self-Drive Routes", description: "Seven routes across the Overstrand and Greater Overberg to explore at your own pace." },
       { icon: "🥪", title: "Local Padkos", description: "Distinctive local bites from farm stalls, bakeries, restaurants and producers." },
@@ -181,7 +181,7 @@ export const events: Event[] = [
     ctaLabel: "Visit Official Site",
     bookingOpen: false,
     cardTagline: "Where flavour meets the beat",
-    heroBackgroundImage: "/images/events/food-festival-spread.jpg",
+    heroBackgroundImage: "/images/events/food-festival-spread.webp",
     highlights: [
       { icon: "🎶", title: "Music & Food", description: "A festival format that pairs live beats with diverse food experiences." },
       { icon: "📍", title: "Green Point", description: "A central Cape Town venue with easy weekend energy." },
@@ -218,7 +218,7 @@ export const events: Event[] = [
     ctaLabel: "Visit Official Site",
     bookingOpen: false,
     cardTagline: "Joburg's iconic food and music weekend",
-    heroBackgroundImage: "/images/events/festival-event.jpg",
+    heroBackgroundImage: "/images/events/festival-event.webp",
     highlights: [
       { icon: "🎤", title: "Music & Culture", description: "A signature Joburg weekend of live performances, style and energy." },
       { icon: "🍴", title: "Culinary Experiences", description: "Food vendors and curated tastes alongside the festival atmosphere." },
@@ -255,7 +255,7 @@ export const events: Event[] = [
     ctaLabel: "Visit Official Site",
     bookingOpen: false,
     cardTagline: "Oysters, coastlines and winter escape",
-    heroBackgroundImage: "/images/events/food-lovers.jpg",
+    heroBackgroundImage: "/images/events/food-lovers.webp",
     highlights: [
       { icon: "🦪", title: "Oyster Hotspots", description: "Taste your way through Knysna's oyster-focused festival experiences." },
       { icon: "🌊", title: "Garden Route Escape", description: "A perfect excuse for a winter coastal getaway." },
@@ -292,7 +292,7 @@ export const events: Event[] = [
     ctaLabel: "Visit Official Site",
     bookingOpen: false,
     cardTagline: "Sip, discover, and savour in Sandton",
-    heroBackgroundImage: "/images/events/winex-wine.jpg",
+    heroBackgroundImage: "/images/events/winex-wine.webp",
     highlights: [
       { icon: "🍷", title: "Wine Discovery", description: "Meet producers and taste a wide range of South African wines." },
       { icon: "🏙️", title: "Sandton Nights", description: "A sleek after-work festival format in the heart of Sandton." },

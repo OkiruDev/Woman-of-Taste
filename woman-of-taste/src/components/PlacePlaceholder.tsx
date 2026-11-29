@@ -8,7 +8,7 @@ export default function PlacePlaceholder() {
         background: "linear-gradient(135deg, hsl(225,52%,16%), hsl(225,45%,28%))",
       }}
     >
-      <img src="/wot-logo.png" alt="" style={{ width: 110, opacity: 0.25 }} />
+      <img src="/wot-logo.webp" alt="" style={{ width: 110, opacity: 0.25 }} />
     </div>
   );
 }

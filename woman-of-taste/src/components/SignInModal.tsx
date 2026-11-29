@@ -177,7 +177,7 @@ export default function SignInModal({ open, onClose, onSuccess, defaultMode = "l
               <button onClick={onClose} className="absolute top-4 right-4 text-white/50 hover:text-white transition-colors">
                 <X size={18} />
               </button>
-              <img src="/wot-logo.png" alt="Woman of Taste" className="w-11 h-11 object-contain mx-auto mb-3"
+              <img src="/wot-logo.webp" alt="Woman of Taste" className="w-11 h-11 object-contain mx-auto mb-3"
                 style={{ mixBlendMode: "screen", opacity: 0.9 }} />
               <h2 className="font-serif text-xl font-light text-[hsl(40,25%,96%)]">
                 {mode === "login" ? "Welcome Back" : "Create Account"}

@@ -4,6 +4,7 @@ import { Clock, ArrowLeft, Calendar } from "lucide-react";
 import Layout from "@/components/Layout";
 import BlogCard from "@/components/BlogCard";
 import { getBlogPost, blogPosts } from "@/data/blog";
+import { normalizeHtmlImages } from "@/lib/imageUrl";
 
 export default function BlogPost() {
   const params = useParams<{ slug: string }>();
@@ -89,7 +90,7 @@ export default function BlogPost() {
           {/* Article body */}
           <motion.div
             className="prose-wot"
-            dangerouslySetInnerHTML={{ __html: post.content }}
+            dangerouslySetInnerHTML={{ __html: normalizeHtmlImages(post.content) }}
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ duration: 0.5, delay: 0.3 }}
@@ -99,7 +100,7 @@ export default function BlogPost() {
           <div className="mt-16 pt-8 border-t border-[hsl(35,15%,85%)]">
             <div className="flex items-center gap-4">
               <img
-                src="/wot-logo.png"
+                src="/wot-logo.webp"
                 alt="Woman of Taste"
                 className="w-16 h-16 object-contain"
                 style={{ mixBlendMode: "multiply" }}

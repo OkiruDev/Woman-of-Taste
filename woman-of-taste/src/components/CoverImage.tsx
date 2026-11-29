@@ -1,5 +1,6 @@
 import { useState, type CSSProperties } from "react";
 import PlacePlaceholder from "@/components/PlacePlaceholder";
+import { webpUrl } from "@/lib/imageUrl";
 import { resolvePhoto } from "@/lib/placeLinks";
 import { standInFor } from "@/lib/standIn";
 
@@ -12,11 +13,11 @@ type PlaceLike = { slug: string; name?: string | null; category?: string | null;
 export default function CoverImage({ place, alt, style, tag = "top-right" }: { place: PlaceLike; alt: string; style?: CSSProperties; tag?: "top-right" | "bottom-right" }) {
   const [failed, setFailed] = useState(false);
   const photo = resolvePhoto(place);
-  let src = photo.src;
+  let src = webpUrl(photo.src) || photo.src;
   let standIn = photo.standIn;
   if (failed) {
     if (photo.standIn) return <PlacePlaceholder />;
-    src = standInFor(place);
+    src = webpUrl(standInFor(place)) || standInFor(place);
     standIn = true;
   }
   return (

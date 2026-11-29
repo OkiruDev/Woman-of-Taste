@@ -20,7 +20,7 @@ export const blogPosts: BlogPost[] = [
     featured: true,
     excerpt:
       "A year of extraordinary growth for Woman of Taste  -  made possible by dedicated people, bold partnerships and brilliant minds. We celebrate Okiru, Chengetai, DineXP and Tich, and DineXP's win at the South African AI Awards 2026.",
-    coverImageUrl: "/images/wot-landmark-award-cover.jpeg",
+    coverImageUrl: "/images/wot-landmark-award-cover.webp",
     content: `
 <p>This year has been nothing short of extraordinary for the Woman of Taste community. Watching our network expand, evolve, and reach new heights has been deeply inspiring and none of it happens in isolation.</p>
 
@@ -38,26 +38,26 @@ export const blogPosts: BlogPost[] = [
 
 <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1rem;margin:2rem 0;">
   <figure style="margin:0;">
-    <img src="/images/wot-landmark-award-cover.jpeg" alt="DineXp AI named winner at the South African AI Awards 2026" style="width:100%;height:auto;display:block;border-radius:18px;" />
+    <img src="/images/wot-landmark-award-cover.webp" alt="DineXp AI named winner at the South African AI Awards 2026" style="width:100%;height:auto;display:block;border-radius:18px;" />
     <figcaption style="font-family:'Cormorant Garamond',serif;font-style:italic;font-size:0.95rem;color:hsl(225,50%,28%);margin-top:0.6rem;">DineXp AI named winner of the Best AI Innovation in Tourism &amp; Hospitality Award.</figcaption>
   </figure>
   <figure style="margin:0;">
-    <img src="/images/wot-landmark-award-moment.jpeg" alt="A moment from the South African AI Awards 2026" style="width:100%;height:auto;display:block;border-radius:18px;" />
+    <img src="/images/wot-landmark-award-moment.webp" alt="A moment from the South African AI Awards 2026" style="width:100%;height:auto;display:block;border-radius:18px;" />
     <figcaption style="font-family:'Cormorant Garamond',serif;font-style:italic;font-size:0.95rem;color:hsl(225,50%,28%);margin-top:0.6rem;">A moment from the awards evening.</figcaption>
   </figure>
   <figure style="margin:0;">
-    <img src="/images/wot-landmark-award-graphic.jpeg" alt="South African AI Awards 2026 winner graphic for DineXp AI" style="width:100%;height:auto;display:block;border-radius:18px;" />
+    <img src="/images/wot-landmark-award-graphic.webp" alt="South African AI Awards 2026 winner graphic for DineXp AI" style="width:100%;height:auto;display:block;border-radius:18px;" />
     <figcaption style="font-family:'Cormorant Garamond',serif;font-style:italic;font-size:0.95rem;color:hsl(225,50%,28%);margin-top:0.6rem;">Presented by South African Tourism.</figcaption>
   </figure>
 </div>
 
 <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1rem;margin:2rem 0;">
   <figure style="margin:0;">
-    <img src="/images/wot-landmark-year-1.jpeg" alt="Guests gathered at a past Woman of Taste experience" style="width:100%;height:auto;display:block;border-radius:18px;" />
+    <img src="/images/wot-landmark-year-1.webp" alt="Guests gathered at a past Woman of Taste experience" style="width:100%;height:auto;display:block;border-radius:18px;" />
     <figcaption style="font-family:'Cormorant Garamond',serif;font-style:italic;font-size:0.95rem;color:hsl(225,50%,28%);margin-top:0.6rem;">Rooms worth showing up for.</figcaption>
   </figure>
   <figure style="margin:0;">
-    <img src="/images/wot-landmark-year-2.jpeg" alt="A moment from a Woman of Taste community gathering" style="width:100%;height:auto;display:block;border-radius:18px;" />
+    <img src="/images/wot-landmark-year-2.webp" alt="A moment from a Woman of Taste community gathering" style="width:100%;height:auto;display:block;border-radius:18px;" />
     <figcaption style="font-family:'Cormorant Garamond',serif;font-style:italic;font-size:0.95rem;color:hsl(225,50%,28%);margin-top:0.6rem;">The tables where connections were made.</figcaption>
   </figure>
 </div>
@@ -76,7 +76,7 @@ export const blogPosts: BlogPost[] = [
     featured: true,
     excerpt:
       "What is on in December 2026, including The December Braai and food markets across South Africa, plus our latest video from the dinner club at La Trinita in Kyalami, date night, girls' night out and brunch spots from our Explore guide, budget-friendly ideas and ways to rest.",
-    coverImageUrl: "/images/moment-whatsfordinner.jpeg",
+    coverImageUrl: "/images/moment-whatsfordinner.webp",
     content: `
 <p>Looking for things to do in Johannesburg this December? Money is tight for a lot of us this year, and December has a way of making it feel tighter. The festive calendar fills up, the group chats start planning, and somewhere in the middle of it all you are quietly working out what you can actually afford. This guide pulls together what is on in December, where we recommend eating and spending time, and how to do it without overspending. It is also meant to help you rest, because you have earned that too.</p>
 

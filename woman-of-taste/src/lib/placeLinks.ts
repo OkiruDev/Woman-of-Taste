@@ -1,4 +1,5 @@
 import links from "@/data/placeLinks.json";
+import { webpUrl } from "@/lib/imageUrl";
 import { standInFor } from "@/lib/standIn";
 
 export type PlaceLinks = {
@@ -31,9 +32,9 @@ export type PlacePhoto = { src: string; standIn: boolean };
  * stand-in picked by type, and flagged so it is shown with a "Stand-in photo" tag.
  */
 export function resolvePhoto(place: { slug: string; name?: string | null; category?: string | null; cuisine?: string | null; coverImage?: string | null }): PlacePhoto {
-  const real = getPlaceLinks(place.slug).image;
+  const real = webpUrl(getPlaceLinks(place.slug).image);
   if (real) return { src: real, standIn: false };
   const stored = place.coverImage || "";
-  if (stored && !/images\.unsplash\.com/.test(stored)) return { src: stored, standIn: false };
+  if (stored && !/images\.unsplash\.com/.test(stored)) return { src: webpUrl(stored) || stored, standIn: false };
   return { src: standInFor(place), standIn: true };
 }

@@ -3,7 +3,7 @@
  * chosen by type, and are always shown with a "Stand-in photo" tag so nobody mistakes them for the venue.
  * The same place always gets the same stand-in.
  */
-const u = (id: string) => `https://images.unsplash.com/${id}?w=1200&q=80`;
+const u = (id: string) => `https://images.unsplash.com/${id}?w=1200&q=80&fm=webp`;
 
 const FOOD = [
   "photo-1414235077428-338989a2e8c0", // plated dish and wine glasses

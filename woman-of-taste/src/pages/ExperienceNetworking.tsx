@@ -82,7 +82,7 @@ export default function ExperienceNetworking() {
                 "Gathering is not just an event. It is a declaration that the most powerful thing a woman can do is pull other women toward their best selves."
               </p>
               <div className="flex items-center gap-2">
-                <img src="/wot-logo.png" alt="WOT" className="w-8 h-8 object-contain" style={{ mixBlendMode: "screen" }} />
+                <img src="/wot-logo.webp" alt="WOT" className="w-8 h-8 object-contain" style={{ mixBlendMode: "screen" }} />
                 <span className="font-sans text-[10px] font-semibold tracking-widest uppercase text-[hsl(38,45%,65%)]">Woman of Taste</span>
               </div>
             </motion.div>

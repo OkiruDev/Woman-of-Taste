@@ -23,7 +23,7 @@ const pillars: {
 }[] = [
   {
     icon: Camera,
-    photo: { src: "/images/service-brand-camera.jpg", position: "center 52%" },
+    photo: { src: "/images/service-brand-camera.webp", position: "center 52%" },
     id: "brand-management",
     no: "01",
     title: "Brand management",
@@ -42,7 +42,7 @@ const pillars: {
   },
   {
     icon: Sparkles,
-    photo: { src: "/images/service-event-business-women.jpg", position: "center 36%" },
+    photo: { src: "/images/service-event-business-women.webp", position: "center 36%" },
     id: "event-partnership",
     no: "02",
     title: "Event partnership",
@@ -62,7 +62,7 @@ const pillars: {
   },
   {
     icon: Megaphone,
-    photo: { src: "/images/service-social-phone.jpg", position: "center 58%" },
+    photo: { src: "/images/service-social-phone.webp", position: "center 58%" },
     id: "social-media-management",
     no: "03",
     title: "Social media management",
@@ -223,7 +223,7 @@ export default function Services() {
         {/* the room */}
         <div className="absolute inset-y-0 right-0 w-full lg:w-[68%]">
           <motion.img
-            src="/images/wot-services-hero.jpg"
+            src="/images/wot-services-hero.webp"
             alt="Women laughing together around a table with drinks and canapés"
             initial={{ scale: 1.07 }}
             animate={{ scale: 1 }}

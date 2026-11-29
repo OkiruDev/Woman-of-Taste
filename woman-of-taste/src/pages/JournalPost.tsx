@@ -1,5 +1,6 @@
 import { coverFor } from "@/data/blogCovers";
 import { apiUrl } from "@/lib/api";
+import { absoluteImageUrl, normalizeHtmlImages, webpUrl } from "@/lib/imageUrl";
 import { useEffect, useState } from "react";
 import { Helmet } from "react-helmet-async";
 import { motion } from "framer-motion";
@@ -12,7 +13,7 @@ import { brandInfo } from "@/data/social";
 import { blogPosts as localPosts } from "@/data/blog";
 
 
-const absUrl = (u: string | null) => (u && u.startsWith("/") ? `https://www.womanoftaste.co.za${u}` : u);
+const absUrl = (u: string | null) => absoluteImageUrl(u);
 interface Post {
   slug: string; title: string; excerpt: string; category: string;
   readTime: string; date: string; dateIso: string; content: string; author: string;
@@ -81,11 +82,11 @@ export default function JournalPost() {
       "datePublished": post.dateIso || post.date,
       "dateModified": post.dateIso || post.date,
       "author": { "@type": "Person", "name": "Patience Bwanya", "alternateName": "PashieB", "url": "https://www.womanoftaste.co.za/about" },
-      "publisher": { "@type": "Organization", "name": "Woman of Taste", "logo": { "@type": "ImageObject", "url": "https://www.womanoftaste.co.za/wot-logo.png" } },
+      "publisher": { "@type": "Organization", "name": "Woman of Taste", "logo": { "@type": "ImageObject", "url": "https://www.womanoftaste.co.za/wot-logo.webp" } },
       "url": `https://www.womanoftaste.co.za/journal/${post.slug}`,
       "mainEntityOfPage": { "@type": "WebPage", "@id": `https://www.womanoftaste.co.za/journal/${post.slug}` },
       "articleSection": post.category,
-      "image": absUrl(post.coverImageUrl) ?? "https://www.womanoftaste.co.za/opengraph.jpg",
+      "image": absUrl(post.coverImageUrl) ?? "https://www.womanoftaste.co.za/opengraph.webp",
       "inLanguage": "en-ZA",
     };
     const script = document.createElement("script");
@@ -192,7 +193,7 @@ export default function JournalPost() {
 
           <motion.div
             className="prose-wot"
-            dangerouslySetInnerHTML={{ __html: post.content }}
+            dangerouslySetInnerHTML={{ __html: normalizeHtmlImages(post.content) }}
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ duration: 0.5, delay: 0.3 }}
@@ -200,7 +201,7 @@ export default function JournalPost() {
 
           <div className="mt-16 pt-8 border-t border-[hsl(35,15%,85%)]">
             <div className="flex items-center gap-4">
-              <img src="/wot-logo.png" alt="Woman of Taste" className="w-14 h-14 object-contain" style={{ mixBlendMode: "multiply" }} />
+              <img src="/wot-logo.webp" alt="Woman of Taste" className="w-14 h-14 object-contain" style={{ mixBlendMode: "multiply" }} />
               <div>
                 <p className="font-serif text-base font-medium text-[hsl(225,50%,22%)]">{brandInfo.name} Editorial</p>
                 <p className="font-sans text-xs text-[hsl(28,18%,26%)]">By {brandInfo.founder} · {brandInfo.founderAlias}</p>

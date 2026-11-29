@@ -9,6 +9,7 @@ import AnimatedBackground from "@/components/AnimatedBackground";
 import NotFound from "@/pages/not-found";
 import { experienceCategories } from "@/data/experiences";
 import { providerBySlug } from "@/data/experienceProviders";
+import { webpUrl } from "@/lib/imageUrl";
 import { trackOutbound, type OutboundKind } from "@/lib/outbound";
 
 const UTM = { utm_source: "womanoftaste", utm_medium: "referral", utm_campaign: "experience-provider" };
@@ -31,7 +32,9 @@ export default function ExperienceProvider() {
   const category = experienceCategories.find((c) => c.slug === params?.category);
   if (!provider || !category || !provider.categories.includes(category.slug)) return <NotFound />;
 
-  const url = `https://www.womanoftaste.co.za/experiences/${category.slug}/${provider.slug}`;
+  const canonicalCategory = experienceCategories.find((c) => c.slug === provider.categories[0]) || category;
+  const url = `https://www.womanoftaste.co.za/experiences/${canonicalCategory.slug}/${provider.slug}`;
+  const previewImage = webpUrl(provider.image) || "https://www.womanoftaste.co.za/opengraph.webp";
   const book = tag(provider.bookUrl, provider.slug, "website");
   const crumbSchema = {
     "@context": "https://schema.org",
@@ -39,7 +42,7 @@ export default function ExperienceProvider() {
     itemListElement: [
       { "@type": "ListItem", position: 1, name: "Home", item: "https://www.womanoftaste.co.za/" },
       { "@type": "ListItem", position: 2, name: "Experiences", item: "https://www.womanoftaste.co.za/experiences" },
-      { "@type": "ListItem", position: 3, name: category.title, item: `https://www.womanoftaste.co.za/experiences/${category.slug}` },
+      { "@type": "ListItem", position: 3, name: canonicalCategory.title, item: `https://www.womanoftaste.co.za/experiences/${canonicalCategory.slug}` },
       { "@type": "ListItem", position: 4, name: provider.name, item: url },
     ],
   };
@@ -60,12 +63,18 @@ export default function ExperienceProvider() {
         <meta property="og:title" content={provider.seoTitle} />
         <meta property="og:description" content={provider.seoDescription} />
         <meta property="og:url" content={url} />
+        <meta property="og:type" content="article" />
+        <meta property="og:image" content={previewImage} />
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content={provider.seoTitle} />
+        <meta name="twitter:description" content={provider.seoDescription} />
+        <meta name="twitter:image" content={previewImage} />
         <script type="application/ld+json">{JSON.stringify(crumbSchema)}</script>
       </Helmet>
 
       {/* Hero */}
       <section className="relative flex items-end min-h-[78vh] bg-[hsl(225,52%,16%)] overflow-hidden pt-28 pb-12 sm:pb-16">
-        <img src={provider.image} alt={provider.imageAlt} className="absolute inset-0 w-full h-full object-cover object-[50%_55%]" loading="eager" fetchPriority="high" />
+        <img src={previewImage} alt={provider.imageAlt} className="absolute inset-0 w-full h-full object-cover object-[50%_55%]" loading="eager" fetchPriority="high" />
         {provider.standInPhoto && <span className="absolute right-4 bottom-10 z-10 font-sans text-[10px] font-semibold tracking-widest uppercase px-2.5 py-1 rounded-full bg-black/55 text-white">Stand-in photo</span>}
         <div className="absolute inset-0 bg-gradient-to-t from-[hsl(225,52%,12%)] via-[hsl(225,52%,14%)]/35 to-transparent" />
         <div className="absolute inset-0 bg-gradient-to-r from-[hsl(225,52%,14%)]/80 via-[hsl(225,52%,14%)]/25 to-transparent" />

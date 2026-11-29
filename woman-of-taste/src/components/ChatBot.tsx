@@ -384,7 +384,7 @@ export default function ChatBot() {
             transition={{ duration: 1.15, ease: "easeInOut" }}
           >
             <motion.img
-              src="/wot-logo.png"
+              src="/wot-logo.webp"
               alt=""
               draggable={false}
               className="w-full h-full object-contain select-none pointer-events-none"
@@ -434,7 +434,7 @@ export default function ChatBot() {
               className="flex items-center gap-3 px-5 py-4 flex-shrink-0"
               style={{ background: "linear-gradient(135deg, hsl(225,50%,22%), hsl(225,42%,30%))" }}
             >
-              <img src="/wot-logo.png" alt="" className="w-11 h-11 object-contain flex-shrink-0" style={{ filter: "drop-shadow(0 0 8px rgba(255,236,205,0.35))" }} />
+              <img src="/wot-logo.webp" alt="" className="w-11 h-11 object-contain flex-shrink-0" style={{ filter: "drop-shadow(0 0 8px rgba(255,236,205,0.35))" }} />
               <div>
                 <p className="font-serif text-sm font-medium text-white leading-none mb-0.5">Aura</p>
                 <p className="font-sans text-[10px] tracking-widest uppercase text-[hsl(38,45%,70%)]">Woman of Taste Concierge</p>
@@ -460,7 +460,7 @@ export default function ChatBot() {
                         className="w-7 h-7 rounded-full flex-shrink-0 flex items-center justify-center mt-0.5"
                         style={{ background: "linear-gradient(135deg, hsl(225,50%,22%), hsl(38,45%,52%))" }}
                       >
-                        <img src="/aura-wheat.png" alt="" className="w-4 h-4 object-contain" />
+                        <img src="/aura-wheat.webp" alt="" className="w-4 h-4 object-contain" />
                       </div>
                     )}
                     <div
@@ -565,7 +565,7 @@ export default function ChatBot() {
                 <div className="flex gap-2.5">
                   <div className="w-7 h-7 rounded-full flex-shrink-0 flex items-center justify-center"
                     style={{ background: "linear-gradient(135deg, hsl(225,50%,22%), hsl(38,45%,52%))" }}>
-                    <img src="/aura-wheat.png" alt="" className="w-4 h-4 object-contain" />
+                    <img src="/aura-wheat.webp" alt="" className="w-4 h-4 object-contain" />
                   </div>
                   <div className="px-4 py-3 rounded-2xl rounded-tl-sm bg-white border border-[hsl(35,15%,88%)] flex items-center gap-1.5">
                     <Loader2 size={14} className="animate-spin text-[hsl(225,50%,30%)]" />
@@ -595,7 +595,7 @@ export default function ChatBot() {
                 transition={{ duration: 2.4, repeat: Infinity, ease: "easeInOut" }}
               >
                 <img
-                  src="/okiru-logo.png"
+                  src="/okiru-logo.webp"
                   alt="Okiru"
                   className="h-4 object-contain"
                   style={{ filter: "brightness(0.22) saturate(0)" }}

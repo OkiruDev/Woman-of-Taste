@@ -1,1033 +1,1414 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
-<!-- CORE PAGES -->
-
   <url>
     <loc>https://www.womanoftaste.co.za/</loc>
-    <lastmod>2026-11-28</lastmod>
+    <lastmod>2026-11-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
     <image:image>
-      <image:loc>https://www.womanoftaste.co.za/opengraph.jpg</image:loc>
-      <image:title>Women's Events &amp; Experiences in South Africa</image:title>
+      <image:loc>https://www.womanoftaste.co.za/opengraph.webp</image:loc>
+      <image:title>Women's Events &amp; Experiences in South Africa | Woman of Taste</image:title>
     </image:image>
   </url>
-
   <url>
     <loc>https://www.womanoftaste.co.za/about</loc>
     <lastmod>2026-11-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://www.womanoftaste.co.za/opengraph.webp</image:loc>
+      <image:title>About Patience Bwanya | Woman of Taste</image:title>
+    </image:image>
   </url>
-
-  <url>
-    <loc>https://www.womanoftaste.co.za/journal</loc>
-    <lastmod>2026-11-29</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
-  </url>
-
-  <url>
-    <loc>https://www.womanoftaste.co.za/whats-on</loc>
-    <lastmod>2026-11-29</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
-  </url>
-
-  <url>
-    <loc>https://www.womanoftaste.co.za/events</loc>
-    <lastmod>2026-11-29</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.95</priority>
-  </url>
-
-  <url>
-    <loc>https://www.womanoftaste.co.za/explore</loc>
-    <lastmod>2026-11-28</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
-  </url>
-
-  <url>
-    <loc>https://www.womanoftaste.co.za/restaurants</loc>
-    <lastmod>2026-11-28</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.92</priority>
-  </url>
-
-  <url>
-    <loc>https://www.womanoftaste.co.za/experiences</loc>
-    <lastmod>2026-11-28</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-
-  <url>
-    <loc>https://www.womanoftaste.co.za/partnerships</loc>
-    <lastmod>2026-11-29</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-
   <url>
     <loc>https://www.womanoftaste.co.za/contact</loc>
     <lastmod>2026-04-07</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
+    <image:image>
+      <image:loc>https://www.womanoftaste.co.za/opengraph.webp</image:loc>
+      <image:title>Contact Woman of Taste</image:title>
+    </image:image>
   </url>
-
-<!-- LOCATION PAGES -->
-
   <url>
-    <loc>https://www.womanoftaste.co.za/events/johannesburg</loc>
-    <lastmod>2026-04-07</lastmod>
+    <loc>https://www.womanoftaste.co.za/events</loc>
+    <lastmod>2026-11-29</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.92</priority>
+    <priority>0.95</priority>
+    <image:image>
+      <image:loc>https://www.womanoftaste.co.za/opengraph.webp</image:loc>
+      <image:title>Past Events &amp; Gallery | Woman of Taste</image:title>
+    </image:image>
   </url>
-
-  <url>
-    <loc>https://www.womanoftaste.co.za/events/cape-town</loc>
-    <lastmod>2026-04-07</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.85</priority>
-  </url>
-
-  <url>
-    <loc>https://www.womanoftaste.co.za/events/pretoria</loc>
-    <lastmod>2026-04-07</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.85</priority>
-  </url>
-
-<!-- EVENT DETAIL PAGES -->
-
-  <url>
-    <loc>https://www.womanoftaste.co.za/events/taste-of-cape-town-2026</loc>
-    <lastmod>2026-11-29</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.85</priority>
-  </url>
-
-  <url>
-    <loc>https://www.womanoftaste.co.za/events/december-braai-farmhouse58-dec-2026</loc>
-    <lastmod>2026-04-07</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.85</priority>
-  </url>
-
-  <url>
-    <loc>https://www.womanoftaste.co.za/events/padkos-festival-2027</loc>
-    <lastmod>2026-11-29</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.85</priority>
-  </url>
-
-  <url>
-    <loc>https://www.womanoftaste.co.za/events/gastrobeats-cape-town-2027</loc>
-    <lastmod>2026-11-29</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.85</priority>
-  </url>
-
   <url>
     <loc>https://www.womanoftaste.co.za/events/absa-delicious-festival-2027</loc>
     <lastmod>2026-11-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
+    <image:image>
+      <image:loc>https://www.womanoftaste.co.za/images/events/festival-event.webp</image:loc>
+      <image:title>Absa Delicious Festival - Food, Music &amp; Culture | Woman of Taste</image:title>
+    </image:image>
   </url>
-
+  <url>
+    <loc>https://www.womanoftaste.co.za/events/cape-town</loc>
+    <lastmod>2026-04-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <image:image>
+      <image:loc>https://www.womanoftaste.co.za/opengraph.webp</image:loc>
+      <image:title>Past Events in Cape Town | Woman of Taste</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.womanoftaste.co.za/events/december-braai-farmhouse58-dec-2026</loc>
+    <lastmod>2026-04-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <image:image>
+      <image:loc>https://www.womanoftaste.co.za/images/events/december-braai-sunset.webp</image:loc>
+      <image:title>The December Braai - A Summer Gathering at Farmhouse 58 | Woman of Taste</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.womanoftaste.co.za/events/gastrobeats-cape-town-2027</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <image:image>
+      <image:loc>https://www.womanoftaste.co.za/images/events/food-festival-spread.webp</image:loc>
+      <image:title>GastroBeats Cape Town - Food, Music &amp; Community | Woman of Taste</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.womanoftaste.co.za/events/johannesburg</loc>
+    <lastmod>2026-04-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.92</priority>
+    <image:image>
+      <image:loc>https://www.womanoftaste.co.za/opengraph.webp</image:loc>
+      <image:title>Past Events in Johannesburg | Woman of Taste</image:title>
+    </image:image>
+  </url>
   <url>
     <loc>https://www.womanoftaste.co.za/events/knysna-oyster-festival-2027</loc>
     <lastmod>2026-11-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
+    <image:image>
+      <image:loc>https://www.womanoftaste.co.za/images/events/food-lovers.webp</image:loc>
+      <image:title>Knysna Oyster Festival - A Coastal Feast of Family Fun | Woman of Taste</image:title>
+    </image:image>
   </url>
-
+  <url>
+    <loc>https://www.womanoftaste.co.za/events/padkos-festival-2027</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <image:image>
+      <image:loc>https://www.womanoftaste.co.za/images/events/food-market-gathering.webp</image:loc>
+      <image:title>PADKOS Festival - A Self-Drive Food Journey | Woman of Taste</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.womanoftaste.co.za/events/pretoria</loc>
+    <lastmod>2026-04-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <image:image>
+      <image:loc>https://www.womanoftaste.co.za/opengraph.webp</image:loc>
+      <image:title>Past Events in Pretoria | Woman of Taste</image:title>
+    </image:image>
+  </url>
   <url>
     <loc>https://www.womanoftaste.co.za/events/standard-bank-winex-jhb-2027</loc>
     <lastmod>2026-11-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
+    <image:image>
+      <image:loc>https://www.womanoftaste.co.za/images/events/winex-wine.webp</image:loc>
+      <image:title>Standard Bank WineX - Sandton's Premier Wine Festival | Woman of Taste</image:title>
+    </image:image>
   </url>
-
   <url>
-    <loc>https://www.womanoftaste.co.za/events/restaurant-immersion-experience</loc>
+    <loc>https://www.womanoftaste.co.za/events/taste-of-cape-town-2026</loc>
     <lastmod>2026-11-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
+    <image:image>
+      <image:loc>https://www.womanoftaste.co.za/images/events/taste-cape-town.webp</image:loc>
+      <image:title>Taste of Cape Town - A Food Festival Weekend | Woman of Taste</image:title>
+    </image:image>
   </url>
-
   <url>
-    <loc>https://www.womanoftaste.co.za/events/wot-x-dinexp-sip-and-connect</loc>
-    <lastmod>2026-11-29</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.85</priority>
-  </url>
-
-<!-- EXPERIENCE CATEGORY PAGES -->
-
-  <url>
-    <loc>https://www.womanoftaste.co.za/experiences/private-dining</loc>
-    <lastmod>2026-04-07</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-
-  <url>
-    <loc>https://www.womanoftaste.co.za/experiences/wine-tasting</loc>
-    <lastmod>2026-04-07</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-
-  <url>
-    <loc>https://www.womanoftaste.co.za/experiences/networking</loc>
-    <lastmod>2026-04-07</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-
-  <url>
-    <loc>https://www.womanoftaste.co.za/experiences/lifestyle</loc>
-    <lastmod>2026-04-07</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-
-  <url>
-    <loc>https://www.womanoftaste.co.za/experiences/team-building</loc>
+    <loc>https://www.womanoftaste.co.za/experiences</loc>
     <lastmod>2026-11-28</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://www.womanoftaste.co.za/opengraph.webp</image:loc>
+      <image:title>Curated Experiences for Women | Woman of Taste</image:title>
+    </image:image>
   </url>
-
-  <url>
-    <loc>https://www.womanoftaste.co.za/experiences/sip-and-paint</loc>
-    <lastmod>2026-11-28</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-
-  <url>
-    <loc>https://www.womanoftaste.co.za/experiences/movie-screenings</loc>
-    <lastmod>2026-11-28</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-
-  <url>
-    <loc>https://www.womanoftaste.co.za/experiences/picnics</loc>
-    <lastmod>2026-11-28</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-
-  <url>
-    <loc>https://www.womanoftaste.co.za/experiences/high-tea-dining</loc>
-    <lastmod>2026-11-28</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-
   <url>
     <loc>https://www.womanoftaste.co.za/experiences/boutique-hotels</loc>
     <lastmod>2026-11-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://www.womanoftaste.co.za/images/exp-stays.webp</image:loc>
+      <image:title>Boutique Hotels &amp; Hidden Gem Stays in South Africa | Woman of Taste</image:title>
+    </image:image>
   </url>
-
-  <url>
-    <loc>https://www.womanoftaste.co.za/experiences/getaways</loc>
-    <lastmod>2026-11-28</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-
-<!-- EXPERIENCE PROVIDER PAGES -->
-
-  <url>
-    <loc>https://www.womanoftaste.co.za/experiences/sip-and-paint/the-creatory</loc>
-    <lastmod>2026-11-28</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-
-  <url>
-    <loc>https://www.womanoftaste.co.za/experiences/sip-and-paint/artwave</loc>
-    <lastmod>2026-11-28</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-
-  <url>
-    <loc>https://www.womanoftaste.co.za/experiences/sip-and-paint/canvas-and-cabernet-events</loc>
-    <lastmod>2026-11-28</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-
-  <url>
-    <loc>https://www.womanoftaste.co.za/experiences/sip-and-paint/crafted-clay</loc>
-    <lastmod>2026-11-28</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-
-  <url>
-    <loc>https://www.womanoftaste.co.za/experiences/sip-and-paint/art-in-the-garden</loc>
-    <lastmod>2026-11-28</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-
-  <url>
-    <loc>https://www.womanoftaste.co.za/experiences/sip-and-paint/the-studio-za</loc>
-    <lastmod>2026-11-28</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-
-  <url>
-    <loc>https://www.womanoftaste.co.za/experiences/sip-and-paint/clay-cafe</loc>
-    <lastmod>2026-11-28</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-
-  <url>
-    <loc>https://www.womanoftaste.co.za/experiences/picnics/boschendal-werf-picnics</loc>
-    <lastmod>2026-11-28</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-
-  <url>
-    <loc>https://www.womanoftaste.co.za/experiences/picnics/cape-point-vineyards-picnics</loc>
-    <lastmod>2026-11-28</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-
-  <url>
-    <loc>https://www.womanoftaste.co.za/experiences/team-building/total-ninja-team-building</loc>
-    <lastmod>2026-11-28</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-
-  <url>
-    <loc>https://www.womanoftaste.co.za/experiences/high-tea-dining/buitengeluk-venue</loc>
-    <lastmod>2026-11-28</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-
-  <url>
-    <loc>https://www.womanoftaste.co.za/experiences/high-tea-dining/fairlawns-tea-in-the-woods</loc>
-    <lastmod>2026-11-28</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-
-  <url>
-    <loc>https://www.womanoftaste.co.za/experiences/high-tea-dining/palazzo-high-tea-medeo</loc>
-    <lastmod>2026-11-28</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-
-  <url>
-    <loc>https://www.womanoftaste.co.za/experiences/high-tea-dining/mount-nelson-afternoon-tea</loc>
-    <lastmod>2026-11-28</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-
-  <url>
-    <loc>https://www.womanoftaste.co.za/experiences/high-tea-dining/cape-grace-afternoon-tea</loc>
-    <lastmod>2026-11-28</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-
-  <url>
-    <loc>https://www.womanoftaste.co.za/experiences/high-tea-dining/twelve-apostles-tea-by-the-sea</loc>
-    <lastmod>2026-11-28</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-
-  <url>
-    <loc>https://www.womanoftaste.co.za/experiences/high-tea-dining/lanzerac-afternoon-tea</loc>
-    <lastmod>2026-11-28</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-
-  <url>
-    <loc>https://www.womanoftaste.co.za/experiences/high-tea-dining/castello-di-monte-high-tea</loc>
-    <lastmod>2026-11-28</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-
-  <url>
-    <loc>https://www.womanoftaste.co.za/experiences/high-tea-dining/carnelian-at-the-rock</loc>
-    <lastmod>2026-11-28</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-
-  <url>
-    <loc>https://www.womanoftaste.co.za/experiences/movie-screenings/egrek-cinema</loc>
-    <lastmod>2026-11-28</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-
-  <url>
-    <loc>https://www.womanoftaste.co.za/experiences/movie-screenings/the-bioscope</loc>
-    <lastmod>2026-11-28</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-
-  <url>
-    <loc>https://www.womanoftaste.co.za/experiences/movie-screenings/ster-kinekor-private-screenings</loc>
-    <lastmod>2026-11-28</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-
-  <url>
-    <loc>https://www.womanoftaste.co.za/experiences/movie-screenings/pepperclub-odeon-cinema</loc>
-    <lastmod>2026-11-28</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-
-  <url>
-    <loc>https://www.womanoftaste.co.za/experiences/movie-screenings/the-galileo-private-rentals</loc>
-    <lastmod>2026-11-28</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-
-  <url>
-    <loc>https://www.womanoftaste.co.za/experiences/movie-screenings/movie-night</loc>
-    <lastmod>2026-11-28</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-
-  <url>
-    <loc>https://www.womanoftaste.co.za/experiences/movie-screenings/the-labia-theatre</loc>
-    <lastmod>2026-11-28</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-
-  <url>
-    <loc>https://www.womanoftaste.co.za/experiences/movie-screenings/bright-night-cinema</loc>
-    <lastmod>2026-11-28</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-
-  <url>
-    <loc>https://www.womanoftaste.co.za/experiences/wine-tasting/delaire-graff-wine-lounge</loc>
-    <lastmod>2026-11-28</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-
-  <url>
-    <loc>https://www.womanoftaste.co.za/experiences/wine-tasting/spier-wine-tasting</loc>
-    <lastmod>2026-11-28</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-
-  <url>
-    <loc>https://www.womanoftaste.co.za/experiences/wine-tasting/lanzerac-tasting-room</loc>
-    <lastmod>2026-11-28</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-
-  <url>
-    <loc>https://www.womanoftaste.co.za/experiences/wine-tasting/abingdon-wine-estate</loc>
-    <lastmod>2026-11-28</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-
-  <url>
-    <loc>https://www.womanoftaste.co.za/experiences/wine-tasting/eighteen13-tastings</loc>
-    <lastmod>2026-11-28</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-
   <url>
     <loc>https://www.womanoftaste.co.za/experiences/boutique-hotels/angala-boutique-hotel</loc>
     <lastmod>2026-11-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
+    <image:image>
+      <image:loc>https://www.angala.co.za/wp-content/uploads/2025/02/angala-our-rooms.jpg</image:loc>
+      <image:title>Angala Boutique Hotel: Hidden-Gem Stay between Franschhoek and Paarl | Woman of Taste</image:title>
+    </image:image>
   </url>
-
-  <url>
-    <loc>https://www.womanoftaste.co.za/experiences/boutique-hotels/sanctuary-mandela</loc>
-    <lastmod>2026-11-28</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-
   <url>
     <loc>https://www.womanoftaste.co.za/experiences/boutique-hotels/pablo-house</loc>
     <lastmod>2026-11-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
+    <image:image>
+      <image:loc>https://pablohouse.co.za/wp-content/uploads/2026/11/Screenshot-2026-11-06-at-12.40.52.png</image:loc>
+      <image:title>Pablo House: Boutique Art Hotel in Melville, Johannesburg | Woman of Taste</image:title>
+    </image:image>
   </url>
-
-<!-- RESTAURANT AND PLACE PAGES -->
-
   <url>
-    <loc>https://www.womanoftaste.co.za/restaurants/farmhouse-58-muldersdrift</loc>
+    <loc>https://www.womanoftaste.co.za/experiences/boutique-hotels/sanctuary-mandela</loc>
+    <lastmod>2026-11-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <image:image>
+      <image:loc>https://sanctuarymandela.com/wp-content/uploads/2021/12/Header_Home-1.jpg</image:loc>
+      <image:title>Sanctuary Mandela: Nine-Room Boutique Stay in Houghton, Johannesburg | Woman of Taste</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.womanoftaste.co.za/experiences/getaways</loc>
+    <lastmod>2026-11-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://www.womanoftaste.co.za/images/exp-wellness.webp</image:loc>
+      <image:title>Girls' Getaways in South Africa | Woman of Taste</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.womanoftaste.co.za/experiences/high-tea-dining</loc>
+    <lastmod>2026-11-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://www.womanoftaste.co.za/images/wot-moment-1.webp</image:loc>
+      <image:title>High Tea &amp; Dining Experiences in Johannesburg | Woman of Taste</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.womanoftaste.co.za/experiences/high-tea-dining/buitengeluk-venue</loc>
+    <lastmod>2026-11-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <image:image>
+      <image:loc>https://buitengeluk.co.za/wp-content/uploads/2017/03/Panorama-2-1-1.jpg</image:loc>
+      <image:title>Buitengeluk Venue: Garden High Tea in Fourways, Johannesburg | Woman of Taste</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.womanoftaste.co.za/experiences/high-tea-dining/cape-grace-afternoon-tea</loc>
+    <lastmod>2026-11-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <image:image>
+      <image:loc>https://dq5r178u4t83b.cloudfront.net/wp-content/uploads/sites/200/2024/09/23102142/SECOND-BANNER-min.jpg</image:loc>
+      <image:title>Cape Grace Afternoon Tea at Heirloom: V&amp;A Waterfront High Tea | Woman of Taste</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.womanoftaste.co.za/experiences/high-tea-dining/carnelian-at-the-rock</loc>
+    <lastmod>2026-11-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <image:image>
+      <image:loc>https://static.wixstatic.com/media/c45903_c1de4ac0feb44a16931887d3e61ce9a6~mv2.jpg/v1/fill/w_1600,h_1067,al_c,q_85,enc_auto/c45903_c1de4ac0feb44a16931887d3e61ce9a6~mv2.jpg</image:loc>
+      <image:title>Carnelian at The Rock: Private Dining in Sandton | Woman of Taste</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.womanoftaste.co.za/experiences/high-tea-dining/castello-di-monte-high-tea</loc>
+    <lastmod>2026-11-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <image:image>
+      <image:loc>https://castello.co.za/wp-content/uploads/2021/05/Castello-feb-106.jpg</image:loc>
+      <image:title>Castello di Monte High Tea: Sparkling Tea in Pretoria | Woman of Taste</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.womanoftaste.co.za/experiences/high-tea-dining/fairlawns-tea-in-the-woods</loc>
+    <lastmod>2026-11-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <image:image>
+      <image:loc>https://fairlawns.co.za/wp-content/uploads/2025/05/Fairlawns-Boutique-Hotel-Tea-am.jpg</image:loc>
+      <image:title>Tea in the Woods at Fairlawns: High Tea in Sandton | Woman of Taste</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.womanoftaste.co.za/experiences/high-tea-dining/lanzerac-afternoon-tea</loc>
+    <lastmod>2026-11-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <image:image>
+      <image:loc>https://lanzerac.co.za/wp-content/uploads/2026/10/Afternoon_tea_4.jpg</image:loc>
+      <image:title>Lanzerac Afternoon Tea: Chandelier Tea in Stellenbosch | Woman of Taste</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.womanoftaste.co.za/experiences/high-tea-dining/mount-nelson-afternoon-tea</loc>
+    <lastmod>2026-11-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <image:image>
+      <image:loc>https://img.belmond.com/f_auto/t_2580x1299/photos/CDC/cdc-cam-legend10.jpg</image:loc>
+      <image:title>Mount Nelson Afternoon Tea: Book Cape Town's Iconic Tea | Woman of Taste</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.womanoftaste.co.za/experiences/high-tea-dining/palazzo-high-tea-medeo</loc>
+    <lastmod>2026-11-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <image:image>
+      <image:loc>https://zb2g8qspmxpc-u2909.pressidiumcdn.com/wp-content/uploads/2022/09/The-Palazzo-Hotel_High-Tea.jpg</image:loc>
+      <image:title>High Tea at Medeo, The Palazzo Hotel, Fourways | Woman of Taste</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.womanoftaste.co.za/experiences/high-tea-dining/twelve-apostles-tea-by-the-sea</loc>
+    <lastmod>2026-11-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <image:image>
+      <image:loc>https://prod-media.redcarnationhotels.com/media/zmgmtd0r/the-twelve-apostles-afternoon-tea-the-leopard-bar-8.jpg</image:loc>
+      <image:title>Tea by the Sea at Twelve Apostles: High Tea in Camps Bay | Woman of Taste</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.womanoftaste.co.za/experiences/lifestyle</loc>
     <lastmod>2026-04-07</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://www.womanoftaste.co.za/opengraph.webp</image:loc>
+      <image:title>Lifestyle Experiences South Africa | Woman of Taste</image:title>
+    </image:image>
   </url>
-
   <url>
-    <loc>https://www.womanoftaste.co.za/restaurants/marble-rosebank-johannesburg</loc>
+    <loc>https://www.womanoftaste.co.za/experiences/movie-screenings</loc>
+    <lastmod>2026-11-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://www.womanoftaste.co.za/images/exp-screenings.webp</image:loc>
+      <image:title>Private Movie Screenings in Johannesburg | Woman of Taste</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.womanoftaste.co.za/experiences/movie-screenings/bright-night-cinema</loc>
+    <lastmod>2026-11-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <image:image>
+      <image:loc>https://brightnightcinema.co.za/wp-content/uploads/2023/01/IMG-20230118-WA0005-1024x768.jpg</image:loc>
+      <image:title>Bright Night Cinema: Private Outdoor Movie Nights in Johannesburg and Cape Town | Woman of Taste</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.womanoftaste.co.za/experiences/movie-screenings/egrek-cinema</loc>
+    <lastmod>2026-11-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <image:image>
+      <image:loc>https://egrek.co.za/wp-content/uploads/2019/04/Egrek-Professional-3.jpg</image:loc>
+      <image:title>Egrek Cinema: Private Movie Screenings in Parkhurst, Johannesburg | Woman of Taste</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.womanoftaste.co.za/experiences/movie-screenings/movie-night</loc>
+    <lastmod>2026-11-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <image:image>
+      <image:loc>https://www.movienight.co.za/images/h2c-1064x263.jpg</image:loc>
+      <image:title>Movie Night: Private Outdoor Cinema Hire in Johannesburg and Pretoria | Woman of Taste</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.womanoftaste.co.za/experiences/movie-screenings/pepperclub-odeon-cinema</loc>
+    <lastmod>2026-11-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <image:image>
+      <image:loc>https://image-tc.galaxy.tf/wijpeg-bzzsafkeqda7f3rpm8dp72lz9/2_wide.jpg?crop=0%2C1%2C1058%2C595</image:loc>
+      <image:title>Pepperclub Odeon Cinema: Private Screenings in Cape Town | Woman of Taste</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.womanoftaste.co.za/experiences/movie-screenings/ster-kinekor-private-screenings</loc>
+    <lastmod>2026-11-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <image:image>
+      <image:loc>https://images.filmgrail.com/1729668757262-red-carpet_0.webp?optimizer=image&amp;width=1200</image:loc>
+      <image:title>Ster-Kinekor Private Screenings: Book a Cinema for Your Group | Woman of Taste</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.womanoftaste.co.za/experiences/movie-screenings/the-bioscope</loc>
+    <lastmod>2026-11-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <image:image>
+      <image:loc>https://www.thebioscope.co.za/wp-content/uploads/2022/07/cropped-The-Bioscope-seats-looking-to-the-back-from-side-Jan-2021-4.jpg</image:loc>
+      <image:title>The Bioscope: Private Couples Screenings and Cinema Hire in Johannesburg | Woman of Taste</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.womanoftaste.co.za/experiences/movie-screenings/the-galileo-private-rentals</loc>
+    <lastmod>2026-11-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <image:image>
+      <image:loc>https://thegalileo.co.za/wp-content/uploads/2019/07/nederburg-the-galileo-2-scaled.jpg</image:loc>
+      <image:title>The Galileo Private Rentals: Open-Air Movie Nights in Cape Town | Woman of Taste</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.womanoftaste.co.za/experiences/movie-screenings/the-labia-theatre</loc>
+    <lastmod>2026-11-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <image:image>
+      <image:loc>https://www.thelabia.co.za/images/photos/screen%201%20chairs.jpg</image:loc>
+      <image:title>The Labia Theatre: Private Screenings in Cape Town | Woman of Taste</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.womanoftaste.co.za/experiences/networking</loc>
     <lastmod>2026-04-07</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://www.womanoftaste.co.za/opengraph.webp</image:loc>
+      <image:title>Women's Networking Events South Africa | Woman of Taste</image:title>
+    </image:image>
   </url>
-
   <url>
-    <loc>https://www.womanoftaste.co.za/restaurants/bounce-fourways</loc>
+    <loc>https://www.womanoftaste.co.za/experiences/picnics</loc>
     <lastmod>2026-11-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://www.womanoftaste.co.za/images/exp-braai.webp</image:loc>
+      <image:title>Styled Picnics in Johannesburg | Woman of Taste</image:title>
+    </image:image>
   </url>
-
   <url>
-    <loc>https://www.womanoftaste.co.za/restaurants/san-deck-sandton-city</loc>
+    <loc>https://www.womanoftaste.co.za/experiences/picnics/boschendal-werf-picnics</loc>
     <lastmod>2026-11-28</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.6</priority>
+    <image:image>
+      <image:loc>https://boschendal.com/wp-content/uploads/2022/09/127Media_Boschendal_Picnic18.jpg</image:loc>
+      <image:title>Boschendal Werf Picnics: Book a Cape Winelands Picnic | Woman of Taste</image:title>
+    </image:image>
   </url>
-
   <url>
-    <loc>https://www.womanoftaste.co.za/restaurants/the-test-bakery-braamfontein</loc>
+    <loc>https://www.womanoftaste.co.za/experiences/picnics/cape-point-vineyards-picnics</loc>
+    <lastmod>2026-11-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <image:image>
+      <image:loc>https://cpv.co.za/wp-content/uploads/2025/11/Vineyard-Picnic-copy.avif</image:loc>
+      <image:title>Cape Point Vineyards Picnics: Book a Noordhoek Picnic | Woman of Taste</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.womanoftaste.co.za/experiences/private-dining</loc>
     <lastmod>2026-04-07</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://www.womanoftaste.co.za/opengraph.webp</image:loc>
+      <image:title>Private Dining Experiences South Africa | Woman of Taste</image:title>
+    </image:image>
   </url>
-
   <url>
-    <loc>https://www.womanoftaste.co.za/restaurants/egrek-cinema-parkhurst</loc>
+    <loc>https://www.womanoftaste.co.za/experiences/sip-and-paint</loc>
+    <lastmod>2026-11-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://www.womanoftaste.co.za/images/exp-12.webp</image:loc>
+      <image:title>Sip and Paint in Johannesburg | Woman of Taste</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.womanoftaste.co.za/experiences/sip-and-paint/art-in-the-garden</loc>
+    <lastmod>2026-11-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <image:image>
+      <image:loc>https://cdn.shopify.com/s/files/1/0705/0992/0509/files/Picnic.jpg?v=1742896509&amp;width=1200</image:loc>
+      <image:title>Art in the Garden: Sip and Paint and Picnic and Paint in Pretoria | Woman of Taste</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.womanoftaste.co.za/experiences/sip-and-paint/artwave</loc>
+    <lastmod>2026-11-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <image:image>
+      <image:loc>https://studioartwave.com/wp-content/uploads/2025/05/IMG_1128-scaled.jpg</image:loc>
+      <image:title>Artwave: Art Cafe, Paint and Sip and Team Building in Johannesburg | Woman of Taste</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.womanoftaste.co.za/experiences/sip-and-paint/canvas-and-cabernet-events</loc>
+    <lastmod>2026-11-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <image:image>
+      <image:loc>https://canvasevents.co.za/wp-content/uploads/2024/11/cropped-IMG-20241010-WA0016.jpg</image:loc>
+      <image:title>Canvas and Cabernet: Mobile Paint and Sip in Johannesburg | Woman of Taste</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.womanoftaste.co.za/experiences/sip-and-paint/clay-cafe</loc>
+    <lastmod>2026-11-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <image:image>
+      <image:loc>https://claycafe.co.za/wp-content/uploads/photo-gallery/August/IMG_2654.jpg?bwg=1738742805</image:loc>
+      <image:title>Clay Café: Pottery Painting and Team Building in Cape Town | Woman of Taste</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.womanoftaste.co.za/experiences/sip-and-paint/crafted-clay</loc>
+    <lastmod>2026-11-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <image:image>
+      <image:loc>https://craftedclay.co.za/wp-content/uploads/site-2026/2026/11/crafted-clay-lakefield-branch-1024x768.jpg</image:loc>
+      <image:title>Crafted Clay: Private Pottery and Team Building near Johannesburg | Woman of Taste</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.womanoftaste.co.za/experiences/sip-and-paint/the-creatory</loc>
+    <lastmod>2026-11-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <image:image>
+      <image:loc>https://static.wixstatic.com/media/125c64_19490cf34974493b8b441c8f68f4a706~mv2.jpg/v1/fill/w_1600,h_1000,al_c,q_80,enc_auto/the-creatory-studio.jpg</image:loc>
+      <image:title>The Creatory: Sip and Paint and Team Building in Johannesburg | Woman of Taste</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.womanoftaste.co.za/experiences/sip-and-paint/the-studio-za</loc>
+    <lastmod>2026-11-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <image:image>
+      <image:loc>https://thestudioza.co.za/wp-content/uploads/2024/07/Adult-Pottery.jpeg</image:loc>
+      <image:title>Canvas, Clay &amp; Rosé at The Studio: Cape Town Paint and Pottery | Woman of Taste</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.womanoftaste.co.za/experiences/team-building</loc>
+    <lastmod>2026-11-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://images.unsplash.com/photo-1544928147-79a2dbc1f389?w=1600&amp;h=1000&amp;fit=crop&amp;crop=focalpoint&amp;fp-y=0.5&amp;q=80&amp;fm=webp</image:loc>
+      <image:title>Team Building Ideas in Johannesburg | Woman of Taste</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.womanoftaste.co.za/experiences/team-building/total-ninja-team-building</loc>
+    <lastmod>2026-11-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <image:image>
+      <image:loc>https://totalninja.co.za/wp-content/uploads/2024/08/NM_230804_TotalNinja_3192-1.jpg</image:loc>
+      <image:title>Total Ninja Team Building in Centurion, Johannesburg and Cape Town | Woman of Taste</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.womanoftaste.co.za/experiences/wine-tasting</loc>
     <lastmod>2026-04-07</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://www.womanoftaste.co.za/opengraph.webp</image:loc>
+      <image:title>Wine Tasting Events South Africa | Woman of Taste</image:title>
+    </image:image>
   </url>
-
   <url>
-    <loc>https://www.womanoftaste.co.za/restaurants/northriding-ice-rink</loc>
+    <loc>https://www.womanoftaste.co.za/experiences/wine-tasting/abingdon-wine-estate</loc>
     <lastmod>2026-11-28</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.6</priority>
+    <image:image>
+      <image:loc>https://www.abingdonestate.co.za/wp-content/uploads/2026/06/16bc0968-913b-409f-bda5-95bcac0ae4b4.jpg</image:loc>
+      <image:title>Abingdon Wine Estate: Tastings in the KZN Midlands | Woman of Taste</image:title>
+    </image:image>
   </url>
-
   <url>
-    <loc>https://www.womanoftaste.co.za/restaurants/whispering-pines-magaliesburg</loc>
+    <loc>https://www.womanoftaste.co.za/experiences/wine-tasting/delaire-graff-wine-lounge</loc>
     <lastmod>2026-11-28</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.6</priority>
+    <image:image>
+      <image:loc>https://www.delaire.co.za/wp-content/uploads/Delaire_Graff_Wine-Lounge-refurbishment_10-1800x1200.jpg</image:loc>
+      <image:title>Delaire Graff Wine Lounge: Tutored Tastings near Stellenbosch | Woman of Taste</image:title>
+    </image:image>
   </url>
-
   <url>
-    <loc>https://www.womanoftaste.co.za/restaurants/the-tasting-room-johannesburg</loc>
+    <loc>https://www.womanoftaste.co.za/experiences/wine-tasting/eighteen13-tastings</loc>
     <lastmod>2026-11-28</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.6</priority>
+    <image:image>
+      <image:loc>https://static.wixstatic.com/media/216e23_a5db79fffc0947c38a3eeb3bf9078504~mv2.jpg/v1/fill/w_900,h_600,al_c,q_80/216e23_a5db79fffc0947c38a3eeb3bf9078504~mv2.jpg</image:loc>
+      <image:title>Eighteen13 Wine Tastings in Johannesburg | Woman of Taste</image:title>
+    </image:image>
   </url>
-
   <url>
-    <loc>https://www.womanoftaste.co.za/restaurants/dos-manos-melville</loc>
-    <lastmod>2026-04-07</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-
-  <url>
-    <loc>https://www.womanoftaste.co.za/restaurants/haarties-restaurant-hartbeespoort-dam</loc>
+    <loc>https://www.womanoftaste.co.za/experiences/wine-tasting/lanzerac-tasting-room</loc>
     <lastmod>2026-11-28</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.6</priority>
+    <image:image>
+      <image:loc>https://lanzerac.co.za/wp-content/uploads/2026/05/LZ_TASTINGROOM_1_window_3x2.jpg</image:loc>
+      <image:title>Lanzerac Tasting Room: Wine and Chocolate Tastings in Stellenbosch | Woman of Taste</image:title>
+    </image:image>
   </url>
-
   <url>
-    <loc>https://www.womanoftaste.co.za/restaurants/chunky-chow-sandton</loc>
+    <loc>https://www.womanoftaste.co.za/experiences/wine-tasting/spier-wine-tasting</loc>
     <lastmod>2026-11-28</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.6</priority>
+    <image:image>
+      <image:loc>https://www.spier.co.za/wp-content/uploads/2025/01/Spier-Tasting-Room-Chandelier-people-AP-2-1-1-1024x571.jpg</image:loc>
+      <image:title>Spier Wine Farm Tasting: Guided Tastings and Blending near Stellenbosch | Woman of Taste</image:title>
+    </image:image>
   </url>
-
   <url>
-    <loc>https://www.womanoftaste.co.za/restaurants/nineteen-on-fourth-parkhurst</loc>
-    <lastmod>2026-04-07</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-
-  <url>
-    <loc>https://www.womanoftaste.co.za/restaurants/the-potato-shed-waterfall</loc>
-    <lastmod>2026-04-07</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-
-  <url>
-    <loc>https://www.womanoftaste.co.za/restaurants/saint-sandton</loc>
-    <lastmod>2026-04-07</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-
-  <url>
-    <loc>https://www.womanoftaste.co.za/restaurants/club-como-morningside</loc>
+    <loc>https://www.womanoftaste.co.za/explore</loc>
     <lastmod>2026-11-28</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://www.womanoftaste.co.za/opengraph.webp</image:loc>
+      <image:title>Explore Restaurants &amp; Places | Woman of Taste</image:title>
+    </image:image>
   </url>
-
   <url>
-    <loc>https://www.womanoftaste.co.za/restaurants/artistry-sandton</loc>
-    <lastmod>2026-04-07</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <loc>https://www.womanoftaste.co.za/journal</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://www.womanoftaste.co.za/opengraph.webp</image:loc>
+      <image:title>The Journal | Woman of Taste</image:title>
+    </image:image>
   </url>
-
   <url>
-    <loc>https://www.womanoftaste.co.za/restaurants/nomad-fourways</loc>
-    <lastmod>2026-04-07</lastmod>
+    <loc>https://www.womanoftaste.co.za/journal/best-womens-events-south-africa-2026</loc>
+    <lastmod>2026-03-15</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.75</priority>
+    <image:image>
+      <image:loc>https://www.womanoftaste.co.za/images/wot-services-hero.webp</image:loc>
+      <image:title>The Best Women's Events in South Africa to Attend in 2026 | Woman of Taste</image:title>
+    </image:image>
   </url>
-
-  <url>
-    <loc>https://www.womanoftaste.co.za/restaurants/ethos-rosebank</loc>
-    <lastmod>2026-04-07</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-
-  <url>
-    <loc>https://www.womanoftaste.co.za/restaurants/the-station-parkhurst</loc>
-    <lastmod>2026-11-28</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-
-  <url>
-    <loc>https://www.womanoftaste.co.za/restaurants/luna-lusa-kyalami</loc>
-    <lastmod>2026-11-28</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-
-  <url>
-    <loc>https://www.womanoftaste.co.za/restaurants/lupa-osteria-fourways</loc>
-    <lastmod>2026-11-28</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-
-  <url>
-    <loc>https://www.womanoftaste.co.za/restaurants/bootlegger-blueberry-square</loc>
-    <lastmod>2026-11-28</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-
-  <url>
-    <loc>https://www.womanoftaste.co.za/restaurants/the-tasting-room-pretoria</loc>
-    <lastmod>2026-11-28</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-
-  <url>
-    <loc>https://www.womanoftaste.co.za/restaurants/gaucho-linden</loc>
-    <lastmod>2026-11-28</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-
-  <url>
-    <loc>https://www.womanoftaste.co.za/restaurants/life-grand-cafe-waterfall</loc>
-    <lastmod>2026-04-07</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-
-  <url>
-    <loc>https://www.womanoftaste.co.za/restaurants/sakhumzi-soweto</loc>
-    <lastmod>2026-11-28</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-
-  <url>
-    <loc>https://www.womanoftaste.co.za/restaurants/six-cocktail-melville</loc>
-    <lastmod>2026-11-28</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-
-  <url>
-    <loc>https://www.womanoftaste.co.za/restaurants/olmo-hyde-park</loc>
-    <lastmod>2026-11-28</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-
-  <url>
-    <loc>https://www.womanoftaste.co.za/restaurants/plus-258-a-taste-of-mozambique-fourways</loc>
-    <lastmod>2026-11-28</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-
-  <url>
-    <loc>https://www.womanoftaste.co.za/restaurants/mythos-fourways</loc>
-    <lastmod>2026-11-28</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-
-  <url>
-    <loc>https://www.womanoftaste.co.za/restaurants/nice-on-4th-parkhurst</loc>
-    <lastmod>2026-11-28</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-
-  <url>
-    <loc>https://www.womanoftaste.co.za/restaurants/sinn-sandton</loc>
-    <lastmod>2026-11-28</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-
-  <url>
-    <loc>https://www.womanoftaste.co.za/restaurants/tonys-cake-boss-patisserie-northgate</loc>
-    <lastmod>2026-11-28</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-
-  <url>
-    <loc>https://www.womanoftaste.co.za/restaurants/doppio-zero-greenside</loc>
-    <lastmod>2026-11-28</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-
-  <url>
-    <loc>https://www.womanoftaste.co.za/restaurants/the-ladder-cape-town</loc>
-    <lastmod>2026-11-28</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-
-  <url>
-    <loc>https://www.womanoftaste.co.za/restaurants/proud-mary-rosebank</loc>
-    <lastmod>2026-11-28</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-
-  <url>
-    <loc>https://www.womanoftaste.co.za/restaurants/on-the-bone-steakhouse-fourways</loc>
-    <lastmod>2026-11-28</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-
-  <url>
-    <loc>https://www.womanoftaste.co.za/restaurants/turn-and-tender-waterfall</loc>
-    <lastmod>2026-11-28</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-
-  <url>
-    <loc>https://www.womanoftaste.co.za/restaurants/tang-sandton</loc>
-    <lastmod>2026-11-28</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-
-  <url>
-    <loc>https://www.womanoftaste.co.za/restaurants/njam-linden</loc>
-    <lastmod>2026-11-28</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-
-  <url>
-    <loc>https://www.womanoftaste.co.za/restaurants/sonny-and-irene-sea-point</loc>
-    <lastmod>2026-11-28</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-
-  <url>
-    <loc>https://www.womanoftaste.co.za/restaurants/taste-of-china-rivonia</loc>
-    <lastmod>2026-11-28</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-
-  <url>
-    <loc>https://www.womanoftaste.co.za/restaurants/salvation-cafe-milpark</loc>
-    <lastmod>2026-11-28</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-
-  <url>
-    <loc>https://www.womanoftaste.co.za/restaurants/fortune-kitchen-johannesburg</loc>
-    <lastmod>2026-11-28</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-
-  <url>
-    <loc>https://www.womanoftaste.co.za/restaurants/math-waterfall</loc>
-    <lastmod>2026-11-28</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-
-  <url>
-    <loc>https://www.womanoftaste.co.za/restaurants/mama-samba-rosebank</loc>
-    <lastmod>2026-11-28</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-
-  <url>
-    <loc>https://www.womanoftaste.co.za/restaurants/olives-and-plates-hyde-park</loc>
-    <lastmod>2026-11-28</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-
-<!-- JOURNAL POSTS -->
-
   <url>
     <loc>https://www.womanoftaste.co.za/journal/celebrating-a-landmark-year</loc>
     <lastmod>2026-11-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
     <image:image>
-      <image:loc>https://www.womanoftaste.co.za/images/wot-landmark-award-cover.jpeg</image:loc>
-      <image:title>Celebrating a Landmark Year</image:title>
+      <image:loc>https://www.womanoftaste.co.za/images/wot-landmark-award-cover.webp</image:loc>
+      <image:title>Celebrating a Landmark Year: Growth, Visionary Partnerships, and National Recognition | Woman of Taste</image:title>
     </image:image>
   </url>
-
-  <url>
-    <loc>https://www.womanoftaste.co.za/journal/things-to-do-in-johannesburg-december-2026</loc>
-    <lastmod>2026-11-28</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.75</priority>
-  </url>
-
-  <url>
-    <loc>https://www.womanoftaste.co.za/journal/devil-wears-prada-ii-private-screening-johannesburg</loc>
-    <lastmod>2026-03-21</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.75</priority>
-  </url>
-
-  <url>
-    <loc>https://www.womanoftaste.co.za/journal/what-taste-really-means-in-a-noisy-world</loc>
-    <lastmod>2026-03-10</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.75</priority>
-  </url>
-
-  <url>
-    <loc>https://www.womanoftaste.co.za/journal/the-modern-elegant-womans-table</loc>
-    <lastmod>2026-03-03</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.75</priority>
-  </url>
-
-  <url>
-    <loc>https://www.womanoftaste.co.za/journal/soft-power-and-the-art-of-presence</loc>
-    <lastmod>2026-02-24</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.75</priority>
-  </url>
-
-  <url>
-    <loc>https://www.womanoftaste.co.za/journal/the-restaurant-experience-economy</loc>
-    <lastmod>2026-02-17</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.75</priority>
-  </url>
-
-  <url>
-    <loc>https://www.womanoftaste.co.za/journal/the-art-of-entering-a-room</loc>
-    <lastmod>2026-02-10</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.75</priority>
-  </url>
-
   <url>
     <loc>https://www.womanoftaste.co.za/journal/curating-the-dining-experience</loc>
     <lastmod>2026-02-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
+    <image:image>
+      <image:loc>https://www.womanoftaste.co.za/images/events/food-festival-spread.webp</image:loc>
+      <image:title>Curating the Dining Experience: A Guide to Eating with Intention | Woman of Taste</image:title>
+    </image:image>
   </url>
-
   <url>
-    <loc>https://www.womanoftaste.co.za/journal/things-to-do-this-weekend-johannesburg</loc>
-    <lastmod>2026-03-18</lastmod>
+    <loc>https://www.womanoftaste.co.za/journal/devil-wears-prada-ii-private-screening-johannesburg</loc>
+    <lastmod>2026-03-21</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
+    <image:image>
+      <image:loc>https://www.womanoftaste.co.za/images/exp-screenings.webp</image:loc>
+      <image:title>The Devil Wears Prada II Is Coming  -  And We're Hosting a Private Screening in Johannesburg | Woman of Taste</image:title>
+    </image:image>
   </url>
-
-  <url>
-    <loc>https://www.womanoftaste.co.za/journal/best-womens-events-south-africa-2026</loc>
-    <lastmod>2026-03-15</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.75</priority>
-  </url>
-
-  <url>
-    <loc>https://www.womanoftaste.co.za/journal/unique-experiences-cape-town-women</loc>
-    <lastmod>2026-03-12</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.75</priority>
-  </url>
-
-  <url>
-    <loc>https://www.womanoftaste.co.za/journal/private-dining-experiences-johannesburg-guide</loc>
-    <lastmod>2026-03-08</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.75</priority>
-  </url>
-
-  <url>
-    <loc>https://www.womanoftaste.co.za/journal/womens-networking-events-that-feel-premium</loc>
-    <lastmod>2026-03-05</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.75</priority>
-  </url>
-
-  <url>
-    <loc>https://www.womanoftaste.co.za/journal/rise-of-curated-experiences-women-south-africa</loc>
-    <lastmod>2026-03-01</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.75</priority>
-  </url>
-
   <url>
     <loc>https://www.womanoftaste.co.za/journal/how-to-choose-lifestyle-event-worth-your-time</loc>
     <lastmod>2026-02-25</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
+    <image:image>
+      <image:loc>https://www.womanoftaste.co.za/images/exp-11.webp</image:loc>
+      <image:title>How to Choose a Lifestyle Event Worth Your Time | Woman of Taste</image:title>
+    </image:image>
   </url>
-
   <url>
-    <loc>https://www.womanoftaste.co.za/journal/what-to-wear-premium-womens-event</loc>
-    <lastmod>2026-02-20</lastmod>
+    <loc>https://www.womanoftaste.co.za/journal/private-dining-experiences-johannesburg-guide</loc>
+    <lastmod>2026-03-08</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
+    <image:image>
+      <image:loc>https://www.womanoftaste.co.za/images/wot-moment-1.webp</image:loc>
+      <image:title>Private Dining Experiences in Johannesburg: A Guide for the Discerning Woman | Woman of Taste</image:title>
+    </image:image>
   </url>
-
   <url>
-    <loc>https://www.womanoftaste.co.za/journal/winter-events-johannesburg-2026</loc>
-    <lastmod>2026-02-15</lastmod>
+    <loc>https://www.womanoftaste.co.za/journal/rise-of-curated-experiences-women-south-africa</loc>
+    <lastmod>2026-03-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
+    <image:image>
+      <image:loc>https://www.womanoftaste.co.za/images/exp-12.webp</image:loc>
+      <image:title>The Rise of Curated Experiences for Women in South Africa | Woman of Taste</image:title>
+    </image:image>
   </url>
-
   <url>
     <loc>https://www.womanoftaste.co.za/journal/social-events-women-south-africa-2026</loc>
     <lastmod>2026-02-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
+    <image:image>
+      <image:loc>https://www.womanoftaste.co.za/images/events/wine-food-festival.webp</image:loc>
+      <image:title>The Best Social Events for Women in South Africa in 2026 | Woman of Taste</image:title>
+    </image:image>
   </url>
-
-<!-- SERVICE PAGES -->
-
+  <url>
+    <loc>https://www.womanoftaste.co.za/journal/soft-power-and-the-art-of-presence</loc>
+    <lastmod>2026-02-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.75</priority>
+    <image:image>
+      <image:loc>https://www.womanoftaste.co.za/images/wot-moment-3.webp</image:loc>
+      <image:title>Soft Power and the Art of Presence | Woman of Taste</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.womanoftaste.co.za/journal/the-art-of-entering-a-room</loc>
+    <lastmod>2026-02-10</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.75</priority>
+    <image:image>
+      <image:loc>https://www.womanoftaste.co.za/images/explore-room.webp</image:loc>
+      <image:title>The Art of Entering a Room | Woman of Taste</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.womanoftaste.co.za/journal/the-modern-elegant-womans-table</loc>
+    <lastmod>2026-03-03</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.75</priority>
+    <image:image>
+      <image:loc>https://www.womanoftaste.co.za/images/wot-moment-4.webp</image:loc>
+      <image:title>The Modern Elegant Woman's Table | Woman of Taste</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.womanoftaste.co.za/journal/the-restaurant-experience-economy</loc>
+    <lastmod>2026-02-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.75</priority>
+    <image:image>
+      <image:loc>https://www.womanoftaste.co.za/images/events/taste-cape-town.webp</image:loc>
+      <image:title>The Restaurant Experience Economy: What Modern Diners Really Want | Woman of Taste</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.womanoftaste.co.za/journal/things-to-do-in-johannesburg-december-2026</loc>
+    <lastmod>2026-11-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.75</priority>
+    <image:image>
+      <image:loc>https://www.womanoftaste.co.za/images/moment-whatsfordinner.webp</image:loc>
+      <image:title>Things to Do in Johannesburg This December 2026: Events, Restaurants and Budget-Friendly Ideas | Woman of Taste</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.womanoftaste.co.za/journal/things-to-do-this-weekend-johannesburg</loc>
+    <lastmod>2026-03-18</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.75</priority>
+    <image:image>
+      <image:loc>https://www.womanoftaste.co.za/images/events/food-market-gathering.webp</image:loc>
+      <image:title>Things to Do This Weekend in Johannesburg  -  Curated for Women Who Live Well | Woman of Taste</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.womanoftaste.co.za/journal/unique-experiences-cape-town-women</loc>
+    <lastmod>2026-03-12</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.75</priority>
+    <image:image>
+      <image:loc>https://www.womanoftaste.co.za/images/wot-moment-2.webp</image:loc>
+      <image:title>Unique Experiences in Cape Town for Women Who Appreciate the Extraordinary | Woman of Taste</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.womanoftaste.co.za/journal/what-taste-really-means-in-a-noisy-world</loc>
+    <lastmod>2026-03-10</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.75</priority>
+    <image:image>
+      <image:loc>https://www.womanoftaste.co.za/images/exp-10.webp</image:loc>
+      <image:title>What Taste Really Means in a Noisy World | Woman of Taste</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.womanoftaste.co.za/journal/what-to-wear-premium-womens-event</loc>
+    <lastmod>2026-02-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.75</priority>
+    <image:image>
+      <image:loc>https://www.womanoftaste.co.za/images/wot-moment-5.webp</image:loc>
+      <image:title>What to Wear to a Premium Women's Event  -  The Complete Guide | Woman of Taste</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.womanoftaste.co.za/journal/winter-events-johannesburg-2026</loc>
+    <lastmod>2026-02-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.75</priority>
+    <image:image>
+      <image:loc>https://www.womanoftaste.co.za/images/exp-wellness.webp</image:loc>
+      <image:title>Winter Events in Johannesburg 2026  -  Curated for the Season | Woman of Taste</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.womanoftaste.co.za/journal/womens-networking-events-that-feel-premium</loc>
+    <lastmod>2026-03-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.75</priority>
+    <image:image>
+      <image:loc>https://www.womanoftaste.co.za/images/exp-13.webp</image:loc>
+      <image:title>Women's Networking Events That Actually Feel Worth Attending | Woman of Taste</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.womanoftaste.co.za/partnerships</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://www.womanoftaste.co.za/opengraph.webp</image:loc>
+      <image:title>Partnerships | Woman of Taste</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.womanoftaste.co.za/restaurants</loc>
+    <lastmod>2026-11-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.92</priority>
+    <image:image>
+      <image:loc>https://www.womanoftaste.co.za/opengraph.webp</image:loc>
+      <image:title>Restaurants, Experiences &amp; Stays | Woman of Taste</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.womanoftaste.co.za/restaurants/artistry-sandton</loc>
+    <lastmod>2026-04-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://thisisartistry.co.za/wp-content/uploads/2024/08/image-1.jpg</image:loc>
+      <image:title>Artistry - Johannesburg Restaurant | Woman of Taste</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.womanoftaste.co.za/restaurants/bootlegger-blueberry-square</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://www.womanoftaste.co.za/opengraph.webp</image:loc>
+      <image:title>Bootlegger - Johannesburg Restaurant | Woman of Taste</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.womanoftaste.co.za/restaurants/bounce-fourways</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://www.bounceinc.co.za/wp-content/uploads/2025/12/BOUNCE_Fourways_Mall_Header.jpg</image:loc>
+      <image:title>BOUNCE - Johannesburg Experience | Woman of Taste</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.womanoftaste.co.za/restaurants/chuay-chau-sandton</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://images.unsplash.com/photo-1569050467447-ce54b3bbc37d?w=1200&amp;q=80&amp;fm=webp</image:loc>
+      <image:title>Chuay Chau - Johannesburg Restaurant | Woman of Taste</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.womanoftaste.co.za/restaurants/chunky-chow-sandton</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://chunkychau.co.za/__l5e/assets-v1/245157cf-7e2b-4a66-912b-e98529649315/chunky-chau-exterior.png</image:loc>
+      <image:title>Chunky Chow - Johannesburg Restaurant | Woman of Taste</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.womanoftaste.co.za/restaurants/club-como-morningside</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://images.unsplash.com/photo-1519690889869-e705e59f72e1?w=1200&amp;q=80&amp;fm=webp</image:loc>
+      <image:title>Club Como - Johannesburg Restaurant | Woman of Taste</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.womanoftaste.co.za/restaurants/doppio-zero-greenside</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://doppio.co.za/wp-content/uploads/2019/10/greenside.jpg</image:loc>
+      <image:title>Doppio Zero - Johannesburg Restaurant | Woman of Taste</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.womanoftaste.co.za/restaurants/dos-manos-melville</loc>
+    <lastmod>2026-04-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://pablohouse.co.za/wp-content/uploads/2025/06/Untitled-8-02-1024x677.jpg</image:loc>
+      <image:title>Dos Manos - Johannesburg Restaurant | Woman of Taste</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.womanoftaste.co.za/restaurants/egrek-cinema-parkhurst</loc>
+    <lastmod>2026-04-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://egrek.co.za/wp-content/uploads/2024/09/Egrek-10-scaled.jpg</image:loc>
+      <image:title>Egrek Cinema - Johannesburg Experience | Woman of Taste</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.womanoftaste.co.za/restaurants/ethos-rosebank</loc>
+    <lastmod>2026-04-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://static1.squarespace.com/static/6200d56d004f564915f49dea/t/6296536084671403d932990f/1654018928569/Ethos+Olive+Tree+LR.png?format=1000w</image:loc>
+      <image:title>ETHOS - Johannesburg Restaurant | Woman of Taste</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.womanoftaste.co.za/restaurants/farmhouse-58-muldersdrift</loc>
+    <lastmod>2026-04-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://static.wixstatic.com/media/b64c05_b7bdd01edb8141d09e71d851738077b1~mv2.jpg/v1/fill/w_1200,h_800,al_c,q_80/b64c05_b7bdd01edb8141d09e71d851738077b1~mv2.jpg</image:loc>
+      <image:title>Farmhouse 58 - Johannesburg Stay | Woman of Taste</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.womanoftaste.co.za/restaurants/fortune-kitchen-johannesburg</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://www.womanoftaste.co.za/opengraph.webp</image:loc>
+      <image:title>Fortune Kitchen - Johannesburg Restaurant | Woman of Taste</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.womanoftaste.co.za/restaurants/gaucho-linden</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://www.womanoftaste.co.za/opengraph.webp</image:loc>
+      <image:title>Gaucho - Johannesburg Restaurant | Woman of Taste</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.womanoftaste.co.za/restaurants/haarties-restaurant-hartbeespoort-dam</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://www.womanoftaste.co.za/opengraph.webp</image:loc>
+      <image:title>Haarties Restaurant - Hartbeespoort Restaurant | Woman of Taste</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.womanoftaste.co.za/restaurants/life-grand-cafe-waterfall</loc>
+    <lastmod>2026-04-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://lifegrandcafe.com/images/IMG_0805.jpg</image:loc>
+      <image:title>Life Grand Café - Johannesburg Restaurant | Woman of Taste</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.womanoftaste.co.za/restaurants/luna-lusa-kyalami</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://www.womanoftaste.co.za/opengraph.webp</image:loc>
+      <image:title>Luna Lusa - Johannesburg Restaurant | Woman of Taste</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.womanoftaste.co.za/restaurants/lupa-osteria-fourways</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://www.lupa.co.za/wp-content/uploads/2022/09/Lupa-DQ-1-768x1024.jpeg</image:loc>
+      <image:title>Lupa Osteria - Johannesburg Restaurant | Woman of Taste</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.womanoftaste.co.za/restaurants/mama-samba-rosebank</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://www.womanoftaste.co.za/opengraph.webp</image:loc>
+      <image:title>Mama Samba - Johannesburg Restaurant | Woman of Taste</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.womanoftaste.co.za/restaurants/marble-rosebank-johannesburg</loc>
+    <lastmod>2026-04-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=1200&amp;q=80&amp;fm=webp</image:loc>
+      <image:title>Marble - Johannesburg Restaurant | Woman of Taste</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.womanoftaste.co.za/restaurants/math-waterfall</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://www.womanoftaste.co.za/opengraph.webp</image:loc>
+      <image:title>MATH - Johannesburg Restaurant | Woman of Taste</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.womanoftaste.co.za/restaurants/mythos-fourways</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://mythos.co.za/wp-content/uploads/2022/10/STUM157-min-scaled-e1666356913167.jpg</image:loc>
+      <image:title>Mythos - Johannesburg Restaurant | Woman of Taste</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.womanoftaste.co.za/restaurants/nice-on-4th-parkhurst</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://niceon4th.co.za/wp-content/uploads/2026/03/Cover-image-1.webp</image:loc>
+      <image:title>Nice on 4th - Johannesburg Restaurant | Woman of Taste</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.womanoftaste.co.za/restaurants/nineteen-on-fourth-parkhurst</loc>
+    <lastmod>2026-04-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://images.unsplash.com/photo-1521017432531-fbd92d768814?w=1200&amp;q=80&amp;fm=webp</image:loc>
+      <image:title>Nineteen on Fourth - Johannesburg Restaurant | Woman of Taste</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.womanoftaste.co.za/restaurants/njam-linden</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://njam.co.za/wp-content/uploads/2022/09/home-03.jpg</image:loc>
+      <image:title>Njam - Johannesburg Restaurant | Woman of Taste</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.womanoftaste.co.za/restaurants/nomad-fourways</loc>
+    <lastmod>2026-04-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://images.unsplash.com/photo-1559339352-11d035aa65de?w=1200&amp;q=80&amp;fm=webp</image:loc>
+      <image:title>Nomad - Johannesburg Restaurant | Woman of Taste</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.womanoftaste.co.za/restaurants/northriding-ice-rink</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://www.womanoftaste.co.za/opengraph.webp</image:loc>
+      <image:title>The Ice Rink, Northriding - Johannesburg Experience | Woman of Taste</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.womanoftaste.co.za/restaurants/olives-and-plates-hyde-park</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://www.womanoftaste.co.za/opengraph.webp</image:loc>
+      <image:title>Olives &amp; Plates - Johannesburg Restaurant | Woman of Taste</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.womanoftaste.co.za/restaurants/olmo-hyde-park</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://www.womanoftaste.co.za/opengraph.webp</image:loc>
+      <image:title>Olmo - Johannesburg Restaurant | Woman of Taste</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.womanoftaste.co.za/restaurants/on-the-bone-steakhouse-fourways</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://img1.wsimg.com/isteam/ip/a9c63270-4294-413b-997a-9a4fa8ebc709/38.png</image:loc>
+      <image:title>On The Bone Steakhouse - Johannesburg Restaurant | Woman of Taste</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.womanoftaste.co.za/restaurants/plus-258-a-taste-of-mozambique-fourways</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://static.wixstatic.com/media/375764_14f8431c370b4e92afc2df8d19720659~mv2.jpg/v1/fill/w_1200,h_800,al_c,q_80/375764_14f8431c370b4e92afc2df8d19720659~mv2.jpg</image:loc>
+      <image:title>+258 A Taste of Mozambique - Johannesburg Restaurant | Woman of Taste</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.womanoftaste.co.za/restaurants/proud-mary-rosebank</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://images.squarespace-cdn.com/content/v1/60a23657a6164d69e38ddad0/38642235-7d80-4a09-97c8-0eef3941d9c1/Hyde-Johannesburg-Proud-Mary-Bar.jpg?format=1000w</image:loc>
+      <image:title>Proud Mary - Johannesburg Restaurant | Woman of Taste</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.womanoftaste.co.za/restaurants/saint-sandton</loc>
+    <lastmod>2026-04-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://saint.restaurant/wp-content/uploads/Saint-Bar-Interior_02.jpg</image:loc>
+      <image:title>SAINT - Johannesburg Restaurant | Woman of Taste</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.womanoftaste.co.za/restaurants/sakhumzi-soweto</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://www.sakhumzi.co.za/assets/img/sakhumzi-restaurant-soweto-african-cuisine-6.jpg</image:loc>
+      <image:title>Sakhumzi Restaurant - Soweto Restaurant | Woman of Taste</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.womanoftaste.co.za/restaurants/salvation-cafe-milpark</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://www.womanoftaste.co.za/opengraph.webp</image:loc>
+      <image:title>Salvation Cafe - Johannesburg Restaurant | Woman of Taste</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.womanoftaste.co.za/restaurants/san-deck-sandton-city</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://www.womanoftaste.co.za/opengraph.webp</image:loc>
+      <image:title>San Deck - Johannesburg Restaurant | Woman of Taste</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.womanoftaste.co.za/restaurants/sinn-sandton</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://sinn.restaurant/wp-content/uploads/2025/06/Home_banner_4.jpg</image:loc>
+      <image:title>SINN - Johannesburg Restaurant | Woman of Taste</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.womanoftaste.co.za/restaurants/six-cocktail-melville</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://www.womanoftaste.co.za/opengraph.webp</image:loc>
+      <image:title>Six Cocktail - Johannesburg Experience | Woman of Taste</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.womanoftaste.co.za/restaurants/sonny-and-irene-sea-point</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://cdn.fluxfullcircle.com/w1920/cms.kovecollection.co.za/app/uploads/2023/08/1.-Sonny_Irene12002-Edit-scaled.jpg</image:loc>
+      <image:title>Sonny and Irene - Cape Town Restaurant | Woman of Taste</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.womanoftaste.co.za/restaurants/tang-sandton</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://jhb.tanghospitality.com/wp-content/uploads/2026/04/JHB-Home-page-1-1-scaled.jpg</image:loc>
+      <image:title>Tang - Johannesburg Restaurant | Woman of Taste</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.womanoftaste.co.za/restaurants/taste-of-china-rivonia</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://www.womanoftaste.co.za/opengraph.webp</image:loc>
+      <image:title>Taste of China - Johannesburg Restaurant | Woman of Taste</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.womanoftaste.co.za/restaurants/the-ladder-cape-town</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://www.womanoftaste.co.za/opengraph.webp</image:loc>
+      <image:title>The Ladder - Cape Town Restaurant | Woman of Taste</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.womanoftaste.co.za/restaurants/the-potato-shed-waterfall</loc>
+    <lastmod>2026-04-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://images.unsplash.com/photo-1544148103-0773bf10d330?w=1200&amp;q=80&amp;fm=webp</image:loc>
+      <image:title>The Potato Shed - Johannesburg Restaurant | Woman of Taste</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.womanoftaste.co.za/restaurants/the-station-parkhurst</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://thestation.joburg/wp-content/uploads/2020/11/D85_1909-1000x667.jpg</image:loc>
+      <image:title>The Station - Johannesburg Restaurant | Woman of Taste</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.womanoftaste.co.za/restaurants/the-tasting-room-johannesburg</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://images.unsplash.com/photo-1424847651672-bf20a4b0982b?w=1200&amp;q=80&amp;fm=webp</image:loc>
+      <image:title>The Tasting Room - Johannesburg Restaurant | Woman of Taste</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.womanoftaste.co.za/restaurants/the-tasting-room-pretoria</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://thetastingroom.co.za/assets/img/ttrl-photo.png</image:loc>
+      <image:title>The Tasting Room - Pretoria Experience | Woman of Taste</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.womanoftaste.co.za/restaurants/the-test-bakery-braamfontein</loc>
+    <lastmod>2026-04-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://images.unsplash.com/photo-1509440159596-0249088772ff?w=1200&amp;q=80&amp;fm=webp</image:loc>
+      <image:title>The Test Bakery - Johannesburg Restaurant | Woman of Taste</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.womanoftaste.co.za/restaurants/tonys-cake-boss-patisserie-northgate</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://www.womanoftaste.co.za/opengraph.webp</image:loc>
+      <image:title>Tony's Cake Boss Patisserie - Johannesburg Restaurant | Woman of Taste</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.womanoftaste.co.za/restaurants/turn-and-tender-waterfall</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://www.womanoftaste.co.za/opengraph.webp</image:loc>
+      <image:title>Turn &amp; Tender - Johannesburg Restaurant | Woman of Taste</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.womanoftaste.co.za/restaurants/whispering-pines-magaliesburg</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://b-cdn.springnest.com/media/img/1d9/whispering-pines-countrye2b1feb.jpg?aspect_ratio=1200%3A630&amp;width=1200</image:loc>
+      <image:title>Whispering Pines - Magaliesburg Stay | Woman of Taste</image:title>
+    </image:image>
+  </url>
   <url>
     <loc>https://www.womanoftaste.co.za/services</loc>
     <lastmod>2026-11-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
     <image:image>
-      <image:loc>https://www.womanoftaste.co.za/images/service-brand-camera.jpg</image:loc>
-      <image:title>Brand management</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://www.womanoftaste.co.za/images/service-event-business-women.jpg</image:loc>
-      <image:title>Event partnership</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://www.womanoftaste.co.za/images/service-social-phone.jpg</image:loc>
-      <image:title>Social media management</image:title>
+      <image:loc>https://www.womanoftaste.co.za/images/service-brand-camera.webp</image:loc>
+      <image:title>Brand, Event &amp; Social Media Services | Woman of Taste</image:title>
     </image:image>
   </url>
-
   <url>
     <loc>https://www.womanoftaste.co.za/services/brand-management</loc>
     <lastmod>2026-11-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://www.womanoftaste.co.za/opengraph.webp</image:loc>
+      <image:title>Brand Management &amp; Website Design South Africa | WOT</image:title>
+    </image:image>
   </url>
-
-  <url>
-    <loc>https://www.womanoftaste.co.za/services/event-partnership</loc>
-    <lastmod>2026-11-28</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-
-  <url>
-    <loc>https://www.womanoftaste.co.za/services/social-media-management</loc>
-    <lastmod>2026-11-28</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-
   <url>
     <loc>https://www.womanoftaste.co.za/services/brand-management/enquire</loc>
     <lastmod>2026-11-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
+    <image:image>
+      <image:loc>https://www.womanoftaste.co.za/opengraph.webp</image:loc>
+      <image:title>Enquire: Brand management | Woman of Taste</image:title>
+    </image:image>
   </url>
-
+  <url>
+    <loc>https://www.womanoftaste.co.za/services/event-partnership</loc>
+    <lastmod>2026-11-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://www.womanoftaste.co.za/opengraph.webp</image:loc>
+      <image:title>Event Promotion &amp; Event Partnerships South Africa | WOT</image:title>
+    </image:image>
+  </url>
   <url>
     <loc>https://www.womanoftaste.co.za/services/event-partnership/enquire</loc>
     <lastmod>2026-11-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
+    <image:image>
+      <image:loc>https://www.womanoftaste.co.za/opengraph.webp</image:loc>
+      <image:title>Enquire: Event partnership | Woman of Taste</image:title>
+    </image:image>
   </url>
-
+  <url>
+    <loc>https://www.womanoftaste.co.za/services/social-media-management</loc>
+    <lastmod>2026-11-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://www.womanoftaste.co.za/opengraph.webp</image:loc>
+      <image:title>Social Media Management South Africa for Small Business | WOT</image:title>
+    </image:image>
+  </url>
   <url>
     <loc>https://www.womanoftaste.co.za/services/social-media-management/enquire</loc>
     <lastmod>2026-11-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
+    <image:image>
+      <image:loc>https://www.womanoftaste.co.za/opengraph.webp</image:loc>
+      <image:title>Enquire: Social media management | Woman of Taste</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.womanoftaste.co.za/whats-on</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://www.womanoftaste.co.za/opengraph.webp</image:loc>
+      <image:title>What's On | Woman of Taste</image:title>
+    </image:image>
   </url>
 </urlset>

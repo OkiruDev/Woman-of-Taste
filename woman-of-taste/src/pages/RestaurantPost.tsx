@@ -60,6 +60,7 @@ export default function RestaurantPost() {
 
   useEffect(() => {
     if (!place) return;
+    const schemaCanonicalPath = `/restaurants/${place.slug}`;
 
     const baseSchema = {
       "@context": "https://schema.org",
@@ -78,7 +79,7 @@ export default function RestaurantPost() {
       "itemListElement": [
         { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.womanoftaste.co.za" },
         { "@type": "ListItem", "position": 2, "name": "Explore", "item": "https://www.womanoftaste.co.za/explore" },
-        { "@type": "ListItem", "position": 3, "name": place.name, "item": `https://www.womanoftaste.co.za/explore/${place.slug}` },
+        { "@type": "ListItem", "position": 3, "name": place.name, "item": `https://www.womanoftaste.co.za${schemaCanonicalPath}` },
       ]
     };
 
@@ -89,7 +90,7 @@ export default function RestaurantPost() {
       "description": place.excerpt,
       "author": { "@type": "Person", "name": "Patience Bwanya", "alternateName": "PashieB", "sameAs": ["https://www.tiktok.com/@pashieb_the_wot"] },
       "publisher": { "@type": "Organization", "name": "Woman of Taste", "url": "https://www.womanoftaste.co.za" },
-      "url": `https://www.womanoftaste.co.za/restaurants/${place.slug}`,
+      "url": `https://www.womanoftaste.co.za${schemaCanonicalPath}`,
       "datePublished": place.datePosted,
       ...(!resolvePhoto(place).standIn ? { "image": resolvePhoto(place).src } : {}),
     };
@@ -108,7 +109,7 @@ export default function RestaurantPost() {
     });
 
     return () => { scripts.forEach(({ id }) => document.getElementById(id)?.remove()); };
-  }, [place?.slug]);
+  }, [place?.slug, location]);
 
   if (loading) {
     return (
@@ -134,6 +135,7 @@ export default function RestaurantPost() {
   }
 
   const catColor = CATEGORY_COLOR[place.category];
+  const canonicalUrl = `https://www.womanoftaste.co.za/restaurants/${place.slug}`;
   const placeVideos = videosForPlace(place);
   const featureTiktokUrl = placeVideos.length ? tiktokVideoUrl(placeVideos[0].id) : place.tiktokUrl;
 
@@ -171,11 +173,14 @@ export default function RestaurantPost() {
         <meta name="description" content={place.excerpt} />
         <meta property="og:title" content={`${place.name}  -  ${place.city} ${place.category} | Woman of Taste`} />
         <meta property="og:description" content={place.excerpt} />
-        <meta property="og:url" content={`https://www.womanoftaste.co.za/restaurants/${place.slug}`} />
-        <meta property="og:image" content={(!resolvePhoto(place).standIn && resolvePhoto(place).src) || "https://www.womanoftaste.co.za/opengraph.jpg"} />
+        <meta property="og:url" content={canonicalUrl} />
+        <meta property="og:image" content={(!resolvePhoto(place).standIn && resolvePhoto(place).src) || "https://www.womanoftaste.co.za/opengraph.webp"} />
         <meta property="og:type" content="article" />
         <meta name="twitter:card" content="summary_large_image" />
-        <link rel="canonical" href={`https://www.womanoftaste.co.za/restaurants/${place.slug}`} />
+        <meta name="twitter:title" content={`${place.name}  -  ${place.city} ${place.category} | Woman of Taste`} />
+        <meta name="twitter:description" content={place.excerpt} />
+        <meta name="twitter:image" content={(!resolvePhoto(place).standIn && resolvePhoto(place).src) || "https://www.womanoftaste.co.za/opengraph.webp"} />
+        <link rel="canonical" href={canonicalUrl} />
         <meta name="keywords" content={[
           ...place.seoKeywords,
           `${place.name} ${place.city}`,

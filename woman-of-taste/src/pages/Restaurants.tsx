@@ -1,4 +1,5 @@
 import { apiUrl } from "@/lib/api";
+import { webpUrl } from "@/lib/imageUrl";
 import CoverImage from "@/components/CoverImage";
 import { placeLocation } from "@/lib/placeLocation";
 import { useState, useEffect } from "react";
@@ -104,7 +105,7 @@ export default function Restaurants() {
         <meta property="og:title" content="Restaurants, Experiences & Stays | Woman of Taste" />
         <meta property="og:description" content="South African dining, experiences and stays as featured by PashieB of Woman of Taste on TikTok  -  only the places that resonated most." />
         <meta property="og:url" content="https://www.womanoftaste.co.za/restaurants" />
-        {featured && <meta property="og:image" content={featured.coverImage} />}
+        {featured && <meta property="og:image" content={webpUrl(featured.coverImage) || undefined} />}
         <link rel="canonical" href="https://www.womanoftaste.co.za/restaurants" />
         <meta name="keywords" content="restaurants near me Johannesburg, restaurants near me Pretoria, cute date spots Johannesburg, cute date spots Pretoria, cute date spots Cape Town, date night restaurants Johannesburg, date night restaurants South Africa, best restaurants Johannesburg 2025, best restaurants Joburg, best restaurants Pretoria, best places to eat Joburg, where to eat in Johannesburg, where to eat in Pretoria, romantic restaurants Johannesburg, romantic restaurants South Africa, Woman of Taste restaurant guide, PashieB TikTok restaurants, restaurants South Africa, best restaurants South Africa, date night ideas Johannesburg, date spots near me Joburg, Sandton restaurants, Rosebank restaurants, Parkhurst restaurants, Pretoria restaurants, weekend getaway Johannesburg, things to do Johannesburg, places to eat near me South Africa, Marble Rosebank, La Madeleine Pretoria, The Saxon Hotel Sandton, SAINT Sandton, Farmhouse 58 Muldersdrift" />
         <script type="application/ld+json">{JSON.stringify(schemaOrg)}</script>

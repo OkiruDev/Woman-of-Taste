@@ -1,4 +1,5 @@
 import { bizbrainApiUrl } from "@/lib/api";
+import { useNoIndex } from "@/lib/robots";
 import { useState, useEffect, useRef } from "react";
 import { useRoute } from "wouter";
 import { motion, AnimatePresence } from "framer-motion";
@@ -34,6 +35,7 @@ function SparkleParticle({ x, y, delay }: { x: number; y: number; delay: number 
 }
 
 export default function TicketPage() {
+  useNoIndex();
   const [, params] = useRoute("/ticket/:qrToken");
   const qrToken = params?.qrToken ?? "";
 
@@ -159,7 +161,7 @@ export default function TicketPage() {
 
             {/* Logo area */}
             <div style={{ width: 56, height: 56, borderRadius: "50%", background: "rgba(201,169,110,0.1)", border: "1px solid rgba(201,169,110,0.3)", margin: "0 auto 14px", display: "flex", alignItems: "center", justifyContent: "center" }}>
-              <img src="/wot-logo.png" alt="WOT" style={{ width: 44, height: 44, borderRadius: "50%", objectFit: "cover" }} onError={e => { (e.target as HTMLImageElement).style.display = "none"; }} />
+              <img src="/wot-logo.webp" alt="WOT" style={{ width: 44, height: 44, borderRadius: "50%", objectFit: "cover" }} onError={e => { (e.target as HTMLImageElement).style.display = "none"; }} />
             </div>
 
             {/* EVENT TICKET */}

@@ -70,7 +70,7 @@ export default function Events() {
                     <Link href={`/events/${event.id}`} className="block">
                       <div className="h-40 relative overflow-hidden" style={{ background: event.theme.gradient, filter: "grayscale(0.4) brightness(0.7)" }}>
                         <div className="absolute inset-0 opacity-[0.06] pointer-events-none">
-                          <img src="/wot-logo.png" alt="" className="w-full h-full object-contain" style={{ mixBlendMode: "screen" }} />
+                          <img src="/wot-logo.webp" alt="" className="w-full h-full object-contain" style={{ mixBlendMode: "screen" }} />
                         </div>
                         <div className="absolute top-5 left-6">
                           <span

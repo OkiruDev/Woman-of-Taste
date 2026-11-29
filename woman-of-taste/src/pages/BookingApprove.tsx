@@ -1,4 +1,5 @@
 import { bizbrainApiUrl } from "@/lib/api";
+import { useNoIndex } from "@/lib/robots";
 import { useEffect, useState } from "react";
 import { useParams } from "wouter";
 import { ADMIN_URL } from "@/lib/adminUrl";
@@ -17,6 +18,7 @@ interface BookingInfo {
 }
 
 export default function BookingApprove() {
+  useNoIndex();
   const { token } = useParams<{ token: string }>();
   const [state, setState] = useState<State>("loading");
   const [info, setInfo] = useState<BookingInfo | null>(null);
@@ -73,7 +75,7 @@ export default function BookingApprove() {
             }
             .wot-logo-float{animation:wotFloat 3.5s ease-in-out infinite;}
           `}</style>
-          <img src="/wot-logo.png" alt="Woman of Taste" className="wot-logo-float" style={{ height: 72, marginBottom: "0.75rem" }} />
+          <img src="/wot-logo.webp" alt="Woman of Taste" className="wot-logo-float" style={{ height: 72, marginBottom: "0.75rem" }} />
           <div style={{ fontFamily: "Cormorant Garamond, serif", fontSize: "1.15rem", color: "hsl(225,50%,22%)", fontWeight: 600 }}>Woman of Taste</div>
           <div style={{ fontSize: "0.7rem", letterSpacing: "0.15em", textTransform: "uppercase", color: "hsl(38,45%,55%)" }}>Savory & Soulful</div>
         </div>

@@ -123,7 +123,7 @@ export default function EventDetail() {
           "addressCountry": "ZA"
         }
       },
-      "image": ["https://www.womanoftaste.co.za/opengraph.jpg"],
+      "image": ["https://www.womanoftaste.co.za/opengraph.webp"],
       "organizer": {
         "@type": "Organization",
         "name": "Woman of Taste",
@@ -397,7 +397,7 @@ export default function EventDetail() {
 
           {/* WOT logo watermark */}
           <div className="absolute top-1/2 right-12 -translate-y-1/2 opacity-[0.06] pointer-events-none hidden lg:block">
-            <img src="/wot-logo.png" alt="" className="w-80 h-80 object-contain" style={{ mixBlendMode: "screen" }} />
+            <img src="/wot-logo.webp" alt="" className="w-80 h-80 object-contain" style={{ mixBlendMode: "screen" }} />
           </div>
 
           {/* Hero content */}

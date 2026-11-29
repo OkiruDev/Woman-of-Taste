@@ -147,7 +147,7 @@ export default function About() {
                 <div className="relative rounded-3xl overflow-hidden border-2 border-[hsl(38,45%,65%)]"
                   style={{ boxShadow: "0 20px 60px rgba(28,20,12,0.18), 0 0 0 1px rgba(180,145,80,0.2)" }}>
                   <img
-                    src="/founder-patience.jpeg"
+                    src="/founder-patience.webp"
                     alt="Patience Bwanya  -  Founder of Woman of Taste"
                     className="w-full object-cover object-top"
                     style={{ aspectRatio: "3/4", maxHeight: "520px" }}
@@ -200,19 +200,19 @@ export default function About() {
           <div className="grid grid-cols-2 md:grid-cols-3 auto-rows-[170px] sm:auto-rows-[220px] md:auto-rows-[250px] gap-3 sm:gap-4">
             {[
               {
-                src: "/images/wot-pashie-collage-1.jpeg",
+                src: "/images/wot-pashie-collage-1.webp",
                 alt: "Patience Bwanya, founder of Woman of Taste",
                 className: "col-span-2 row-span-2",
                 label: "Patience Bwanya · PashieB",
               },
               {
-                src: "/images/wot-pashie-collage-2.jpeg",
+                src: "/images/wot-pashie-collage-2.webp",
                 alt: "PashieB, founder of Woman of Taste, portrait",
                 className: "col-span-1 row-span-1",
                 label: "",
               },
               {
-                src: "/images/wot-pashie-about.jpeg",
+                src: "/images/wot-pashie-about.webp",
                 alt: "PashieB at a Woman of Taste gathering",
                 className: "col-span-1 row-span-1",
                 label: "",

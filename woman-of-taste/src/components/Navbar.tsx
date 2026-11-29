@@ -62,7 +62,7 @@ export default function Navbar() {
             <Link href="/" onClick={() => setMobileOpen(false)}>
               <div className="flex items-center gap-3 cursor-pointer">
                 <motion.img
-                  src="/wot-logo.png"
+                  src="/wot-logo.webp"
                   alt="Woman of Taste emblem"
                   className="h-12 w-12 lg:h-14 lg:w-14 object-contain"
                   initial={{ opacity: 0, scale: 0.78, rotate: -8 }}
@@ -190,7 +190,7 @@ export default function Navbar() {
             <div className="flex flex-col items-center justify-center h-full gap-2 pt-16" style={{ paddingBottom: "var(--wot-nav-h)" }}>
               <Link href="/" onClick={() => setMobileOpen(false)} aria-label="Woman of Taste home" className="mb-3 block">
                 <img
-                  src="/wot-logo.png"
+                  src="/wot-logo.webp"
                   alt="Woman of Taste"
                   className="h-20 w-20 object-contain"
                   style={{ mixBlendMode: "multiply" }}

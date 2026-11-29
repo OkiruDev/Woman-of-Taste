@@ -154,7 +154,7 @@ export default function AdminLayout({ children, title }: { children: React.React
         <div style={{ padding: "20px 20px 16px", borderBottom: "1px solid rgba(255,255,255,0.08)" }}>
           <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
             <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
-              <img src="/wot-logo.png" alt="WOT" style={{ height: 32, opacity: 0.9, mixBlendMode: "screen" }} />
+              <img src="/wot-logo.webp" alt="WOT" style={{ height: 32, opacity: 0.9, mixBlendMode: "screen" }} />
               <div>
                 <div style={{ color: "#fff", fontFamily: "Cormorant Garamond, serif", fontSize: "0.95rem", fontWeight: 600 }}>Woman of Taste</div>
                 <div style={{ color: "rgba(255,255,255,0.45)", fontSize: "0.65rem", letterSpacing: "0.1em", textTransform: "uppercase" }}>Admin Portal</div>

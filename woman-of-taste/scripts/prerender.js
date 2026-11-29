@@ -12,10 +12,9 @@
  *   static body HTML for crawlers causes zero hydration mismatches.
  *
  * Coverage:
- *   - Static public pages  (13 routes)   -  inline content + metadata
- *   - Event detail pages   (7  routes)   -  from static events data
- *   - Blog post pages      (n  routes)   -  queried from PostgreSQL at build time
- *   - Restaurant pages     (n  routes)   -  queried from PostgreSQL at build time
+ *   - Every canonical route in the generated sitemap and shared SEO data
+ *   - Static public pages with inline content
+ *   - Event, journal and restaurant routes from PostgreSQL when available
  *   - /blog/* aliases for /journal/*
  *
  * Run via: vite build && node scripts/prerender.js
@@ -31,15 +30,60 @@ const DIST_DIR = path.resolve(__dirname, "../dist/public");
 const SHELL_PATH = path.join(DIST_DIR, "index.html");
 
 const BASE_URL = "https://www.womanoftaste.co.za";
-const DEFAULT_OG_IMAGE = `${BASE_URL}/opengraph.jpg`;
+const DEFAULT_OG_IMAGE = `${BASE_URL}/opengraph.webp`;
 
 // ---------------------------------------------------------------------------
 // Utilities
 // ---------------------------------------------------------------------------
 
+/** Convert known local site assets to WebP. External venue images stay untouched. */
+function webpAsset(src) {
+  if (!src || /^(data:|blob:)/i.test(src)) return src;
+  const relative = src.startsWith("/") && !src.startsWith("//");
+  let parsed;
+  try {
+    parsed = new URL(src, BASE_URL);
+  } catch {
+    return src;
+  }
+  if (!relative && parsed.origin !== BASE_URL) return src;
+  const pathname = parsed.pathname;
+  if (pathname.startsWith("/api/")) return src;
+  const isSiteAsset =
+    pathname.startsWith("/images/") ||
+    pathname.startsWith("/img/") ||
+    (!pathname.slice(1).includes("/") && /\.(jpe?g|png)$/i.test(pathname));
+  if (!isSiteAsset) return src;
+  return src.replace(/\.(jpe?g|png)(?=[?#]|$)/i, ".webp");
+}
+
+function siteImageUrl(src) {
+  const normalized = webpAsset(src);
+  if (!normalized) return null;
+  if (/^https?:\/\//i.test(normalized)) return normalized;
+  return `${BASE_URL}${normalized.startsWith("/") ? "" : "/"}${normalized}`;
+}
+
+function normalizeHtmlImages(html) {
+  if (!html) return "";
+  return html.replace(
+    /(<img\b[^>]*\bsrc\s*=\s*)(["'])(.*?)\2/gi,
+    (_match, prefix, quote, src) => `${prefix}${quote}${webpAsset(src) || src}${quote}`
+  );
+}
+
+function plain(str = "") {
+  return String(str)
+    .replace(/&amp;/g, "&")
+    .replace(/&quot;/g, '"')
+    .replace(/&#39;|&rsquo;/g, "'")
+    .replace(/&lt;/g, "<")
+    .replace(/&gt;/g, ">");
+}
+
 function esc(str) {
   if (!str) return "";
-  return str
+  return plain(str)
     .replace(/&/g, "&amp;")
     .replace(/"/g, "&quot;")
     .replace(/</g, "&lt;")
@@ -56,13 +100,15 @@ function wrapBody(content) {
       <a href="/journal" style="color:#c9a84c;text-decoration:none">Journal</a>
       <a href="/restaurants" style="color:#c9a84c;text-decoration:none">Restaurants</a>
       <a href="/about" style="color:#c9a84c;text-decoration:none">About</a>
+      <a href="/services" style="color:#c9a84c;text-decoration:none">Services</a>
+      <a href="/contact" style="color:#c9a84c;text-decoration:none">Contact</a>
     </nav>
   </header>
   <main role="main" style="max-width:56rem;margin:0 auto;padding:3rem 1.5rem">
     ${content}
   </main>
   <footer role="contentinfo" style="padding:2rem 1.5rem;background:#1c2a52;color:#c9a84c;font-family:sans-serif;font-size:0.8rem;text-align:center">
-    <p>&copy; 2026 Woman of Taste &mdash; Savory &amp; Soulful &mdash; Johannesburg, South Africa</p>
+    <p>&copy; 2026 Woman of Taste  -  Savory &amp; Soulful  -  Johannesburg, South Africa</p>
     <nav aria-label="Footer" style="display:flex;gap:1rem;justify-content:center;margin-top:0.5rem;flex-wrap:wrap">
       <a href="/about" style="color:#c9a84c;text-decoration:none">About</a>
       <a href="/events" style="color:#c9a84c;text-decoration:none">Events</a>
@@ -151,11 +197,11 @@ function servicesIndexBody() {
 const PAGE_BODIES = {
   "/": () => wrapBody(`
     <h1>Women&rsquo;s Events &amp; Experiences in South Africa | Woman of Taste</h1>
-    <p>South Africa&rsquo;s premium curated events and lifestyle experiences for women &mdash; private screenings, high tea, dining &amp; Women&rsquo;s Month celebrations in Johannesburg. Curated by Woman of Taste.</p>
+    <p>South Africa&rsquo;s premium curated events and lifestyle experiences for women  -  private screenings, high tea, dining &amp; Women&rsquo;s Month celebrations in Johannesburg. Curated by Woman of Taste.</p>
     <p>From intimate private screenings to seasonal gatherings and Women&rsquo;s Month celebrations, Woman of Taste creates premium experiences for women who choose how they live.</p>
     <section aria-labelledby="events-heading">
-      <h2 id="events-heading">Upcoming Events</h2>
-      <p>Discover our curated calendar of events in Johannesburg, Cape Town, and Pretoria. <a href="/events">View all events</a>.</p>
+      <h2 id="events-heading">Look Back on Our Events</h2>
+      <p>Look back at Woman of Taste events in Johannesburg, Cape Town, and Pretoria. <a href="/events">View past events</a>.</p>
     </section>
     <section aria-labelledby="journal-heading">
       <h2 id="journal-heading">The WOT Journal</h2>
@@ -165,7 +211,7 @@ const PAGE_BODIES = {
   "/about": () => wrapBody(`
     <nav aria-label="Breadcrumb"><a href="/">Home</a> &rsaquo; About</nav>
     <h1>About Patience Bwanya | Woman of Taste</h1>
-    <p>Meet Patience Bwanya (PashieB), founder of Woman of Taste &mdash; Johannesburg&rsquo;s lifestyle brand for savory dining, feminine elegance &amp; the art of presence.</p>
+    <p>Meet Patience Bwanya (PashieB), founder of Woman of Taste  -  Johannesburg&rsquo;s lifestyle brand for savory dining, feminine elegance &amp; the art of presence.</p>
     <section aria-labelledby="story-heading">
       <h2 id="story-heading">Our Story</h2>
       <p>Woman of Taste is a premium lifestyle and hospitality storytelling platform built on the belief that dining, culture, and intentional living deserve to be celebrated with elegance and depth. Founded by Patience Bwanya (PashieB) in Johannesburg, South Africa.</p>
@@ -173,30 +219,30 @@ const PAGE_BODIES = {
     <section aria-labelledby="values-heading">
       <h2 id="values-heading">Our Values</h2>
       <ul>
-        <li><strong>Elegance</strong> &mdash; Elegance is not a dress size or a price tag. It is a posture, a perspective, a quiet confidence that cannot be bought or performed.</li>
-        <li><strong>Presence</strong> &mdash; To be fully present is a radical act in a distracted world. We celebrate the woman who inhabits her life completely.</li>
-        <li><strong>Culture</strong> &mdash; Food is culture. The table is where stories are passed down, identities affirmed, and communities nourished.</li>
-        <li><strong>Intentionality</strong> &mdash; Every choice &mdash; where you eat, how you host, what you consume &mdash; is an act of intention.</li>
-        <li><strong>Transformation</strong> &mdash; Like the butterfly, the Woman of Taste philosophy represents the slow, beautiful process of becoming who you are meant to be.</li>
+        <li><strong>Elegance</strong>  -  Elegance is not a dress size or a price tag. It is a posture, a perspective, a quiet confidence that cannot be bought or performed.</li>
+        <li><strong>Presence</strong>  -  To be fully present is a radical act in a distracted world. We celebrate the woman who inhabits her life completely.</li>
+        <li><strong>Culture</strong>  -  Food is culture. The table is where stories are passed down, identities affirmed, and communities nourished.</li>
+        <li><strong>Intentionality</strong>  -  Every choice  -  where you eat, how you host, what you consume  -  is an act of intention.</li>
+        <li><strong>Transformation</strong>  -  Like the butterfly, the Woman of Taste philosophy represents the slow, beautiful process of becoming who you are meant to be.</li>
       </ul>
     </section>`),
 
   "/journal": () => wrapBody(`
     <nav aria-label="Breadcrumb"><a href="/">Home</a> &rsaquo; The Journal</nav>
     <h1>The Journal | Woman of Taste</h1>
-    <p>Essays, reflections &amp; culture dispatches from Woman of Taste &mdash; dining culture, feminine elegance, the art of presence &amp; curated Johannesburg lifestyle.</p>
+    <p>Essays, reflections &amp; culture dispatches from Woman of Taste  -  dining culture, feminine elegance, the art of presence &amp; curated Johannesburg lifestyle.</p>
     <p>The WOT Journal is where food becomes a story, where dining becomes a philosophy, and where lifestyle becomes a discipline of intention. Read essays and reflections from founder Patience Bwanya (PashieB) and the Woman of Taste editorial voice.</p>`),
 
   "/blog": () => wrapBody(`
     <nav aria-label="Breadcrumb"><a href="/">Home</a> &rsaquo; The Journal</nav>
     <h1>The Journal | Woman of Taste</h1>
-    <p>Essays, reflections &amp; culture dispatches from Woman of Taste &mdash; dining culture, feminine elegance, the art of presence &amp; curated Johannesburg lifestyle.</p>
+    <p>Essays, reflections &amp; culture dispatches from Woman of Taste  -  dining culture, feminine elegance, the art of presence &amp; curated Johannesburg lifestyle.</p>
     <p>The WOT Journal is where food becomes a story, where dining becomes a philosophy, and where lifestyle becomes a discipline of intention. Read essays and reflections from founder Patience Bwanya (PashieB) and the Woman of Taste editorial voice.</p>`),
 
   "/events": () => wrapBody(`
     <nav aria-label="Breadcrumb"><a href="/">Home</a> &rsaquo; Events</nav>
-    <h1>Events | Woman of Taste &mdash; Johannesburg</h1>
-    <p>Curated events in Johannesburg &mdash; private screenings, high tea, Women&rsquo;s Month dinners, spring soir&eacute;es &amp; more. Book your seat at a Woman of Taste experience.</p>
+    <h1>Events | Woman of Taste  -  Johannesburg</h1>
+    <p>A look back at past Woman of Taste events in Johannesburg  -  private screenings, high tea, Women&rsquo;s Month dinners, spring soir&eacute;es &amp; more, with gallery moments from each gathering.</p>
     <p>Woman of Taste hosts premium, intimate events for women in South Africa. Each event is thoughtfully designed to bring women together around extraordinary food, culture, and conversation.</p>
     <ul>
       <li><a href="/events/johannesburg">Events in Johannesburg</a></li>
@@ -207,44 +253,44 @@ const PAGE_BODIES = {
   "/events/johannesburg": () => wrapBody(`
     <nav aria-label="Breadcrumb"><a href="/">Home</a> &rsaquo; <a href="/events">Events</a> &rsaquo; Johannesburg</nav>
     <h1>Women&rsquo;s Events in Johannesburg | Woman of Taste</h1>
-    <p>Premium women&rsquo;s events in Johannesburg &mdash; private screenings, intimate dining &amp; seasonal celebrations curated by Woman of Taste.</p>
-    <p>Discover curated women&rsquo;s events hosted across Johannesburg&rsquo;s finest venues. From private cinema screenings to high tea at beloved Gauteng destinations, Woman of Taste brings premium experiences to the city. <a href="/events">View all upcoming events</a>.</p>`),
+    <p>Premium women&rsquo;s events in Johannesburg  -  private screenings, intimate dining &amp; seasonal celebrations curated by Woman of Taste.</p>
+    <p>Discover curated women&rsquo;s events hosted across Johannesburg&rsquo;s finest venues. From private cinema screenings to high tea at beloved Gauteng destinations, Woman of Taste brings premium experiences to the city. <a href="/events">Look back at past events</a>.</p>`),
 
   "/events/cape-town": () => wrapBody(`
     <nav aria-label="Breadcrumb"><a href="/">Home</a> &rsaquo; <a href="/events">Events</a> &rsaquo; Cape Town</nav>
     <h1>Women&rsquo;s Events in Cape Town | Woman of Taste</h1>
-    <p>Premium women&rsquo;s events in Cape Town &mdash; private screenings, intimate dining &amp; seasonal celebrations curated by Woman of Taste.</p>
-    <p>Woman of Taste brings its curated experience philosophy to Cape Town. Intimate events for women who appreciate premium hospitality, meaningful connection, and the art of the well-lived moment. <a href="/events">View all upcoming events</a>.</p>`),
+    <p>Premium women&rsquo;s events in Cape Town  -  private screenings, intimate dining &amp; seasonal celebrations curated by Woman of Taste.</p>
+    <p>Woman of Taste brings its curated experience philosophy to Cape Town. Intimate events for women who appreciate premium hospitality, meaningful connection, and the art of the well-lived moment. <a href="/events">Look back at past events</a>.</p>`),
 
   "/events/pretoria": () => wrapBody(`
     <nav aria-label="Breadcrumb"><a href="/">Home</a> &rsaquo; <a href="/events">Events</a> &rsaquo; Pretoria</nav>
     <h1>Women&rsquo;s Events in Pretoria | Woman of Taste</h1>
-    <p>Premium women&rsquo;s events in Pretoria &mdash; private screenings, intimate dining &amp; seasonal celebrations curated by Woman of Taste.</p>
-    <p>Woman of Taste hosts intimate, premium events for women in Pretoria and Tshwane. <a href="/events">View all upcoming events</a>.</p>`),
+    <p>Premium women&rsquo;s events in Pretoria  -  private screenings, intimate dining &amp; seasonal celebrations curated by Woman of Taste.</p>
+    <p>Woman of Taste hosts intimate, premium events for women in Pretoria and Tshwane. <a href="/events">Look back at past events</a>.</p>`),
 
   "/restaurants": () => wrapBody(`
     <nav aria-label="Breadcrumb"><a href="/">Home</a> &rsaquo; Restaurants &amp; Experiences</nav>
     <h1>Restaurants, Experiences &amp; Stays | Woman of Taste</h1>
-    <p>PashieB&rsquo;s curated guide to restaurants, experiences &amp; stays in Johannesburg &mdash; only places featured on @pashieb_the_wot TikTok. Real places, real insight.</p>
-    <p>Every restaurant, experience, and stay in this guide has been personally visited and reviewed by Patience Bwanya (PashieB). This is not a sponsored directory &mdash; it is a curated collection of the places that genuinely deliver on taste, atmosphere, and hospitality.</p>`),
+    <p>PashieB&rsquo;s curated guide to restaurants, experiences &amp; stays in Johannesburg  -  only places featured on @pashieb_the_wot TikTok. Real places, real insight.</p>
+    <p>Every restaurant, experience, and stay in this guide has been personally visited and reviewed by Patience Bwanya (PashieB). This is not a sponsored directory  -  it is a curated collection of the places that genuinely deliver on taste, atmosphere, and hospitality.</p>`),
 
   "/experiences/private-dining": () => wrapBody(`
     <nav aria-label="Breadcrumb"><a href="/">Home</a> &rsaquo; Experiences &rsaquo; Private Dining</nav>
     <h1>Private Dining Experiences South Africa | Woman of Taste</h1>
-    <p>Exclusive private dining experiences in South Africa &mdash; chef-led evenings &amp; intimate dining journeys in Johannesburg, curated by Woman of Taste.</p>
-    <p>Private dining is at the heart of what Woman of Taste does. These exclusive, intimate evenings bring a select group of women together around exceptional food, masterful service, and the kind of conversation that only happens when the setting is right. <a href="/events">Book an upcoming experience</a>.</p>`),
+    <p>Exclusive private dining experiences in South Africa  -  chef-led evenings &amp; intimate dining journeys in Johannesburg, curated by Woman of Taste.</p>
+    <p>Private dining is at the heart of what Woman of Taste does. These exclusive, intimate evenings bring a select group of women together around exceptional food, masterful service, and the kind of conversation that only happens when the setting is right. <a href="/events">Look back at past experiences</a>.</p>`),
 
   "/experiences/wine-tasting": () => wrapBody(`
     <nav aria-label="Breadcrumb"><a href="/">Home</a> &rsaquo; Experiences &rsaquo; Wine Tasting</nav>
     <h1>Wine Tasting Events South Africa | Woman of Taste</h1>
-    <p>Curated wine tasting events for women in South Africa &mdash; intimate evenings, expert-guided tastings &amp; food pairings at premium Johannesburg venues.</p>
-    <p>Woman of Taste wine tasting experiences are designed for women who want to understand wine as a language &mdash; not just taste it. Expert-guided evenings at premium venues, with thoughtful pairings and genuine learning in a social, elegant atmosphere. <a href="/events">View upcoming wine events</a>.</p>`),
+    <p>Curated wine tasting events for women in South Africa  -  intimate evenings, expert-guided tastings &amp; food pairings at premium Johannesburg venues.</p>
+    <p>Woman of Taste wine tasting experiences are designed for women who want to understand wine as a language  -  not just taste it. Expert-guided evenings at premium venues, with thoughtful pairings and genuine learning in a social, elegant atmosphere. <a href="/events">Look back at past wine events</a>.</p>`),
 
   "/experiences/networking": () => wrapBody(`
     <nav aria-label="Breadcrumb"><a href="/">Home</a> &rsaquo; Experiences &rsaquo; Networking</nav>
     <h1>Women&rsquo;s Networking Events South Africa | Woman of Taste</h1>
-    <p>Premium women&rsquo;s networking events in South Africa &mdash; intimate gatherings, keynote speakers &amp; community evenings for women who lead, build &amp; inspire.</p>
-    <p>Woman of Taste networking events are not your typical professional mixers. These are carefully curated evenings that bring together women from across industries &mdash; founders, executives, creatives, and community builders &mdash; in settings designed for genuine connection. <a href="/events">View upcoming networking events</a>.</p>`),
+    <p>Premium women&rsquo;s networking events in South Africa  -  intimate gatherings, keynote speakers &amp; community evenings for women who lead, build &amp; inspire.</p>
+    <p>Woman of Taste networking events are not your typical professional mixers. These are carefully curated evenings that bring together women from across industries  -  founders, executives, creatives, and community builders  -  in settings designed for genuine connection. <a href="/events">Look back at past networking events</a>.</p>`),
 
   "/experiences": () => wrapBody(`
     <nav aria-label="Breadcrumb"><a href="/">Home</a> &rsaquo; Experiences</nav>
@@ -277,8 +323,8 @@ const PAGE_BODIES = {
   "/experiences/lifestyle": () => wrapBody(`
     <nav aria-label="Breadcrumb"><a href="/">Home</a> &rsaquo; Experiences &rsaquo; Lifestyle</nav>
     <h1>Lifestyle Experiences South Africa | Woman of Taste</h1>
-    <p>Curated lifestyle experiences for women in South Africa &mdash; private dining, wine evenings, seasonal celebrations &amp; community gatherings in Johannesburg.</p>
-    <p>Lifestyle experiences at Woman of Taste cover the full range of the well-lived life &mdash; seasonal celebrations that mark the turning of the year, gathering events that honour community, and special evenings that combine food, beauty, and the joy of being fully present. <a href="/events">Explore upcoming lifestyle events</a>.</p>`),
+    <p>Curated lifestyle experiences for women in South Africa  -  private dining, wine evenings, seasonal celebrations &amp; community gatherings in Johannesburg.</p>
+    <p>Lifestyle experiences at Woman of Taste cover the full range of the well-lived life  -  seasonal celebrations that mark the turning of the year, gathering events that honour community, and special evenings that combine food, beauty, and the joy of being fully present. <a href="/events">Look back at past lifestyle events</a>.</p>`),
 
   "/partnerships": () => wrapBody(`
     <nav aria-label="Breadcrumb"><a href="/">Home</a> &rsaquo; Partnerships</nav>
@@ -298,7 +344,7 @@ const PAGE_BODIES = {
   "/contact": () => wrapBody(`
     <nav aria-label="Breadcrumb"><a href="/">Home</a> &rsaquo; Contact</nav>
     <h1>Contact | Woman of Taste</h1>
-    <p>Get in touch with Woman of Taste &mdash; for event enquiries, restaurant partnership opportunities, press, or a simple hello. Based in Johannesburg, South Africa.</p>
+    <p>Get in touch with Woman of Taste  -  for event enquiries, restaurant partnership opportunities, press, or a simple hello. Based in Johannesburg, South Africa.</p>
     <section aria-labelledby="contact-info-heading">
       <h2 id="contact-info-heading">Get in Touch</h2>
       <address>
@@ -318,10 +364,10 @@ for (const pg of Object.values(SERVICE_DATA.pages)) {
 function eventBody(ev) {
   return wrapBody(`
     <nav aria-label="Breadcrumb"><a href="/">Home</a> &rsaquo; <a href="/events">Events</a> &rsaquo; ${esc(ev.title)}</nav>
-    <h1>${esc(ev.title)} &mdash; ${esc(ev.subtitle)} | Woman of Taste</h1>
+    <h1>${esc(ev.title)}  -  ${esc(ev.subtitle)} | Woman of Taste</h1>
     <p>${esc(ev.description)}</p>
     ${ev.date ? `<p><strong>Date:</strong> ${esc(ev.date)}${ev.time ? " &middot; " + esc(ev.time) : ""}</p>` : ""}
-    ${ev.location ? `<p><strong>Location:</strong> ${esc(ev.location)}${ev.locationDetail ? " &mdash; " + esc(ev.locationDetail) : ""}</p>` : ""}
+    ${ev.location ? `<p><strong>Location:</strong> ${esc(ev.location)}${ev.locationDetail ? "  -  " + esc(ev.locationDetail) : ""}</p>` : ""}
     ${ev.price ? `<p><strong>Ticket Price:</strong> R${ev.price} per person</p>` : ""}
     ${ev.dressCode ? `<p><strong>Dress Code:</strong> ${esc(ev.dressCode)}</p>` : ""}
     <section aria-labelledby="event-story-heading">
@@ -355,7 +401,7 @@ function restaurantBody(place) {
     <nav aria-label="Breadcrumb"><a href="/">Home</a> &rsaquo; <a href="/restaurants">Restaurants &amp; Experiences</a> &rsaquo; ${esc(place.name)}</nav>
     <article>
       <header>
-        <h1>${esc(place.name)} &mdash; ${esc(place.city)} ${esc(place.category)} | Woman of Taste</h1>
+        <h1>${esc(place.name)}  -  ${esc(place.city)} ${esc(place.category)} | Woman of Taste</h1>
         ${place.tagline ? `<p><em>${esc(place.tagline)}</em></p>` : ""}
         <p>${esc(place.neighborhood || place.city)}, South Africa${place.price_range ? " &middot; " + esc(place.price_range) : ""}</p>
       </header>
@@ -469,8 +515,16 @@ async function loadPg() {
   }
 }
 
+// Shared public data generated by scripts/generate-seo-data.mjs. The sitemap,
+// crawler HTML and client pages all read from the same route table.
+const SEO_DATA = JSON.parse(fs.readFileSync(path.join(__dirname, "../src/data/seoRoutes.json"), "utf-8"));
+const SEO_ROUTES = SEO_DATA.routes;
+const PUBLIC_EVENTS = JSON.parse(fs.readFileSync(path.join(__dirname, "../src/data/publicEvents.json"), "utf-8"));
+const PUBLIC_POSTS = JSON.parse(fs.readFileSync(path.join(__dirname, "../src/data/publicPosts.json"), "utf-8"));
+const PUBLIC_PLACES = JSON.parse(fs.readFileSync(path.join(__dirname, "../src/data/publicPlaces.json"), "utf-8"));
+
 // Cover picture for journal posts that have none of their own (shared with the site via src/data/blogCovers.json)
-const BLOG_COVERS = JSON.parse(fs.readFileSync(path.join(__dirname, "../src/data/blogCovers.json"), "utf8"));
+const BLOG_COVERS = JSON.parse(fs.readFileSync(path.join(__dirname, "../src/data/blogCovers.json"), "utf-8"));
 // Posts taken off the public site (keep in step with api-server/src/routes/blog-admin.ts)
 const RETIRED_POST_SLUGS = ["la-femme-by-luna-lusa-womens-soiree-johannesburg"];
 
@@ -518,6 +572,91 @@ async function fetchPlaces(pg) {
 }
 
 // ---------------------------------------------------------------------------
+// Page-level structured data
+// ---------------------------------------------------------------------------
+
+function breadcrumbSchema(routePath) {
+  const parts = routePath.split("/").filter(Boolean);
+  const items = [{ "@type": "ListItem", position: 1, name: "Home", item: `${BASE_URL}/` }];
+  let href = "";
+  for (const part of parts) {
+    href += `/${part}`;
+    items.push({
+      "@type": "ListItem",
+      position: items.length + 1,
+      name: part.replace(/-/g, " ").replace(/\b\w/g, (c) => c.toUpperCase()),
+      item: `${BASE_URL}${href}`,
+    });
+  }
+  return { "@type": "BreadcrumbList", itemListElement: items };
+}
+
+function routeSchema(meta, canonical, routePath) {
+  const page = {
+    "@type": "WebPage",
+    "@id": `${canonical}#webpage`,
+    url: canonical,
+    name: plain(meta.title),
+    description: plain(meta.description),
+    isPartOf: { "@type": "WebSite", name: "Woman of Taste", url: `${BASE_URL}/` },
+    breadcrumb: breadcrumbSchema(routePath),
+  };
+
+  let entity = null;
+  if (meta.schemaType === "BlogPosting") {
+    const post = PUBLIC_POSTS.find((p) => `/journal/${p.slug}` === routePath);
+    entity = {
+      "@type": "BlogPosting",
+      headline: post?.title || plain(meta.title),
+      description: plain(meta.description),
+      image: siteImageUrl(meta.image) || DEFAULT_OG_IMAGE,
+      datePublished: post?.date || undefined,
+      dateModified: post?.date || undefined,
+      author: { "@type": "Organization", name: "Woman of Taste", url: `${BASE_URL}/about` },
+      publisher: { "@type": "Organization", name: "Woman of Taste", url: `${BASE_URL}/` },
+      mainEntityOfPage: canonical,
+    };
+  } else if (meta.schemaType === "Event") {
+    const ev = PUBLIC_EVENTS.find((e) => `/events/${e.id}` === routePath);
+    entity = {
+      "@type": "Event",
+      name: ev?.title || plain(meta.title),
+      description: plain(meta.description),
+      startDate: ev?.startDateIso || ev?.date || undefined,
+      image: siteImageUrl(meta.image) || undefined,
+      eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
+      eventStatus: "https://schema.org/EventScheduled",
+      location: ev?.location ? { "@type": "Place", name: ev.location, address: ev.locationDetail || ev.location } : undefined,
+      organizer: { "@type": "Organization", name: "Woman of Taste", url: `${BASE_URL}/` },
+      url: canonical,
+    };
+  } else if (["Restaurant", "LocalBusiness", "LodgingBusiness", "TouristAttraction"].includes(meta.schemaType)) {
+    const place = PUBLIC_PLACES.find((p) => `/restaurants/${p.slug}` === routePath) || {};
+    entity = {
+      "@type": meta.schemaType,
+      name: place.name || plain(meta.title).split("  -  ")[0],
+      description: plain(meta.description),
+      image: siteImageUrl(meta.image) || undefined,
+      url: canonical,
+      address: {
+        "@type": "PostalAddress",
+        streetAddress: place.address || undefined,
+        addressLocality: place.city || undefined,
+        addressCountry: "ZA",
+      },
+      priceRange: place.price_range || undefined,
+    };
+  } else if (meta.schemaType === "FAQPage") {
+    entity = { "@type": "FAQPage", url: canonical };
+  }
+
+  const graph = [page, ...(entity ? [entity] : [])].map((item) =>
+    Object.fromEntries(Object.entries(item).filter(([, value]) => value !== undefined && value !== null && value !== ""))
+  );
+  return { "@context": "https://schema.org", "@graph": graph };
+}
+
+// ---------------------------------------------------------------------------
 // HTML injection
 // ---------------------------------------------------------------------------
 
@@ -528,44 +667,89 @@ async function fetchPlaces(pg) {
  * Because main.tsx uses createRoot().render() (not hydrateRoot), React will
  * fully replace the #root innerHTML on client mount  -  no hydration errors.
  */
-function buildHtml(shell, { title, description, canonical, ogImage, bodyHtml }) {
+function buildHtml(shell, { title, description, canonical, ogImage, bodyHtml, ogType = "website", robots = "index, follow", schema = null }) {
   const t = esc(title);
   const d = esc(description);
   const c = esc(canonical);
-  const img = esc(ogImage || DEFAULT_OG_IMAGE);
+  const img = esc(siteImageUrl(ogImage) || DEFAULT_OG_IMAGE);
 
   let html = shell;
 
   html = html.replace(/<title>[^<]*<\/title>/, `<title>${t}</title>`);
   html = html.replace(/<meta name="description" content="[^"]*"\s*\/>/, `<meta name="description" content="${d}" />`);
+  html = html.replace(/<meta name="robots" content="[^"]*"\s*\/>/, `<meta name="robots" content="${esc(robots)}" />`);
+  html = html.replace(/<meta property="og:type" content="[^"]*"\s*\/>/, `<meta property="og:type" content="${esc(ogType)}" />`);
   html = html.replace(/<meta property="og:url" content="[^"]*"\s*\/>/, `<meta property="og:url" content="${c}" />`);
   html = html.replace(/<meta property="og:title" content="[^"]*"\s*\/>/, `<meta property="og:title" content="${t}" />`);
   html = html.replace(/<meta property="og:description" content="[^"]*"\s*\/>/, `<meta property="og:description" content="${d}" />`);
   html = html.replace(/<meta property="og:image" content="[^"]*"\s*\/>/, `<meta property="og:image" content="${img}" />`);
-  html = html.replace(/<meta property="og:image:alt" content="[^"]*"\s*\/>/, `<meta property="og:image:alt" content="${esc("Woman of Taste  -  curated experiences for women in South Africa")}" />`);
+  html = html.replace(/<meta property="og:image:alt" content="[^"]*"\s*\/>/, `<meta property="og:image:alt" content="${esc(`${plain(title)} preview image`)}" />`);
   html = html.replace(/<meta name="twitter:title" content="[^"]*"\s*\/>/, `<meta name="twitter:title" content="${t}" />`);
   html = html.replace(/<meta name="twitter:description" content="[^"]*"\s*\/>/, `<meta name="twitter:description" content="${d}" />`);
+  html = html.replace(/<meta name="twitter:url" content="[^"]*"\s*\/>/, `<meta name="twitter:url" content="${c}" />`);
   html = html.replace(/<meta name="twitter:image" content="[^"]*"\s*\/>/, `<meta name="twitter:image" content="${img}" />`);
   html = html.replace(/<link rel="canonical" href="[^"]*"\s*\/>/, `<link rel="canonical" href="${c}" />`);
 
+  if (schema) {
+    const safeJson = JSON.stringify(schema).replace(/</g, "\\u003c");
+    html = html.replace("</head>", `  <script type="application/ld+json">${safeJson}</script>\n  </head>`);
+  }
+
   // Inject body content into #root (React replaces this on client mount)
-  html = html.replace(/<div id="root"><\/div>/, bodyHtml);
+  html = html.replace(/<div id="root"><\/div>/, normalizeHtmlImages(bodyHtml));
 
   return html;
 }
 
-function writeRoute(shell, routePath, title, description, ogImage, bodyHtml, canonicalPath = routePath) {
+function writeRoute(shell, routePath, meta, bodyHtml, canonicalPath = routePath) {
   const canonical = `${BASE_URL}${canonicalPath}`;
   const dir = path.join(DIST_DIR, routePath);
   fs.mkdirSync(dir, { recursive: true });
   const out = path.join(dir, "index.html");
-  fs.writeFileSync(out, buildHtml(shell, { title, description, canonical, ogImage, bodyHtml }), "utf-8");
+  fs.writeFileSync(out, buildHtml(shell, {
+    title: meta.title,
+    description: meta.description,
+    ogImage: meta.image,
+    ogType: meta.type || "website",
+    robots: meta.robots || "index, follow",
+    canonical,
+    bodyHtml,
+    schema: meta.schema || routeSchema({ ...meta, schemaType: meta.schemaType || "WebPage" }, canonical, canonicalPath),
+  }), "utf-8");
   console.log(`[prerender] ✓ ${routePath}`);
 }
 
 // ---------------------------------------------------------------------------
 // Main
 // ---------------------------------------------------------------------------
+
+function fallbackBody(meta, routePath) {
+  const heading = plain(meta.title).replace(/\s+\|\s+Woman of Taste$/, "");
+  const isProvider = routePath.startsWith("/experiences/") && routePath.split("/").length > 3;
+  return wrapBody(`
+    <nav aria-label="Breadcrumb"><a href="/">Home</a> &rsaquo; ${esc(heading)}</nav>
+    <h1>${esc(heading)}</h1>
+    <p>${esc(plain(meta.description))}</p>
+    ${isProvider ? "<p>Woman of Taste lists this as a suggestion. Guests book directly with the provider.</p>" : ""}
+    <p><a href="/contact">Ask Woman of Taste about this</a></p>`);
+}
+
+function bodyForRoute(meta, routePath) {
+  if (PAGE_BODIES[routePath]) return PAGE_BODIES[routePath]();
+  if (routePath.startsWith("/events/")) {
+    const ev = PUBLIC_EVENTS.find((e) => `/events/${e.id}` === routePath);
+    return ev ? eventBody(ev) : fallbackBody(meta, routePath);
+  }
+  if (routePath.startsWith("/journal/")) {
+    const post = PUBLIC_POSTS.find((p) => `/journal/${p.slug}` === routePath);
+    return post ? journalBody(post) : fallbackBody(meta, routePath);
+  }
+  if (routePath.startsWith("/restaurants/")) {
+    const place = PUBLIC_PLACES.find((p) => `/restaurants/${p.slug}` === routePath);
+    return place ? restaurantBody(place) : fallbackBody(meta, routePath);
+  }
+  return fallbackBody(meta, routePath);
+}
 
 async function run() {
   if (!fs.existsSync(SHELL_PATH)) {
@@ -576,61 +760,69 @@ async function run() {
   const shell = fs.readFileSync(SHELL_PATH, "utf-8");
   let total = 0;
 
-  // Static routes
-  for (const r of STATIC_ROUTES) {
-    const bodyFn = PAGE_BODIES[r.path];
-    const body = bodyFn ? bodyFn() : wrapBody(`<h1>${esc(r.title)}</h1><p>${esc(r.description)}</p>`);
-    writeRoute(shell, r.path, r.title, r.description, r.ogImage, body);
+  // One HTML file for every canonical URL in the submitted sitemap.
+  for (const meta of Object.values(SEO_ROUTES)) {
+    writeRoute(shell, meta.path, meta, bodyForRoute(meta, meta.path));
     total++;
   }
 
-  // Event routes (static data)
-  for (const ev of EVENTS) {
-    const routePath = `/events/${ev.id}`;
-    const title = `${ev.title}  -  ${ev.subtitle} | Woman of Taste`;
-    const description = ev.description;
-    writeRoute(shell, routePath, title, description, DEFAULT_OG_IMAGE, eventBody(ev));
+  // Legacy and duplicate paths stay reachable, but never compete with the
+  // canonical URL in search or in a social preview.
+  const journalMeta = SEO_ROUTES["/journal"];
+  if (journalMeta && PAGE_BODIES["/blog"]) {
+    writeRoute(shell, "/blog", { ...journalMeta, robots: "noindex, follow" }, PAGE_BODIES["/blog"](), "/journal");
     total++;
   }
 
-  // Dynamic routes via DB, with static blog fallback
-  const pg = await loadPg();
-  let posts = [...STATIC_BLOG_POSTS];
-  let places = [];
-  if (pg) {
-    try {
-      const [dbPosts, dbPlaces] = await Promise.all([fetchBlogPosts(pg), fetchPlaces(pg)]);
-      if (dbPosts.length) posts = dbPosts;
-      places = dbPlaces;
-    } catch (err) {
-      console.warn("[prerender] DB fetch failed, using static blog fallback:", err.message);
-    }
-  } else {
-    console.warn("[prerender] pg not found  -  using static blog fallback, restaurant routes skipped.");
-  }
-
-  for (const post of posts) {
-    const title = `${post.title} | Woman of Taste`;
-    const description = post.excerpt || `Read "${post.title}" on the Woman of Taste Journal.`;
-    const own = post.cover_image_url || post.coverImageUrl || BLOG_COVERS[post.slug];
-    const ogImage = own ? (own.startsWith("/") ? `https://www.womanoftaste.co.za${own}` : own) : DEFAULT_OG_IMAGE;
+  for (const post of PUBLIC_POSTS) {
     const canonicalPath = `/journal/${post.slug}`;
-    writeRoute(shell, canonicalPath, title, description, ogImage, journalBody(post));
-    // /blog/* is a legacy alias. Keep it reachable, but point every canonical
-    // signal at /journal/* so GSC sees one clean URL per article.
-    writeRoute(shell, `/blog/${post.slug}`, title, description, ogImage, journalBody(post), canonicalPath);
-    total += 2;
-  }
-
-  for (const place of places) {
-    const title = `${place.name}  -  ${place.city} ${place.category} | Woman of Taste`;
-    const description = place.excerpt || `Discover ${place.name} on Woman of Taste.`;
-    const ogImage = place.cover_image || DEFAULT_OG_IMAGE;
-    writeRoute(shell, `/restaurants/${place.slug}`, title, description, ogImage, restaurantBody(place));
+    const meta = SEO_ROUTES[canonicalPath];
+    if (!meta) continue;
+    writeRoute(shell, `/blog/${post.slug}`, { ...meta, robots: "noindex, follow" }, journalBody(post), canonicalPath);
     total++;
   }
 
-  console.log(`[prerender] Generated ${total} route HTML files (${posts.length} blog posts, ${places.length} restaurants).`);
+  for (const place of PUBLIC_PLACES) {
+    const canonicalPath = `/restaurants/${place.slug}`;
+    const meta = SEO_ROUTES[canonicalPath];
+    if (!meta) continue;
+    writeRoute(shell, `/explore/${place.slug}`, { ...meta, robots: "noindex, follow" }, restaurantBody(place), canonicalPath);
+    total++;
+  }
+
+  const providerCanonical = Object.keys(SEO_ROUTES).find((p) => p.endsWith("/the-creatory"));
+  if (providerCanonical) {
+    const aliasPath = "/experiences/team-building/the-creatory";
+    const aliasMeta = { ...SEO_ROUTES[providerCanonical], robots: "noindex, follow" };
+    writeRoute(
+      shell,
+      aliasPath,
+      aliasMeta,
+      wrapBody(`
+        <nav aria-label="Breadcrumb"><a href="/">Home</a> &rsaquo; <a href="/experiences">Experiences</a> &rsaquo; <a href="/experiences/team-building">Team Building</a> &rsaquo; The Creatory</nav>
+        <h1>The Creatory: Team Building and Creative Workshops in Johannesburg</h1>
+        <p>The Creatory is a creative studio in Linden, Johannesburg. It hosts private paint and sip sessions and team-building events. Woman of Taste lists it as a suggestion, and guests book directly with the studio.</p>`),
+      providerCanonical
+    );
+    total++;
+  }
+
+  // Invitation-only events are deliberately kept out of the sitemap and out
+  // of the index, while remaining directly accessible to invited guests.
+  for (const ev of EVENTS.filter((e) => !PUBLIC_EVENTS.some((p) => p.id === e.id))) {
+    const meta = {
+      title: `${ev.title} - ${ev.subtitle} | Woman of Taste`,
+      description: ev.description || "A private Woman of Taste gathering.",
+      image: DEFAULT_OG_IMAGE,
+      type: "article",
+      schemaType: "Event",
+      robots: "noindex, nofollow",
+    };
+    writeRoute(shell, `/events/${ev.id}`, meta, eventBody(ev));
+    total++;
+  }
+
+  console.log(`[prerender] Generated ${total} route HTML files from ${Object.keys(SEO_ROUTES).length} canonical sitemap URLs.`);
 }
 
 run().catch((err) => {

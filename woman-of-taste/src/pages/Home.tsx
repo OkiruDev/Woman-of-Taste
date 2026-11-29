@@ -85,7 +85,7 @@ export default function Home() {
         <meta property="og:url" content="https://www.womanoftaste.co.za/" />
         <meta property="og:title" content="Women's Events & Experiences in South Africa | Woman of Taste" />
         <meta property="og:description" content="South Africa's premium curated events and lifestyle experiences for women. Book your seat in Johannesburg." />
-        <meta property="og:image" content="https://www.womanoftaste.co.za/opengraph.jpg" />
+        <meta property="og:image" content="https://www.womanoftaste.co.za/opengraph.webp" />
         <meta property="og:image:alt" content="Woman of Taste  -  curated experiences for women in South Africa" />
         <meta property="og:site_name" content="Woman of Taste" />
         <meta property="og:locale" content="en_ZA" />
@@ -93,7 +93,7 @@ export default function Home() {
         <meta name="twitter:site" content="@pashieb_the_wot" />
         <meta name="twitter:title" content="Women's Events & Experiences in South Africa | Woman of Taste" />
         <meta name="twitter:description" content="South Africa's premium curated events and lifestyle experiences for women. Book your seat in Johannesburg." />
-        <meta name="twitter:image" content="https://www.womanoftaste.co.za/opengraph.jpg" />
+        <meta name="twitter:image" content="https://www.womanoftaste.co.za/opengraph.webp" />
         <link rel="canonical" href="https://www.womanoftaste.co.za/" />
       </Helmet>
       {/* ── Hero ── */}
@@ -271,7 +271,7 @@ export default function Home() {
                 rel="noopener noreferrer"
                 className="group flex items-center justify-center gap-2 w-[170px] h-11 font-sans text-[10px] font-semibold tracking-widest uppercase border border-[hsl(225,50%,22%)] text-[hsl(225,50%,22%)] rounded-full hover:bg-[hsl(225,50%,22%)] hover:text-white transition-all whitespace-nowrap"
               >
-                <img src="/dinexp-logo-new.png" alt="DineXP" className="h-4 object-contain [filter:brightness(0)_sepia(1)_hue-rotate(200deg)_saturate(5)] group-hover:[filter:brightness(0)_invert(1)] transition-all" />
+                <img src="/dinexp-logo-new.webp" alt="DineXP" className="h-4 object-contain [filter:brightness(0)_sepia(1)_hue-rotate(200deg)_saturate(5)] group-hover:[filter:brightness(0)_invert(1)] transition-all" />
                 <ExternalLink size={11} />
               </a>
               <a
@@ -281,7 +281,7 @@ export default function Home() {
                 aria-label="Okiru"
                 className="group flex items-center justify-center gap-2 w-[170px] h-11 border border-[hsl(225,50%,22%)] text-[hsl(225,50%,22%)] rounded-full hover:bg-[hsl(225,50%,22%)] hover:text-white transition-all whitespace-nowrap"
               >
-                <img src="/okiru-logo.png" alt="Okiru" className="h-4 object-contain [filter:brightness(0)] group-hover:[filter:brightness(0)_invert(1)] transition-all" />
+                <img src="/okiru-logo.webp" alt="Okiru" className="h-4 object-contain [filter:brightness(0)] group-hover:[filter:brightness(0)_invert(1)] transition-all" />
                 <ExternalLink size={11} />
               </a>
             </div>
@@ -481,7 +481,7 @@ export default function Home() {
                   {/* Left page: Spread 2  -  See all CTA */}
                   {spread === 2 && (
                     <div className="relative z-10 h-full flex flex-col items-center justify-center text-center px-8">
-                      <img src="/wot-logo.png" alt="" className="object-contain mb-5 opacity-20"
+                      <img src="/wot-logo.webp" alt="" className="object-contain mb-5 opacity-20"
                         style={{ width: 64, height: 64, mixBlendMode: "multiply" }} />
                       <p className="font-serif text-xl font-light text-[hsl(225,50%,22%)] leading-snug mb-3">
                         Six stories.<br />One journal.
@@ -530,7 +530,7 @@ export default function Home() {
                       <>
                         <div className="w-full h-full flex items-center justify-center"
                           style={{ background: "linear-gradient(160deg, hsl(40,30%,97%) 0%, hsl(38,22%,93%) 100%)" }}>
-                          <img src="/journal-cover.jpeg" alt="Woman of Taste Journal Cover"
+                          <img src="/journal-cover.webp" alt="Woman of Taste Journal Cover"
                             className="w-full h-full object-contain" />
                         </div>
                         <div className="absolute bottom-0 left-0 right-0 h-16"
@@ -583,7 +583,7 @@ export default function Home() {
                     {spread === 2 && (
                       <div className="h-full flex flex-col items-center justify-center px-7 text-center"
                         style={{ background: "linear-gradient(160deg, hsl(225,50%,22%) 0%, hsl(225,42%,18%) 100%)" }}>
-                        <img src="/wot-logo.png" alt="Woman of Taste" className="object-contain mb-5"
+                        <img src="/wot-logo.webp" alt="Woman of Taste" className="object-contain mb-5"
                           style={{ width: 56, height: 56, mixBlendMode: "screen", opacity: 0.7 }} />
                         <p className="font-sans text-[9px] font-bold tracking-[0.28em] uppercase text-[hsl(38,45%,65%)] mb-3">Stories Worth Reading</p>
                         <p className="font-serif text-lg font-light text-[hsl(40,25%,94%)] leading-snug mb-4">
@@ -645,7 +645,7 @@ export default function Home() {
                       backgroundImage: "repeating-linear-gradient(0deg, transparent, transparent 22px, hsl(28,18%,20%) 22px, hsl(28,18%,20%) 23px)",
                     }} />
                     <div className="absolute inset-0 flex items-center justify-center">
-                      <img src="/wot-logo.png" alt="" className="object-contain opacity-[0.07]"
+                      <img src="/wot-logo.webp" alt="" className="object-contain opacity-[0.07]"
                         style={{ width: 100, height: 100, mixBlendMode: "multiply" }} />
                     </div>
                   </div>
@@ -692,7 +692,7 @@ export default function Home() {
               style={{ background: "linear-gradient(160deg, hsl(40,30%,97%) 0%, hsl(38,22%,93%) 100%)" }}
             >
               <div className="flex items-center gap-4 p-5">
-                <img src="/journal-cover.jpeg" alt="Journal Cover"
+                <img src="/journal-cover.webp" alt="Journal Cover"
                   className="w-24 h-28 object-contain flex-shrink-0 rounded-lg border border-[hsl(35,15%,85%)]"
                   style={{ background: "hsl(40,28%,96%)" }} />
                 <div>
@@ -770,13 +770,13 @@ export default function Home() {
 
           <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-12 auto-rows-[170px] sm:auto-rows-[190px] lg:auto-rows-[110px] gap-4 lg:gap-5 grid-flow-dense">
             {[
-              { src: "/images/home-collage-1.jpeg", alt: "Woman of Taste lifestyle moment", cls: "col-span-2 md:col-span-2 lg:col-span-5 row-span-2 lg:row-span-4" },
-              { src: "/images/home-collage-2.jpeg", alt: "Woman of Taste dining experience", cls: "col-span-1 md:col-span-1 lg:col-span-3 row-span-1 lg:row-span-2" },
-              { src: "/images/home-collage-3.jpeg", alt: "Woman of Taste curated moment", cls: "col-span-1 md:col-span-1 lg:col-span-4 row-span-1 lg:row-span-2" },
-              { src: "/images/moment-whatsfordinner.jpeg", alt: "Shared dining and connection", cls: "col-span-1 md:col-span-1 lg:col-span-4 row-span-1 lg:row-span-2" },
-              { src: "/images/wot-moment-1.jpeg", alt: "Elegant table and dining detail", cls: "col-span-1 md:col-span-1 lg:col-span-3 row-span-1 lg:row-span-2" },
-              { src: "/images/wot-moment-3.jpeg", alt: "Celebration and social experience", cls: "col-span-1 md:col-span-2 lg:col-span-4 row-span-1 lg:row-span-3" },
-              { src: "/images/home-collage-4.jpeg", alt: "Woman of Taste atmosphere", cls: "col-span-2 md:col-span-2 lg:col-span-8 row-span-1 lg:row-span-3" },
+              { src: "/images/home-collage-1.webp", alt: "Woman of Taste lifestyle moment", cls: "col-span-2 md:col-span-2 lg:col-span-5 row-span-2 lg:row-span-4" },
+              { src: "/images/home-collage-2.webp", alt: "Woman of Taste dining experience", cls: "col-span-1 md:col-span-1 lg:col-span-3 row-span-1 lg:row-span-2" },
+              { src: "/images/home-collage-3.webp", alt: "Woman of Taste curated moment", cls: "col-span-1 md:col-span-1 lg:col-span-4 row-span-1 lg:row-span-2" },
+              { src: "/images/moment-whatsfordinner.webp", alt: "Shared dining and connection", cls: "col-span-1 md:col-span-1 lg:col-span-4 row-span-1 lg:row-span-2" },
+              { src: "/images/wot-moment-1.webp", alt: "Elegant table and dining detail", cls: "col-span-1 md:col-span-1 lg:col-span-3 row-span-1 lg:row-span-2" },
+              { src: "/images/wot-moment-3.webp", alt: "Celebration and social experience", cls: "col-span-1 md:col-span-2 lg:col-span-4 row-span-1 lg:row-span-3" },
+              { src: "/images/home-collage-4.webp", alt: "Woman of Taste atmosphere", cls: "col-span-2 md:col-span-2 lg:col-span-8 row-span-1 lg:row-span-3" },
             ].map((img, i) => (
               <motion.div
                 key={img.src}
@@ -803,13 +803,13 @@ export default function Home() {
       {/* ── Social ── */}
       <section className="py-24 bg-[hsl(225,52%,18%)] relative overflow-hidden">
         <div className="absolute inset-0">
-          <img src="/images/wot-moment-1.jpeg" alt="" aria-hidden="true" className="w-full h-full object-cover object-center opacity-10" />
+          <img src="/images/wot-moment-1.webp" alt="" aria-hidden="true" className="w-full h-full object-cover object-center opacity-10" />
           <div className="absolute inset-0 bg-[hsl(225,52%,18%)/0.75]" />
         </div>
         <AnimatedBackground variant="dark" />
         <div className="relative z-10 max-w-3xl mx-auto px-6 text-center">
           <motion.div initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.6 }}>
-            <img src="/wot-logo.png" alt="Woman of Taste" className="object-contain mx-auto mb-8" style={{ width: 120, height: 120, mixBlendMode: "screen", opacity: 0.88 }} />
+            <img src="/wot-logo.webp" alt="Woman of Taste" className="object-contain mx-auto mb-8" style={{ width: 120, height: 120, mixBlendMode: "screen", opacity: 0.88 }} />
             <h2 className="font-serif text-4xl sm:text-5xl font-light text-[hsl(40,30%,97%)] mb-4">Follow the Journey</h2>
             <p className="font-sans text-base font-light text-[hsl(40,20%,78%)] leading-relaxed mb-10">
               Join the Woman of Taste community on TikTok and Instagram for daily elegance, dining storytelling, and a glimpse into the art of refined living.

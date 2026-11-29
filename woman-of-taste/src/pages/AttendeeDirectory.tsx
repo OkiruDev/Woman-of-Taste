@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import { useNoIndex } from "@/lib/robots";
 import { useParams, useLocation } from "wouter";
 import { motion, AnimatePresence } from "framer-motion";
 import { Search, Linkedin, Instagram, MapPin, Loader, Lock, X, Briefcase, Sparkles, Compass } from "lucide-react";
@@ -236,6 +237,7 @@ function AttendeeDrawer({ a, onClose }: { a: Attendee; onClose: () => void }) {
 }
 
 export default function AttendeeDirectory() {
+  useNoIndex();
   const { eventId } = useParams<{ eventId: string }>();
   const { user, profile, loading: authLoading } = useUserAuth();
   const [, navigate] = useLocation();

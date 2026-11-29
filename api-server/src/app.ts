@@ -44,6 +44,16 @@ export function createApp(role: AppRole): Express {
   const shellFile = role === "admin" ? "admin.html" : "index.html";
   const frontendDist = path.resolve(process.cwd(), "woman-of-taste", "dist", distName);
   if (fs.existsSync(frontendDist)) {
+    // Serve prerendered pages at their clean, canonical no-slash URL. Express static
+    // would 301 directory paths to a trailing slash, which makes canonical tags and
+    // share links point through an unnecessary redirect.
+    app.get(/^\/(?!api\/|uploads\/).*/, (req, res, next) => {
+      const relative = decodeURIComponent(req.path).replace(/^\/+|\/+$/g, "");
+      const candidate = path.resolve(frontendDist, relative, "index.html");
+      if (!candidate.startsWith(frontendDist + path.sep) || !fs.existsSync(candidate)) return next();
+      return res.sendFile(candidate);
+    });
+
     app.use(express.static(frontendDist));
 
     app.get(/^\/(?!api\/|uploads\/).*/, (_req, res) => {

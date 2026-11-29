@@ -232,6 +232,16 @@ export default function AdminLayout({ children, title }: { children: React.React
           </div>
         </header>
 
+        {/* Read-only notice during the move to BizBrain */}
+        <div style={{
+          background: "hsl(38,80%,94%)", borderBottom: "1px solid hsl(38,55%,78%)",
+          color: "hsl(28,45%,28%)", fontFamily: "Raleway, sans-serif",
+          fontSize: isMobile ? "0.72rem" : "0.8rem", padding: isMobile ? "8px 0.75rem" : "10px 1.5rem",
+          textAlign: "center",
+        }}>
+          Legacy admin is read-only. New enquiries, bookings and content are managed in BizBrain.
+        </div>
+
         {/* Page content */}
         <main style={{ flex: 1, padding: isMobile ? "0.85rem 0.75rem" : "1.5rem", maxWidth: 1400, width: "100%", margin: "0 auto", boxSizing: "border-box" }}>
           {children}

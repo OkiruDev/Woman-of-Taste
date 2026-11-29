@@ -21,6 +21,23 @@ export function createApp(role: AppRole): Express {
   // Legacy local-disk uploads (pre object-storage). New uploads go straight to the bucket.
   app.use("/uploads", express.static(path.join(process.cwd(), "public", "uploads")));
 
+  // The legacy admin is retained for reads while content and audience data move to
+  // BizBrain. Only sign-in is allowed to write through it; every other mutation is
+  // refused at the API boundary so stale admin tabs cannot create new records.
+  if (role === "admin") {
+    app.use("/api", (req, res, next) => {
+      const method = req.method.toUpperCase();
+      const path = req.originalUrl.split("?")[0];
+      const readOnlyMethod = method === "GET" || method === "HEAD" || method === "OPTIONS";
+      const adminSignIn = method === "POST" && path === "/api/admin/auth";
+      if (readOnlyMethod || adminSignIn) return next();
+      return res.status(403).json({
+        ok: false,
+        error: "Legacy admin is read-only. New enquiries, bookings and content are managed in BizBrain.",
+      });
+    });
+  }
+
   app.use("/api", role === "admin" ? adminApiRouter : publicRouter);
 
   const distName = role === "admin" ? "admin" : "public";

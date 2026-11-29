@@ -32,6 +32,8 @@ export default function WhatsOn() {
         </div>
       </section>
 
+      <FoodMarkets />
+
       <section className="py-16 bg-[hsl(38,35%,96%)]">
         <div className="max-w-7xl mx-auto px-6 lg:px-12">
           <div className="mb-10">
@@ -75,8 +77,6 @@ export default function WhatsOn() {
       </section>
 
       <EventGallery />
-
-      <FoodMarkets />
 
       <section className="py-16 bg-white">
         <div className="max-w-5xl mx-auto px-6 lg:px-12">

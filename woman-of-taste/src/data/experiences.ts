@@ -8,7 +8,8 @@ export interface ExperienceCategory {
   /** search phrases this category answers, used by the filter chips */
   tags: string[];
   image: string;
-  /** set when the picture is a stock photo from a named photographer */
+  /** set when the picture is a placeholder, not a photo of this exact experience */
+  standInPhoto?: boolean;
   imageCredit?: { label: string; url: string };
   seoTitle: string;
   seoDescription: string;
@@ -24,6 +25,8 @@ export const experienceCategories: ExperienceCategory[] = [
     includes: ["Private or curated cinema setting", "Welcome drink or hospitality moment", "Styled photo-worthy arrival", "Hosted Woman of Taste community experience"],
     tags: ["date night", "girls' night out", "birthday ideas", "things to do in johannesburg"],
     image: "/images/exp-screenings.jpeg",
+    standInPhoto: true,
+    imageCredit: { label: "Stand-in photo: Woman of Taste", url: "https://www.womanoftaste.co.za/" },
     seoTitle: "Private Movie Screenings in Johannesburg | Woman of Taste",
     seoDescription: "Private movie screenings for women in Johannesburg. Curated cinema experiences hosted by Woman of Taste. See dates and book your seat.",
   },
@@ -36,6 +39,8 @@ export const experienceCategories: ExperienceCategory[] = [
     includes: ["Canvas and painting materials", "Guided creative session", "Drinks and social atmosphere", "A warm room of women to connect with"],
     tags: ["date night", "girls' night out", "birthday ideas", "creative workshops", "bridal and baby showers", "team building", "things to do in johannesburg"],
     image: "/images/exp-12.jpeg",
+    standInPhoto: true,
+    imageCredit: { label: "Stand-in photo: Woman of Taste", url: "https://www.womanoftaste.co.za/" },
     seoTitle: "Sip and Paint in Johannesburg | Woman of Taste",
     seoDescription: "Paint, sip and meet new people at a Woman of Taste sip and paint in Johannesburg. No skill needed. See dates and book.",
   },
@@ -48,6 +53,7 @@ export const experienceCategories: ExperienceCategory[] = [
     includes: ["A hands-on activity that works whatever the skill level", "A venue that can host your group size (ask each provider for numbers)", "Food and drink options", "Something to take away or remember the day by"],
     tags: ["team building", "corporate events", "creative workshops", "things to do in johannesburg"],
     image: "https://images.unsplash.com/photo-1544928147-79a2dbc1f389?w=1600&h=1000&fit=crop&crop=focalpoint&fp-y=0.5&q=80&fm=webp",
+    standInPhoto: true,
     imageCredit: { label: "Photo: Hillary Ungson on Unsplash", url: "https://unsplash.com/photos/women-crafting-with-greenery-at-workshop-table-TdpSX7XAcKo" },
     seoTitle: "Team Building Ideas in Johannesburg | Woman of Taste",
     seoDescription: "Creative team-building ideas and studios in Johannesburg, suggested by Woman of Taste. Paint and sip, pottery and more for groups.",
@@ -61,6 +67,8 @@ export const experienceCategories: ExperienceCategory[] = [
     includes: ["Styled picnic setup", "Curated food spread or partner catering", "Beautiful outdoor setting", "Hosted community atmosphere"],
     tags: ["date night", "birthday ideas", "girls' night out", "things to do in johannesburg"],
     image: "/images/exp-braai.jpeg",
+    standInPhoto: true,
+    imageCredit: { label: "Stand-in photo: Woman of Taste", url: "https://www.womanoftaste.co.za/" },
     seoTitle: "Styled Picnics in Johannesburg | Woman of Taste",
     seoDescription: "Styled picnics in Johannesburg for women, set up and hosted by Woman of Taste. Beautiful settings, good company. See dates and book.",
   },
@@ -73,6 +81,8 @@ export const experienceCategories: ExperienceCategory[] = [
     includes: ["Curated venue and menu", "Hosted table experience", "Beautifully styled setting", "Dietary options where available"],
     tags: ["girls' night out", "birthday ideas", "bridal and baby showers", "date night", "things to do in johannesburg"],
     image: "/images/wot-moment-1.jpeg",
+    standInPhoto: true,
+    imageCredit: { label: "Stand-in photo: Woman of Taste", url: "https://www.womanoftaste.co.za/" },
     seoTitle: "High Tea & Dining Experiences in Johannesburg | Woman of Taste",
     seoDescription: "High tea, long lunches and dining experiences for women in Johannesburg, hosted by Woman of Taste. See dates and reserve your seat.",
   },
@@ -85,6 +95,8 @@ export const experienceCategories: ExperienceCategory[] = [
     includes: ["Independently owned or design-led stays", "Hidden-gem locations with a sense of place", "Honest insight on vibe and value", "Direct booking link or hosted package details"],
     tags: ["weekend getaways", "date night", "girls' night out"],
     image: "/images/exp-stays.jpeg",
+    standInPhoto: true,
+    imageCredit: { label: "Stand-in photo: Woman of Taste", url: "https://www.womanoftaste.co.za/" },
     seoTitle: "Boutique Hotels & Hidden Gem Stays in South Africa | Woman of Taste",
     seoDescription: "Boutique hotels and hidden-gem stays in South Africa, personally visited or shortlisted by Woman of Taste. Find your next beautiful escape.",
   },
@@ -97,6 +109,8 @@ export const experienceCategories: ExperienceCategory[] = [
     includes: ["Planned itinerary", "Accommodation and key experiences", "Hosted or guided group option", "Deposit and booking details when applicable"],
     tags: ["weekend getaways", "girls' night out"],
     image: "/images/exp-wellness.jpeg",
+    standInPhoto: true,
+    imageCredit: { label: "Stand-in photo: Woman of Taste", url: "https://www.womanoftaste.co.za/" },
     seoTitle: "Girls' Getaways in South Africa | Woman of Taste",
     seoDescription: "Girls' getaways and weekend escapes in South Africa, planned and hosted by Woman of Taste. See upcoming trips and book.",
   },
@@ -109,6 +123,8 @@ export const experienceCategories: ExperienceCategory[] = [
     includes: ["Curated South African wine selection", "Guided tasting with a wine educator or sommelier", "Food pairings and small plates", "Intimate group in a beautiful venue"],
     tags: ["date night", "girls' night out", "birthday ideas", "things to do in johannesburg"],
     image: "/images/events/wine-food-festival.jpg",
+    standInPhoto: true,
+    imageCredit: { label: "Stand-in photo: Woman of Taste", url: "https://www.womanoftaste.co.za/" },
     seoTitle: "Wine Tasting Events in Johannesburg | Woman of Taste",
     seoDescription: "Curated wine tasting events in Johannesburg for women  -  expert-guided tastings, food pairings and intimate groups. Join the wine waitlist.",
   },

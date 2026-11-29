@@ -584,6 +584,22 @@
 }
 .wot-cta-ghost:hover { background: hsl(38 58% 54% / 0.16); color: #fff; border-color: hsl(38 58% 66%); }
 
+/* Compact CTA for tight control rows, e.g. two actions side by side in a service tile. */
+.wot-cta-sm {
+  gap: 0.5rem;
+  min-height: 40px;
+  padding: 4px 14px 4px 4px;
+  font-size: 10px;
+  letter-spacing: 0.09em;
+}
+.wot-cta-sm:not(:has(> svg)) { padding: 0 14px; }
+.wot-cta-sm > svg {
+  width: 28px;
+  height: 28px;
+  padding: 8px;
+  box-shadow: 0 3px 8px -3px rgba(15, 23, 60, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+}
+
 .wot-cta-theme {
   --cta-chip-bg: rgba(255, 255, 255, 0.22);
   --cta-chip-fg: #fff;
@@ -592,7 +608,7 @@
 }
 
 @media (max-width: 639px) {
-  .wot-cta { min-height: 52px; }
+  .wot-cta:not(.wot-cta-sm) { min-height: 52px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .wot-cta, .wot-cta > svg { transition: none; }

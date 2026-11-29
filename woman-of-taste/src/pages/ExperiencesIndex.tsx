@@ -90,7 +90,10 @@ export default function ExperiencesIndex() {
               <motion.div key={c.slug} initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: i * 0.04 }}>
                 <Link href={`/experiences/${c.slug}`}>
                   <article className="group wot-tile bg-white rounded-2xl overflow-hidden border border-[hsl(36,16%,87%)] cursor-pointer h-full">
-                    <div className="wot-zoom h-44 overflow-hidden"><img src={c.image} alt={c.title} className="w-full h-full object-cover" loading="lazy" /></div>
+                    <div className="wot-zoom h-44 overflow-hidden relative">
+                      <img src={c.image} alt={c.title} className="w-full h-full object-cover" loading="lazy" />
+                      {c.standInPhoto && <span className="absolute bottom-3 right-3 font-sans text-[10px] font-semibold tracking-widest uppercase px-2.5 py-1 rounded-full bg-black/55 text-white">Stand-in photo</span>}
+                    </div>
                     <div className="p-5">
                       <h2 className="font-serif text-2xl text-[hsl(225,52%,20%)] mb-2">{c.title}</h2>
                       <p className="font-sans text-sm text-[hsl(28,16%,30%)] leading-relaxed mb-4">{c.cardLine}</p>

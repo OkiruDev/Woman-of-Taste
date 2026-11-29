@@ -1,7 +1,7 @@
 /**
  * Recurring food markets across South Africa. Details were checked on 29 November 2026 from each
  * market's own website or official social page. Hours change, so every card tells people to check
- * before they go. Pictures are stand-ins until we have the markets' permission to use their own.
+ * before they go. Photos come from the market where possible; stand-ins are labelled on the card.
  */
 export interface FoodMarket {
   slug: string;
@@ -21,6 +21,9 @@ export interface FoodMarket {
   /** announced but not trading yet */
   comingSoon?: boolean;
   image: string;
+  /** set when the picture is a placeholder, not an image from the market */
+  standInPhoto?: boolean;
+  imageCredit?: { label: string; url: string };
 }
 
 export const foodMarkets: FoodMarket[] = [
@@ -34,7 +37,8 @@ export const foodMarkets: FoodMarket[] = [
     hours: ["Saturday 9am to 6pm", "Sunday 10am to 4pm"],
     about: "Food, music, fashion and people in one place, every weekend, rain or shine.",
     website: "https://www.neighbourgoodsmarket.co.za/",
-    image: "/images/events/food-market-gathering.jpg",
+    image: "/images/markets/neighbourgoods-market.jpg",
+    imageCredit: { label: "Photo: Neighbourgoods Market", url: "https://www.neighbourgoodsmarket.co.za/" },
   },
   {
     slug: "oranjezicht-city-farm-market",
@@ -46,7 +50,8 @@ export const foodMarkets: FoodMarket[] = [
     hours: ["Saturday 8am to 2.30pm", "Sunday 8.30am to 2.30pm", "Wednesday Night Market 4pm to 9.30pm (closed June and July)"],
     about: "A farmers market with local farmers and artisanal food traders, run by a non-profit urban farm. It moved to a new market space on 6 December 2025.",
     website: "https://ozcf.co.za/ozcfmarket/",
-    image: "/images/events/food-lovers.jpg",
+    image: "/images/markets/oranjezicht-city-farm-market.jpg",
+    imageCredit: { label: "Photo: Oranjezicht City Farm Market", url: "https://ozcf.co.za/ozcfmarket/" },
   },
   {
     slug: "bay-harbour-market-hout-bay",
@@ -59,7 +64,8 @@ export const foodMarkets: FoodMarket[] = [
     festiveNote: "Closed on Christmas Day.",
     about: "Art, craft, jewellery and fashion stalls by the harbour, with food to tempt you along the way.",
     website: "https://www.bayharbour.co.za/",
-    image: "/images/events/food-festival-spread.jpg",
+    image: "/images/markets/bay-harbour-market.jpg",
+    imageCredit: { label: "Photo: The Bay Harbour Market", url: "https://www.bayharbour.co.za/" },
   },
   {
     slug: "earth-fair-market-tokai",
@@ -71,7 +77,8 @@ export const foodMarkets: FoodMarket[] = [
     hours: ["Wednesday 4pm to 9pm", "Saturday 10am to 3pm"],
     about: "A local food and farmers market with groceries, prepared food and craft stalls. Weather permitting, so check the market's social pages for updates before you go.",
     website: "https://earthfairmarket.co.za/home",
-    image: "/images/events/food-market-gathering.jpg",
+    image: "/images/markets/earth-fair-market.jpg",
+    imageCredit: { label: "Photo: Earth Fair Food & Craft Market", url: "https://www.instagram.com/p/C2wt3xPq1u4/" },
   },
   {
     slug: "blaauwklippen-family-market-stellenbosch",
@@ -83,7 +90,8 @@ export const foodMarkets: FoodMarket[] = [
     hours: ["Saturday and Sunday 9am to 5pm", "Weather permitting"],
     about: "A weekend market beneath the estate's trees with artisanal food, local produce and makers, live music and lawns for the kids. The estate's tasting room is a short walk away.",
     website: "https://blaauwklippen.com/market",
-    image: "/images/events/food-lovers.jpg",
+    image: "/images/markets/blaauwklippen-family-market.jpg",
+    imageCredit: { label: "Photo: Blaauwklippen", url: "https://www.blaauwklippen.com/experiences/markets/" },
   },
   {
     slug: "rosebank-sunday-market",
@@ -95,7 +103,8 @@ export const foodMarkets: FoodMarket[] = [
     hours: ["Every Sunday (the market does not list its hours on its website)"],
     about: "A rooftop market with food, entertainment and stalls, open every Sunday.",
     website: "https://www.rosebanksundaymarket.co.za/",
-    image: "/images/events/food-market-gathering.jpg",
+    image: "/images/markets/rosebank-sunday-market.jpg",
+    imageCredit: { label: "Photo: Rosebank Sunday Market", url: "https://www.rosebanksundaymarket.co.za/" },
   },
   {
     slug: "bryanston-organic-natural-market",
@@ -107,7 +116,8 @@ export const foodMarkets: FoodMarket[] = [
     hours: ["Every Thursday and Saturday 9am to 3pm"],
     about: "Joburg's oldest outdoor market, founded in 1976, with organically grown produce, deli foods, natural fibre clothing and handmade crafts. Free entry and free parking; it also runs moonlight markets on selected evenings in November and December.",
     website: "https://bryanstonmarket.co.za/",
-    image: "/images/events/food-festival-spread.jpg",
+    image: "/images/markets/bryanston-organic-market.jpg",
+    imageCredit: { label: "Photo: Bryanston Organic Market", url: "https://www.instagram.com/p/CN6tmK-IE66/" },
   },
   {
     slug: "victoria-yards-first-sunday-market",
@@ -119,7 +129,8 @@ export const foodMarkets: FoodMarket[] = [
     hours: ["First Sunday of the month except January", "Precinct open 10am to 4pm"],
     about: "A vibrant monthly market in a creative precinct, with handmade goods from local artisans and a wide choice of food vendors, including vegetarian options, pizza and fish and chips. Free entry, safe parking and leashed pets welcome.",
     website: "https://www.victoriayards.co.za/copy-of-about",
-    image: "/images/events/food-market-gathering.jpg",
+    image: "/images/markets/victoria-yards-market.jpg",
+    imageCredit: { label: "Photo: Victoria Yards", url: "https://www.instagram.com/p/DdTE5-PCEEO/" },
   },
   {
     slug: "pretoria-boeremark",
@@ -132,7 +143,8 @@ export const foodMarkets: FoodMarket[] = [
     festiveNote: "Closed on Christian holidays, including 16 and 25 December.",
     about: "Fresh vegetables and fruit, breads and pastries, meat and biltong, dairy, coffee and ready-to-eat food, early on Saturday mornings. It was founded in 1992 and describes itself as the first of its kind in South Africa.",
     website: "https://www.pretoriaboeremark.co.za/",
-    image: "/images/events/food-festival-spread.jpg",
+    image: "/images/markets/pretoria-boeremark.jpg",
+    imageCredit: { label: "Photo: Pretoria Boeremark", url: "https://www.pretoriaboeremark.co.za/" },
   },
   {
     slug: "hazel-food-market-pretoria",
@@ -145,7 +157,8 @@ export const foodMarkets: FoodMarket[] = [
     about: "Fresh produce, handmade delicacies and international foods under the trees, alongside an arts, crafts and culture market. The market moved from Greenlyn Village Centre to Hofmeyr Park, so older listings may show the previous address.",
     website: "https://www.facebook.com/hazelfoodmarket/",
     websiteLabel: "Official Facebook page",
-    image: "/images/events/food-lovers.jpg",
+    image: "/images/markets/hazel-food-market.jpg",
+    imageCredit: { label: "Photo: Hazel Food Market", url: "https://www.instagram.com/p/DgRstyunOtX/" },
   },
   {
     slug: "victoria-street-market-durban",
@@ -157,7 +170,8 @@ export const foodMarkets: FoodMarket[] = [
     hours: ["Monday to Friday 8am to 5pm", "Saturday 8am to 4pm", "Sunday 9am to 3pm"],
     about: "Durban's oldest market, with more than 200 stalls selling Indian spices, seafood and meat alongside traditional art, brassware and clothing.",
     website: "https://victoriastreetmarket.co.za/",
-    image: "/images/events/food-lovers.jpg",
+    image: "/images/markets/victoria-street-market.jpg",
+    imageCredit: { label: "Photo: Victoria Street Market", url: "https://www.victoriastreetmarket.co.za/victoria-street-market-stalls/" },
   },
   {
     slug: "shongweni-farmers-craft-market",
@@ -169,7 +183,8 @@ export const foodMarkets: FoodMarket[] = [
     hours: ["Every Saturday 7am to 1pm", "Last Sunday of the month 8am to 1pm"],
     about: "A hilltop market in the Shongweni Valley overlooking Kirk Falls, with local farmers and artisans. Rain or shine, with undercover space and room for dogs.",
     website: "https://shongwenimarket.co.za/",
-    image: "/images/events/food-festival-spread.jpg",
+    image: "/images/markets/shongweni-market.jpg",
+    imageCredit: { label: "Photo: Shongweni Farmers & Craft Market", url: "https://shongwenimarket.co.za/" },
   },
   {
     slug: "fourways-farmers-market-modderfontein",
@@ -181,7 +196,8 @@ export const foodMarkets: FoodMarket[] = [
     hours: ["Saturday and Sunday 9am to 6pm", "Selected Friday sunset markets 4pm to 10pm"],
     about: "An open-air weekend market on the Modderfontein reserve with more than 50 food stalls and five bars, local makers, live music and views over the nature reserve. Entry is R25 for adults and under-12s go free; weekdays are for private functions only.",
     website: "https://www.4waysfarmersmarket.com/",
-    image: "/images/events/food-market-gathering.jpg",
+    image: "/images/markets/4ways-farmers-market.jpg",
+    imageCredit: { label: "Photo: 4 Ways Farmers Market", url: "https://www.4waysfarmersmarket.com/" },
   },
   {
     slug: "fourways-mall-night-market-sandton",
@@ -193,7 +209,8 @@ export const foodMarkets: FoodMarket[] = [
     hours: ["Monthly Friday night market 4pm to 10pm", "Check the mall's page for the next date"],
     about: "Food, indulgent desserts, craft stalls, live entertainment and kids' activities under the stars. The mall bills it as the last Friday of the month. Entry is R20 and children under 12 enter free; tickets are sold through Webtickets.",
     website: "https://fourwaysmall.com/night-market.php",
-    image: "/images/events/food-festival-spread.jpg",
+    image: "/images/markets/fourways-mall-night-market.jpg",
+    imageCredit: { label: "Photo: Fourways Mall", url: "https://fourwaysmall.com/night-market.php" },
   },
   {
     slug: "mushroom-farm-night-market-midrand",
@@ -206,7 +223,8 @@ export const foodMarkets: FoodMarket[] = [
     about: "A night market in the centre's parking area, with food and handmade goods from curated traders, run with @theurbanmarkets. The centre's website lists shopping hours but no fixed market schedule, so confirm each date on its Instagram before you go.",
     website: "https://www.mushroomfarmcentre.co.za/",
     websiteLabel: "Centre website",
-    image: "/images/events/food-lovers.jpg",
+    image: "/images/markets/mushroom-farm-night-market.jpg",
+    imageCredit: { label: "Photo: Mushroom Farm Centre", url: "https://www.instagram.com/reel/DZN3MXrjfCZ/" },
   },
   {
     slug: "field-market-parkmore-sandton",
@@ -218,7 +236,8 @@ export const foodMarkets: FoodMarket[] = [
     hours: ["Second Saturday of the month, March to December, 9am to 3pm"],
     about: "An open-air market under the trees along the Braamfontein spruit, with local handmade goods, deli and gourmet food stalls and live acoustic music. Free entry, R10 parking, family- and dog-friendly.",
     website: "https://fieldmarket.co.za/day-market",
-    image: "/images/events/food-market-gathering.jpg",
+    image: "/images/markets/field-market.jpg",
+    imageCredit: { label: "Photo: Field Market", url: "https://fieldmarket.co.za/field-market-visitors/" },
   },
   {
     slug: "le-marche-riverclub-sandton",
@@ -231,7 +250,8 @@ export const foodMarkets: FoodMarket[] = [
     about: "A friendly community market with more than 30 stalls of French-style patisserie, cheese, baked goods, prepared food and crafts. The market posts its next date and weather notices on its Facebook and Instagram pages.",
     website: "https://www.facebook.com/lemarcheriverclub/",
     websiteLabel: "Official Facebook page",
-    image: "/images/events/food-lovers.jpg",
+    image: "/images/markets/le-marche-riverclub.jpg",
+    imageCredit: { label: "Photo: Le Marché Riverclub", url: "https://www.instagram.com/p/DeHT09CgLjz/" },
   },
   {
     slug: "sandton-market-mushroom-park",
@@ -244,6 +264,8 @@ export const foodMarkets: FoodMarket[] = [
     about: "A curated local and international marketplace planned for Mushroom Park, with food, fashion, crafts and home goods. It has not opened yet  -  save the date for the first market on 28 February 2027 rather than planning a visit this weekend.",
     website: "https://sandtonmarket.com/",
     comingSoon: true,
-    image: "/images/events/food-market-gathering.jpg",
+    image: "/images/markets/sandton-market.jpg",
+    standInPhoto: true,
+    imageCredit: { label: "Concept preview: Sandton Market", url: "https://sandtonmarket.com/" },
   },
 ];

@@ -25,6 +25,7 @@ export default function ExperienceCategory() {
       </Helmet>
       <section className="relative flex items-end min-h-[70vh] sm:min-h-[75vh] bg-[hsl(225,52%,16%)] overflow-hidden pt-28 pb-14 sm:pb-20">
         <img src={cat.image} alt={cat.title} className="absolute inset-0 w-full h-full object-cover" fetchPriority="high" />
+        {cat.standInPhoto && <span className="absolute right-4 top-28 z-10 font-sans text-[10px] font-semibold tracking-widest uppercase px-2.5 py-1 rounded-full bg-black/55 text-white">Stand-in photo</span>}
         <div className="absolute inset-0 bg-gradient-to-t from-[hsl(225,52%,12%)] via-[hsl(225,52%,14%)]/30 to-transparent" />
         <div className="absolute inset-0 bg-gradient-to-r from-[hsl(225,52%,14%)]/75 via-[hsl(225,52%,14%)]/20 to-transparent" />
         <div className="relative z-10 w-full max-w-5xl mx-auto px-6 lg:px-12">

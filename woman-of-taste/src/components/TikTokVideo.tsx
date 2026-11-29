@@ -10,6 +10,7 @@ const CHANNEL = "pashieb_the_wot";
 export const tiktokPlayerUrl = (id: string, showDescription = false) =>
   `https://www.tiktok.com/player/v1/${id}?embed_from=oembed&music_info=0&description=${showDescription ? 1 : 0}&autoplay=0&muted=1`;
 export const tiktokVideoUrl = (id: string) => `https://www.tiktok.com/@${CHANNEL}/video/${id}`;
+export const tiktokProfileUrl = `https://www.tiktok.com/@${CHANNEL}`;
 
 /** A single PashieB TikTok video with a direct link to that exact clip. */
 export default function TikTokVideo({ id, venue, className = "", showDescription = false }: TikTokVideoProps) {

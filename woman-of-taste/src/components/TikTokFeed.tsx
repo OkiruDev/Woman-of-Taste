@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import TikTokVideo from "@/components/TikTokVideo";
+import TikTokVideo, { tiktokProfileUrl } from "@/components/TikTokVideo";
 import { TIKTOK_VIDEOS } from "@/data/tiktokVideos";
 
 interface TikTokFeedProps {
@@ -86,6 +86,16 @@ export default function TikTokFeed({
             ))}
           </div>
           <p className="text-center font-sans text-[11px] text-[hsl(28,16%,45%)] mt-1">Scroll sideways for more videos →</p>
+          <div className="flex justify-center mt-5">
+            <a
+              href={tiktokProfileUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="wot-cta wot-cta-navy"
+            >
+              Open TikTok ↗
+            </a>
+          </div>
         </div>
       </div>
     </section>

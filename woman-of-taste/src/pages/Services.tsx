@@ -168,8 +168,8 @@ const planIncludes = [
   "Business email",
 ];
 
-// One pill-button style for both actions in a service tile: same height, padding, type and gap.
-const pillBtn = "wot-cta";
+// Compact matching pill buttons so both actions sit on one line in a service tile.
+const pillBtn = "wot-cta wot-cta-sm";
 const pillBtnPrimary = "wot-cta-gold";
 const pillBtnGhost = "wot-cta-ghost";
 
@@ -268,13 +268,13 @@ export default function Services() {
                       <Icon size={22} strokeWidth={1.5} />
                       <p className="font-sans text-[10px] font-semibold tracking-[0.3em] uppercase">Service {pl.no}</p>
                     </div>
-                    <h3 className="relative font-serif text-3xl sm:text-4xl font-light text-white leading-tight mb-1">{pl.title}</h3>
+                    <h3 className="relative font-serif text-4xl sm:text-5xl font-medium tracking-tight text-white leading-tight mb-2 [text-shadow:0_3px_18px_rgba(0,0,0,0.35)]">{pl.title}</h3>
                     <p className="relative font-serif italic text-lg text-[hsl(38,58%,72%)] mb-8">{pl.subtitle}</p>
                     <div className="relative mt-auto">
                       <p className="font-sans text-[10px] font-semibold tracking-[0.25em] uppercase text-[hsl(40,20%,75%)] mb-2">What you gain</p>
                       <p className="font-serif italic text-2xl leading-snug text-[hsl(40,30%,95%)] mb-6"><Rich text={pl.outcome} tone="dark" /></p>
                       {pl.note && <p className="font-sans text-xs text-[hsl(40,20%,78%)] mb-4">{pl.note}</p>}
-                      <div className="flex flex-wrap items-center gap-3">
+                      <div className="flex flex-wrap items-center gap-2">
                         {pl.href.startsWith("#") ? (
                           <a href={pl.href} className={`${pillBtn} ${pillBtnPrimary}`}>{pl.cta} <ArrowRight size={14} /></a>
                         ) : (

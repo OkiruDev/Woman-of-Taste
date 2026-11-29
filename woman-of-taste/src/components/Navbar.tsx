@@ -14,9 +14,8 @@ const navItems: { label: string; href: string; Icon: LucideIcon }[] = [
   { label: "Services", href: "/services", Icon: Briefcase },
   { label: "Journal", href: "/journal", Icon: BookOpen },
   { label: "About", href: "/about", Icon: Info },
+  { label: "Contact", href: "/contact", Icon: Mail },
 ];
-// Only in the mobile menu: the desktop bar has no Contact link
-const mobileExtra: { label: string; href: string; Icon: LucideIcon }[] = [{ label: "Contact", href: "/contact", Icon: Mail }];
 
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
@@ -104,7 +103,7 @@ export default function Navbar() {
             `}</style>
 
             {/* Desktop Nav */}
-            <div className="hidden lg:flex items-center gap-7">
+            <div className="hidden lg:flex items-center gap-5 xl:gap-7">
               {navItems.map((item) => {
                 const active = location === item.href || (item.href !== "/" && location.startsWith(item.href));
                 return (
@@ -197,7 +196,7 @@ export default function Navbar() {
                   style={{ mixBlendMode: "multiply" }}
                 />
               </Link>
-              {[...navItems, ...mobileExtra].map((item, i) => {
+              {navItems.map((item, i) => {
                 const active = location === item.href || (item.href !== "/" && location.startsWith(item.href));
                 return (
                   <motion.div

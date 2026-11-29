@@ -1,7 +1,7 @@
 /**
- * Recurring food markets across South Africa. Every fact here was read from the market's own website on
- * 28 November 2026. Hours change, so each card tells people to check before they go.
- * Pictures are stand-ins (tagged on the page) until we have the markets' permission to use their own.
+ * Recurring food markets across South Africa. Details were checked on 29 November 2026 from each
+ * market's own website or official social page. Hours change, so every card tells people to check
+ * before they go. Pictures are stand-ins until we have the markets' permission to use their own.
  */
 export interface FoodMarket {
   slug: string;
@@ -16,6 +16,10 @@ export interface FoodMarket {
   festiveNote?: string;
   about: string;
   website: string;
+  /** used when a market has a social page rather than its own website */
+  websiteLabel?: string;
+  /** announced but not trading yet */
+  comingSoon?: boolean;
   image: string;
 }
 
@@ -58,6 +62,30 @@ export const foodMarkets: FoodMarket[] = [
     image: "/images/events/food-festival-spread.jpg",
   },
   {
+    slug: "earth-fair-market-tokai",
+    name: "Earth Fair Market",
+    city: "Cape Town",
+    province: "Western Cape",
+    area: "Tokai",
+    address: "South Palms Centre, 333 Main Road, Tokai, Cape Town",
+    hours: ["Wednesday 4pm to 9pm", "Saturday 10am to 3pm"],
+    about: "A local food and farmers market with groceries, prepared food and craft stalls. Weather permitting, so check the market's social pages for updates before you go.",
+    website: "https://earthfairmarket.co.za/home",
+    image: "/images/events/food-market-gathering.jpg",
+  },
+  {
+    slug: "blaauwklippen-family-market-stellenbosch",
+    name: "Blaauwklippen Family Market",
+    city: "Cape Town",
+    province: "Western Cape",
+    area: "Stellenbosch Winelands",
+    address: "Blaauwklippen Wine Estate, R44 Strand Road, Stellenbosch",
+    hours: ["Saturday and Sunday 9am to 5pm", "Weather permitting"],
+    about: "A weekend market beneath the estate's trees with artisanal food, local produce and makers, live music and lawns for the kids. The estate's tasting room is a short walk away.",
+    website: "https://blaauwklippen.com/market",
+    image: "/images/events/food-lovers.jpg",
+  },
+  {
     slug: "rosebank-sunday-market",
     name: "Rosebank Sunday Market",
     city: "Johannesburg",
@@ -67,6 +95,30 @@ export const foodMarkets: FoodMarket[] = [
     hours: ["Every Sunday (the market does not list its hours on its website)"],
     about: "A rooftop market with food, entertainment and stalls, open every Sunday.",
     website: "https://www.rosebanksundaymarket.co.za/",
+    image: "/images/events/food-market-gathering.jpg",
+  },
+  {
+    slug: "bryanston-organic-natural-market",
+    name: "Bryanston Organic & Natural Market",
+    city: "Johannesburg",
+    province: "Gauteng",
+    area: "Bryanston, Sandton",
+    address: "40 Culross Road, Bryanston, Johannesburg",
+    hours: ["Every Thursday and Saturday 9am to 3pm"],
+    about: "Joburg's oldest outdoor market, founded in 1976, with organically grown produce, deli foods, natural fibre clothing and handmade crafts. Free entry and free parking; it also runs moonlight markets on selected evenings in November and December.",
+    website: "https://bryanstonmarket.co.za/",
+    image: "/images/events/food-festival-spread.jpg",
+  },
+  {
+    slug: "victoria-yards-first-sunday-market",
+    name: "Victoria Yards First Sunday Market",
+    city: "Johannesburg",
+    province: "Gauteng",
+    area: "Lorentzville",
+    address: "16 Viljoen Street, Lorentzville, Johannesburg",
+    hours: ["First Sunday of the month except January", "Precinct open 10am to 4pm"],
+    about: "A vibrant monthly market in a creative precinct, with handmade goods from local artisans and a wide choice of food vendors, including vegetarian options, pizza and fish and chips. Free entry, safe parking and leashed pets welcome.",
+    website: "https://www.victoriayards.co.za/copy-of-about",
     image: "/images/events/food-market-gathering.jpg",
   },
   {
@@ -83,6 +135,19 @@ export const foodMarkets: FoodMarket[] = [
     image: "/images/events/food-festival-spread.jpg",
   },
   {
+    slug: "hazel-food-market-pretoria",
+    name: "Hazel Food & ACC Market",
+    city: "Pretoria",
+    province: "Gauteng",
+    area: "Lynnwood",
+    address: "PHSOB Hofmeyr Park, 378 Queen's Crescent, Lynnwood, Pretoria",
+    hours: ["Every Saturday 8am to 2pm"],
+    about: "Fresh produce, handmade delicacies and international foods under the trees, alongside an arts, crafts and culture market. The market moved from Greenlyn Village Centre to Hofmeyr Park, so older listings may show the previous address.",
+    website: "https://www.facebook.com/hazelfoodmarket/",
+    websiteLabel: "Official Facebook page",
+    image: "/images/events/food-lovers.jpg",
+  },
+  {
     slug: "victoria-street-market-durban",
     name: "Victoria Street Market",
     city: "Durban",
@@ -93,5 +158,92 @@ export const foodMarkets: FoodMarket[] = [
     about: "Durban's oldest market, with more than 200 stalls selling Indian spices, seafood and meat alongside traditional art, brassware and clothing.",
     website: "https://victoriastreetmarket.co.za/",
     image: "/images/events/food-lovers.jpg",
+  },
+  {
+    slug: "shongweni-farmers-craft-market",
+    name: "Shongweni Farmers & Craft Market",
+    city: "Durban",
+    province: "KwaZulu-Natal",
+    area: "Shongweni Valley",
+    address: "457 MR551 Road, Shongweni Resource Reserve, Shongweni",
+    hours: ["Every Saturday 7am to 1pm", "Last Sunday of the month 8am to 1pm"],
+    about: "A hilltop market in the Shongweni Valley overlooking Kirk Falls, with local farmers and artisans. Rain or shine, with undercover space and room for dogs.",
+    website: "https://shongwenimarket.co.za/",
+    image: "/images/events/food-festival-spread.jpg",
+  },
+  {
+    slug: "fourways-farmers-market-modderfontein",
+    name: "4 Ways Farmers Market",
+    city: "Johannesburg",
+    province: "Gauteng",
+    area: "Modderfontein",
+    address: "Taroko Farm, Norfolk Lane, Modderfontein, Johannesburg",
+    hours: ["Saturday and Sunday 9am to 6pm", "Selected Friday sunset markets 4pm to 10pm"],
+    about: "An open-air weekend market on the Modderfontein reserve with more than 50 food stalls and five bars, local makers, live music and views over the nature reserve. Entry is R25 for adults and under-12s go free; weekdays are for private functions only.",
+    website: "https://www.4waysfarmersmarket.com/",
+    image: "/images/events/food-market-gathering.jpg",
+  },
+  {
+    slug: "fourways-mall-night-market-sandton",
+    name: "Fourways Mall Night Market",
+    city: "Johannesburg",
+    province: "Gauteng",
+    area: "Fourways, Sandton",
+    address: "Fourways Mall, Level 7 Rooftop Parking, 11 Ruby Close, Witkoppen, Sandton",
+    hours: ["Monthly Friday night market 4pm to 10pm", "Check the mall's page for the next date"],
+    about: "Food, indulgent desserts, craft stalls, live entertainment and kids' activities under the stars. The mall bills it as the last Friday of the month. Entry is R20 and children under 12 enter free; tickets are sold through Webtickets.",
+    website: "https://fourwaysmall.com/night-market.php",
+    image: "/images/events/food-festival-spread.jpg",
+  },
+  {
+    slug: "mushroom-farm-night-market-midrand",
+    name: "Mushroom Farm Night Market",
+    city: "Johannesburg",
+    province: "Gauteng",
+    area: "Kyalami, Midrand",
+    address: "Mushroom Farm Shopping Centre, corner of Allandale Road and President Drive, Kyalami, Midrand",
+    hours: ["Selected evenings 4pm to 9pm", "See @mushroomfarmcentre for the next date"],
+    about: "A night market in the centre's parking area, with food and handmade goods from curated traders, run with @theurbanmarkets. The centre's website lists shopping hours but no fixed market schedule, so confirm each date on its Instagram before you go.",
+    website: "https://www.mushroomfarmcentre.co.za/",
+    websiteLabel: "Centre website",
+    image: "/images/events/food-lovers.jpg",
+  },
+  {
+    slug: "field-market-parkmore-sandton",
+    name: "Field Market",
+    city: "Johannesburg",
+    province: "Gauteng",
+    area: "Parkmore, Sandton",
+    address: "Field & Study Park, 11 Louise Avenue, Parkmore, Sandton",
+    hours: ["Second Saturday of the month, March to December, 9am to 3pm"],
+    about: "An open-air market under the trees along the Braamfontein spruit, with local handmade goods, deli and gourmet food stalls and live acoustic music. Free entry, R10 parking, family- and dog-friendly.",
+    website: "https://fieldmarket.co.za/day-market",
+    image: "/images/events/food-market-gathering.jpg",
+  },
+  {
+    slug: "le-marche-riverclub-sandton",
+    name: "Le Marché Riverclub",
+    city: "Johannesburg",
+    province: "Gauteng",
+    area: "Riverclub, Sandton",
+    address: "17 Poplar Avenue, Riverclub, Sandton",
+    hours: ["First Saturday of the month 9am to 2pm"],
+    about: "A friendly community market with more than 30 stalls of French-style patisserie, cheese, baked goods, prepared food and crafts. The market posts its next date and weather notices on its Facebook and Instagram pages.",
+    website: "https://www.facebook.com/lemarcheriverclub/",
+    websiteLabel: "Official Facebook page",
+    image: "/images/events/food-lovers.jpg",
+  },
+  {
+    slug: "sandton-market-mushroom-park",
+    name: "Sandton Market",
+    city: "Johannesburg",
+    province: "Gauteng",
+    area: "Sandton",
+    address: "Mushroom Park, Sandton, Johannesburg",
+    hours: ["Launch: Sunday 28 February 2027", "Then every last Sunday of the month"],
+    about: "A curated local and international marketplace planned for Mushroom Park, with food, fashion, crafts and home goods. It has not opened yet  -  save the date for the first market on 28 February 2027 rather than planning a visit this weekend.",
+    website: "https://sandtonmarket.com/",
+    comingSoon: true,
+    image: "/images/events/food-market-gathering.jpg",
   },
 ];

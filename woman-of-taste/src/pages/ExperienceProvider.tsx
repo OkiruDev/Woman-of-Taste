@@ -66,6 +66,7 @@ export default function ExperienceProvider() {
       {/* Hero */}
       <section className="relative flex items-end min-h-[78vh] bg-[hsl(225,52%,16%)] overflow-hidden pt-28 pb-12 sm:pb-16">
         <img src={provider.image} alt={provider.imageAlt} className="absolute inset-0 w-full h-full object-cover object-[50%_55%]" loading="eager" fetchPriority="high" />
+        {provider.standInPhoto && <span className="absolute right-4 bottom-10 z-10 font-sans text-[10px] font-semibold tracking-widest uppercase px-2.5 py-1 rounded-full bg-black/55 text-white">Stand-in photo</span>}
         <div className="absolute inset-0 bg-gradient-to-t from-[hsl(225,52%,12%)] via-[hsl(225,52%,14%)]/35 to-transparent" />
         <div className="absolute inset-0 bg-gradient-to-r from-[hsl(225,52%,14%)]/80 via-[hsl(225,52%,14%)]/25 to-transparent" />
         <div className="relative z-10 w-full max-w-7xl mx-auto px-6 lg:px-12">
@@ -141,7 +142,7 @@ export default function ExperienceProvider() {
               ))}
             </ul>
             <p className="mt-6 font-sans text-xs text-[hsl(28,16%,38%)]">
-              Details checked on {provider.checkedOn} from {provider.name}'s own website. Prices and availability can change, so confirm when you book.
+              Details checked on {provider.checkedOn} from {provider.name}'s own website or official social pages. Prices and availability can change, so confirm when you book.
             </p>
           </div>
 

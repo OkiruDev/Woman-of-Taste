@@ -41,7 +41,7 @@ export default function ExperiencesIndex() {
         <title>Things to Do in Johannesburg: Date Nights, Girls' Nights and Team Building | Woman of Taste</title>
         <meta
           name="description"
-          content="Date night ideas, girls' night out, birthday ideas, sip and paint, team building, picnics, high tea and weekend getaways in Johannesburg and South Africa, picked by Woman of Taste."
+          content="Date night ideas, girls' night out, birthday ideas, sip and paint, wine tasting, team building, picnics, high tea, boutique hotels and weekend getaways in Johannesburg and South Africa, picked by Woman of Taste."
         />
         <link rel="canonical" href="https://www.womanoftaste.co.za/experiences" />
       </Helmet>
@@ -52,7 +52,7 @@ export default function ExperiencesIndex() {
             <span className="font-sans text-[11px] font-semibold tracking-[0.3em] uppercase text-[hsl(38,58%,68%)] mb-4 block">Curated by Woman of Taste</span>
             <h1 className="font-serif text-5xl sm:text-6xl font-light text-[hsl(40,30%,97%)] mb-6 leading-tight">Experiences made for women who <em className="text-[hsl(38,58%,66%)] not-italic">choose</em> how they spend their time.</h1>
             <p className="font-sans text-base font-light text-[hsl(40,20%,82%)] max-w-2xl mx-auto mb-8">
-              Date night ideas, girls' nights out, birthday ideas, team building, sip and paint, picnics, high tea, stays and getaways in Johannesburg and across South Africa.
+              Date night ideas, girls' nights out, birthday ideas, team building, sip and paint, wine tasting, picnics, high tea, boutique hotels and getaways in Johannesburg and across South Africa.
             </p>
             <Link href="/whats-on" className="wot-cta wot-cta-gold">
               <ArrowRight size={14} /> See upcoming dates
@@ -112,7 +112,10 @@ export default function ExperiencesIndex() {
               {providers.map((p) => (
                 <Link key={p.slug} href={`/experiences/${p.categories[0]}/${p.slug}`} className="block">
                   <article className="group wot-tile bg-white rounded-3xl overflow-hidden border border-[hsl(36,16%,87%)] cursor-pointer h-full">
-                    <div className="wot-zoom h-52 overflow-hidden"><img src={p.image} alt={p.imageAlt} className="w-full h-full object-cover" loading="lazy" /></div>
+                    <div className="wot-zoom h-52 overflow-hidden relative">
+                      <img src={p.image} alt={p.imageAlt} className="w-full h-full object-cover" loading="lazy" />
+                      {p.standInPhoto && <span className="absolute bottom-3 right-3 font-sans text-[10px] font-semibold tracking-widest uppercase px-2.5 py-1 rounded-full bg-black/55 text-white">Stand-in photo</span>}
+                    </div>
                     <div className="p-6">
                       <p className="inline-flex items-center gap-1.5 font-sans text-xs text-[hsl(28,16%,34%)] mb-2"><MapPin size={13} /> {p.area}, {p.city}</p>
                       <h3 className="font-serif text-2xl text-[hsl(225,52%,20%)] mb-2">{p.name}</h3>

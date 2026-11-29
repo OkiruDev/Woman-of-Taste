@@ -7,6 +7,8 @@ import { Link, useParams } from "wouter";
 import MobileCTA from "@/components/MobileCTA";
 import { UtensilsCrossed, Wallet, CalendarCheck, MapPin, Clock, ExternalLink, ArrowLeft, ArrowRight, Play, CheckCircle, Instagram, Facebook, Twitter, Globe } from "lucide-react";
 import CoverImage from "@/components/CoverImage";
+import TikTokVideo, { tiktokVideoUrl } from "@/components/TikTokVideo";
+import { videosForPlace } from "@/data/tiktokVideos";
 import { getPlaceLinks, resolvePhoto } from "@/lib/placeLinks";
 import { withUtm, trackOutbound, type OutboundKind } from "@/lib/outbound";
 import Layout from "@/components/Layout";
@@ -132,6 +134,8 @@ export default function RestaurantPost() {
   }
 
   const catColor = CATEGORY_COLOR[place.category];
+  const placeVideos = videosForPlace(place);
+  const featureTiktokUrl = placeVideos.length ? tiktokVideoUrl(placeVideos[0].id) : place.tiktokUrl;
 
   // Verified links (data/placeLinks.json) win over what is stored in the database.
   const pl = getPlaceLinks(place.slug);
@@ -161,7 +165,7 @@ export default function RestaurantPost() {
 
   return (
     <Layout title={place.name}>
-      {place.tiktokUrl && <MobileCTA label="Watch on TikTok" href={place.tiktokUrl} external icon={<Play size={16} fill="currentColor" stroke="none" />} />}
+      {featureTiktokUrl && <MobileCTA label="Watch on TikTok" href={featureTiktokUrl} external icon={<Play size={16} fill="currentColor" stroke="none" />} />}
       <Helmet>
         <title>{place.name}  -  {place.city} {place.category} | Woman of Taste</title>
         <meta name="description" content={place.excerpt} />
@@ -294,7 +298,7 @@ export default function RestaurantPost() {
             </div>
           </div>
           <a
-            href={place.tiktokUrl}
+            href={featureTiktokUrl}
             target="_blank" rel="noopener noreferrer"
             className="wot-cta wot-cta-gold"
           >
@@ -302,6 +306,20 @@ export default function RestaurantPost() {
             Watch on TikTok
           </a>
         </div>
+
+        {/* The exact video PashieB filmed at this restaurant */}
+        {placeVideos.length > 0 && (
+          <section style={{ marginBottom: "2.5rem" }}>
+            <h2 style={{ fontFamily: "Cormorant Garamond, serif", fontSize: "1.6rem", color: NAVY, marginBottom: "1rem" }}>
+              PashieB’s Visit
+            </h2>
+            <div style={{ display: "flex", flexWrap: "wrap", gap: "1rem" }}>
+              {placeVideos.map((video) => (
+                <TikTokVideo key={video.id} id={video.id} venue={video.venue} showDescription className="w-[min(100%,320px)]" />
+              ))}
+            </div>
+          </section>
+        )}
 
         {/* Description */}
         <article>
@@ -398,7 +416,7 @@ export default function RestaurantPost() {
                 {l.icon} {l.label}
               </a>
             ))}
-            <a href={place.tiktokUrl} target="_blank" rel="noopener noreferrer" onClick={() => trackOutbound(place.slug, "tiktok", place.tiktokUrl)}
+            <a href={featureTiktokUrl} target="_blank" rel="noopener noreferrer" onClick={() => trackOutbound(place.slug, "tiktok", featureTiktokUrl)}
               className="wot-cta wot-cta-gold">
               <Play fill="currentColor" stroke="none" /> Watch TikTok Feature
             </a>

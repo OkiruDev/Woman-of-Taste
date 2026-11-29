@@ -1,16 +1,15 @@
 import { useEffect, useRef, useState } from "react";
+import TikTokVideo from "@/components/TikTokVideo";
+import { TIKTOK_VIDEOS } from "@/data/tiktokVideos";
 
 interface TikTokFeedProps {
   title?: string;
   subtitle?: string;
 }
 
-const EMBED_SRC = "https://www.tiktok.com/embed/@pashieb_the_wot?lang=en-US";
-
 /**
- * PashieB's TikTok profile. The embed is heavy, so the iframe is only mounted when the section is about to
- * scroll into view. A skeleton holds the space while it loads, and the iframe is sized to fill that space.
- * TikTok's own embed already includes an "Open TikTok" button, so no extra CTA is added here.
+ * PashieB's TikTok videos in a single scrollable row. Players are only mounted when the section is about
+ * to scroll into view, and each card opens its own video on TikTok.
  */
 export default function TikTokFeed({
   title = "Discover on TikTok",
@@ -18,9 +17,7 @@ export default function TikTokFeed({
 }: TikTokFeedProps) {
   const box = useRef<HTMLDivElement>(null);
   const [near, setNear] = useState(false);
-  const [ready, setReady] = useState(false);
 
-  // start loading shortly before the feed comes into view
   useEffect(() => {
     const el = box.current;
     if (!el) return;
@@ -31,7 +28,6 @@ export default function TikTokFeed({
       setNear(true);
     };
 
-    // Fallback check as well as the observer: some browsers/embeds do not fire IO for lazily inserted content.
     const checkPosition = () => {
       const r = el.getBoundingClientRect();
       if (r.top < window.innerHeight + 600 && r.bottom > -600) show();
@@ -63,46 +59,33 @@ export default function TikTokFeed({
     };
   }, []);
 
-  // never leave the skeleton up forever if TikTok is slow or blocked
-  useEffect(() => {
-    if (!near) return;
-    const t = window.setTimeout(() => setReady(true), 12000);
-    return () => window.clearTimeout(t);
-  }, [near]);
-
   return (
     <section className="pt-4 pb-10 md:pt-6 md:pb-12 px-3 sm:px-4 lg:px-5 bg-[hsl(38,35%,96%)]">
       <link rel="preconnect" href="https://www.tiktok.com" />
       <div className="max-w-[1680px] mx-auto">
-        <div className="text-center mb-5 px-3">
+        <div className="text-center mb-6 px-3">
           <p className="font-sans text-[10px] tracking-[0.25em] uppercase text-[hsl(225,52%,20%)] mb-2">As Seen on TikTok</p>
           <h2 className="font-serif text-3xl md:text-4xl font-light text-[hsl(225,50%,22%)] mb-3">{title}</h2>
           <p className="font-sans text-sm text-[hsl(28,16%,34%)] max-w-2xl mx-auto leading-relaxed">{subtitle}</p>
         </div>
 
-        <div ref={box} className="relative w-full h-[500px] overflow-hidden rounded-2xl bg-[hsl(36,22%,92%)]">
-          {!ready && (
-            <div aria-hidden="true" className="absolute inset-0 z-0 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 sm:gap-4">
-              {Array.from({ length: 6 }).map((_, i) => (
-                <div
-                  key={i}
-                  className={`rounded-2xl bg-gradient-to-b from-[hsl(36,22%,90%)] to-[hsl(36,22%,94%)] animate-pulse ${i > 1 ? "hidden sm:block" : ""} ${i > 2 ? "sm:hidden lg:block" : ""}`}
-                  style={{ aspectRatio: "9 / 14" }}
-                />
-              ))}
-            </div>
-          )}
-          {near && (
-            <iframe
-              src={EMBED_SRC}
-              title="PashieB on TikTok"
-              scrolling="no"
-              referrerPolicy="strict-origin-when-cross-origin"
-              allow="accelerometer; gyroscope; encrypted-media; picture-in-picture; fullscreen"
-              onLoad={() => setReady(true)}
-              className="absolute inset-0 z-10 w-full h-full border-0"
-            />
-          )}
+        <div ref={box} className="w-full">
+          <div className="flex gap-3 sm:gap-4 overflow-x-auto pb-3 snap-x snap-mandatory">
+            {TIKTOK_VIDEOS.map((video) => (
+              <div key={video.id} className="shrink-0 w-[210px] sm:w-[240px] lg:w-[270px] snap-start">
+                {near ? (
+                  <TikTokVideo id={video.id} venue={video.venue} />
+                ) : (
+                  <div
+                    aria-hidden="true"
+                    className="rounded-2xl bg-gradient-to-b from-[hsl(36,22%,90%)] to-[hsl(36,22%,94%)] animate-pulse"
+                    style={{ aspectRatio: "9 / 16" }}
+                  />
+                )}
+              </div>
+            ))}
+          </div>
+          <p className="text-center font-sans text-[11px] text-[hsl(28,16%,45%)] mt-1">Scroll sideways for more videos →</p>
         </div>
       </div>
     </section>

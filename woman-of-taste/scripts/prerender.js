@@ -246,9 +246,9 @@ const PAGE_BODIES = {
       <li><a href="/experiences/team-building">Team Building</a></li>
       <li><a href="/experiences/picnics">Picnics</a></li>
       <li><a href="/experiences/high-tea-dining">High Tea &amp; Dining</a></li>
-      <li><a href="/experiences/hotel-stays">Hotel Stays</a></li>
+      <li><a href="/experiences/boutique-hotels">Boutique Hotels</a></li>
       <li><a href="/experiences/getaways">Getaways</a></li>
-      <li><a href="/experiences/seasonal">Women&rsquo;s Month &amp; Seasonal</a></li>
+      <li><a href="/experiences/wine-tasting">Wine Tasting</a></li>
     </ul>
     <p>Suggested place to book: <a href="/experiences/sip-and-paint/the-creatory">The Creatory</a>, a creative studio in Linden, Johannesburg.</p>
   `),

@@ -85,7 +85,10 @@ export default function ExperienceCategory() {
               {providers.map((p) => (
                 <Link key={p.slug} href={`/experiences/${cat.slug}/${p.slug}`} className="block">
                   <article className="group wot-tile bg-white rounded-3xl overflow-hidden border border-[hsl(36,16%,87%)] cursor-pointer h-full">
-                    <div className="wot-zoom h-52 overflow-hidden"><img src={p.image} alt={p.imageAlt} className="w-full h-full object-cover object-[50%_60%]" loading="lazy" /></div>
+                    <div className="wot-zoom h-52 overflow-hidden relative">
+                      <img src={p.image} alt={p.imageAlt} className="w-full h-full object-cover object-[50%_60%]" loading="lazy" />
+                      {p.standInPhoto && <span className="absolute bottom-3 right-3 font-sans text-[10px] font-semibold tracking-widest uppercase px-2.5 py-1 rounded-full bg-black/55 text-white">Stand-in photo</span>}
+                    </div>
                     <div className="p-6">
                       <p className="inline-flex items-center gap-1.5 font-sans text-xs text-[hsl(28,16%,34%)] mb-2"><MapPin size={13} /> {p.area}, {p.city}</p>
                       <h3 className="font-serif text-2xl text-[hsl(225,52%,20%)] mb-2">{p.name}</h3>

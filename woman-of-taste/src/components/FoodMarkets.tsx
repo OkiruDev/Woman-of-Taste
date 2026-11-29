@@ -25,7 +25,7 @@ export default function FoodMarkets() {
         <span className="font-sans text-[11px] font-semibold tracking-[0.3em] uppercase text-[hsl(38,58%,44%)] mb-2 block">Every week</span>
         <h2 className="font-serif text-4xl sm:text-5xl font-light text-[hsl(225,52%,20%)] mb-3">Food markets across South Africa</h2>
         <p className="font-sans text-base text-[hsl(28,16%,28%)] leading-relaxed max-w-2xl">
-          Markets are a good way to eat well, taste a lot and spend less. These are open on a regular schedule, so there is no ticket to buy. Hours change over the festive season, so check each market's website before you go.
+          Most of these markets run on a regular weekly or monthly schedule with no ticket to buy, while a few charge a small entry fee and one opens in 2027. Hours change over the festive season, so check each market's website or official social page before you go.
         </p>
       </div>
 
@@ -35,7 +35,7 @@ export default function FoodMarkets() {
         chips={chips}
         active={city}
         onActive={setCity}
-        placeholder="Search food markets, e.g. Cape Town Saturday"
+        placeholder="Search food markets, e.g. Johannesburg Saturday"
         resultCount={shown.length}
         resultNoun="market"
         chipsLabel="Cities"
@@ -61,7 +61,9 @@ export default function FoodMarkets() {
               className="wot-tile-static flex flex-col bg-white rounded-3xl overflow-hidden border border-[hsl(36,16%,87%)]"
             >
               <div className="relative h-48 bg-cover bg-center" style={{ backgroundImage: `url(${m.image})` }}>
-                <span className="absolute top-4 left-4 inline-flex items-center font-sans text-[10px] font-semibold tracking-[0.15em] uppercase px-3 py-1 rounded-full bg-white/15 text-white border border-white/30 backdrop-blur-sm">Food market</span>
+                <span className="absolute top-4 left-4 inline-flex items-center font-sans text-[10px] font-semibold tracking-[0.15em] uppercase px-3 py-1 rounded-full bg-white/15 text-white border border-white/30 backdrop-blur-sm">
+                  {m.comingSoon ? "Coming soon" : "Food market"}
+                </span>
                 <span className="absolute bottom-3 right-3 font-sans text-[10px] font-semibold tracking-widest uppercase px-2.5 py-1 rounded-full bg-black/55 text-white">Stand-in photo</span>
               </div>
               <div className="p-6 flex flex-col flex-1">
@@ -81,7 +83,7 @@ export default function FoodMarkets() {
                   onClick={() => trackOutbound(m.slug, "website", m.website)}
                   className="wot-cta wot-cta-light mt-auto self-start"
                 >
-                  <ExternalLink size={13} /> Official website
+                  <ExternalLink size={13} /> {m.websiteLabel ?? "Official website"}
                 </a>
               </div>
             </motion.article>
@@ -89,7 +91,7 @@ export default function FoodMarkets() {
         })}
       </div>
       <p className="max-w-7xl mx-auto px-6 lg:px-12 mt-8 font-sans text-xs text-[hsl(28,16%,38%)]">
-        Details checked on 28 November 2026 from each market's own website. Photos are stand-ins. We are not affiliated with these markets.
+        Details checked on 29 November 2026 from each market's own website or official social pages. Photos are stand-ins. We are not affiliated with these markets.
       </p>
     </section>
   );

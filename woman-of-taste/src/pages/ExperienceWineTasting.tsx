@@ -3,6 +3,7 @@ import { motion } from "framer-motion";
 import { Link } from "wouter";
 import Layout from "@/components/Layout";
 import AnimatedBackground from "@/components/AnimatedBackground";
+import { providersForCategory } from "@/data/experienceProviders";
 
 const highlights = [
   { icon: "🍷", title: "Curated Wine Selection", desc: "South African wines selected with intention  -  from the Cape Winelands to emerging producers." },
@@ -14,6 +15,8 @@ const highlights = [
 ];
 
 export default function ExperienceWineTasting() {
+  const providers = providersForCategory("wine-tasting");
+
   return (
     <Layout title="Wine Tasting Events South Africa">
       <Helmet>
@@ -49,6 +52,9 @@ export default function ExperienceWineTasting() {
                   See All Events
                 </button>
               </Link>
+              {providers.length > 0 && (
+                <a href="#providers" className="wot-cta wot-cta-ghost">See where to book</a>
+              )}
             </div>
           </motion.div>
         </div>
@@ -89,6 +95,35 @@ export default function ExperienceWineTasting() {
           </div>
         </div>
       </section>
+
+      {/* Providers */}
+      {providers.length > 0 && (
+        <section id="providers" className="pb-20 bg-[hsl(40,25%,96%)] scroll-mt-32">
+          <div className="max-w-7xl mx-auto px-6 lg:px-12">
+            <span className="font-sans text-[11px] font-semibold tracking-[0.3em] uppercase text-[hsl(225,50%,22%)] mb-2 block">Suggested by Woman of Taste</span>
+            <h2 className="font-serif text-3xl sm:text-4xl font-light text-[hsl(225,50%,22%)] mb-3">Where to book wine tasting</h2>
+            <p className="font-sans text-sm text-[hsl(28,18%,30%)] mb-8 max-w-2xl">Estates and tasting rooms we like. We do not run these tastings, so you book directly with the provider.</p>
+            <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+              {providers.map((p) => (
+                <Link key={p.slug} href={`/experiences/wine-tasting/${p.slug}`} className="block">
+                  <article className="group wot-tile bg-white rounded-3xl overflow-hidden border border-[hsl(36,16%,87%)] cursor-pointer h-full">
+                    <div className="wot-zoom h-52 overflow-hidden relative">
+                      <img src={p.image} alt={p.imageAlt} className="w-full h-full object-cover" loading="lazy" />
+                      {p.standInPhoto && <span className="absolute bottom-3 right-3 font-sans text-[10px] font-semibold tracking-widest uppercase px-2.5 py-1 rounded-full bg-black/55 text-white">Stand-in photo</span>}
+                    </div>
+                    <div className="p-6">
+                      <p className="font-sans text-xs text-[hsl(28,18%,34%)] mb-2">{p.area}, {p.city}</p>
+                      <h3 className="font-serif text-2xl text-[hsl(225,50%,22%)] mb-2">{p.name}</h3>
+                      <p className="font-sans text-sm text-[hsl(28,18%,28%)] leading-relaxed mb-4">{p.tagline}</p>
+                      <span className="font-sans text-[11px] font-semibold tracking-widest uppercase text-[hsl(225,50%,22%)]">See details &rarr;</span>
+                    </div>
+                  </article>
+                </Link>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
 
       {/* CTA */}
       <section className="py-16 bg-[hsl(225,50%,22%)]">

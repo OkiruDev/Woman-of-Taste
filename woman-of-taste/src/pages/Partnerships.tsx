@@ -548,6 +548,83 @@ export default function Partnerships() {
         </div>
       </section>
 
+      {/* ── DineXP Ways of Work ── */}
+      <section className="py-24 bg-[hsl(40,25%,96%)]">
+        <div className="max-w-6xl mx-auto px-6 lg:px-12">
+          <motion.div
+            className="text-center mb-14"
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.5 }}
+          >
+            <span className="font-sans text-[11px] font-semibold tracking-[0.3em] uppercase text-[hsl(38,45%,50%)] mb-3 block">
+              The Ways of Work
+            </span>
+            <h2 className="font-serif text-4xl sm:text-5xl font-light text-[hsl(225,50%,22%)] mb-4 leading-tight">
+              How the DineXP partnership works.
+            </h2>
+            <p className="font-sans text-base font-normal text-[hsl(28,18%,20%)] max-w-2xl mx-auto leading-relaxed">
+              Woman of Taste stays close to the restaurant. DineXP stays close to the platform. That separation keeps the experience personal and the delivery precise.
+            </p>
+          </motion.div>
+
+          <div className="grid md:grid-cols-3 gap-6 mb-8">
+            {[
+              {
+                title: "WOT leads the relationship",
+                desc: "We identify and qualify restaurants, pitch the offering, agree commercial terms, manage the account and invoice the client directly. DineXP can join a call as platform partner or stay behind the scenes.",
+              },
+              {
+                title: "DineXP powers the platform",
+                desc: "DineXP provisions access, configures brand voice, handles technical onboarding and integrations, supports delivery behind the scenes, and bills WOT monthly at wholesale rates.",
+              },
+              {
+                title: "WOT sets the value",
+                desc: "Woman of Taste sets its own retail price and margin. The partnership is designed so the brand and the client experience stay clearly WOT-led, with shared strategy and regular reviews.",
+              },
+            ].map((item, i) => (
+              <motion.div
+                key={item.title}
+                initial={{ opacity: 0, y: 24 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ delay: i * 0.1, duration: 0.5 }}
+                className="wot-tile-static bg-[hsl(40,30%,98%)] border border-[hsl(35,15%,88%)] rounded-3xl p-8"
+              >
+                <span className="font-serif text-3xl font-light text-[hsl(38,45%,70%)]">0{i + 1}</span>
+                <h3 className="font-serif text-xl font-medium text-[hsl(225,50%,22%)] mt-4 mb-3">{item.title}</h3>
+                <p className="font-sans text-sm font-normal text-[hsl(28,18%,20%)] leading-relaxed">{item.desc}</p>
+              </motion.div>
+            ))}
+          </div>
+
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.5 }}
+            className="rounded-3xl p-8 sm:p-10 text-white"
+            style={{ background: "linear-gradient(135deg, hsl(225,50%,22%) 0%, hsl(38,45%,48%) 100%)" }}
+          >
+            <div className="grid sm:grid-cols-2 gap-8">
+              <div>
+                <p className="font-sans text-[10px] font-semibold tracking-[0.25em] uppercase text-white/70 mb-2">Phase 1 · First 10 accounts</p>
+                <p className="font-sans text-sm font-light text-white/85 leading-relaxed">
+                  A structured learning phase. We track what lands, onboarding friction, usage patterns, client satisfaction, margin economics and the time each side invests.
+                </p>
+              </div>
+              <div>
+                <p className="font-sans text-[10px] font-semibold tracking-[0.25em] uppercase text-white/70 mb-2">Phase 2 · After 10 accounts</p>
+                <p className="font-sans text-sm font-light text-white/85 leading-relaxed">
+                  A formal review to co-design the longer-term model  -  refined pricing, custom tiers, joint product input and governance that fits what the data tells us.
+                </p>
+              </div>
+            </div>
+          </motion.div>
+        </div>
+      </section>
+
       {/* ── How It Works ── */}
       <section className="py-24 bg-[hsl(40,25%,96%)]">
         <div className="max-w-7xl mx-auto px-6 lg:px-12">

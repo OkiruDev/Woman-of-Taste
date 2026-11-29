@@ -12,6 +12,62 @@ export interface BlogPost {
 
 export const blogPosts: BlogPost[] = [
   {
+    slug: "celebrating-a-landmark-year",
+    title: "Celebrating a Landmark Year: Growth, Visionary Partnerships, and National Recognition",
+    category: "Editorial",
+    date: "29 November 2026",
+    readTime: "3 min read",
+    featured: true,
+    excerpt:
+      "A year of extraordinary growth for Woman of Taste  -  made possible by dedicated people, bold partnerships and brilliant minds. We celebrate Okiru, Chengetai, DineXP and Tich, and DineXP's win at the South African AI Awards 2026.",
+    coverImageUrl: "/images/wot-landmark-award-cover.jpeg",
+    content: `
+<p>This year has been nothing short of extraordinary for the Woman of Taste community. Watching our network expand, evolve, and reach new heights has been deeply inspiring and none of it happens in isolation.</p>
+
+<p>Behind every milestone are the dedicated people, bold partnerships, and brilliant minds that elevate our collective vision every single day.</p>
+
+<p>First, a heartfelt shoutout to <a href="https://www.okiru.co.za" target="_blank" rel="noopener noreferrer">Okiru</a> and founder <a href="https://www.linkedin.com/in/chengetai-myezwa-07089a67" target="_blank" rel="noopener noreferrer">Chengetai Myezwa</a>.</p>
+
+<p>Thank you both, sincerely, for consistently pouring your energy, care, and excellence into elevating the Woman of Taste platforms. Your unwavering support and behind-the-scenes dedication ensure that everything we put out into the world reflects the highest standard of quality and heart. I am endlessly grateful to have you both in my corner, helping bring this vision to life.</p>
+
+<p>We are also shining a massive spotlight on our other key partners: <a href="https://dinexp.club" target="_blank" rel="noopener noreferrer">DineXP</a>, founded by <a href="https://www.linkedin.com/in/tich-kausiyo" target="_blank" rel="noopener noreferrer">Tich Kausiyo</a> and powered by our exceptional team.</p>
+
+<p>To Tich, thank you for being the visionary and futurist that you are. Your forward-thinking leadership continues to push boundaries, proving what is possible when innovation meets purpose. Building alongside a team that operates with such passion and precision has been a masterclass in excellence.</p>
+
+<p>That dedication recently culminated in a monumental achievement: DineXP’s massive win at the South African AI Awards 2026, recognising the work behind <a href="https://www.linkedin.com/company/heyteammate" target="_blank" rel="noopener noreferrer">Hey Teammate (by DineXP)</a>. <a href="https://www.linkedin.com/company/south-african-tourism/" target="_blank" rel="noopener noreferrer">South African Tourism</a> presented the Best AI Innovation in Tourism &amp; Hospitality award and <a href="https://www.linkedin.com/posts/south-african-tourism_southafricaawaits-saaiawards2026-activity-7528436716660092929-ziky" target="_blank" rel="noopener noreferrer">shared the recognition here</a>. Following this incredible triumph, our work and partnership were proudly featured in Brand South Africa, a milestone moment that underscores the real-world impact of homegrown innovation on a national stage.</p>
+
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1rem;margin:2rem 0;">
+  <figure style="margin:0;">
+    <img src="/images/wot-landmark-award-cover.jpeg" alt="DineXp AI named winner at the South African AI Awards 2026" style="width:100%;height:auto;display:block;border-radius:18px;" />
+    <figcaption style="font-family:'Cormorant Garamond',serif;font-style:italic;font-size:0.95rem;color:hsl(225,50%,28%);margin-top:0.6rem;">DineXp AI named winner of the Best AI Innovation in Tourism &amp; Hospitality Award.</figcaption>
+  </figure>
+  <figure style="margin:0;">
+    <img src="/images/wot-landmark-award-moment.jpeg" alt="A moment from the South African AI Awards 2026" style="width:100%;height:auto;display:block;border-radius:18px;" />
+    <figcaption style="font-family:'Cormorant Garamond',serif;font-style:italic;font-size:0.95rem;color:hsl(225,50%,28%);margin-top:0.6rem;">A moment from the awards evening.</figcaption>
+  </figure>
+  <figure style="margin:0;">
+    <img src="/images/wot-landmark-award-graphic.jpeg" alt="South African AI Awards 2026 winner graphic for DineXp AI" style="width:100%;height:auto;display:block;border-radius:18px;" />
+    <figcaption style="font-family:'Cormorant Garamond',serif;font-style:italic;font-size:0.95rem;color:hsl(225,50%,28%);margin-top:0.6rem;">Presented by South African Tourism.</figcaption>
+  </figure>
+</div>
+
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1rem;margin:2rem 0;">
+  <figure style="margin:0;">
+    <img src="/images/wot-landmark-year-1.jpeg" alt="Guests gathered at a past Woman of Taste experience" style="width:100%;height:auto;display:block;border-radius:18px;" />
+    <figcaption style="font-family:'Cormorant Garamond',serif;font-style:italic;font-size:0.95rem;color:hsl(225,50%,28%);margin-top:0.6rem;">Rooms worth showing up for.</figcaption>
+  </figure>
+  <figure style="margin:0;">
+    <img src="/images/wot-landmark-year-2.jpeg" alt="A moment from a Woman of Taste community gathering" style="width:100%;height:auto;display:block;border-radius:18px;" />
+    <figcaption style="font-family:'Cormorant Garamond',serif;font-style:italic;font-size:0.95rem;color:hsl(225,50%,28%);margin-top:0.6rem;">The tables where connections were made.</figcaption>
+  </figure>
+</div>
+
+<p>Serving as the Chief Content Strategist for DineXP has been one of the greatest privileges of this year. At Woman of Taste, we believe in aligning with excellence, and we are truly honored to partner with the kind of brilliance that fuels our brand beyond measure.</p>
+
+<p>Here is to the visionaries, the builders, and the community that makes this journey worthwhile. The momentum is undeniable, and we are just getting started.</p>
+`,
+  },
+  {
     slug: "things-to-do-in-johannesburg-december-2026",
     title: "Things to Do in Johannesburg This December 2026: Events, Restaurants and Budget-Friendly Ideas",
     category: "Lifestyle",

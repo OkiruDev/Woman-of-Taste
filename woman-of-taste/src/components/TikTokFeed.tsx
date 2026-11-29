@@ -1,18 +1,16 @@
 import { useEffect, useRef, useState } from "react";
-import { FaTiktok } from "react-icons/fa";
 
 interface TikTokFeedProps {
   title?: string;
   subtitle?: string;
 }
 
-const PROFILE = "https://www.tiktok.com/@pashieb_the_wot";
-const EMBED_SRC = "https://www.tiktok.com/embed.js";
+const EMBED_SRC = "https://www.tiktok.com/embed/@pashieb_the_wot?lang=en-US";
 
 /**
- * PashieB's TikTok feed. The embed script is heavy, so it is only loaded when the section is about to scroll
- * into view (not with the rest of the page), and a skeleton holds the space while it loads. The feed uses the
- * full width of the page with a small gutter on either side.
+ * PashieB's TikTok profile. The embed is heavy, so the iframe is only mounted when the section is about to
+ * scroll into view. A skeleton holds the space while it loads, and the iframe is sized to fill that space.
+ * TikTok's own embed already includes an "Open TikTok" button, so no extra CTA is added here.
  */
 export default function TikTokFeed({
   title = "Discover on TikTok",
@@ -26,57 +24,50 @@ export default function TikTokFeed({
   useEffect(() => {
     const el = box.current;
     if (!el) return;
-    if (!("IntersectionObserver" in window)) {
+    let shown = false;
+    const show = () => {
+      if (shown) return;
+      shown = true;
       setNear(true);
-      return;
+    };
+
+    // Fallback check as well as the observer: some browsers/embeds do not fire IO for lazily inserted content.
+    const checkPosition = () => {
+      const r = el.getBoundingClientRect();
+      if (r.top < window.innerHeight + 600 && r.bottom > -600) show();
+    };
+    checkPosition();
+    window.addEventListener("scroll", checkPosition, { passive: true });
+    window.addEventListener("resize", checkPosition);
+
+    if (!("IntersectionObserver" in window)) {
+      return () => {
+        window.removeEventListener("scroll", checkPosition);
+        window.removeEventListener("resize", checkPosition);
+      };
     }
     const io = new IntersectionObserver(
       (entries) => {
         if (entries.some((e) => e.isIntersecting)) {
-          setNear(true);
+          show();
           io.disconnect();
         }
       },
       { rootMargin: "600px 0px" }
     );
     io.observe(el);
-    return () => io.disconnect();
+    return () => {
+      io.disconnect();
+      window.removeEventListener("scroll", checkPosition);
+      window.removeEventListener("resize", checkPosition);
+    };
   }, []);
 
+  // never leave the skeleton up forever if TikTok is slow or blocked
   useEffect(() => {
     if (!near) return;
-    const render = () => {
-      // @ts-expect-error TikTok embed global
-      window.tiktokEmbed?.lib?.render?.();
-    };
-    const existing = document.querySelector(`script[src="${EMBED_SRC}"]`) as HTMLScriptElement | null;
-    if (existing) {
-      render();
-      return;
-    }
-    const script = document.createElement("script");
-    script.src = EMBED_SRC;
-    script.async = true;
-    document.body.appendChild(script);
-  }, [near]);
-
-  // hide the skeleton once TikTok has put its iframe in place
-  useEffect(() => {
-    if (!near) return;
-    const el = box.current;
-    if (!el) return;
-    const mo = new MutationObserver(() => {
-      if (el.querySelector("iframe")) {
-        setReady(true);
-        mo.disconnect();
-      }
-    });
-    mo.observe(el, { childList: true, subtree: true });
-    const t = window.setTimeout(() => setReady(true), 12000); // never leave a skeleton up forever
-    return () => {
-      mo.disconnect();
-      window.clearTimeout(t);
-    };
+    const t = window.setTimeout(() => setReady(true), 12000);
+    return () => window.clearTimeout(t);
   }, [near]);
 
   return (
@@ -89,7 +80,7 @@ export default function TikTokFeed({
           <p className="font-sans text-sm text-[hsl(28,16%,34%)] max-w-2xl mx-auto leading-relaxed">{subtitle}</p>
         </div>
 
-        <div ref={box} className="relative w-full min-h-[420px]">
+        <div ref={box} className="relative w-full h-[500px] overflow-hidden rounded-2xl bg-[hsl(36,22%,92%)]">
           {!ready && (
             <div aria-hidden="true" className="absolute inset-0 z-0 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 sm:gap-4">
               {Array.from({ length: 6 }).map((_, i) => (
@@ -101,25 +92,17 @@ export default function TikTokFeed({
               ))}
             </div>
           )}
-          <blockquote
-            className="tiktok-embed relative z-10"
-            cite={PROFILE}
-            data-unique-id="pashieb_the_wot"
-            data-embed-type="creator"
-            style={{ maxWidth: "100%", minWidth: 288, width: "100%", margin: 0 }}
-          >
-            <section>
-              <a target="_blank" rel="noopener noreferrer" href={`${PROFILE}?refer=embed`} className="font-sans text-sm text-[hsl(225,50%,22%)]">
-                @pashieb_the_wot
-              </a>
-            </section>
-          </blockquote>
-        </div>
-
-        <div className="text-center mt-8">
-          <a href={PROFILE} target="_blank" rel="noopener noreferrer" className="wot-cta wot-cta-gold">
-            <FaTiktok /> Open TikTok
-          </a>
+          {near && (
+            <iframe
+              src={EMBED_SRC}
+              title="PashieB on TikTok"
+              scrolling="no"
+              referrerPolicy="strict-origin-when-cross-origin"
+              allow="accelerometer; gyroscope; encrypted-media; picture-in-picture; fullscreen"
+              onLoad={() => setReady(true)}
+              className="absolute inset-0 z-10 w-full h-full border-0"
+            />
+          )}
         </div>
       </div>
     </section>

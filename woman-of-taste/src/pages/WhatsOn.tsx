@@ -1,55 +1,23 @@
-import { useState, useEffect } from "react";
 import { Helmet } from "react-helmet-async";
 import { motion } from "framer-motion";
 import { Link } from "wouter";
-import { CalendarDays, MapPin, ExternalLink, ArrowRight } from "lucide-react";
+import { CalendarDays, MapPin, ArrowRight } from "lucide-react";
 import Layout from "@/components/Layout";
 import AnimatedBackground from "@/components/AnimatedBackground";
-import { getUpcomingEvents, getPastEvents, Event } from "@/data/events";
-import { apiUrl } from "@/lib/api";
-import EventTypePill from "@/components/EventTypePill";
+import { getPastEvents } from "@/data/events";
+import EventGallery from "@/components/EventGallery";
 import FoodMarkets from "@/components/FoodMarkets";
 import FAQ from "@/components/FAQ";
 import { faqsByPage } from "@/data/faqData";
 
-type Listing = Event & { host: "Woman of Taste"; ticketHref: string; why: string };
-
-const PICKS: Array<{ title: string; date: string; venue: string; city: string; price: string; type: string; why: string; href: string; image: string }> = [
-  {
-    title: "Taste of Cape Town",
-    date: "28  -  29 November 2026",
-    venue: "Green Point Cricket Club",
-    city: "Cape Town",
-    price: "Check tickets",
-    type: "Food Festival",
-    why: "Cape Town's most exciting restaurants and chefs in one walkable weekend  -  come hungry, leave with a new favourite.",
-    href: "https://tasteofcapetown.co/",
-    image: "/images/events/taste-cape-town.jpg",
-  },
-];
-
-function toListing(e: Event): Listing {
-  return { ...e, host: "Woman of Taste", ticketHref: `/events/${e.id}`, why: e.cardTagline || e.description };
-}
-
 export default function WhatsOn() {
-  const [seatMap, setSeatMap] = useState<Record<string, number>>({});
-  const upcoming = getUpcomingEvents().map(toListing);
   const past = getPastEvents();
-
-  useEffect(() => {
-    upcoming.filter((e) => e.totalCapacity).forEach((e) => {
-      fetch(apiUrl(`/api/events/${e.id}/seats`)).then((r) => r.json()).then((d) => {
-        if (d.ok) setSeatMap((p) => ({ ...p, [e.id]: Math.max(0, (e.totalCapacity || 0) - Number(d.confirmedTickets || 0) - Number(d.reservedTickets || 0)) }));
-      }).catch(() => {});
-    });
-  }, []);
 
   return (
     <Layout title="What's On">
       <Helmet>
-        <title>Events This Weekend in Johannesburg for Women | WOT</title>
-        <meta name="description" content="Sip and paint, screenings, picnics, food festivals and more. Upcoming events for women in Johannesburg, Cape Town and Pretoria, picked by PashieB." />
+        <title>Past Woman of Taste Events & Gallery | What's On</title>
+        <meta name="description" content="A look back at past Woman of Taste events, gatherings and experiences curated by PashieB, with a gallery of moments from the community." />
         <link rel="canonical" href="https://www.womanoftaste.co.za/whats-on" />
       </Helmet>
 
@@ -58,67 +26,55 @@ export default function WhatsOn() {
         <div className="relative z-10 max-w-7xl mx-auto px-6 lg:px-12 text-center">
           <motion.div initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }}>
             <span className="font-sans text-[11px] font-semibold tracking-[0.3em] uppercase text-[hsl(38,58%,68%)] mb-4 block">The Plug · What's On</span>
-            <h1 className="font-serif text-5xl sm:text-6xl font-light text-[hsl(40,30%,97%)] mb-6">What's on for women <em className="text-[hsl(38,58%,66%)] not-italic">in South Africa.</em></h1>
-            <p className="font-sans text-base font-light text-[hsl(40,20%,82%)] max-w-2xl mx-auto leading-relaxed">Sip and paint, screenings, picnics, stays and more. The best of what is happening  -  curated by us and picked by PashieB.</p>
+            <h1 className="font-serif text-5xl sm:text-6xl font-light text-[hsl(40,30%,97%)] mb-6">What we have been up to <em className="text-[hsl(38,58%,66%)] not-italic">in South Africa.</em></h1>
+            <p className="font-sans text-base font-light text-[hsl(40,20%,82%)] max-w-2xl mx-auto leading-relaxed">A look back at the events, gatherings and experiences we have hosted and curated  -  chosen with care by PashieB and the Woman of Taste community.</p>
           </motion.div>
         </div>
       </section>
 
       <section className="py-16 bg-[hsl(38,35%,96%)]">
         <div className="max-w-7xl mx-auto px-6 lg:px-12">
-          <div className="flex items-end justify-between gap-4 mb-10">
-            <div>
-              <span className="font-sans text-[11px] font-semibold tracking-[0.3em] uppercase text-[hsl(225,52%,20%)] mb-2 block">Upcoming</span>
-              <h2 className="font-serif text-4xl font-light text-[hsl(225,52%,20%)]">Curated for you</h2>
-            </div>
-            <Link href="/contact"><span className="font-sans text-[11px] font-semibold tracking-widest uppercase text-[hsl(225,52%,20%)] cursor-pointer">Submit an event</span></Link>
+          <div className="mb-10">
+            <span className="font-sans text-[11px] font-semibold tracking-[0.3em] uppercase text-[hsl(225,52%,20%)] mb-2 block">Look Back</span>
+            <h2 className="font-serif text-4xl font-light text-[hsl(225,52%,20%)]">Past Woman of Taste events</h2>
+            <p className="font-sans text-sm text-[hsl(28,16%,30%)] mt-3 max-w-2xl">These are the gatherings that have already happened  -  kept here as a record of the rooms we have gathered and the tables we have set.</p>
           </div>
 
-          <div className="grid lg:grid-cols-2 gap-8">
-            {upcoming.map((event, i) => (
-              <motion.article key={event.id} initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: i * 0.05 }}
-                className="wot-tile-static bg-white rounded-3xl overflow-hidden border border-[hsl(36,16%,87%)]">
-                <div className="h-52 relative overflow-hidden" style={{ background: event.theme.gradient }}>
+          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+            {past.map((event, i) => (
+              <motion.article
+                key={event.id}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ delay: i * 0.06 }}
+                className="wot-tile wot-tile-sm bg-white rounded-2xl overflow-hidden border border-[hsl(36,16%,87%)]"
+              >
+                <Link href={`/events/${event.id}`} className="block h-full">
                   {event.heroBackgroundImage && (
-                    <img src={event.heroBackgroundImage} alt={event.title} className="absolute inset-0 w-full h-full object-cover" />
+                    <div className="h-40 overflow-hidden">
+                      <img src={event.heroBackgroundImage} alt={event.title} loading="lazy" className="w-full h-full object-cover" />
+                    </div>
                   )}
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-black/10" />
-                  <div className="absolute top-5 left-5 flex gap-2 z-10">
-                    <EventTypePill hosted={!event.externalUrl} />
-                    <span className="font-sans text-[10px] font-semibold tracking-[0.15em] uppercase px-3 py-1 rounded-full bg-white/15 text-white border border-white/20 backdrop-blur-sm">{event.category}</span>
+                  <div className="p-5">
+                    <p className="font-sans text-[10px] tracking-widest uppercase text-[hsl(225,52%,20%)] mb-2">{event.date}</p>
+                    <h3 className="font-serif text-2xl text-[hsl(225,52%,20%)]">{event.title}</h3>
+                    <div className="flex flex-wrap gap-3 mt-3 text-sm font-sans text-[hsl(28,16%,30%)]">
+                      <span className="inline-flex items-center gap-2"><CalendarDays size={13} />{event.subtitle}</span>
+                      <span className="inline-flex items-center gap-2"><MapPin size={13} />{event.location}</span>
+                    </div>
+                    <span className="inline-flex items-center gap-2 mt-5 font-sans text-[11px] font-semibold tracking-widest uppercase text-[hsl(225,52%,20%)]">
+                      View the recap <ArrowRight size={13} />
+                    </span>
                   </div>
-                  <div className="absolute bottom-5 left-5 right-5 z-10"><p className="font-serif text-2xl text-white">{event.title}</p><p className="font-sans text-sm text-white/80">{event.subtitle}</p></div>
-                </div>
-                <div className="p-6">
-                  <div className="flex flex-wrap gap-4 text-sm text-[hsl(28,16%,30%)] mb-4 font-sans">
-                    <span className="inline-flex items-center gap-2"><CalendarDays size={14} className="text-[hsl(225,52%,20%)]" />{event.date}{event.time ? ` · ${event.time}` : ""}</span>
-                    <span className="inline-flex items-center gap-2"><MapPin size={14} className="text-[hsl(225,52%,20%)]" />{event.location}</span>
-                  </div>
-                  <p className="font-sans text-sm text-[hsl(28,16%,26%)] leading-relaxed mb-4"><span className="font-semibold text-[hsl(225,52%,20%)]">Why we like it: </span>{event.why}</p>
-                  <div className="flex items-center justify-between gap-4">
-                    <div className="font-sans text-sm text-[hsl(28,16%,30%)]">{event.price ? `From R${event.price}` : "Details on booking"}{seatMap[event.id] !== undefined ? ` · ${seatMap[event.id]} left` : ""}</div>
-                    <Link href={event.ticketHref}><button className="wot-cta wot-cta-navy">Get tickets <ArrowRight size={13} /></button></Link>
-                  </div>
-                </div>
+                </Link>
               </motion.article>
-            ))}
-
-            {PICKS.map((p) => (
-              <article key={p.title} className="bg-white rounded-3xl overflow-hidden border border-[hsl(36,16%,87%)]">
-                <div className="h-52 bg-cover bg-center relative" style={{ backgroundImage: `url(${p.image})` }}>
-                  <EventTypePill hosted={false} className="absolute top-5 left-5" />
-                </div>
-                <div className="p-6">
-                  <p className="font-serif text-2xl text-[hsl(225,52%,20%)] mb-2">{p.title}</p>
-                  <div className="flex flex-wrap gap-4 text-sm text-[hsl(28,16%,30%)] mb-4 font-sans"><span>{p.date}</span><span>{p.venue}, {p.city}</span></div>
-                  <p className="font-sans text-sm text-[hsl(28,16%,26%)] mb-4"><span className="font-semibold text-[hsl(225,52%,20%)]">Why we like it: </span>{p.why}</p>
-                  <a href={p.href} target="_blank" rel="noopener noreferrer" className="wot-cta wot-cta-light">Get tickets <ExternalLink size={13} /></a>
-                </div>
-              </article>
             ))}
           </div>
         </div>
       </section>
+
+      <EventGallery />
 
       <FoodMarkets />
 
@@ -129,19 +85,6 @@ export default function WhatsOn() {
           <Link href="/contact"><button className="wot-cta wot-cta-navy">Submit an event</button></Link>
         </div>
       </section>
-
-      {past.length > 0 && (
-        <section className="py-16 bg-[hsl(38,35%,96%)]">
-          <div className="max-w-7xl mx-auto px-6 lg:px-12">
-            <h2 className="font-serif text-3xl font-light text-[hsl(225,52%,20%)] mb-8">Past events</h2>
-            <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
-              {past.map((e) => (
-                <Link key={e.id} href={`/events/${e.id}`}><article className="wot-tile wot-tile-sm bg-white rounded-2xl p-5 border border-[hsl(36,16%,87%)] cursor-pointer"><p className="font-sans text-[10px] tracking-widest uppercase text-[hsl(225,52%,20%)] mb-2">{e.date}</p><h3 className="font-serif text-2xl text-[hsl(225,52%,20%)]">{e.title}</h3><p className="font-sans text-sm text-[hsl(28,16%,30%)] mt-2">{e.location}</p></article></Link>
-              ))}
-            </div>
-          </div>
-        </section>
-      )}
 
       <FAQ items={faqsByPage.whatsOn || []} title="Questions About What's On in South Africa" />
     </Layout>

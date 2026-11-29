@@ -140,7 +140,12 @@ export default function JournalPost() {
           style={{ background: "radial-gradient(ellipse at top right, hsl(38,45%,60%), transparent 60%)" }} />
         {post.coverImageUrl && (
           <div className="absolute inset-0 opacity-20">
-            <img src={post.coverImageUrl} alt="" className="w-full h-full object-cover" />
+            <img
+              src={post.coverImageUrl}
+              alt=""
+              className="w-full h-full object-cover"
+              style={post.slug === "celebrating-a-landmark-year" ? { objectPosition: "center 20%" } : undefined}
+            />
           </div>
         )}
         <div className="relative z-10 max-w-4xl mx-auto px-6 lg:px-12">

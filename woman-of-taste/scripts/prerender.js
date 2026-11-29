@@ -282,6 +282,7 @@ const PAGE_BODIES = {
     <section aria-labelledby="dinexp-heading">
       <h2 id="dinexp-heading">Woman of Taste &times; DineXP</h2>
       <p>In partnership with DineXP, Woman of Taste offers restaurants a complete growth toolkit: digital reach and storytelling, hospitality standards training, and the DineXP platform for reservations and analytics.</p>
+      <p>Woman of Taste leads the restaurant relationship  -  from pitching and onboarding to account management and billing. DineXP provisions the platform, handles technical delivery and supports the team behind the scenes. Woman of Taste sets its own retail price and margin, and the first 10 accounts are treated as a structured learning phase before a longer-term model is co-designed.</p>
     </section>`),
 
   "/contact": () => wrapBody(`
@@ -362,7 +363,7 @@ const STATIC_ROUTES = [
   { path: "/about", title: "About Patience Bwanya | Woman of Taste", description: "Meet Patience Bwanya (PashieB), founder of Woman of Taste  -  Johannesburg's lifestyle brand for savory dining, feminine elegance & the art of presence.", ogImage: DEFAULT_OG_IMAGE },
   { path: "/journal", title: "The Journal | Woman of Taste", description: "Essays, reflections & culture dispatches from Woman of Taste  -  dining culture, feminine elegance, the art of presence & curated Johannesburg lifestyle.", ogImage: DEFAULT_OG_IMAGE },
   { path: "/blog", title: "The Journal | Woman of Taste", description: "Essays, reflections & culture dispatches from Woman of Taste  -  dining culture, feminine elegance, the art of presence & curated Johannesburg lifestyle.", ogImage: DEFAULT_OG_IMAGE },
-  { path: "/events", title: "Events | Woman of Taste  -  Johannesburg", description: "Curated events in Johannesburg  -  private screenings, high tea, elegant soirées, spring celebrations & more. Book your seat at a Woman of Taste experience.", ogImage: DEFAULT_OG_IMAGE },
+  { path: "/events", title: "Past Events & Gallery | Woman of Taste", description: "A look back at past Woman of Taste events  -  private screenings, gatherings and elegant soirées curated for women in South Africa, with a gallery of moments from the community.", ogImage: DEFAULT_OG_IMAGE },
   { path: "/events/johannesburg", title: "Women's Events in Johannesburg | Woman of Taste", description: "Premium women's events in Johannesburg  -  private screenings, intimate dining & seasonal celebrations curated by Woman of Taste.", ogImage: DEFAULT_OG_IMAGE },
   { path: "/events/cape-town", title: "Women's Events in Cape Town | Woman of Taste", description: "Premium women's events in Cape Town  -  private screenings, intimate dining & seasonal celebrations curated by Woman of Taste.", ogImage: DEFAULT_OG_IMAGE },
   { path: "/events/pretoria", title: "Women's Events in Pretoria | Woman of Taste", description: "Premium women's events in Pretoria  -  private screenings, intimate dining & seasonal celebrations curated by Woman of Taste.", ogImage: DEFAULT_OG_IMAGE },
@@ -409,6 +410,31 @@ const EVENTS = [
 // ---------------------------------------------------------------------------
 
 const STATIC_BLOG_POSTS = [
+  {
+    slug: "celebrating-a-landmark-year",
+    title: "Celebrating a Landmark Year: Growth, Visionary Partnerships, and National Recognition",
+    category: "Editorial",
+    date: "29 November 2026",
+    read_time: "3 min read",
+    excerpt: "A year of extraordinary growth for Woman of Taste  -  made possible by dedicated people, bold partnerships and brilliant minds. We celebrate Okiru, Chengetai, DineXP and Tich, and DineXP's win at the South African AI Awards 2026.",
+    content: `This year has been nothing short of extraordinary for the Woman of Taste community. Watching our network expand, evolve, and reach new heights has been deeply inspiring and none of it happens in isolation.
+
+Behind every milestone are the dedicated people, bold partnerships, and brilliant minds that elevate our collective vision every single day.
+
+First, a heartfelt shoutout to Okiru (https://www.okiru.co.za) and founder Chengetai Myezwa (https://www.linkedin.com/in/chengetai-myezwa-07089a67).
+
+Thank you both, sincerely, for consistently pouring your energy, care, and excellence into elevating the Woman of Taste platforms. Your unwavering support and behind-the-scenes dedication ensure that everything we put out into the world reflects the highest standard of quality and heart. I am endlessly grateful to have you both in my corner, helping bring this vision to life.
+
+We are also shining a massive spotlight on our other key partners: DineXP (https://dinexp.club), founded by Tich Kausiyo (https://www.linkedin.com/in/tich-kausiyo) and powered by our exceptional team.
+
+To Tich, thank you for being the visionary and futurist that you are. Your forward-thinking leadership continues to push boundaries, proving what is possible when innovation meets purpose. Building alongside a team that operates with such passion and precision has been a masterclass in excellence.
+
+That dedication recently culminated in a monumental achievement: DineXP’s massive win at the South African AI Awards 2026, recognising the work behind Hey Teammate (by DineXP) (https://www.linkedin.com/company/heyteammate). South African Tourism (https://www.linkedin.com/company/south-african-tourism/) presented the Best AI Innovation in Tourism & Hospitality award and shared the recognition here (https://www.linkedin.com/posts/south-african-tourism_southafricaawaits-saaiawards2026-activity-7528436716660092929-ziky). Following this incredible triumph, our work and partnership were proudly featured in Brand South Africa, a milestone moment that underscores the real-world impact of homegrown innovation on a national stage.
+
+Serving as the Chief Content Strategist for DineXP has been one of the greatest privileges of this year. At Woman of Taste, we believe in aligning with excellence, and we are truly honored to partner with the kind of brilliance that fuels our brand beyond measure.
+
+Here is to the visionaries, the builders, and the community that makes this journey worthwhile. The momentum is undeniable, and we are just getting started.`,
+  },
 ];
 
 // ---------------------------------------------------------------------------

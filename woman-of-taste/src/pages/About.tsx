@@ -176,6 +176,75 @@ export default function About() {
         </div>
       </section>
 
+      {/* ── PashieB in pictures ── */}
+      <section className="py-24 bg-[hsl(35,15%,93%)]">
+        <div className="max-w-7xl mx-auto px-6 lg:px-12">
+          <motion.div
+            className="mb-12 text-center"
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.5 }}
+          >
+            <span className="font-sans text-[11px] font-semibold tracking-[0.3em] uppercase text-[hsl(38,45%,50%)] mb-3 block">
+              The Woman Behind the Taste
+            </span>
+            <h2 className="font-serif text-4xl sm:text-5xl font-light text-[hsl(225,50%,22%)] mb-4">
+              PashieB, in her element.
+            </h2>
+            <p className="font-sans text-base font-normal text-[hsl(28,18%,25%)] max-w-2xl mx-auto leading-relaxed">
+              The quiet moments and the full ones  -  a collage of the woman whose eye, warmth and intention shape everything Woman of Taste has become.
+            </p>
+          </motion.div>
+
+          <div className="grid grid-cols-2 md:grid-cols-3 auto-rows-[170px] sm:auto-rows-[220px] md:auto-rows-[250px] gap-3 sm:gap-4">
+            {[
+              {
+                src: "/images/wot-pashie-collage-1.jpeg",
+                alt: "Patience Bwanya, founder of Woman of Taste",
+                className: "col-span-2 row-span-2",
+                label: "Patience Bwanya · PashieB",
+              },
+              {
+                src: "/images/wot-pashie-collage-2.jpeg",
+                alt: "PashieB, founder of Woman of Taste, portrait",
+                className: "col-span-1 row-span-1",
+                label: "",
+              },
+              {
+                src: "/images/wot-pashie-about.jpeg",
+                alt: "PashieB at a Woman of Taste gathering",
+                className: "col-span-1 row-span-1",
+                label: "",
+              },
+            ].map((image, i) => (
+              <motion.figure
+                key={image.src}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ delay: i * 0.1, duration: 0.5 }}
+                className={`wot-tile-static relative overflow-hidden rounded-2xl sm:rounded-3xl border border-[hsl(35,15%,86%)] bg-[hsl(225,50%,22%)] ${image.className}`}
+              >
+                <img
+                  src={image.src}
+                  alt={image.alt}
+                  loading="lazy"
+                  className="w-full h-full object-cover object-center transition-transform duration-700 hover:scale-[1.04]"
+                />
+                {image.label && (
+                  <figcaption className="absolute bottom-0 left-0 right-0 px-5 py-4 bg-gradient-to-t from-[hsl(225,50%,12%)]/85 to-transparent">
+                    <span className="font-sans text-[10px] font-semibold tracking-[0.2em] uppercase text-[hsl(38,45%,72%)]">
+                      {image.label}
+                    </span>
+                  </figcaption>
+                )}
+              </motion.figure>
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* ── Philosophy ── */}
       <section className="py-24 bg-[hsl(225,50%,22%)] relative overflow-hidden">
         <AnimatedBackground variant="dark" />

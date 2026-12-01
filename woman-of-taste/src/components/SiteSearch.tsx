@@ -3,7 +3,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { Search, X, MapPin, BookOpen, Calendar, ArrowRight } from "lucide-react";
 import { Link } from "wouter";
 
-import { apiUrl } from "@/lib/api";
+import { apiUrl, bizbrainApiUrl } from "@/lib/api";
 
 const QUICK_LINKS = [
   { label: "Explore Places", href: "/explore", icon: "map" },
@@ -54,7 +54,7 @@ export default function SiteSearch({ onClose }: { onClose: () => void }) {
   useEffect(() => {
     Promise.all([
       fetch(apiUrl("/api/places?limit=100")).then((r) => r.json()).catch(() => ({})),
-      fetch(apiUrl("/api/blog?limit=100")).then((r) => r.json()).catch(() => ({})),
+      fetch(bizbrainApiUrl("/api/blog?limit=100")).then((r) => r.json()).catch(() => ({})),
     ]).then(([placesData, postsData]) => {
       setPlaces(placesData.places || []);
       setPosts(postsData.posts || postsData || []);

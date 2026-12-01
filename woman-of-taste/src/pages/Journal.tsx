@@ -1,5 +1,5 @@
 import { coverFor } from "@/data/blogCovers";
-import { apiUrl } from "@/lib/api";
+import { bizbrainApiUrl } from "@/lib/api";
 import { useState, useEffect } from "react";
 import { Helmet } from "react-helmet-async";
 import { motion } from "framer-motion";
@@ -10,7 +10,6 @@ import FAQ from "@/components/FAQ";
 import { faqsByPage } from "@/data/faqData";
 import AnimatedBackground from "@/components/AnimatedBackground";
 import BlogCard from "@/components/BlogCard";
-import { blogPosts as localPosts } from "@/data/blog";
 
 interface Post {
   slug: string; title: string; excerpt: string; category: string;
@@ -36,25 +35,20 @@ export default function Journal() {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    const fallback: Post[] = localPosts.map(p => ({
-      slug: p.slug, title: p.title, excerpt: p.excerpt, category: p.category,
-      readTime: p.readTime, date: p.date, featured: !!p.featured, content: p.content, coverImageUrl: coverFor(p.slug, p.coverImageUrl),
-    }));
-    fetch(apiUrl("/api/blog")).then(r => r.json()).then(d => {
-      const apiPosts: Post[] = (d.ok && d.posts) ? d.posts.map(mapPost) : [];
-      const bySlug = new Map<string, Post>();
-      for (const p of [...fallback, ...apiPosts]) bySlug.set(p.slug, p);
-      const merged = Array.from(bySlug.values()).sort((a,b) => {
-        const da = Date.parse(a.date) || 0; const db = Date.parse(b.date) || 0;
-        return db - da;
-      });
-      setPosts(merged.length ? merged : fallback);
-      const cats = ["All", ...Array.from(new Set((merged.length ? merged : fallback).map(p => p.category)))];
-      setCategories(cats as string[]);
-    }).catch(() => {
-      setPosts(fallback);
-      setCategories(["All", ...Array.from(new Set(fallback.map(p => p.category)))] as string[]);
-    }).finally(() => setLoading(false));
+    const controller = new AbortController();
+    fetch(bizbrainApiUrl("/api/blog"), { signal: controller.signal })
+      .then(async (response) => {
+        if (!response.ok) throw new Error();
+        const data = await response.json();
+        const published: Post[] = Array.isArray(data.posts) ? data.posts.map(mapPost) : [];
+        if (!controller.signal.aborted) {
+          setPosts(published);
+          setCategories(["All", ...new Set(published.map((post) => post.category))]);
+        }
+      })
+      .catch(() => { if (!controller.signal.aborted) setPosts([]); })
+      .finally(() => { if (!controller.signal.aborted) setLoading(false); });
+    return () => controller.abort();
   }, []);
 
   const featured = posts[0];

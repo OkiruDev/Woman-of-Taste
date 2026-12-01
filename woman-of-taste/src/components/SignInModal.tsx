@@ -30,12 +30,15 @@ interface Props {
 const inputCls =
   "w-full font-sans text-sm bg-white border border-[hsl(35,15%,85%)] rounded-xl px-4 py-3 focus:outline-none focus:border-[hsl(225,50%,40%)] transition-colors placeholder:text-[hsl(28,18%,60%)]";
 
+const GOOGLE_CLIENT_ID = import.meta.env.VITE_GOOGLE_CLIENT_ID?.trim();
+
 function GoogleButton({ onToken }: { onToken: (credential: string) => void }) {
   const ref = useRef<HTMLDivElement>(null);
   const [ready, setReady] = useState(false);
-  const [unavailable, setUnavailable] = useState(false);
+  const [unavailable, setUnavailable] = useState(!GOOGLE_CLIENT_ID);
 
   useEffect(() => {
+    if (!GOOGLE_CLIENT_ID) return;
     if (!document.getElementById("google-gsi-script")) {
       const script = document.createElement("script");
       script.id = "google-gsi-script";
@@ -47,13 +50,13 @@ function GoogleButton({ onToken }: { onToken: (credential: string) => void }) {
   }, []);
 
   useEffect(() => {
+    if (!GOOGLE_CLIENT_ID) return;
     let attempts = 0;
     const interval = setInterval(() => {
       attempts++;
-      const clientId = (document.querySelector('meta[name="google-client-id"]') as HTMLMetaElement)?.content;
-      if (window.google?.accounts?.id && clientId) {
+      if (window.google?.accounts?.id) {
         window.google.accounts.id.initialize({
-          client_id: clientId,
+          client_id: GOOGLE_CLIENT_ID,
           callback: (resp: { credential: string }) => onToken(resp.credential),
           ux_mode: "popup",
         });

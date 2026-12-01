@@ -9,9 +9,10 @@ import path from "node:path";
 
 const root = process.cwd();
 const BASE = "https://www.womanoftaste.co.za";
+const CONTENT_API = (process.argv.includes("--bizbrain") ? process.env.VITE_BIZBRAIN_API_BASE_URL || "https://bizbrain.okiru.app/api" : BASE + "/api").replace(/\/$/, "");
 const DEFAULT_IMAGE = `${BASE}/opengraph.webp`;
 
-const read = (file) => fs.readFileSync(path.join(root, file), "utf8");
+const read = (file) => fs.readFileSync(path.join(root, file), "utf8").replace(/\r\n/g, "\n");
 const write = (file, value) => fs.writeFileSync(path.join(root, file), value, "utf8");
 const decode = (value = "") =>
   value
@@ -169,21 +170,20 @@ for (const block of providers) {
 
 const placeLinks = JSON.parse(read("src/data/placeLinks.json"));
 
-async function refreshPublicPlaces() {
+async function publicData(route, key) {
   try {
-    const response = await fetch(`${BASE}/api/places?limit=100`, { signal: AbortSignal.timeout(8000) });
-    if (!response.ok) return;
+    const response = await fetch(`${CONTENT_API}/${route}?limit=200`, { signal: AbortSignal.timeout(8000) });
+    if (!response.ok) throw new Error(`HTTP ${response.status}`);
     const data = await response.json();
-    if (Array.isArray(data.places) && data.places.length) {
-      write("src/data/publicPlaces.json", `${JSON.stringify(data.places, null, 2)}\n`);
-    }
-  } catch {
-    // Offline builds use the committed snapshot.
+    if (Array.isArray(data[key])) return data[key].filter((item) => /^[a-z0-9]+(?:-[a-z0-9]+)*$/i.test(item?.slug));
+  } catch (error) {
+    console.warn(`[seo] BizBrain ${key} unavailable. Using the checked-in snapshot.`);
   }
+  return [];
 }
-await refreshPublicPlaces();
 
-const publicPlaces = JSON.parse(read("src/data/publicPlaces.json"));
+const [livePlaces, livePosts] = await Promise.all([publicData("places", "places"), publicData("blog", "posts")]);
+const publicPlaces = livePlaces.length ? livePlaces : JSON.parse(read("src/data/publicPlaces.json"));
 const localPlaceKeys = [
   "slug", "name", "tagline", "category", "cuisine", "neighborhood", "city", "address",
   "priceRange", "excerpt", "description", "coverImage", "vibe", "website",
@@ -239,14 +239,14 @@ for (const place of places) {
 }
 
 const covers = JSON.parse(read("src/data/blogCovers.json"));
-const publicPosts = [];
+const postsBySlug = new Map(JSON.parse(read("src/data/publicPosts.json")).map((post) => [post.slug, post]));
 for (const block of blocks(read("src/data/blog.ts"), "export const blogPosts: BlogPost[] = [")) {
   const slug = field(block, "slug");
   if (!slug) continue;
   const title = field(block, "title") || slug;
   const excerpt = field(block, "excerpt") || `Read "${title}" on the Woman of Taste Journal.`;
   const coverImage = field(block, "coverImageUrl") || covers[slug] || DEFAULT_IMAGE;
-  publicPosts.push({
+  postsBySlug.set(slug, {
     slug,
     title,
     excerpt,
@@ -256,10 +256,28 @@ for (const block of blocks(read("src/data/blog.ts"), "export const blogPosts: Bl
     coverImageUrl: webp(coverImage),
     content: field(block, "content") || "",
   });
+}
+for (const post of livePosts) {
+  const previous = postsBySlug.get(post.slug) || {};
+  const date = post.publishedAt && Date.parse(post.publishedAt);
+  postsBySlug.set(post.slug, {
+    ...previous,
+    slug: post.slug,
+    title: post.title || previous.title || post.slug,
+    excerpt: post.excerpt || previous.excerpt || "",
+    category: post.category || previous.category || "Editorial",
+    date: date ? new Intl.DateTimeFormat("en-ZA", { day: "numeric", month: "long", year: "numeric", timeZone: "Africa/Johannesburg" }).format(date) : previous.date || "",
+    readTime: post.readTime || previous.readTime || "5 min read",
+    coverImageUrl: webp(post.coverImageUrl || previous.coverImageUrl || covers[post.slug] || DEFAULT_IMAGE),
+    content: previous.content || "",
+  });
+}
+const publicPosts = [...postsBySlug.values()];
+for (const { slug, title, excerpt, coverImageUrl } of publicPosts) {
   add(`/journal/${slug}`, {
     title: `${title} | Woman of Taste`,
     description: excerpt,
-    image: coverImage,
+    image: coverImageUrl,
     type: "article",
     schemaType: "BlogPosting",
     priority: "0.75",

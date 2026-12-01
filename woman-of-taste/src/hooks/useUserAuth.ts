@@ -1,9 +1,9 @@
 import { useState, useEffect, useCallback } from "react";
-import { apiUrl } from "@/lib/api";
+import { apiUrl, PUBLIC_BIZBRAIN_CUTOVER } from "@/lib/api";
 
 export interface UserProfile {
-  id: number;
-  userId: number;
+  id: string;
+  userId: string;
   fullName: string | null;
   preferredName: string | null;
   profilePhotoUrl: string | null;
@@ -23,7 +23,7 @@ export interface UserProfile {
 }
 
 export interface AuthUser {
-  id: number;
+  id: string;
   email: string | null;
   phone: string | null;
   displayName: string | null;
@@ -31,6 +31,7 @@ export interface AuthUser {
   authProvider: string;
 }
 
+const audiencePath = PUBLIC_BIZBRAIN_CUTOVER ? "/wot/audience" : "/auth";
 const TOKEN_KEY = "wot_user_token";
 
 export function getStoredToken(): string | null {
@@ -66,7 +67,7 @@ export function useUserAuth() {
     const token = getStoredToken();
     if (!token) { setLoading(false); return; }
     try {
-      const r = await apiFetch("/auth/me");
+      const r = await apiFetch(audiencePath + "/me");
       if (r.ok) {
         const d = await r.json();
         setUser(d.user);
@@ -86,7 +87,7 @@ export function useUserAuth() {
   useEffect(() => { refresh(); }, [refresh]);
 
   const login = useCallback(async (identifier: string, password: string) => {
-    const r = await fetch(apiUrl("/api/auth/login"), {
+    const r = await fetch(apiUrl("/api" + audiencePath + "/login"), {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ identifier, password }),
@@ -101,7 +102,7 @@ export function useUserAuth() {
     const body = isEmail
       ? { email: emailOrPhone, password }
       : { phone: emailOrPhone, password };
-    const r = await fetch(apiUrl("/api/auth/register"), {
+    const r = await fetch(apiUrl("/api" + audiencePath + "/register"), {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(body),
@@ -112,7 +113,7 @@ export function useUserAuth() {
   }, [refresh]);
 
   const loginWithGoogle = useCallback(async (credential: string) => {
-    const r = await fetch(apiUrl("/api/auth/google"), {
+    const r = await fetch(apiUrl("/api" + audiencePath + "/google"), {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ credential }),

@@ -1,0 +1,7 @@
+[build]
+builder = "DOCKERFILE"
+dockerfilePath = "Dockerfile.public"
+
+[deploy]
+healthcheckPath = "/api/healthz"
+healthcheckTimeout = 60

@@ -1,12 +1,11 @@
-// Public content reads still come from the existing WOT API while the old admin
-// is retired. Audience submissions and booking actions go to BizBrain only.
-const rawBase = (import.meta.env.VITE_API_BASE_URL ?? "/api").trim();
-export const API_BASE_URL = rawBase.replace(/\/$/, "");
-
 const rawBizBrainBase = (
   import.meta.env.VITE_BIZBRAIN_API_BASE_URL ?? "https://bizbrain.okiru.app/api"
 ).trim();
 export const BIZBRAIN_API_BASE_URL = rawBizBrainBase.replace(/\/$/, "");
+export const PUBLIC_BIZBRAIN_CUTOVER = import.meta.env.MODE === "public-cutover";
+export const API_BASE_URL = PUBLIC_BIZBRAIN_CUTOVER
+  ? BIZBRAIN_API_BASE_URL
+  : (import.meta.env.VITE_API_BASE_URL ?? "/api").trim().replace(/\/$/, "");
 
 function join(base: string, path: string): string {
   if (/^https?:\/\//i.test(path)) return path;
@@ -23,7 +22,7 @@ export function apiUrl(path: string): string {
   return join(API_BASE_URL, path);
 }
 
-/** Audience forms, questionnaires and booking actions. Never writes to the legacy API. */
+/** Public website API, hosted by the Woman of Taste workspace in BizBrain. */
 export function bizbrainApiUrl(path: string): string {
   return join(BIZBRAIN_API_BASE_URL, path);
 }

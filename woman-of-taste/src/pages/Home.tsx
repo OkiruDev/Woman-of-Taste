@@ -1,5 +1,5 @@
 import { coverFor } from "@/data/blogCovers";
-import { apiUrl } from "@/lib/api";
+import { bizbrainApiUrl } from "@/lib/api";
 import { useState, useCallback, useEffect } from "react";
 import { Helmet } from "react-helmet-async";
 import { Link } from "wouter";
@@ -43,7 +43,7 @@ export default function Home() {
   const [journalEntries, setJournalEntries] = useState<ReturnType<typeof mapHomePost>[]>([]);
 
   useEffect(() => {
-    fetch(apiUrl("/api/blog"))
+    fetch(bizbrainApiUrl("/api/blog"))
       .then(r => r.json())
       .then(d => {
         if (d.ok && d.posts) setJournalEntries(d.posts.slice(0, 6).map(mapHomePost));

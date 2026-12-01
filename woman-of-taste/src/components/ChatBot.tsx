@@ -1,3 +1,4 @@
+import ChatLeadForm from "@/components/ChatLeadForm";
 import React, { useState, useRef, useEffect } from "react";
 import { motion, AnimatePresence, useMotionValue, useSpring, useReducedMotion } from "framer-motion";
 import { useLocation } from "wouter";
@@ -108,7 +109,6 @@ export default function ChatBot() {
   const ySpring = useSpring(lookY, { stiffness: 120, damping: 14 });
   const bottomRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
-  const notifiedRef = useRef(false);
 
   useEffect(() => { openRef.current = open; if (open) setTip(null); }, [open]);
 
@@ -182,20 +182,6 @@ export default function ChatBot() {
     window.addEventListener("mousemove", onMove, { passive: true });
     return () => { window.removeEventListener("mousemove", onMove); cancelAnimationFrame(raf); };
   }, [reduce, lookRot, lookY]);
-
-  function fireNotify(msgs: Message[]) {
-    const userCount = msgs.filter((m) => m.role === "user").length;
-    if (userCount === 0 || notifiedRef.current) return;
-    notifiedRef.current = true;
-    const payload = msgs
-      .filter((m) => !m.streaming)
-      .map((m) => ({ role: m.role, content: m.content }));
-    fetch(bizbrainApiUrl("/api/chat/notify"), {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ messages: payload }),
-    }).catch(() => {});
-  }
 
   useEffect(() => {
     bottomRef.current?.scrollIntoView({ behavior: "smooth" });
@@ -365,7 +351,6 @@ export default function ChatBot() {
           onClick={() => {
             setTip(null);
             window.clearTimeout(hideTimer.current);
-            if (open) fireNotify(messages);
             setOpen((v) => !v);
           }}
           onMouseEnter={() => { hoverRef.current = true; setHover(true); }}
@@ -573,6 +558,7 @@ export default function ChatBot() {
                   </div>
                 </div>
               )}
+              <ChatLeadForm />
               <div ref={bottomRef} />
             </div>
 

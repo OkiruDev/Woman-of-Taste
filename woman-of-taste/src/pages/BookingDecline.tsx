@@ -4,38 +4,43 @@ import { useEffect, useState } from "react";
 import { useParams } from "wouter";
 import { ADMIN_URL } from "@/lib/adminUrl";
 
-type State = "loading" | "success" | "already" | "expired" | "invalid" | "error";
+type State = "confirm" | "loading" | "success" | "already" | "expired" | "invalid" | "error";
 
 export default function BookingDecline() {
   useNoIndex();
   const { token } = useParams<{ token: string }>();
-  const [state, setState] = useState<State>("loading");
+  const [state, setState] = useState<State>(token ? "confirm" : "invalid");
   const [message, setMessage] = useState("");
   const [name, setName] = useState("");
   const [countdown, setCountdown] = useState(5);
+  const [notificationSent, setNotificationSent] = useState(false);
 
-  useEffect(() => {
-    if (!token) { setState("invalid"); return; }
-    fetch(bizbrainApiUrl(`/api/bookings/decline/${token}`), { method: "GET" })
-      .then(async res => {
-        const text = await res.text();
-        if (res.ok) {
-          try {
-            const json = JSON.parse(text);
-            if (json.ok) { setState("success"); if (json.firstName) setName(json.firstName); }
-            else { setState("error"); setMessage(json.error ?? "Something went wrong."); }
-          } catch {
-            if (res.status === 200) setState("success");
-            else if (res.status === 409 || res.status === 410) setState("already");
-            else setState("error");
-          }
-        } else if (res.status === 404) setState("invalid");
-        else if (res.status === 409) setState("already");
-        else if (res.status === 410) setState("expired");
-        else setState("error");
-      })
-      .catch(() => setState("error"));
-  }, [token]);
+  async function confirmBooking() {
+    if (!token || state !== "confirm") return;
+    setState("loading");
+    try {
+      const response = await fetch(bizbrainApiUrl(`/api/bookings/decline/${encodeURIComponent(token)}`), {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ confirm: true }),
+      });
+      const json = await response.json().catch(() => null);
+      if (response.ok && json?.ok) {
+        setName(json.firstName ?? "");
+        setNotificationSent(json.notificationSent === true);
+        setState("success");
+      } else if (response.status === 404) setState("invalid");
+      else if (response.status === 409) setState("already");
+      else if (response.status === 410) setState("expired");
+      else {
+        setMessage(json?.error ?? "Check the current booking status before trying again.");
+        setState("error");
+      }
+    } catch {
+      setMessage("Check the current booking status before trying again.");
+      setState("error");
+    }
+  }
 
   useEffect(() => {
     if (state !== "success") return;
@@ -73,8 +78,15 @@ export default function BookingDecline() {
           background: "white", borderRadius: 20, padding: "2.25rem 2rem",
           boxShadow: "0 4px 32px rgba(0,0,0,0.08)", border: "1px solid rgba(0,0,0,0.06)",
         }}>
+          {state === "confirm" && (
+            <div style={{ textAlign: "center" }}>
+              <h2>Decline booking</h2>
+              <p>Confirm that you want to decline this Woman of Taste booking.</p>
+              <button type="button" onClick={() => void confirmBooking()}>Decline booking</button>
+            </div>
+          )}
           {state === "loading" && <LoadingState />}
-          {state === "success" && <SuccessState name={name} countdown={countdown} />}
+          {state === "success" && <SuccessState name={name} countdown={countdown} notificationSent={notificationSent} />}
           {state === "already" && <AlreadyState />}
           {state === "expired" && <ExpiredState />}
           {state === "invalid" && <InvalidState />}
@@ -101,7 +113,7 @@ function LoadingState() {
   );
 }
 
-function SuccessState({ name, countdown }: { name: string; countdown: number }) {
+function SuccessState({ name, countdown, notificationSent }: { name: string; countdown: number; notificationSent: boolean }) {
   return (
     <div style={{ textAlign: "center" }}>
       <div style={{ width: 64, height: 64, borderRadius: "50%", background: "#f3f4f6", display: "flex", alignItems: "center", justifyContent: "center", margin: "0 auto 1.25rem", fontSize: "1.75rem" }}>
@@ -111,10 +123,10 @@ function SuccessState({ name, countdown }: { name: string; countdown: number }) 
         Booking Declined
       </h2>
       <p style={{ color: "#6b7280", fontWeight: 700, fontSize: "0.85rem", margin: "0 0 1.5rem", letterSpacing: "0.05em" }}>
-        GUEST NOTIFICATION SENT
+        {notificationSent ? "GUEST NOTIFICATION SENT" : "CHECK NOTIFICATION DELIVERY IN BIZBRAIN"}
       </p>
       <p style={{ fontSize: "0.85rem", color: "#666", lineHeight: 1.7, margin: "0 0 1.25rem" }}>
-        {name ? `${name} has` : "The guest has"} been notified with a polite decline email.
+        {notificationSent && `${name || "The guest"} was notified by email.`}
         <br />The booking has been marked as <strong>Declined</strong> in your dashboard.
       </p>
       <p style={{ fontSize: "0.78rem", color: "hsl(225,50%,45%)", margin: 0 }}>

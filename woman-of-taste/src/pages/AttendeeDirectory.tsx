@@ -8,8 +8,8 @@ import { useUserAuth, apiFetch } from "@/hooks/useUserAuth";
 import SignInModal from "@/components/SignInModal";
 
 interface Attendee {
-  id: number;
-  userId: number;
+  id: string;
+  userId: string;
   preferredName: string | null;
   fullName: string | null;
   profilePhotoUrl: string | null;

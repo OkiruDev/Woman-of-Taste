@@ -1,0 +1,16 @@
+FROM node:22-slim AS build
+WORKDIR /app
+RUN npm install -g pnpm@10.15.1
+COPY . .
+RUN pnpm install --ignore-scripts --frozen-lockfile
+ARG VITE_BIZBRAIN_API_BASE_URL=https://bizbrain.okiru.app/api
+ARG VITE_GOOGLE_CLIENT_ID
+RUN pnpm --filter @workspace/woman-of-taste build:public
+
+FROM node:22-slim
+WORKDIR /app/woman-of-taste
+COPY --from=build /app/woman-of-taste/dist/public ./dist/public
+COPY --from=build /app/woman-of-taste/scripts/serve-public.mjs ./scripts/serve-public.mjs
+USER node
+EXPOSE 3000
+CMD ["node", "scripts/serve-public.mjs"]

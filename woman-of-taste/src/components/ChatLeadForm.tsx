@@ -39,7 +39,7 @@ export default function ChatLeadForm() {
         <label className="block">Email<input name="email" type="email" required maxLength={254} className="block w-full rounded border p-1" /></label>
         <label className="block">Message<textarea name="message" required rows={2} maxLength={4000} className="block w-full rounded border p-1" /></label>
         <label className="flex gap-2"><input name="consent" type="checkbox" required /> You can contact me about this enquiry.</label>
-        <button type="submit" disabled={sending} className="rounded bg-[hsl(225,50%,22%)] px-3 py-1 text-white">{sending ? "Sending…" : "Send enquiry"}</button>
+        <button type="submit" disabled={sending} className="rounded bg-[hsl(225,50%,22%)] px-3 py-1 text-white">{sending ? "Sendingâ€¦" : "Send enquiry"}</button>
         {error && <p role="alert">{error}</p>}
       </form>}
     </div>

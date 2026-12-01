@@ -77,7 +77,7 @@ export default function JournalComments({ slug }: { slug: string }) {
       <form className="space-y-3" onSubmit={(event) => void submit(event)}>
         <label className="block">Name<input required maxLength={80} value={name} onChange={(event) => setName(event.target.value)} className="mt-1 block w-full rounded border bg-white p-2" /></label>
         <label className="block">Comment<textarea required maxLength={1200} rows={4} value={body} onChange={(event) => setBody(event.target.value)} className="mt-1 block w-full rounded border bg-white p-2" /></label>
-        <button type="submit" disabled={sending} className="rounded-full bg-[hsl(225,50%,22%)] px-5 py-2 text-white">{sending ? "Submitting…" : "Submit comment"}</button>
+        <button type="submit" disabled={sending} className="rounded-full bg-[hsl(225,50%,22%)] px-5 py-2 text-white">{sending ? "Submittingâ€¦" : "Submit comment"}</button>
       </form>
       {notice && <p className="mt-3" role="status">{notice}</p>}
       {error && <p className="mt-3" role="alert">{error}</p>}

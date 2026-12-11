@@ -49,3 +49,44 @@ test("the health probe and static asset binding handle their own paths", async (
   assert.equal(await request("/api/healthz", "HEAD").text(), "");
   assert.equal(await request("/journal/example").text(), "/journal/example");
 });
+
+import { runScheduledJobs } from "./pages-worker.mjs";
+
+const secret = "s".repeat(40);
+const jobsResponse = (body, status = 200) => new Response(JSON.stringify(body), { status });
+
+test("the cron trigger posts to the BizBrain jobs route with the bearer secret", async () => {
+  const calls = [];
+  const fetcher = async (url, init) => {
+    calls.push({ url: String(url), init });
+    return jobsResponse({ mode: "live", results: [{ job: "payment-followup-1", due: true, candidates: [{ email: "a@b.c" }], sent: [1], failed: [] }] });
+  };
+  const result = await runScheduledJobs(backend, { WOT_JOBS_SECRET: secret }, fetcher);
+  assert.equal(calls.length, 1);
+  assert.equal(calls[0].url, backend + "/api/internal/wot-jobs/run");
+  assert.equal(calls[0].init.method, "POST");
+  assert.equal(calls[0].init.redirect, "error");
+  assert.equal(calls[0].init.headers.Authorization, "Bearer " + secret);
+  assert.deepEqual(result.summary, [{ job: "payment-followup-1", due: true, sent: 1, failed: 0 }]);
+});
+
+test("the cron trigger makes no call without a usable secret", async () => {
+  let called = false;
+  const fetcher = async () => { called = true; return jobsResponse({}); };
+  for (const env of [{}, { WOT_JOBS_SECRET: "short" }, { WOT_JOBS_SECRET: "  " }]) {
+    assert.deepEqual(await runScheduledJobs(backend, env, fetcher), { skipped: true });
+  }
+  assert.equal(called, false);
+});
+
+test("the cron trigger fails visibly when BizBrain refuses or reports failed sends", async () => {
+  await assert.rejects(runScheduledJobs(backend, { WOT_JOBS_SECRET: secret }, async () => jobsResponse({}, 401)), /status 401/);
+  await assert.rejects(runScheduledJobs(backend, { WOT_JOBS_SECRET: secret }, async () => jobsResponse({
+    results: [{ job: "content-reminder", due: true, sent: [], failed: [{ error: "smtp" }] }],
+  })), /failed scheduled job sends/);
+});
+
+test("the worker exposes the scheduled handler and still rejects POST requests to the site", async () => {
+  assert.equal(typeof worker.scheduled, "function");
+  assert.equal(request("/api/internal/wot-jobs/run", "POST").status, 405);
+});

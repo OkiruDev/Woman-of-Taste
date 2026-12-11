@@ -8,8 +8,42 @@ function redirect(location) {
   });
 }
 
+const jobsPath = "/api/internal/wot-jobs/run";
+
+// Cloudflare cron trigger: asks BizBrain to run whichever scheduled jobs are due. BizBrain owns the
+// schedule, the duplicate protection and the live or dry-run decision, so this only has to call it.
+export async function runScheduledJobs(bizbrainOrigin, env, fetcher = fetch) {
+  const secret = typeof env?.WOT_JOBS_SECRET === "string" ? env.WOT_JOBS_SECRET.trim() : "";
+  if (secret.length < 32) {
+    console.error("WOT_JOBS_SECRET is not set (32 characters or more), so the scheduled jobs call was skipped.");
+    return { skipped: true };
+  }
+
+  const response = await fetcher(new URL(jobsPath, bizbrainOrigin), {
+    method: "POST",
+    redirect: "error",
+    headers: { Authorization: "Bearer " + secret, "Content-Type": "application/json" },
+    body: "{}",
+    signal: AbortSignal.timeout(25_000),
+  });
+  if (!response.ok) throw new Error("BizBrain scheduled jobs call failed with status " + response.status);
+
+  const result = await response.json().catch(() => null);
+  // Counts only: the response lists candidate bookings, which hold customer details.
+  const summary = (result?.results ?? []).map(job => ({
+    job: job.job, due: job.due, sent: job.sent?.length ?? 0, failed: job.failed?.length ?? 0,
+  }));
+  console.log(JSON.stringify({ scheduledJobs: result?.mode ?? "unknown", summary }));
+  if (summary.some(job => job.failed > 0)) throw new Error("BizBrain reported failed scheduled job sends");
+  return { skipped: false, summary };
+}
+
 export function createPagesWorker(bizbrainOrigin) {
   return {
+    async scheduled(_controller, env) {
+      await runScheduledJobs(bizbrainOrigin, env);
+    },
+
     fetch(request, env) {
       if (request.method !== "GET" && request.method !== "HEAD") {
         return new Response(null, { status: 405, headers: { Allow: "GET, HEAD" } });

@@ -1,0 +1,9 @@
+# Woman of Taste on Cloudflare Pages
+
+Use the repository root as the Pages build root. With Node 22 and pnpm 10.15.1, build with `pnpm --filter @workspace/woman-of-taste build:cloudflare` and publish `woman-of-taste/dist/public`.
+
+Set `VITE_BIZBRAIN_API_BASE_URL` to the BizBrain staging API for a preview and to `https://bizbrain.okiru.app/api` for production. The build uses this URL for frontend API requests, prerendered content, and the redirects for legacy links. Register the exact preview and production origins with BizBrain before exercising the public forms.
+
+Pages serves the prerendered website and the client routes. The Worker handles only `/api` and `/admin` paths. Old booking approval and decline links open a confirmation page. The page sends the confirmation to BizBrain after the user acts. Ticket, refund, unsubscribe and tracking URLs resolve through BizBrain, and the old public-site admin bookmarks go to BizBrain.
+
+Run the routing regressions with `node --test woman-of-taste/cloudflare/pages-worker.test.mjs` from the repository root.

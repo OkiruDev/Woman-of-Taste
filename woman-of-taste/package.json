@@ -7,6 +7,7 @@
     "dev": "vite --config vite.config.ts --host 0.0.0.0",
     "build": "node scripts/generate-seo-data.mjs && node scripts/check-listing-images.js && vite build --config vite.config.ts && vite build --config vite.config.admin.ts && node scripts/prerender.js",
     "build:public": "node scripts/generate-seo-data.mjs --bizbrain && node scripts/check-listing-images.js && vite build --mode public-cutover --config vite.config.ts && node scripts/prerender.js",
+    "build:cloudflare": "npm run build:public && node scripts/build-cloudflare.mjs",
     "serve:public": "node scripts/serve-public.mjs",
     "serve": "vite preview --config vite.config.ts --host 0.0.0.0",
     "typecheck": "tsc -p tsconfig.json --noEmit",

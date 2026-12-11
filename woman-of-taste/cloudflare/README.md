@@ -8,4 +8,6 @@ Set `VITE_BIZBRAIN_API_BASE_URL` to the BizBrain staging API for a preview and t
 
 Pages serves the prerendered website and the client routes. The Worker handles only `/api` and `/admin` paths. Old booking approval and decline links open a confirmation page. The page sends the confirmation to BizBrain after the user acts. Ticket, refund, unsubscribe and tracking URLs resolve through BizBrain, and the old public-site admin bookmarks go to BizBrain.
 
+Search engines: a build that does not use the production BizBrain API (`https://bizbrain.okiru.app/api`) writes a `_headers` file with `X-Robots-Tag: noindex, nofollow` and a disallow-all `robots.txt`, so previews are not indexed. Set `WOT_STATIC_NOINDEX=1` to force this or `WOT_STATIC_NOINDEX=0` to turn it off. A production build is indexable by default.
+
 Run the routing regressions with `node --test woman-of-taste/cloudflare/pages-worker.test.mjs` from the repository root.

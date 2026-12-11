@@ -15,3 +15,5 @@ await writeFile(new URL("_routes.json", output), JSON.stringify({
   include: ["/api", "/api/*", "/admin", "/admin/*"],
   exclude: [],
 }, null, 2) + "\n");
+// Wrangler loads the Worker as code and should upload only the website as static assets.
+await writeFile(new URL(".assetsignore", output), "_worker.js\n_routes.json\n");

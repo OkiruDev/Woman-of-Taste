@@ -1,6 +1,8 @@
-# Woman of Taste on Cloudflare Pages
+# Woman of Taste on Cloudflare
 
 Use the repository root as the Pages build root. With Node 22 and pnpm 10.15.1, build with `pnpm --filter @workspace/woman-of-taste build:cloudflare` and publish `woman-of-taste/dist/public`.
+
+The Git-connected Workers project uses the same build command and output. Run `npx wrangler deploy` from the repository root after building. The root `wrangler.jsonc` serves the public assets and invokes the Worker for the legacy API and admin paths.
 
 Set `VITE_BIZBRAIN_API_BASE_URL` to the BizBrain staging API for a preview and to `https://bizbrain.okiru.app/api` for production. The build uses this URL for frontend API requests, prerendered content, and the redirects for legacy links. Register the exact preview and production origins with BizBrain before exercising the public forms.
 

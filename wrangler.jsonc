@@ -3,6 +3,7 @@
   "main": "woman-of-taste/dist/public/_worker.js",
   "compatibility_date": "2026-10-30",
   "triggers": { "crons": ["5 * * * *"] },
+  "observability": { "enabled": true },
   "assets": {
     "directory": "woman-of-taste/dist/public",
     "binding": "ASSETS",

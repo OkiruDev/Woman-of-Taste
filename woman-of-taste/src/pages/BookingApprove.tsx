@@ -2,7 +2,7 @@ import { bizbrainApiUrl } from "@/lib/api";
 import { useNoIndex } from "@/lib/robots";
 import { useEffect, useState } from "react";
 import { useParams } from "wouter";
-import { ADMIN_URL } from "@/lib/adminUrl";
+import { ADMIN_BOOKINGS_URL } from "@/lib/adminUrl";
 
 type State = "confirm" | "loading" | "success" | "already" | "expired" | "invalid" | "error";
 
@@ -57,7 +57,7 @@ export default function BookingApprove() {
     if (state !== "success") return;
     const interval = setInterval(() => {
       setCountdown(c => {
-        if (c <= 1) { clearInterval(interval); window.location.href = `${ADMIN_URL}/admin/bookings`; return 0; }
+        if (c <= 1) { clearInterval(interval); window.location.href = ADMIN_BOOKINGS_URL; return 0; }
         return c - 1;
       });
     }, 1000);
@@ -105,7 +105,7 @@ export default function BookingApprove() {
         </div>
 
         <div style={{ textAlign: "center", marginTop: "1.5rem" }}>
-          <a href={`${ADMIN_URL}/admin/bookings`} style={{ fontSize: "0.75rem", color: "hsl(225,50%,40%)", textDecoration: "none" }}>
+          <a href={ADMIN_BOOKINGS_URL} style={{ fontSize: "0.75rem", color: "hsl(225,50%,40%)", textDecoration: "none" }}>
             → Go to Admin Bookings
           </a>
         </div>
